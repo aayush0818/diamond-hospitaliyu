@@ -1,0 +1,242 @@
+import { useEffect, useRef } from "react";
+import { Heading } from "@/components/internal";
+import {
+  experienceSenseBands,
+  experienceSensesIntro,
+  type SensePanelTone,
+} from "@/lib/experience-data";
+import { experienceMedia } from "@/lib/experience-media";
+
+function getBandPalette(tone: SensePanelTone) {
+  switch (tone) {
+    case "ochre":
+      return {
+        surface: "bg-[#C1984C] text-[#161915]",
+        eyebrow: "text-[#161915]/85",
+        hindi: "text-[#161915]",
+        headline: "text-[#161915]",
+        copy: "text-[#161915]/92 font-medium",
+        rule: "bg-[#161915]/28",
+      };
+    case "olive":
+      return {
+        surface: "bg-[#65715C] text-[#161915]",
+        eyebrow: "text-[#161915]/88",
+        hindi: "text-[#161915]",
+        headline: "text-[#161915]",
+        copy: "text-[#161915]/95 font-medium",
+        rule: "bg-[#161915]/30",
+      };
+    case "charcoal":
+      return {
+        surface: "bg-[#252A23] text-[#FAF8F3]",
+        eyebrow: "text-[#C1984C]",
+        hindi: "text-[#FAF8F3]",
+        headline: "text-[#FAF8F3]",
+        copy: "text-[#FAF8F3]/82",
+        rule: "bg-[#C1984C]/50",
+      };
+    case "deep-charcoal":
+    default:
+      return {
+        surface: "bg-[#161915] text-[#FAF8F3]",
+        eyebrow: "text-[#C1984C]",
+        hindi: "text-[#FAF8F3]",
+        headline: "text-[#FAF8F3]",
+        copy: "text-[#FAF8F3]/80",
+        rule: "bg-[#C1984C]/50",
+      };
+  }
+}
+
+export function ExperienceSensesSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  /** Restrained viewport reveal per sensory band (reduced-motion safe, static once revealed). */
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    let revert = () => {};
+
+    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([gsapMod, triggerMod]) => {
+        if (cancelled || !sectionRef.current) return;
+        const { gsap } = gsapMod;
+        const { ScrollTrigger } = triggerMod;
+        gsap.registerPlugin(ScrollTrigger);
+
+        const ctx = gsap.context(() => {
+          const bands = sectionRef.current?.querySelectorAll<HTMLElement>("[data-sense-band]");
+          bands?.forEach((band) => {
+            const frame = band.querySelector<HTMLElement>("[data-sense-frame]");
+            const photo = band.querySelector<HTMLElement>("[data-sense-photo]");
+            const hindi = band.querySelector<HTMLElement>("[data-sense-hindi]");
+            const headline = band.querySelector<HTMLElement>("[data-sense-headline]");
+            const copy = band.querySelector<HTMLElement>("[data-sense-copy]");
+
+            const tl = gsap.timeline({
+              scrollTrigger: {
+                trigger: band,
+                start: "top 86%",
+                once: true,
+              },
+            });
+
+            if (frame) {
+              tl.fromTo(
+                frame,
+                { clipPath: "inset(3% 0% 3% 0%)" },
+                { clipPath: "inset(0% 0% 0% 0%)", duration: 0.72, ease: "power3.out" },
+                0,
+              );
+            }
+            if (photo) {
+              tl.fromTo(
+                photo,
+                { scale: 1.025 },
+                { scale: 1, duration: 0.85, ease: "power3.out" },
+                0,
+              );
+            }
+            if (hindi) {
+              tl.fromTo(
+                hindi,
+                { opacity: 0, y: 18 },
+                { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+                0.08,
+              );
+            }
+            if (headline) {
+              tl.fromTo(
+                headline,
+                { opacity: 0, y: 12 },
+                { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+                0.2,
+              );
+            }
+            if (copy) {
+              tl.fromTo(
+                copy,
+                { opacity: 0, y: 10 },
+                { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+                0.32,
+              );
+            }
+          });
+        }, sectionRef);
+
+        revert = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revert();
+    };
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="five-senses"
+      aria-labelledby="senses-heading"
+      data-header-theme="dark"
+      className="bg-[#161915] text-[#FAF8F3]"
+    >
+      {/* Strong Opening Composition on Deep Charcoal (~240px desktop) with Thin Ochre Divider */}
+      <div className="editorial-grid pb-10 pt-14 md:pb-12 md:pt-16">
+        <div className="grid items-end gap-6 border-b border-[#C1984C]/35 pb-10 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <p className="eyebrow text-[#C1984C]">{experienceSensesIntro.eyebrow}</p>
+            <div id="senses-heading" className="mt-3.5 text-[#FAF8F3]">
+              <Heading lines={[...experienceSensesIntro.headlineLines]} />
+            </div>
+          </div>
+
+          <div className="space-y-2.5 lg:col-span-4 lg:col-start-9">
+            {experienceSensesIntro.paragraphs.map((paragraph, idx) => (
+              <p
+                key={paragraph}
+                className={`text-[15px] leading-[1.64] md:text-[15.5px] ${
+                  idx === 2 ? "text-[#FAF8F3]/95" : "text-[#FAF8F3]/78"
+                }`}
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Five Full-Viewport-Width Alternating Horizontal Sensory Bands (65% Photo / 35% Type Panel, 415px tall) */}
+      <div className="flex flex-col gap-[8px] bg-[#242821] py-[8px]">
+        {experienceSenseBands.map((band) => {
+          const media = experienceMedia[band.imageKey];
+          const palette = getBandPalette(band.panelTone);
+          const imageLeftOnDesktop = band.imageSide === "left";
+
+          return (
+            <article
+              key={band.id}
+              id={`sense-${band.id}`}
+              data-sense-band={band.id}
+              className={`grid w-full grid-cols-1 md:min-h-[385px] lg:h-[415px] lg:min-h-[415px] ${
+                imageLeftOnDesktop ? "md:grid-cols-[65%_35%]" : "md:grid-cols-[35%_65%]"
+              }`}
+            >
+              {/* Mobile ALWAYS shows photo first (order-1); desktop alternates 65/35 left & right */}
+              <div
+                data-sense-frame=""
+                className={`relative order-1 aspect-[16/10] w-full overflow-hidden bg-[#252A23] md:aspect-auto md:h-full ${
+                  imageLeftOnDesktop ? "md:order-1 md:col-start-1" : "md:order-2 md:col-start-2"
+                }`}
+              >
+                <img
+                  data-sense-photo=""
+                  src={media.src}
+                  alt={media.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className={`h-full w-full object-cover ${media.objectPosition ?? "object-center"}`}
+                />
+              </div>
+
+              {/* Contrasting Rectangular Typographic Panel with Dominant Rozha One Hindi Display Word */}
+              <div
+                className={`order-2 flex flex-col justify-center px-5 py-8 sm:px-8 md:px-9 md:py-8 lg:px-11 xl:px-14 ${palette.surface} ${
+                  imageLeftOnDesktop ? "md:order-2 md:col-start-2" : "md:order-1 md:col-start-1"
+                }`}
+              >
+                <p className={`eyebrow ${palette.eyebrow}`}>{band.label}</p>
+
+                <div
+                  lang="hi"
+                  data-sense-hindi=""
+                  className={`font-rozha mt-2.5 overflow-visible pb-1 pt-2 text-left text-[clamp(4.5rem,17vw,5rem)] leading-[1.35] md:text-[clamp(5.4rem,7.2vw,7.4rem)] xl:text-[7.5rem] ${palette.hindi}`}
+                >
+                  {band.hindi}
+                </div>
+
+                <span aria-hidden="true" className={`mb-3.5 mt-1 block h-px w-10 ${palette.rule}`} />
+
+                <div
+                  data-sense-headline=""
+                  className={`font-display text-[22px] font-medium leading-[1.2] tracking-[-0.01em] lg:text-[24px] xl:text-[26px] ${palette.headline}`}
+                >
+                  {band.headline}
+                </div>
+
+                <p
+                  data-sense-copy=""
+                  className={`mt-2.5 max-w-[420px] text-[14.5px] leading-[1.58] lg:text-[15px] ${palette.copy}`}
+                >
+                  {band.copy}
+                </p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

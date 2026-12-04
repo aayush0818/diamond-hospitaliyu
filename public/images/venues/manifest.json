@@ -1,0 +1,83 @@
+{
+  "generatedFor": "Diamond Hospitality — /venues Page",
+  "auditPolicy": "All 16 empanelled partner gallery photographs and Hotel Sahara Star imagery are verified official venue photographs visually inspected for clarity and zero watermarks. Properties whose official websites restrict automated downloads use curated local Diamond Hospitality illustrative photography transparently tagged as temporary_illustrative_imagery.",
+  "hero": {
+    "src": "src/assets/diamond-wedding.jpg",
+    "status": "brand_editorial_imagery",
+    "subject": "Evening banquet hall and outdoor dining celebration prepared beneath warm festoon lighting"
+  },
+  "empanelledVenues": [
+    {
+      "id": "asian-banquets",
+      "name": "Asian Banquets",
+      "sourceWebsite": "https://asianbanquets.in/",
+      "status": "verified_official_venue_photography",
+      "images": [
+        { "file": "/images/venues/empanelled/asian-01.webp", "caption": "Grand chandelier banquet floor arranged for dining and stage celebrations" },
+        { "file": "/images/venues/empanelled/asian-02.webp", "caption": "Indoor floral mandap beneath the illuminated starlight ceiling" },
+        { "file": "/images/venues/empanelled/asian-03.webp", "caption": "Botanical chandelier arrival foyer and floral entrance arch" },
+        { "file": "/images/venues/empanelled/asian-04.webp", "caption": "White floral and botanical arrival arch framing the main entrance" }
+      ]
+    },
+    {
+      "id": "adara-banquets",
+      "name": "Adara Banquets, The Thane Club",
+      "sourceWebsite": "https://thethaneclub.com/adara-banquet-lp/",
+      "status": "verified_official_venue_photography",
+      "images": [
+        { "file": "/images/venues/empanelled/adara-01.png", "caption": "Main Adara banquet hall styled with chandeliers and guest seating" },
+        { "file": "/images/venues/empanelled/adara-02.png", "caption": "Traditional marigold wedding mandap staged inside the banquet room" },
+        { "file": "/images/venues/empanelled/adara-03.png", "caption": "Circular floral backdrop and formal ceremonial seating arrangement" },
+        { "file": "/images/venues/empanelled/adara-04.png", "caption": "Structured conference and corporate meeting layout at The Thane Club" }
+      ]
+    },
+    {
+      "id": "samarambh-lawn",
+      "name": "Samarambh Lawn and Banquets",
+      "sourceWebsite": "https://www.samarambh.co.in/",
+      "status": "verified_official_venue_photography",
+      "images": [
+        { "file": "/images/venues/empanelled/samarambh-01.webp", "caption": "Grand Lawn illuminated at twilight with arched pavilion and fountain" },
+        { "file": "/images/venues/empanelled/samarambh-02.webp", "caption": "Royal Lawn set for an evening celebration beneath overhead fairy lights" },
+        { "file": "/images/venues/empanelled/samarambh-03.webp", "caption": "Banquet Hall 1 arranged with a circular floral mandap and marble backdrop" },
+        { "file": "/images/venues/empanelled/samarambh-04.webp", "caption": "Banquet Hall 2 spacious air-conditioned indoor hall" }
+      ]
+    },
+    {
+      "id": "welcome-lawns",
+      "name": "Welcome Lawns & Banquet",
+      "sourceWebsite": "https://www.welcomelawns.net/",
+      "status": "verified_official_venue_photography",
+      "images": [
+        { "file": "/images/venues/empanelled/welcome-01.jpg", "caption": "Open outdoor evening lawn illuminated with decorative canopies" },
+        { "file": "/images/venues/empanelled/welcome-02.jpg", "caption": "Grand outdoor wedding stage framed with floral walls and wisteria chandeliers" },
+        { "file": "/images/venues/empanelled/welcome-03.jpg", "caption": "Indoor air-conditioned banquet hall with ceiling chandeliers and seating rows" },
+        { "file": "/images/venues/empanelled/welcome-04.jpg", "caption": "Indoor celebration stage dressed with warm golden drapery and florals" }
+      ]
+    }
+  ],
+  "fiveStarHotels": [
+    {
+      "id": "westin-mumbai-powai-lake",
+      "name": "The Westin Mumbai Powai Lake",
+      "file": "src/assets/diamond-hall.jpg",
+      "status": "temporary_illustrative_imagery",
+      "note": "Marriott CDN blocks automated media fetches; replace with licensed Westin Powai Lake ballroom photograph when supplied."
+    },
+    {
+      "id": "hotel-sahara-star",
+      "name": "Hotel Sahara Star",
+      "file": "/images/venues/five-star/sahara-star-atrium.webp",
+      "sourceWebsite": "https://www.saharastar.com/meetings-and-weddings/",
+      "status": "verified_official_venue_photography",
+      "note": "Official Hotel Sahara Star tropical glass-domed lagoon atrium wedding setup."
+    },
+    {
+      "id": "jw-marriott-mumbai",
+      "name": "JW Marriott Mumbai",
+      "file": "src/assets/diamond-hero.jpg",
+      "status": "temporary_illustrative_imagery",
+      "note": "Retained as illustrative luxury hotel hospitality imagery pending confirmation of specific JW Marriott Mumbai branch."
+    }
+  ]
+}

@@ -1,0 +1,948 @@
+# DIAMOND HOSPITALITY
+# MENU PAGE: COMPLETE ART DIRECTION, UX AND REDESIGN
+
+**Page:** `/menu`
+
+**Objective:** Rebuild the Menu page as a premium, editorial culinary experience. This is a complete redesign of the page's composition and visual storytelling, not a content update to the existing layout.
+
+The existing page must not be used as the design template. Retain the Diamond brand identity, but rethink the layout, section proportions, hierarchy, imagery, interactions and animation from the ground up.
+
+The final experience should feel like an independent culinary publication designed for a premium hospitality brand.
+
+It must communicate three things:
+
+1. Diamond's range of culinary experiences.
+2. The imagination behind its thematic menus.
+3. The people, preparation and craft behind the food.
+
+This is a catering and hospitality brand. Do not design this like an online restaurant ordering interface.
+
+---
+
+# 01. FIRST: FIX THE DESIGN PROBLEMS
+
+The current screenshot has several structural problems that must be addressed rather than carried into the new design.
+
+**Hero**
+- The image is visually strong, but the title and supporting copy need a more deliberate relationship.
+- The hero needs a stronger sense of scale and a more intentional text composition.
+
+**Thematic menu section**
+- The current five empty rectangles are not acceptable.
+- The three-column grid makes the themes feel like generic product cards.
+- There is no real visual relationship between the theme name, its description and the experience it represents.
+
+**Cuisine section**
+- The photographs and category labels are disconnected.
+- Images have inconsistent visual proportions.
+- Some images appear as very thin horizontal strips.
+- The large gaps between the images and their labels make the section feel unfinished.
+- The nine-category structure is outdated.
+
+**One Plate. Many Hands.**
+- The current section has a huge amount of unused vertical space.
+- The plate appears partially, without a convincing relationship to the text.
+- The numbered list does not explain or visually demonstrate the concept.
+- The animation must become the visual centre of this section.
+
+**Mobile**
+- The current narrow layout still tries to fit three columns into a very small viewport.
+- Text, images and category labels become too small.
+- This is not acceptable. Mobile needs a separately considered composition, not a scaled-down desktop grid.
+
+Do not preserve any of these problems.
+
+---
+
+# 02. DESIGN SYSTEM AND GRID
+
+Keep the existing Diamond website's approved visual identity.
+
+### Colour palette
+
+Use the existing tokens:
+
+- Paper: `#F4F0E8`
+- Softwhite: `#FAF8F3`
+- Charcoal: `#252A23`
+- Deep charcoal: `#161915`
+- Muted charcoal: `#4A5046`
+- Terracotta: `#7A382B`
+- Linen: `#D9C8AC`
+- Olive: `#65715C`
+- Ochre: `#C1984C`
+- Dark ochre: `#9E7832`
+
+Do not introduce a completely new colour system.
+
+### Typography
+
+Retain the site's existing approved font families.
+
+Use the display face for major editorial headlines and the existing body face for descriptions, category information, navigation and functional text.
+
+Establish this hierarchy:
+
+- Hero headline: 80-100px desktop, 43-52px mobile.
+- Main section headlines: 54-68px desktop, 34-42px mobile.
+- Feature titles: 28-38px desktop, 23-29px mobile.
+- Body copy: 15-17px desktop, 14-16px mobile.
+- Eyebrows and indices: 10-12px, uppercase, letter-spaced.
+
+Use `clamp()` for fluid typography rather than abruptly switching sizes.
+
+Do not make descriptions microscopic to accommodate the layout.
+
+### Grid system
+
+Use a consistent 12-column desktop grid.
+
+- Desktop content width: approximately 1440px maximum.
+- Desktop outer margins: 64-80px.
+- Desktop column gap: 20-24px.
+- Tablet outer margins: 32px.
+- Mobile outer margins: 20px.
+- Mobile column gap: 12-16px.
+
+Use the grid as the structural foundation, but do not make every section a conventional 12-column card grid.
+
+Square or nearly square corners are preferable. Avoid excessive rounded cards and floating UI panels.
+
+### Overall rhythm
+
+The page should alternate between three types of visual experience:
+
+1. Full-bleed cinematic photography.
+2. Quiet, spacious editorial layouts on the paper background.
+3. Dense, immersive photographic compositions on the charcoal background.
+
+Do not repeat the same section composition twice.
+
+---
+
+# 03. HERO: COME TO THE TABLE
+
+Retain the existing headline.
+
+**Eyebrow:** THE DIAMOND MENU
+
+**Headline:**
+
+Come to the table.
+
+**Supporting copy:**
+
+The first bite sets the tone. The next brings everyone closer. From familiar Indian favourites to menus built around a theme, Diamond brings a wide-ranging kitchen to one table.
+
+### Desktop composition
+
+Make the hero approximately 84svh tall.
+
+Use one full-bleed, high-resolution food photograph as the background.
+
+The image should:
+- Fill the entire hero edge to edge.
+- Be cropped with the food as the dominant focal point.
+- Have enough visual contrast for readable white or linen typography.
+- Use a subtle dark gradient from the bottom and sides, not a heavy black overlay over the entire image.
+
+Position the headline in the lower-left area, spanning approximately seven of the twelve columns.
+
+Position the supporting copy in the lower-right area, spanning three columns.
+
+Keep the header navigation as it currently exists.
+
+Add a small scroll indicator at the bottom, with a thin vertical line and the label `EXPLORE THE MENU`.
+
+### Motion
+
+On initial load:
+
+1. The image is already rendered, not delayed behind a long loader.
+2. Reveal it with a restrained scale transition from 1.04 to 1.
+3. Reveal the eyebrow first.
+4. Reveal the headline using a clipped upward text entrance.
+5. Reveal the supporting copy last.
+
+Keep the entire entrance within approximately 1.2 seconds.
+
+No floating particles, excessive parallax or dramatic 3D effects.
+
+### Mobile composition
+
+Use 72-78svh.
+
+Keep the food image full bleed.
+
+Place the headline in the lower-left area, supporting text immediately below it, and ensure it remains readable over the image.
+
+Do not place the headline and supporting copy in opposing columns on mobile.
+
+---
+
+# 04. THEMATIC MENUS: AN INTERACTIVE COLLECTION
+
+This is the first major content section.
+
+It must NOT be a grid of eleven identical cards.
+
+Treat it as an editorial collection of distinct worlds. The visitor should be able to browse the different experiences without being overwhelmed by eleven equally sized photographs.
+
+## Section introduction
+
+**Eyebrow:** THEMATIC EXPERIENCES
+
+**Headline:**
+
+Give the occasion a point of view.
+
+**Supporting copy:**
+
+An Indian street carnival. A Victorian evening. A journey along the Silk Route.
+
+Each theme starts with a world of its own. The food, presentation and setting bring that world to the table.
+
+## Desktop layout: THE THEME INDEX
+
+Use a two-part interactive composition on the paper background.
+
+The section should have a substantial introduction row followed by a two-column interactive feature.
+
+### Left side: 5 columns
+
+Display all eleven themes in a vertically stacked editorial index.
+
+Every row contains:
+
+- Two-digit index number.
+- Theme name.
+- A small directional arrow.
+- A thin divider separating entries.
+
+Each entry should be approximately 56-64px high.
+
+Active entries should be distinguished through:
+- Ochre number.
+- Stronger text weight.
+- A short horizontal indicator.
+- A subtle shift in position or colour.
+
+Do not put the eleven themes inside eleven separate cards.
+
+### Right side: 7 columns
+
+Create one large, continuously sized photographic feature stage.
+
+Approximate size: 7 columns wide and 610px high on a large desktop viewport.
+
+The default selected theme should be Temples of India.
+
+This stage contains:
+
+1. A large full-bleed photograph.
+2. A subtle image gradient at the bottom.
+3. The theme number.
+4. Theme title.
+5. A short descriptor.
+6. A small `EXPLORE THIS THEME` interaction.
+
+The image should occupy at least 75% of the stage.
+
+Keep the typography over the image restrained and readable.
+
+### Interaction
+
+When a visitor hovers over, focuses on or selects one of the eleven theme names:
+
+- Update the large feature image.
+- Update its number and title.
+- Update the descriptor.
+- Update the supporting description.
+- Use a smooth image crossfade combined with a restrained directional clip reveal.
+
+Timing:
+- Image transition: 650-800ms.
+- Text transition: 350-450ms.
+- Use a consistent ease-out curve.
+- No spinning, bouncing or random movement.
+
+Do not automatically cycle through the themes.
+
+On desktop, hovering can preview a theme, while clicking selects it. Keyboard interaction must work.
+
+If individual theme detail pages do not exist, the interaction must remain within the current page. Do not create fake links.
+
+## All eleven thematic experiences and their content
+
+Use these exact names and content.
+
+**01. Temples of India**
+
+Descriptor: AN OFFERING TO TRADITION
+
+A considered Satvik experience inspired by India's temple kitchens and food traditions. Seasonal ingredients, thoughtful preparations and a menu that keeps simplicity at its centre.
+
+**02. Victorian**
+
+Descriptor: AN EVENING WITH OLD-WORLD CHARACTER
+
+Inspired by the elegance of the Victorian era, this experience brings together elaborate table settings, period-inspired presentation and food suited to an evening with character.
+
+**03. Global Street Fusion**
+
+Descriptor: STREET FOOD WITHOUT BORDERS
+
+Street-food influences from different parts of the world meet in unexpected combinations. Familiar formats, bold flavours and a little room for surprise.
+
+**04. Indian Street Carnival**
+
+Descriptor: THE STREETS COME TO THE TABLE
+
+A lively celebration of India's street-food culture. Chaat, regional favourites, beloved snacks and the energy of a bustling Indian food bazaar.
+
+**05. Silk Route**
+
+Descriptor: FLAVOURS ALONG AN ANCIENT JOURNEY
+
+Inspired by the culinary cultures connected by historic trade routes. Fragrant spices, rich preparations and flavours shaped by generations of exchange.
+
+**06. Havelis of Rajasthan**
+
+Descriptor: A TASTE OF ROYAL RAJASTHAN
+
+Inspired by the warmth and grandeur of Rajasthan's traditional havelis. Regional food, traditional favourites and the generosity of Rajasthani hospitality.
+
+**07. Royal India**
+
+Descriptor: THE GRANDEUR OF INDIA'S ROYAL KITCHENS
+
+A menu inspired by the culinary traditions of India's royal households. Distinctive spices, rich preparations and a sense of occasion.
+
+**08. Around the World**
+
+Descriptor: MANY DESTINATIONS. ONE TABLE.
+
+A culinary journey across borders, bringing together dishes and influences from different parts of the world.
+
+**09. Gujarat ni Rasoi**
+
+Descriptor: THE WARMTH OF A GUJARATI KITCHEN
+
+A celebration of Gujarati food and the generosity of its kitchens. Traditional favourites, farsan, comforting preparations and the sweet notes that complete a Gujarati meal.
+
+**10. Seoul to Soul**
+
+Descriptor: FROM KOREAN KITCHENS TO THE TABLE
+
+An experience inspired by Korean food culture. Bold sauces, layered flavours, comforting bowls and the lively character of Seoul's food scene.
+
+**11. Cherry Blossom**
+
+Descriptor: A LITTLE SEASON OF BEAUTY
+
+Inspired by Japanese spring and the beauty of cherry blossom season. Delicate presentation, Japanese-inspired flavours and an atmosphere of quiet elegance.
+
+## Mobile layout
+
+Do not force the desktop two-column layout into a narrow screen.
+
+On screens below 768px:
+
+- Place the section introduction first.
+- Present the eleven themes as a vertical accordion index.
+- Only one theme should be expanded at a time.
+- The expanded entry reveals its photograph, descriptor and description.
+- Use a wide 16:10 image inside the expanded entry.
+- Keep the number and theme title visible even when collapsed.
+- Use a simple plus/minus or directional indicator for expansion.
+
+The accordion must not have eleven small horizontal tabs or a tiny three-column card grid.
+
+The entire experience must be usable with one thumb.
+
+---
+
+# 05. CUISINE COLLECTION: FROM THE MENU
+
+This section must be completely redesigned.
+
+The existing nine-cuisine layout has too many detached labels, inconsistent image strips and excessive vertical gaps.
+
+We need ten cuisine categories presented as one cohesive collection, with varied image compositions.
+
+## Section introduction
+
+**Eyebrow:** FROM THE MENU
+
+**Headline:**
+
+Ten ways into the Diamond kitchen.
+
+**Supporting copy:**
+
+Some flavours feel like home. Others take you somewhere new. Our menu brings together familiar culinary traditions, contemporary interpretations and distinctive food cultures, all with room to make the experience your own.
+
+**Small supporting line:**
+
+A selection of ten. And plenty more beyond them.
+
+## Background and composition
+
+Use the deep charcoal background `#252A23`.
+
+The section should feel immersive and photography-led.
+
+The heading sits in the first row, with its supporting copy aligned to the right. Do not place the heading in a tiny left corner while the rest of the section floats separately.
+
+Below the introduction, build a bespoke asymmetric photographic grid.
+
+### Desktop grid: exact arrangement
+
+Use a 12-column CSS grid with 18-24px gaps.
+
+There are four rows.
+
+**ROW 1:**
+
+- Indian Classics: span 7 columns.
+- European: span 5 columns.
+
+**ROW 2:**
+
+- Oriental: span 4 columns.
+- American: span 4 columns.
+- Mediterranean: span 4 columns.
+
+**ROW 3:**
+
+- Molecular Gastronomy: span 5 columns.
+- Modern Indian: span 7 columns.
+
+**ROW 4:**
+
+- Chaat Bazaar: span 4 columns.
+- Jain & Satvik: span 4 columns.
+- Desserts: span 4 columns.
+
+Vary image heights so the grid feels composed rather than mechanical.
+
+Suggested desktop heights:
+- Large feature tiles: 440-500px.
+- Medium tiles: 340-380px.
+- Smaller tiles: 300-340px.
+
+Do not make every item the same aspect ratio.
+
+### Tile construction
+
+Each category is a genuine image-led editorial tile.
+
+Inside each tile:
+
+- A full-bleed food photograph.
+- A subtle dark gradient at the bottom.
+- The two-digit number.
+- The category name.
+- A short description in a clearly readable text area.
+- A minimal directional indicator.
+
+The title should be visible at all times.
+
+On desktop hover:
+- Enlarge the image slightly, maximum scale 1.035.
+- Move the description upward by approximately 6px.
+- Extend a fine ochre underline.
+- Reveal no unnecessary UI panels.
+
+The description must never be hidden in a way that makes the category incomprehensible.
+
+Use a restrained 500-650ms image transition.
+
+## Ten cuisine categories and complete copy
+
+Use these exact categories in this order.
+
+**01. Indian Classics**
+
+The dishes that have earned a permanent place at the Indian table. Familiar favourites and traditional preparations, made for gatherings of every kind.
+
+**02. European**
+
+From rustic favourites to refined contemporary preparations, a selection inspired by the diverse culinary traditions of Europe.
+
+**03. Oriental**
+
+A range of Asian-inspired flavours, textures and cooking traditions, from aromatic preparations to comforting favourites.
+
+**04. American**
+
+Bold flavours, hearty plates and familiar comfort-food favourites, alongside contemporary interpretations.
+
+**05. Mediterranean**
+
+Fresh ingredients, vibrant herbs, grains, olive oil and the bright, generous flavours associated with Mediterranean cooking.
+
+**06. Molecular Gastronomy**
+
+An experimental side of the menu, exploring technique, texture, temperature and presentation to give familiar ingredients an unexpected expression.
+
+**07. Modern Indian**
+
+Regional ingredients and recognisable Indian flavours, reinterpreted with a contemporary perspective and thoughtful presentation.
+
+**08. Chaat Bazaar**
+
+Sweet, sour, spicy, crunchy and tangy. A celebration of India's much-loved chaat counters and street-side favourites.
+
+**09. Jain & Satvik**
+
+Thoughtfully prepared options for Jain and Satvik preferences, with menus planned around the dietary requirements of each occasion.
+
+**10. Desserts**
+
+Traditional mithai, contemporary desserts and small indulgences. A final course that deserves its own moment.
+
+### Closing statement beneath the grid
+
+**TEN SELECTIONS. NO FIXED LIMITS.**
+
+These are starting points, not boundaries. Menus can be adapted around the occasion, the guest list, dietary preferences and the flavours you want to bring to the table.
+
+## Responsive behaviour
+
+At tablet width, reduce the composition to a deliberate two-column grid.
+
+At mobile width below 640px:
+- Use a single-column editorial list.
+- Each item becomes a horizontal composition.
+- Photograph occupies approximately 38% of the row.
+- Text occupies the remaining 62%.
+- Keep the number, title and description aligned.
+- Maintain enough height for each category to read comfortably.
+- Add thin dividers between entries.
+
+Absolutely no three-column cuisine grid on mobile.
+
+Do not shrink the desktop cards until the labels are unreadable.
+
+---
+
+# 06. ONE PLATE. MANY HANDS.
+
+This section needs an entirely new concept and implementation.
+
+It must feel like an actual piece of culinary filmmaking.
+
+## Exact copy
+
+**Eyebrow:** BEHIND EVERY PLATE
+
+**Headline:**
+
+One plate. Many hands.
+
+**Introductory text:**
+
+A dish arrives as one finished thing. It never begins that way.
+
+Before the plate reaches the table, ingredients are prepared, flavours are balanced, different elements are cooked, and the final details are brought together.
+
+It is a chain of people, decisions and practiced movements, all meeting in one place.
+
+**Closing line:**
+
+The finished plate is the work of many hands. The pleasure of it is shared by everyone at the table.
+
+## Visual concept: A REAL PLATE-BUILD SEQUENCE
+
+No illustrations.
+
+No SVG characters.
+
+No vector chefs.
+
+No cartoon hands.
+
+No floating food elements.
+
+No artificial 3D plate with ingredients randomly appearing.
+
+No fake animation of food assembling itself.
+
+The visual needs to be built from real human activity and genuine food photography or footage.
+
+### Desktop layout
+
+Use a full-width section with the Paper or Linen background.
+
+Use a two-column layout:
+
+**LEFT: 4 columns**
+
+The narrative and progression indicator.
+
+**RIGHT: 8 columns**
+
+A large visual stage showing the plate being assembled.
+
+The visual stage should be approximately 700px high on desktop, with a consistent 5:4 or 4:5 crop depending on the source footage.
+
+Do not show a partially cropped plate floating at the bottom of a massive blank section.
+
+### Scroll experience
+
+The section should use a pinned visual stage while the visitor moves through five short chapters.
+
+Overall scroll distance: approximately 250-300svh on desktop.
+
+The visual frame remains pinned for the duration of the sequence. The text and progress state change as the visitor scrolls.
+
+The sequence contains five stages:
+
+**01. Mise en place**
+
+Supporting text: The work starts before the cooking. Ingredients are selected, washed, cut, measured and made ready.
+
+Visual: Real hands arranging prepared ingredients on a working surface.
+
+**02. The first layer**
+
+Supporting text: The plate begins to take shape as its base and first elements are placed.
+
+Visual: A hand places the first components onto the plate.
+
+**03. Building flavour**
+
+Supporting text: Each component brings a different texture, temperature and flavour to the dish.
+
+Visual: Different prepared elements are added to the plate by hand.
+
+**04. The finishing touch**
+
+Supporting text: A little adjustment, a final seasoning, the detail that completes the composition.
+
+Visual: Real close-up footage of finishing sauce, herbs, garnish or another relevant finishing process.
+
+**05. Ready for the table**
+
+Supporting text: What began with many separate preparations arrives as one finished plate.
+
+Visual: The completed dish, beautifully plated, followed by a brief natural hold.
+
+### How to implement the sequence
+
+Preferred asset:
+One genuine, continuously shot plating sequence, filmed from a stable overhead or close three-quarter angle.
+
+Alternative:
+Five genuine still photographs taken from the same angle, with the same plate and surface, showing the actual progression.
+
+The images must match in framing and lighting so the sequence feels continuous.
+
+When footage is supplied:
+- Use a muted video with a poster frame.
+- Use scroll progress to control the five narrative chapters.
+- Avoid seeking through heavy video files on low-powered mobile devices.
+- Preload only the necessary assets.
+- Provide a static image fallback.
+
+When stills are supplied:
+- Use a restrained crossfade and image-mask transition.
+- Keep the plate in the same position between frames.
+- Do not create false motion with random transforms.
+
+### Progress indicator
+
+Place a small vertical progress line beside the chapter copy.
+
+Show the active step number in ochre.
+
+Completed stages should have a solid line marker. Future stages should be muted.
+
+Transition the text with a subtle opacity and vertical movement. Do not animate every individual letter.
+
+### Mobile treatment
+
+Do not pin the full sequence on mobile.
+
+Use five vertically stacked stages, each containing:
+- A 16:10 image or short video.
+- Step number.
+- Short heading.
+- Supporting text.
+
+Keep each stage compact.
+
+The full section should not take an absurd amount of scrolling.
+
+---
+
+# 07. CLOSING CTA: THE TABLE IS YOURS
+
+Replace the existing tiny, isolated CTA with a strong, composed closing section.
+
+Use the charcoal background.
+
+### Composition
+
+Desktop:
+- Approximately 55-65svh tall.
+- Left side: eyebrow and headline spanning 7 columns.
+- Right side: short supporting copy and the primary CTA spanning 4 columns.
+- Use a thin divider to connect the visual composition.
+- Include one subtle food or table photograph as a cropped background detail or side image, only if a suitable genuine asset exists.
+
+### Copy
+
+**Eyebrow:** YOUR OCCASION, YOUR MENU
+
+**Headline:**
+
+Let's make room at the table.
+
+**Supporting copy:**
+
+Tell us what you're bringing people together for. We'll help shape a menu around the occasion, the people and the experience you have in mind.
+
+**Primary CTA:** PLAN YOUR EVENT
+
+Link to `/contact`.
+
+**Secondary text link:** Explore the Diamond experience
+
+Link to `/diamond-experience`.
+
+The primary button should have a precise, understated hover:
+- Border or background transitions from transparent to ochre.
+- Arrow shifts a few pixels to the right.
+- Duration approximately 250ms.
+
+Do not create oversized pill-shaped buttons.
+
+### Mobile
+
+Stack the title, supporting copy and CTA.
+
+Maintain a generous but controlled section height.
+
+---
+
+# 08. GLOBAL MOTION DIRECTION
+
+The page needs a consistent, deliberate motion language.
+
+Do not add animations just to make the page look animated.
+
+### Motion palette
+
+Use the project's existing animation framework wherever possible.
+
+If GSAP and ScrollTrigger are already installed, use them for pinned and scroll-linked sequences.
+
+Do not introduce duplicate animation libraries.
+
+Recommended motion:
+
+**Hero**
+- Image scale reveal.
+- Clipped headline reveal.
+- Short supporting-copy fade.
+
+**Thematic collection**
+- Active image crossfade.
+- Clip-path wipe for the image change.
+- Number and title update.
+- Smooth active-index state.
+
+**Cuisine grid**
+- Staggered image-mask reveals as rows enter the viewport.
+- 60-80ms stagger between items.
+- 500-700ms duration.
+- Subtle hover image scale.
+
+**Plate sequence**
+- Pinned visual stage.
+- Scroll-linked chapter state.
+- Real footage or genuine stills.
+- No artificial object animation.
+
+**CTA**
+- Restrained text reveal.
+- Button arrow micro-interaction.
+
+### Motion rules
+
+- No infinite floating or pulsing.
+- No random parallax on every image.
+- No text flying in from every direction.
+- No fake loading screens.
+- No excessive scroll hijacking.
+- Use one consistent easing system.
+- Respect `prefers-reduced-motion`.
+- Ensure animations remain responsive at 60fps where possible.
+
+Do not add Lenis or another smooth-scroll library if the existing site already has a working scroll system. Avoid competing scroll controllers.
+
+---
+
+# 09. IMAGE ART DIRECTION AND ASSET AUDIT
+
+Before implementing, inspect the current project's actual image assets.
+
+The existing project already contains cuisine-related assets, including files named:
+
+- `range-indian-classics-BQ7ZX586.jpg`
+- `range-regional-kitchens-BauxULyl.jpg`
+- `range-asian-wok-b3vz9qqp.jpg`
+- `range-italian-DuAkFhFa.jpg`
+- `range-mediterranean-DXVHWWUT.jpg`
+- `range-street-food-CuN2oFX-.jpg`
+- `range-modern-indian-DatbugDo.jpg`
+- `range-jain-satvik-B5HCmI_d.jpg`
+- `range-desserts-BzPBtED4.jpg`
+
+Inspect the actual photographs before assigning them to categories.
+
+For example:
+- The Asian Wok photograph may suit Oriental if its contents genuinely match.
+- The Italian photograph may suit European only if it communicates a broader European category rather than one specific Italian dish.
+- The regional kitchens photograph must not be assigned randomly to one of the new categories.
+- The street-food photograph should be used for Chaat Bazaar only if the actual food shown supports that use.
+
+Do not simply rename old files and assume they fit the new categories.
+
+### Photography standards
+
+Every image should have:
+- High resolution.
+- Correct focal-point cropping.
+- Consistent colour treatment.
+- Natural food colour.
+- Enough contrast for overlay typography.
+- No excessive sharpening or artificial saturation.
+
+Prioritise genuine Diamond photographs.
+
+For themes where Diamond does not yet have a corresponding photograph, use a clearly illustrative, licensed editorial food photograph if a temporary visual is necessary. Do not represent it as a photograph of a Diamond event.
+
+Never fabricate historical Diamond events, employees, chefs, kitchens or clients.
+
+Do not use AI-generated imagery as a substitute for real people or real Diamond work.
+
+### Missing image handling
+
+Do not leave blank grey image rectangles.
+
+Create an asset checklist for the missing photographs and use a deliberate temporary visual treatment until the actual images are supplied.
+
+The actual design must still be complete, even when a photograph is pending.
+
+---
+
+# 10. MOBILE AND RESPONSIVE DESIGN
+
+Mobile must be designed independently, not treated as a compressed desktop layout.
+
+### Breakpoints
+
+Use approximately:
+- Large desktop: 1440px and above.
+- Desktop: 1024-1439px.
+- Tablet: 768-1023px.
+- Mobile: below 768px.
+- Small mobile: below 390px.
+
+### Non-negotiable mobile rules
+
+1. Never use three columns for themes or cuisine cards.
+2. Never make descriptive text smaller simply to fit it into a grid.
+3. Never crop the important subject out of a food photograph.
+4. Never use hover as the only way to access information.
+5. Never allow horizontal overflow.
+6. Never preserve desktop blank space just because the desktop section is pinned.
+7. Keep the navigation and CTAs comfortably tappable.
+8. Use static or simplified animation fallbacks for low-powered devices.
+
+The page must look intentionally designed at 375px, 390px and 430px widths.
+
+---
+
+# 11. PERFORMANCE, ACCESSIBILITY AND IMPLEMENTATION
+
+Before changing components, inspect the existing project structure.
+
+- Reuse existing components and design tokens where appropriate.
+- Do not create duplicate global navigation or footer components.
+- Do not introduce new global fonts unnecessarily.
+- Preserve the existing route `/menu`.
+- Preserve all current website navigation destinations.
+- Use semantic headings and section structure.
+- Provide meaningful image alt text.
+- Ensure keyboard access to the thematic menu selector.
+- Ensure contrast is sufficient.
+- Lazy-load below-the-fold imagery.
+- Use responsive image sizes and modern formats.
+- Do not autoplay audio.
+- Respect reduced-motion settings.
+- Prevent layout shifts when images load.
+- Avoid loading all large video assets at initial page load.
+
+---
+
+# 12. FINAL VISUAL QUALITY CHECK
+
+Do not stop when the sections are technically implemented.
+
+Review the actual rendered page at the following widths:
+
+- 1440px desktop.
+- 1280px laptop.
+- 1024px tablet landscape.
+- 768px tablet portrait.
+- 430px mobile.
+- 390px mobile.
+- 375px small mobile.
+
+Check the full page from hero through footer.
+
+Specifically verify:
+
+- The hero title has enough space and does not cover the main food subject.
+- The thematic collection displays all eleven entries.
+- Selecting a theme updates the feature panel properly.
+- The cuisine grid has all ten entries and the correct photographs.
+- Every cuisine label stays attached to its photograph.
+- The mobile design does not contain three-column layouts.
+- The plating sequence has no giant blank areas.
+- The plate sequence progresses correctly with scroll.
+- Images do not stretch or lose their focal point.
+- The CTA is visually prominent and functional.
+- The footer retains its existing functionality.
+
+Take rendered screenshots after implementation and inspect them. Fix the spacing, composition, image cropping and visual hierarchy wherever they are not working.
+
+**Do not simply tell me that the redesign is complete. Make sure the rendered page actually looks complete.**
+
+---
+
+# THE FINAL CREATIVE DIRECTION
+
+Think of the page as three distinct experiences:
+
+**THE THEMATIC MENU COLLECTION**
+
+A curated catalogue of eleven different worlds, with an interactive index and a large photographic feature.
+
+**FROM THE MENU**
+
+A ten-category culinary collection, presented as an asymmetrical editorial food gallery with strong photography and clear typography.
+
+**ONE PLATE. MANY HANDS.**
+
+A cinematic, real-world look into food preparation and plating, told through human hands, ingredients and the finished dish.
+
+The page should have a visual rhythm. It should not feel like a succession of identical blocks.
+
+Keep it distinctly Diamond: warm, sophisticated, food-led, confident and full of character.
+
+Build the actual page to this direction. Do not return another generic design proposal or replace these layouts with a standard card grid.

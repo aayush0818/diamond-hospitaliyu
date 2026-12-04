@@ -1,0 +1,27 @@
+{
+  "page": "/diamond-experience",
+  "updatedAt": "2026-12-03",
+  "notes": "20 unique, locally stored editorial images with zero duplication across the Experience page. Illustrative editorial photography represents hospitality philosophy without making fabricated claims of specific client projects.",
+  "assets": [
+    { "slot": "hero-hall", "section": "Hero", "file": "src/assets/diamond-hall.jpg", "source": "Project local brand asset" },
+    { "slot": "flow-brief", "section": "01 Flow — The Brief", "file": "src/assets/images/exp_brief_planning_1796284597280.jpg", "source": "Project editorial visual asset" },
+    { "slot": "flow-plan", "section": "01 Flow — The Plan", "file": "src/assets/diamond-upload-3.jpg.asset.json", "source": "Project local brand asset" },
+    { "slot": "flow-table", "section": "01 Flow — The Table", "file": "src/assets/range-modern-indian.jpg", "source": "Project local brand asset" },
+    { "slot": "flow-preparation", "section": "01 Flow — The Preparation", "file": "src/assets/diamond-philosophy-upload.jpg", "source": "Project local brand asset" },
+    { "slot": "flow-occasion", "section": "01 Flow — The Occasion", "file": "src/assets/diamond-upload-4.jpg.asset.json", "source": "Project local brand asset" },
+    { "slot": "flow-last-plate", "section": "01 Flow — The Last Plate", "file": "src/assets/live-dessert.jpg", "source": "Project local brand asset" },
+    { "slot": "diff-food-range", "section": "02 Differentiators — 01 Food With Range", "file": "src/assets/diamond-menu.jpg", "source": "Project local brand asset" },
+    { "slot": "diff-live-culinary", "section": "02 Differentiators — 02 Live Culinary Experiences", "file": "src/assets/range-asian-wok.jpg", "source": "Project local brand asset" },
+    { "slot": "diff-scale", "section": "02 Differentiators — 03 Scale With Attention", "file": "src/assets/diamond-upload-8.jpg.asset.json", "source": "Project local brand asset" },
+    { "slot": "diff-team", "section": "02 Differentiators — 04 A Team Behind The Table", "file": "src/assets/range-street-food.jpg", "source": "Project local brand asset" },
+    { "slot": "diff-menus", "section": "02 Differentiators — 05 Menus Around People", "file": "src/assets/range-jain-satvik.jpg", "source": "Project local brand asset" },
+    { "slot": "diff-infra", "section": "02 Differentiators — 06 Infrastructure That Delivers", "file": "src/assets/images/exp_kitchen_infra_1796284594998.jpg", "source": "Project editorial visual asset" },
+    { "slot": "diff-heritage", "section": "02 Differentiators — 07 Experience Earned Over Time", "file": "src/assets/images/exp_chef_mentoring_1796285320234.jpg", "source": "Project editorial visual asset" },
+    { "slot": "sense-sight", "section": "03 Five Senses — 01 Sight (दृष्टि)", "file": "src/assets/diamond-hero.jpg", "source": "Project local brand asset" },
+    { "slot": "sense-sound", "section": "03 Five Senses — 02 Sound (ध्वनि)", "file": "src/assets/range-wok.jpg", "source": "Project local brand asset" },
+    { "slot": "sense-smell", "section": "03 Five Senses — 03 Smell (सुगंध)", "file": "src/assets/range-regional-kitchens.jpg", "source": "Project local brand asset" },
+    { "slot": "sense-taste", "section": "03 Five Senses — 04 Taste (स्वाद)", "file": "src/assets/diamond-featured.jpg", "source": "Project local brand asset" },
+    { "slot": "sense-touch", "section": "03 Five Senses — 05 Touch (स्पर्श)", "file": "src/assets/live-chaat.jpg", "source": "Project local brand asset" },
+    { "slot": "sixth-sense-service", "section": "03 Finale — 06 The Diamond Instinct (अंतर्बोध)", "file": "src/assets/images/exp_sixth_sense_service_1796285320627.jpg", "source": "Project editorial visual asset" }
+  ]
+}

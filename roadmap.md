@@ -1,0 +1,4 @@
+- [x] Internal pages rebuilt from the Final Implementation Addendum (House, Menu, Events + 6 category pages, Experience, Venues, Gallery, Sweets, Contact)
+- [x] House refinement: continuous editorial timeline and three individual founder profiles; desktop, tablet and mobile checks
+- [ ] Real photos/archive (family, founders, 1981 archive, Kutch, thematic menus, plate/hands, Thane venues, festival sweets) — waiting on Diamond
+- [ ] Enquiry delivery destination — waiting on the client's choice
