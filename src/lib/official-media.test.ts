@@ -47,9 +47,9 @@ interface OfficialManifest {
 const rootDir = process.cwd();
 const manifestPath = path.join(rootDir, "public/images/diamond/official/manifest.json");
 
-test("official image manifest tracks Batches 1 to 6 (66 curated + 597 archive official assets), excludes stock photos, and verifies every file", () => {
+test("official image manifest tracks Batches 1 to 10 (124 curated + 597 archive official assets), excludes stock photos, and verifies every file", () => {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8")) as OfficialManifest;
-  assert.equal(manifest.batches.length, 6);
+  assert.equal(manifest.batches.length, 10);
   assert.equal(manifest.batches[0]?.uploadedFilesCount, 10);
   assert.equal(manifest.batches[0]?.uniquePhotosCount, 9);
   assert.equal(manifest.batches[0]?.duplicatesDetected.length, 1);
@@ -74,7 +74,23 @@ test("official image manifest tracks Batches 1 to 6 (66 curated + 597 archive of
   assert.ok((manifest.batches[5]?.uniquePhotosCount ?? 0) >= 590);
   assert.ok(manifest.batches[5]?.excludedStockFolder?.includes("ShutterStock"));
 
-  assert.equal(manifest.officialAssets.length, 66);
+  assert.equal(manifest.batches[6]?.uploadedFilesCount, 15);
+  assert.equal(manifest.batches[6]?.uniquePhotosCount, 15);
+  assert.equal(manifest.batches[6]?.duplicatesDetected.length, 0);
+
+  assert.equal(manifest.batches[7]?.uploadedFilesCount, 13);
+  assert.equal(manifest.batches[7]?.uniquePhotosCount, 13);
+  assert.equal(manifest.batches[7]?.duplicatesDetected.length, 0);
+
+  assert.equal(manifest.batches[8]?.uploadedFilesCount, 15);
+  assert.equal(manifest.batches[8]?.uniquePhotosCount, 15);
+  assert.equal(manifest.batches[8]?.duplicatesDetected.length, 0);
+
+  assert.equal(manifest.batches[9]?.uploadedFilesCount, 15);
+  assert.equal(manifest.batches[9]?.uniquePhotosCount, 15);
+  assert.equal(manifest.batches[9]?.duplicatesDetected.length, 0);
+
+  assert.equal(manifest.officialAssets.length, 124);
 
   // Confirm every duplicate original file across upload batches is preserved untouched on disk
   for (const batch of manifest.batches) {
@@ -91,7 +107,7 @@ test("official image manifest tracks Batches 1 to 6 (66 curated + 597 archive of
   }
 
   for (const asset of manifest.officialAssets) {
-    if (asset.batch <= 4) {
+    if (asset.batch <= 4 || asset.batch >= 7) {
       assert.ok(asset.originalPath, `Batch ${asset.batch} asset missing originalPath: ${asset.id}`);
       const origDisk = path.join(rootDir, asset.originalPath.replace(/^\/+/, ""));
       assert.ok(fs.existsSync(origDisk), `Original upload missing: ${origDisk}`);
@@ -113,7 +129,7 @@ test("official image manifest tracks Batches 1 to 6 (66 curated + 597 archive of
   }
 });
 
-test("every official WebP path referenced in app source exists in the manifest and on disk, and all 66 assets are actively placed", () => {
+test("every official WebP path referenced in app source exists in the manifest and on disk, and all 124 assets are actively placed", () => {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8")) as OfficialManifest;
   const manifestPaths = new Set(manifest.officialAssets.map((a) => a.optimisedPath));
 

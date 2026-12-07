@@ -36,15 +36,15 @@ export const Route = createFileRoute("/gallery")({
 interface ColumnMotionConfig {
   direction: 1 | -1;
   speed: number;
-  initialOffsetRatio: number;
+  initialOffsetPx: number;
 }
 
 const COLUMN_MOTION: readonly ColumnMotionConfig[] = [
-  { direction: -1, speed: 0.92, initialOffsetRatio: 0.12 },
-  { direction: 1, speed: 1.06, initialOffsetRatio: 0.38 },
-  { direction: -1, speed: 1.18, initialOffsetRatio: 0.21 },
-  { direction: 1, speed: 0.96, initialOffsetRatio: 0.56 },
-  { direction: -1, speed: 1.08, initialOffsetRatio: 0.29 },
+  { direction: -1, speed: 0.92, initialOffsetPx: 24 },
+  { direction: 1, speed: 1.06, initialOffsetPx: 148 },
+  { direction: -1, speed: 1.18, initialOffsetPx: 72 },
+  { direction: 1, speed: 0.96, initialOffsetPx: 210 },
+  { direction: -1, speed: 1.08, initialOffsetPx: 112 },
 ];
 
 const BASE_DRIFT_PX_PER_SEC = 18;
@@ -137,11 +137,11 @@ function GalleryPage() {
     lightboxOpenRef.current = openPhotoId !== null;
   }, [openPhotoId]);
 
-  // Initialize staggered starting offsets whenever category or layout changes
+  // Initialize staggered starting offsets near the curated opening frames whenever category or layout changes
   useEffect(() => {
     const initial = columnLayouts.map((layout, idx) => {
       const cfg = COLUMN_MOTION[idx % COLUMN_MOTION.length];
-      return wrapColumnOffset(-layout.loopHeight * cfg.initialOffsetRatio, layout.loopHeight);
+      return wrapColumnOffset(-cfg.initialOffsetPx, layout.loopHeight);
     });
     liveOffsetsRef.current = [...initial];
     anchorOffsetsRef.current = [...initial];
@@ -492,6 +492,7 @@ function GalleryPage() {
             alt={currentLightboxPhoto.alt}
             width={currentLightboxPhoto.width}
             height={currentLightboxPhoto.height}
+            referrerPolicy="no-referrer"
             className="gallery-enter h-auto max-h-[80vh] w-auto max-w-[86vw] object-contain shadow-[0_24px_70px_rgba(24,20,16,0.24)]"
           />
 
@@ -542,6 +543,7 @@ function GalleryCard({ photo, top, height, priority, onOpen }: GalleryCardProps)
         width={photo.width}
         height={photo.height}
         decoding="sync"
+        referrerPolicy="no-referrer"
         fetchPriority={priority ? "high" : "low"}
         className="block h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:group-hover:scale-[1.03]"
       />

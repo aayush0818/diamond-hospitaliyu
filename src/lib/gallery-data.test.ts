@@ -13,8 +13,8 @@ import {
 
 const rootDir = process.cwd();
 
-test("gallery archive contains all 663 verified official photographs with natural dimensions and zero stock images", () => {
-  assert.ok(GALLERY_PHOTOS.length >= 650, `Expected full official archive, got ${GALLERY_PHOTOS.length}`);
+test("gallery archive contains all 721 verified official photographs with natural dimensions and zero stock images", () => {
+  assert.ok(GALLERY_PHOTOS.length >= 721, `Expected full official archive (721), got ${GALLERY_PHOTOS.length}`);
 
   const seenIds = new Set<string>();
   const seenSrcs = new Set<string>();
@@ -25,12 +25,16 @@ test("gallery archive contains all 663 verified official photographs with natura
     seenIds.add(photo.id);
     seenSrcs.add(photo.src);
 
-    assert.ok(photo.src.startsWith("/images/diamond/official/"), `Unexpected non-official path: ${photo.src}`);
+    const isLocalOfficial = photo.src.startsWith("/images/diamond/official/");
+    const isVerifiedDriveCdn = /^https:\/\/lh3\.googleusercontent\.com\/d\/[A-Za-z0-9_-]+=w\d+$/.test(photo.src);
+    assert.ok(isLocalOfficial || isVerifiedDriveCdn, `Unexpected non-official path: ${photo.src}`);
     assert.ok(!/shutterstock/i.test(photo.src), `ShutterStock image leaked into gallery: ${photo.src}`);
     assert.ok(photo.width >= 200 && photo.height >= 200, `Invalid natural dimensions on ${photo.id}`);
 
-    const diskPath = path.join(rootDir, "public", photo.src.replace(/^\/+/, ""));
-    assert.ok(fs.existsSync(diskPath), `Gallery image missing on disk: ${diskPath}`);
+    if (isLocalOfficial) {
+      const diskPath = path.join(rootDir, "public", photo.src.replace(/^\/+/, ""));
+      assert.ok(fs.existsSync(diskPath), `Gallery image missing on disk: ${diskPath}`);
+    }
   }
 });
 

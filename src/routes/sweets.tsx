@@ -3,6 +3,7 @@ import { SiteFooter, SiteHeader } from "@/components/site";
 import { ClosingPlan, Frame, Heading, PageOpening } from "@/components/internal";
 
 const officialMithaiPlatter = "/images/diamond/official/food/artisan-mithai-platter.webp";
+const officialCoconutLaddoos = "/images/diamond/official/food/artisan-coconut-laddoos.webp";
 const officialRasmalai = "/images/diamond/official/food/royal-rasmalai-mithai.webp";
 const officialSweetHampers = "/images/diamond/official/gifting/victorian-rose-mithai-hampers.webp";
 const officialSweetAffair2026 = "/images/diamond/official/gifting/diamond-sweet-affair-2026-box.webp";
@@ -33,7 +34,7 @@ function SweetsPage() {
     </div></section>
 
     <section className="bg-linen/60 py-24 md:py-32" data-header-theme="light"><div className="editorial-grid grid items-end gap-10 lg:grid-cols-12">
-      <Frame src={officialMithaiPlatter} alt="Handcrafted Diamond Hospitality saffron-pomegranate barfi and nut-studded mithai" className="aspect-[4/5] lg:col-span-6" />
+      <Frame src={officialCoconutLaddoos} alt="Hand-rolled snowy coconut laddoos presented in a hammered silver goblet by Diamond Hospitality" className="aspect-[4/5] lg:col-span-6" imgClassName="object-[28%_50%]" />
       <div className="lg:col-span-5 lg:col-start-8">
         <p className="eyebrow text-gold">02 / Artisan sweets</p>
         <Heading className="mt-6" lines={["Made to be given.", "Made to be remembered."]} mobile={["Made to", "be given.", "Made to be", "remembered."]} />

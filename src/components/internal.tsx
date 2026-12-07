@@ -56,8 +56,8 @@ export function Heading({ lines, mobile, className = "", as: Tag = "h2" }: { lin
   return <Tag data-mask-heading="" className={`display-lg pb-[0.1em] text-[clamp(2.2rem,4.4vw,4.1rem)] ${className}`}><Lines lines={lines} mobile={mobile} /></Tag>;
 }
 
-export function Frame({ src, alt, className = "", hover = false }: { src: string; alt: string; className?: string; hover?: boolean }) {
-  return <div data-clip="" className={`relative overflow-hidden ${hover ? "ih-hover" : ""} ${className}`}><img src={src} alt={alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" /></div>;
+export function Frame({ src, alt, className = "", imgClassName = "", hover = false }: { src: string; alt: string; className?: string; imgClassName?: string; hover?: boolean }) {
+  return <div data-clip="" className={`relative overflow-hidden ${hover ? "ih-hover" : ""} ${className}`}><img src={src} alt={alt} loading="lazy" decoding="async" className={`absolute inset-0 h-full w-full object-cover ${imgClassName}`} /></div>;
 }
 
 /** Intentional, data-ready frame shown where approved material has not been supplied. */

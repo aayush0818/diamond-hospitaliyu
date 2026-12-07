@@ -63,8 +63,8 @@ export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
     objectPosition: "object-[50%_72%]",
   },
   "theme-seoul": {
-    src: "/images/diamond/official/food/oriental-wok-noodles.webp",
-    alt: "Glossy stir-fried Oriental wok noodles with crisp seasonal vegetables, chopsticks, chilli oil, soy dips and citrus cooler by Diamond Hospitality",
+    src: "/images/diamond/official/food/korean-kimchi.webp",
+    alt: "Spicy fermented house-style Korean kimchi served in a hand-turned wooden bowl with chopsticks and fresh Napa cabbage by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "theme-cherry-blossom": {
@@ -78,23 +78,23 @@ export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
     objectPosition: "object-center",
   },
   "cuisine-european": {
-    src: "/images/diamond/official/food/artisan-verdura-pizza.webp",
-    alt: "Hand-stretched wood-fired Verdura artisan vegetarian pizza served on a wooden paddle beside the Diamond Hospitality menu card",
+    src: "/images/diamond/official/food/creamy-spinach-lasagna.webp",
+    alt: "Creamy golden-baked multi-layer spinach and cheese lasagna garnished with fresh basil by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-oriental": {
-    src: "/images/diamond/official/food/oriental-wok-noodles.webp",
-    alt: "Oriental wok noodles and crisp vegetables served with dipping sauces and chopsticks by Diamond Hospitality",
+    src: "/images/diamond/official/food/savory-vegan-dumplings.webp",
+    alt: "Glazed savoury vegan Asian dumplings garnished with fresh herbs on a crimson lacquer plate with chopsticks by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-american": {
-    src: "/images/diamond/official/food/artisan-starters-croquettes.webp",
-    alt: "Golden hand-rolled savoury croquettes and crisp filled cones served in glass tumblers with chutneys by Diamond Hospitality",
+    src: "/images/diamond/official/food/mexican-burrito-wraps.webp",
+    alt: "Char-grilled Mexican burrito wraps overflowing with black beans, roasted sweet corn, bell peppers and fresh herbs on a timber board by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-mediterranean": {
-    src: "/images/diamond/official/food/mediterranean-fusion-bowl.webp",
-    alt: "Bright Mediterranean sharing bowl surrounded by fresh herb dips, roasted vegetables and accompaniments by Diamond Hospitality",
+    src: "/images/diamond/official/food/exotic-greek-salad.webp",
+    alt: "Exotic Greek salad of crisp romaine, feta cubes, kalamata olives and ripe tomatoes drizzled with golden olive oil by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-molecular": {
@@ -108,8 +108,8 @@ export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
     objectPosition: "object-center",
   },
   "cuisine-chaat-bazaar": {
-    src: "/images/diamond/official/food/live-chaat-platter.webp",
-    alt: "Vibrant Indian Chaat Bazaar plate garnished with pomegranate, sev and fresh chutneys by Diamond Hospitality",
+    src: "/images/diamond/official/food/classic-dahi-vada.webp",
+    alt: "Classic soft lentil dahi vada bathed in chilled whipped curd, roasted cumin, red chilli and fresh mint beside tamarind chutney by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-jain-satvik": {
@@ -118,8 +118,8 @@ export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
     objectPosition: "object-center",
   },
   "cuisine-desserts": {
-    src: "/images/diamond/official/food/artisan-mithai-platter.webp",
-    alt: "Handcrafted saffron-pomegranate mithai and chocolate-nut Indian sweets presented beside the Diamond Hospitality card",
+    src: "/images/diamond/official/food/tantalizing-tiramisu.webp",
+    alt: "Tantalizing classic Italian tiramisu layered with espresso-soaked sponge and mascarpone dusted in dark cocoa with coffee beans and mint on dark slate by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "plate-beginning": {
