@@ -9,19 +9,19 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 const ms = (n: number) => ({ animationDelay: `${n}ms` });
 
 /** Authored line breaks: separate desktop and mobile sets so headings never wrap by accident. */
-export function HeroLines({ lines, mobile, start = 150 }: { lines: string[]; mobile?: string[] | undefined; start?: number }) {
-  const render = (set: string[]) => set.map((line, i) => <span key={i} className="block overflow-hidden pb-[0.06em]"><span className="ih-line" style={ms(start + i * 100)}>{line}</span></span>);
+export function HeroLines({ lines, mobile, start = 150 }: { lines: ReactNode[]; mobile?: ReactNode[] | undefined; start?: number }) {
+  const render = (set: ReactNode[]) => set.map((line, i) => <span key={i} className="block overflow-hidden pb-[0.06em]"><span className="ih-line" style={ms(start + i * 100)}>{line}</span></span>);
   if (!mobile) return <>{render(lines)}</>;
   return <><span className="lines-d block">{render(lines)}</span><span className="lines-m">{render(mobile)}</span></>;
 }
 
-export function Lines({ lines, mobile }: { lines: string[]; mobile?: string[] | undefined }) {
-  const render = (set: string[]) => set.map((line, i) => <span key={i} className="block">{line}</span>);
+export function Lines({ lines, mobile }: { lines: ReactNode[]; mobile?: ReactNode[] | undefined }) {
+  const render = (set: ReactNode[]) => set.map((line, i) => <span key={i} className="block">{line}</span>);
   if (!mobile) return <>{render(lines)}</>;
   return <><span className="lines-d block">{render(lines)}</span><span className="lines-m">{render(mobile)}</span></>;
 }
 
-type HeroProps = { eyebrow: string; lines: string[]; mobile?: string[] | undefined; image?: string; alt?: string; intro?: ReactNode | undefined; cta?: ReactNode | undefined; layout?: "full" | "split" };
+type HeroProps = { eyebrow: string; lines: ReactNode[]; mobile?: ReactNode[] | undefined; image?: string; alt?: string; intro?: ReactNode | undefined; cta?: ReactNode | undefined; layout?: "full" | "split" };
 
 export function PageOpening({ eyebrow, lines, mobile, image, alt = "", intro, cta, layout = "full" }: HeroProps) {
   const lineCount = Math.max(lines.length, mobile?.length ?? 0);
@@ -52,7 +52,7 @@ export function PageOpening({ eyebrow, lines, mobile, image, alt = "", intro, ct
   </section>;
 }
 
-export function Heading({ lines, mobile, className = "", as: Tag = "h2" }: { lines: string[]; mobile?: string[] | undefined; className?: string; as?: "h2" | "h3" }) {
+export function Heading({ lines, mobile, className = "", as: Tag = "h2" }: { lines: ReactNode[]; mobile?: ReactNode[] | undefined; className?: string; as?: "h2" | "h3" }) {
   return <Tag data-mask-heading="" className={`display-lg pb-[0.1em] text-[clamp(2.2rem,4.4vw,4.1rem)] ${className}`}><Lines lines={lines} mobile={mobile} /></Tag>;
 }
 
@@ -70,10 +70,10 @@ export function AwaitingFrame({ label, className = "", tone = "light" }: { label
 }
 
 export function PlanCta({ tone = "dark" }: { tone?: "dark" | "light" }) {
-  return <Link to="/contact" className={`group inline-flex items-center gap-4 border border-gold px-6 py-4 text-xs uppercase tracking-[.14em] transition-colors duration-200 hover:bg-gold hover:text-ink ${tone === "dark" ? "text-gold" : "text-ink"}`}>Plan your event <ArrowRight className="ih-arrow size-3.5" /></Link>;
+  return <Link to="/contact" className={`t-button group inline-flex items-center gap-4 border border-gold px-6 py-4 uppercase tracking-[.14em] transition-colors duration-200 hover:bg-gold hover:text-ink ${tone === "dark" ? "text-gold" : "text-ink"}`}>Plan your event <ArrowRight className="ih-arrow size-3.5" /></Link>;
 }
 
-export function ClosingPlan({ lines = ["Let’s plan", "the occasion."] }: { lines?: string[] }) {
+export function ClosingPlan({ lines = ["Let’s plan", <>the <em>occasion.</em></>] }: { lines?: ReactNode[] }) {
   return <section className="bg-ink py-24 text-ivory md:py-32"><div className="editorial-grid grid gap-10 border-y border-ivory/20 py-14 md:grid-cols-12 md:py-20">
     <div className="md:col-span-3"><p className="eyebrow text-gold">Plan your event</p></div>
     <div className="md:col-span-8"><Heading lines={lines} /><div className="mt-10"><PlanCta /></div></div>

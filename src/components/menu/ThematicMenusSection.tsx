@@ -121,7 +121,7 @@ function ThemeDetailDrawer({
             <Link
               to="/contact"
               onClick={onClose}
-              className="group inline-flex min-h-[44px] items-center gap-3 bg-[#252A23] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F3] transition-colors duration-250 hover:bg-[#9E7832] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7832]"
+              className="t-button group inline-flex min-h-[44px] items-center gap-3 bg-[#252A23] px-6 py-3.5 uppercase tracking-[0.14em] text-[#FAF8F3] transition-colors duration-250 hover:bg-[#9E7832] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7832]"
             >
               <span>Enquire about {theme.title}</span>
               <ArrowRight className="size-3.5 transition-transform duration-250 group-hover:translate-x-1" />
@@ -237,8 +237,8 @@ export function ThematicMenusSection() {
             <p className="eyebrow text-[#7A382B]">{thematicSectionCopy.eyebrow}</p>
             <Heading
               className="mt-4 text-[#252A23]"
-              lines={["Give the occasion", "a point of view."]}
-              mobile={["Give the occasion", "a point of view."]}
+              lines={["Give the occasion", <>a <em>point of view.</em></>]}
+              mobile={["Give the occasion", <>a <em>point of view.</em></>]}
             />
           </div>
           <div data-reveal="" className="space-y-3 text-[#4A5046] lg:col-span-4 lg:col-start-9">

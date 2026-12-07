@@ -38,8 +38,8 @@ export function MenuHero() {
             </p>
             <h1 className="display-xl mt-4 max-w-[13ch] text-[#FAF8F3]">
               <HeroLines
-                lines={[menuHeroCopy.headline]}
-                mobile={["Come to", "the table."]}
+                lines={[<>Come to <em>the table.</em></>]}
+                mobile={["Come to", <><em>the table.</em></>]}
                 start={200}
               />
             </h1>

@@ -23,10 +23,10 @@ export const Route = createFileRoute("/sweets")({
 
 function SweetsPage() {
   return <main className="bg-ivory text-ink"><SiteHeader />
-    <PageOpening eyebrow="Diamond Sweets" lines={["The sweet side of", "the occasion."]} mobile={["The sweet", "side of the", "occasion."]} image={officialMithaiPlatter} alt="Official Diamond Hospitality handcrafted saffron-pomegranate and chocolate-nut mithai platter" />
+    <PageOpening eyebrow="Diamond Sweets" lines={[<>The <em>sweet side</em> of</>, "the occasion."]} mobile={[<>The <em>sweet</em></>, "side of the", "occasion."]} image={officialMithaiPlatter} alt="Official Diamond Hospitality handcrafted saffron-pomegranate and chocolate-nut mithai platter" />
 
     <section data-header-theme="light" className="py-24 md:py-32"><div className="editorial-grid">
-      <p className="eyebrow text-gold">01</p><Heading className="mt-6" lines={["Diamond Sweet Offerings"]} mobile={["Diamond Sweet", "Offerings"]} />
+      <p className="eyebrow text-gold">01</p><Heading className="mt-6" lines={[<>Diamond <em>Sweet Offerings</em></>]} mobile={["Diamond Sweet", <><em>Offerings</em></>]} />
       <div data-stagger="" className="mt-14 grid gap-6 lg:grid-cols-12">
         <Frame src={officialRasmalai} alt="Creamy saffron-almond rasmalai served in matte-black ceramic bowls beside the Diamond Hospitality card" className="aspect-[16/10] lg:col-span-8" />
         <Frame src={officialSweetHampers} alt="Ornate ivory and antique-gold rose sweet gift boxes and silver confection stands by Diamond Hospitality" className="aspect-[4/5] lg:col-span-4 lg:aspect-auto" />
@@ -37,7 +37,7 @@ function SweetsPage() {
       <Frame src={officialCoconutLaddoos} alt="Hand-rolled snowy coconut laddoos presented in a hammered silver goblet by Diamond Hospitality" className="aspect-[4/5] lg:col-span-6" imgClassName="object-[28%_50%]" />
       <div className="lg:col-span-5 lg:col-start-8">
         <p className="eyebrow text-gold">02 / Artisan sweets</p>
-        <Heading className="mt-6" lines={["Made to be given.", "Made to be remembered."]} mobile={["Made to", "be given.", "Made to be", "remembered."]} />
+        <Heading className="mt-6" lines={["Made to be given.", <>Made to be <em>remembered.</em></>]} mobile={["Made to", "be given.", "Made to be", <><em>remembered.</em></>]} />
         <p data-reveal="" className="mt-6 max-w-[430px] text-base leading-8 text-ink/70">Hand-finished mithai and considered sweet offerings designed for celebrations, gifting and festive occasions.</p>
         <Frame src={officialSweetAffairCollection} alt="Embossed crimson, botanical-gold and indigo Diamond Sweet Affair gift boxes on champagne silk" className="mt-10 aspect-square w-40" />
       </div>
@@ -46,8 +46,8 @@ function SweetsPage() {
     <section className="bg-wine py-24 text-ivory md:py-32"><div className="editorial-grid grid items-center gap-10 lg:grid-cols-12">
       <div className="lg:col-span-6">
         <p className="eyebrow text-gold">03 / Diamond Sweet Affair</p>
-        <p className="mt-6 inline-block border border-gold/60 px-3 py-1.5 text-[11px] uppercase tracking-[.14em] text-gold">Available during festivals only</p>
-        <Heading className="mt-8" lines={["A festive-only", "experience."]} />
+        <p className="t-tag mt-6 inline-block border border-gold/60 px-3 py-1.5 uppercase tracking-[.14em] text-gold">Available during festivals only</p>
+        <Heading className="mt-8" lines={[<>A <em>festive-only</em></>, "experience."]} />
         <p data-reveal="" className="mt-6 max-w-[430px] text-base leading-8 text-ivory/75">This offering is available during festivals and should be positioned as a seasonal Diamond experience.</p>
       </div>
       <Frame src={officialSweetAffair2026} alt="Official 2026 Diamond Sweet Affair olive-gold botanical gift box open on champagne silk revealing artisan mithai and a festive diya" className="aspect-[4/5] lg:col-span-5 lg:col-start-8" />

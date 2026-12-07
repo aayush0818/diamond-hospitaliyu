@@ -1,7 +1,13 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/plus-jakarta-sans/wght-italic.css";
 @import "@fontsource-variable/noto-serif-devanagari";
 @import "@fontsource/rozha-one";
 
@@ -22,8 +28,8 @@
  */
 
 @theme inline {
-  --font-display: "PP Neue Montreal Display", "PP Neue Montreal", "Hanken Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: "PP Neue Montreal Text", "PP Neue Montreal", "Hanken Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-devanagari: "Noto Serif Devanagari Variable", "Noto Serif Devanagari", serif;
   --font-rozha: "Rozha One", "Noto Serif Devanagari Variable", "Noto Serif Devanagari", serif;
   --font-script: var(--font-display);
@@ -258,30 +264,44 @@ html { scroll-behavior: auto; }
 /* ===== Global typography system (one scale for every page, incl. homepage) =====
  * Unlayered on purpose: these beat Tailwind utility sizes so no page can drift. */
 :root {
-  --t-h1: 52px; --t-h2: 38px; --t-h3: 24px; --t-h4: 19px;
-  --t-lead: 18px; --t-body: 16px; --t-support: 14px; --t-eyebrow: 10px;
-  --t-nav: 13px; --t-button: 13px; --t-num: 13px;
+  --t-h1: 48px; --t-h2: 40px; --t-h3: 13px; --t-h4: 12px;
+  --t-lead: 17px; --t-body: 16px; --t-support: 15px; --t-eyebrow: 12px;
+  --t-nav: 13px; --t-button: 13px; --t-tag: 13px; --t-num: 13px;
 }
-@media (min-width: 768px) { :root { --t-h1: 68px; --t-h2: 48px; --t-h3: 27px; --t-h4: 20px; --t-lead: 19px; --t-body: 17px; --t-eyebrow: 11px; --t-nav: 14px; --t-num: 14px; } }
-@media (min-width: 1200px) { :root { --t-h1: 84px; --t-h2: 56px; --t-h3: 30px; --t-h4: 21px; } }
-body { font-family: var(--font-sans); font-size: var(--t-body); line-height: 1.6; font-synthesis: none; -webkit-font-smoothing: antialiased; }
-h1, .display-xl, .t-h1 { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 500; line-height: .98; letter-spacing: -0.01em; font-style: normal; text-transform: none; text-wrap: balance; }
-h2, .display-lg, .t-h2 { font-family: var(--font-display); font-size: var(--t-h2); font-weight: 500; line-height: 1.02; letter-spacing: -0.01em; font-style: normal; text-transform: none; text-wrap: balance; }
-h3, .t-h3 { font-family: var(--font-display); font-size: var(--t-h3); font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; font-style: normal; }
-h4, .t-h4 { font-family: var(--font-sans); font-size: var(--t-h4); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
-h5, h6 { font-family: var(--font-sans); font-weight: 600; }
-p { line-height: 1.6; text-wrap: pretty; }
-.t-lead { font-size: var(--t-lead); line-height: 1.5; max-width: 620px; }
-.t-body { font-size: var(--t-body); line-height: 1.6; max-width: 560px; }
-.t-support { font-size: var(--t-support); line-height: 1.5; max-width: 480px; }
-.eyebrow, .t-eyebrow { font-family: var(--font-sans); font-size: var(--t-eyebrow); font-weight: 600; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; }
-.nav-link, .t-nav { font-family: var(--font-sans); font-size: var(--t-nav); font-weight: 500; letter-spacing: 0; }
-button, .t-button { font-family: var(--font-sans); font-size: var(--t-button); font-weight: 600; }
-.t-num { font-size: var(--t-num); font-weight: 500; font-variant-numeric: tabular-nums; }
-.font-display { font-family: var(--font-display); font-weight: 500; }
+@media (min-width: 768px) {
+  :root {
+    --t-h1: 60px; --t-h2: 48px; --t-h3: 14px; --t-h4: 13px;
+    --t-lead: 18px; --t-body: 17px; --t-support: 15px; --t-eyebrow: 13px;
+    --t-nav: 13px; --t-button: 14px; --t-tag: 13px; --t-num: 14px;
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    --t-h1: 72px; --t-h2: 56px; --t-h3: 14px; --t-h4: 13px;
+    --t-lead: 18px; --t-body: 18px;
+  }
+}
+body { font-family: var(--font-sans); font-size: var(--t-body); font-weight: 400; line-height: 1.6; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+.font-display { font-family: var(--font-display); font-weight: 400; }
 .font-devanagari { font-family: var(--font-devanagari); font-weight: 500; }
 .font-rozha { font-family: var(--font-rozha); font-weight: 400; }
-.font-script, em, i { font-style: normal; }
+h3, .t-h3 { font-family: var(--font-sans); font-size: var(--t-h3); font-weight: 600; line-height: 1.35; letter-spacing: 0.18em; text-transform: uppercase; font-style: normal; }
+h4, .t-h4 { font-family: var(--font-sans); font-size: var(--t-h4); font-weight: 600; line-height: 1.35; letter-spacing: 0.16em; text-transform: uppercase; font-style: normal; }
+h5, h6 { font-family: var(--font-sans); font-weight: 600; }
+h1, .display-xl, .t-h1 { font-family: var(--font-display); font-size: var(--t-h1); font-weight: 400; line-height: 1.1; letter-spacing: -0.015em; font-style: normal; text-transform: none; text-wrap: balance; }
+h2, .display-lg, .t-h2 { font-family: var(--font-display); font-size: var(--t-h2); font-weight: 400; line-height: 1.1; letter-spacing: -0.015em; font-style: normal; text-transform: none; text-wrap: balance; }
+h1 em, h2 em, .display-xl em, .display-lg em, .t-h1 em, .t-h2 em { font-style: italic; font-weight: 400; }
+p { font-family: var(--font-sans); font-weight: 400; line-height: 1.6; text-wrap: pretty; }
+.t-lead { font-family: var(--font-sans); font-size: var(--t-lead); font-weight: 400; line-height: 1.6; max-width: 620px; }
+.t-body { font-family: var(--font-sans); font-size: var(--t-body); font-weight: 400; line-height: 1.6; max-width: 560px; }
+.t-support { font-family: var(--font-sans); font-size: var(--t-support); font-weight: 400; line-height: 1.6; max-width: 480px; }
+.eyebrow, .t-eyebrow { font-family: var(--font-sans); font-size: var(--t-eyebrow); font-weight: 600; line-height: 1.35; letter-spacing: 0.17em; text-transform: uppercase; }
+.nav-link, .t-nav { font-family: var(--font-sans); font-size: var(--t-nav); font-weight: 500; letter-spacing: 0.08em; }
+button, .t-button { font-family: var(--font-sans); font-size: var(--t-button); font-weight: 500; }
+.t-tag, .t-price { font-family: var(--font-sans); font-size: var(--t-tag); font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.t-num { font-family: var(--font-sans); font-size: var(--t-num); font-weight: 500; font-variant-numeric: tabular-nums; }
+em { font-style: italic; }
+blockquote p, blockquote .t-h4 { font-family: var(--font-display); font-size: clamp(1.35rem, 1.8vw, 1.75rem); font-style: italic; font-weight: 400; line-height: 1.35; letter-spacing: 0; text-transform: none; }
 main p:not([class*="eyebrow"]) { max-width: 560px; }
 main p.text-center, main .text-center p { margin-inline: auto; }
 

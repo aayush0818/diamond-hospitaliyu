@@ -35,8 +35,8 @@ export function MenuClosingSection() {
             <p className="eyebrow text-[#C1984C]">{menuClosingCopy.eyebrow}</p>
             <Heading
               className="mt-4 text-[#FAF8F3]"
-              lines={["Let's make room", "at the table."]}
-              mobile={["Let's make room", "at the table."]}
+              lines={["Let's make room", <>at <em>the table.</em></>]}
+              mobile={["Let's make room", <>at <em>the table.</em></>]}
             />
           </div>
 
@@ -50,7 +50,7 @@ export function MenuClosingSection() {
             <div className="mt-8 flex flex-col items-start gap-5">
               <Link
                 to={menuClosingCopy.primaryCta.to}
-                className="group inline-flex min-h-[48px] items-center gap-3.5 border border-[#C1984C] bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F3] transition-colors duration-[250ms] ease-out hover:bg-[#C1984C] hover:text-[#161915] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C1984C]"
+                className="t-button group inline-flex min-h-[48px] items-center gap-3.5 border border-[#C1984C] bg-transparent px-7 py-3.5 uppercase tracking-[0.14em] text-[#FAF8F3] transition-colors duration-[250ms] ease-out hover:bg-[#C1984C] hover:text-[#161915] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C1984C]"
               >
                 <span className="whitespace-nowrap">{menuClosingCopy.primaryCta.label}</span>
                 <ArrowRight className="size-3.5 text-[#C1984C] transition-[transform,color] duration-[250ms] ease-out group-hover:translate-x-1 group-hover:text-[#161915]" />

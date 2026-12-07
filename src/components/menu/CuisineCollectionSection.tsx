@@ -162,8 +162,8 @@ export function CuisineCollectionSection() {
             <p className="eyebrow text-[#C1984C]">{cuisineSectionCopy.eyebrow}</p>
             <Heading
               className="mt-4 text-[#FAF8F3]"
-              lines={["Ten ways into", "the Diamond kitchen."]}
-              mobile={["Ten ways into", "the Diamond", "kitchen."]}
+              lines={["Ten ways into", <>the <em>Diamond kitchen.</em></>]}
+              mobile={["Ten ways into", <>the <em>Diamond</em></>, <><em>kitchen.</em></>]}
             />
           </div>
 

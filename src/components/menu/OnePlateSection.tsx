@@ -38,8 +38,8 @@ export function OnePlateSection() {
             <p className="eyebrow text-[#7A382B]">{onePlateCopy.eyebrow}</p>
             <Heading
               className="mt-4 text-[#252A23]"
-              lines={[onePlateCopy.headline]}
-              mobile={["One plate.", "Many hands."]}
+              lines={[<>One plate. <em>Many hands.</em></>]}
+              mobile={["One plate.", <><em>Many hands.</em></>]}
             />
             <div className="mt-5 space-y-3 text-[#4A5046]">
               {onePlateCopy.paragraphs.map((paragraph) => (
@@ -101,7 +101,9 @@ export function OnePlateSection() {
           {/* LEFT: 4 columns — narrative + vertical progress indicator */}
           <div className="lg:col-span-4">
             <p className="eyebrow text-[#7A382B]">{onePlateCopy.eyebrow}</p>
-            <h2 className="display-lg mt-3 text-[#252A23]">{onePlateCopy.headline}</h2>
+            <h2 className="display-lg mt-3 text-[#252A23]">
+              One plate. <em>Many hands.</em>
+            </h2>
 
             <div className="mt-4 space-y-2 text-[#4A5046]">
               {onePlateCopy.paragraphs.map((paragraph) => (
