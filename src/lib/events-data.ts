@@ -14,6 +14,35 @@ export type EventImageKey =
   | "wedding-chaat"
   | "wedding-dessert"
   | "wedding-thali"
+  | "wedding-engagement-lounge"
+  | "wedding-sangeet-stage"
+  | "wedding-royal-stage"
+  | "wedding-royal-stage-portrait"
+  | "wedding-royal-buffet"
+  | "evening-crimson-candelabra"
+  | "grand-red-carpet-entry"
+  | "sangeet-diwan-lounge"
+  | "golden-cabana-lounge"
+  | "gold-garden-banquet"
+  | "asian-dimsum-counter"
+  | "arabian-themed-entrance"
+  | "poolside-lantern-detail"
+  | "candlelit-citrus-table"
+  | "poolside-orchid-table"
+  | "diwan-lantern-table"
+  | "candlelit-silk-closeup"
+  | "courtyard-cabana-lawn"
+  | "victorian-dining-tables"
+  | "victorian-candelabra-portrait"
+  | "crimson-pavilion-chefs"
+  | "crimson-long-table"
+  | "crimson-pavilion-portrait"
+  | "daytime-mandap-ceremony"
+  | "daytime-orchid-table"
+  | "daytime-orchid-portrait"
+  | "daytime-garden-pavilion"
+  | "grand-ballroom-reception"
+  | "guest-favour-hampers"
   | "corporate-main"
   | "corporate-dining"
   | "corporate-modern"
@@ -42,8 +71,6 @@ export type EventImageKey =
   | "detail-prep"
   | "detail-molecular"
   | "detail-american"
-  | "detail-seoul"
-  | "detail-cherry"
   | "detail-haveli"
   | "detail-wok-alt";
 
@@ -423,11 +450,11 @@ export const eventCategories: readonly EventCategoryData[] = [
     featureSecondaryImageKey: "wedding-dessert",
     featureTone: "charcoal",
     galleryKeys: [
-      "wedding-main",
+      "wedding-royal-stage",
       "wedding-table",
-      "wedding-chaat",
+      "wedding-sangeet-stage",
       "wedding-hall",
-      "wedding-dessert",
+      "wedding-royal-buffet",
     ],
     faqs: [
       {
@@ -500,9 +527,9 @@ export const eventCategories: readonly EventCategoryData[] = [
           "Attention goes into welcoming refreshments that are comfortable to enjoy while mingling, followed by a menu that respects both families' food preferences and dietary considerations without feeling rushed.",
         ],
         closingLine: "A new chapter, with everyone who matters around the table.",
-        heroImageKey: "wedding-table",
-        featureImageKey: "detail-featured",
-        galleryKeys: ["wedding-table", "detail-menu", "wedding-dessert", "wedding-main"],
+        heroImageKey: "wedding-engagement-lounge",
+        featureImageKey: "wedding-table",
+        galleryKeys: ["wedding-engagement-lounge", "wedding-table", "wedding-dessert", "wedding-main"],
       },
       {
         slug: "mehendi",
@@ -584,9 +611,14 @@ export const eventCategories: readonly EventCategoryData[] = [
           "We consider sun exposure, outdoor serving arrangements and family dietary traditions so the table feels effortless from start to finish.",
         ],
         closingLine: "A little colour, a lot of family and a moment worth remembering.",
-        heroImageKey: "community-satvik",
-        featureImageKey: "wedding-thali",
-        galleryKeys: ["community-satvik", "wedding-thali", "detail-drinks-2", "wedding-table"],
+        heroImageKey: "daytime-mandap-ceremony",
+        featureImageKey: "daytime-orchid-table",
+        galleryKeys: [
+          "daytime-mandap-ceremony",
+          "daytime-orchid-table",
+          "daytime-garden-pavilion",
+          "community-satvik",
+        ],
       },
       {
         slug: "sangeet",
@@ -626,9 +658,9 @@ export const eventCategories: readonly EventCategoryData[] = [
           "Coordinating counter placement and service timing with the stage layout ensures guests can step out for fresh food and return to the celebration without missing the moments they came to see.",
         ],
         closingLine: "Good food should know when to take the stage and when to let the music play.",
-        heroImageKey: "wedding-hall",
-        featureImageKey: "largescale-wok",
-        galleryKeys: ["wedding-hall", "largescale-wok", "corporate-drinks", "wedding-dessert"],
+        heroImageKey: "wedding-sangeet-stage",
+        featureImageKey: "wedding-hall",
+        galleryKeys: ["wedding-sangeet-stage", "wedding-hall", "largescale-wok", "wedding-dessert"],
       },
       {
         slug: "wedding-ceremony",
@@ -668,9 +700,14 @@ export const eventCategories: readonly EventCategoryData[] = [
           "Whether the meal is a traditional sit-down format or a composed buffet, consistency, warmth and clear attention to dietary preferences remain the priority.",
         ],
         closingLine: "The food should support the day, never compete with it.",
-        heroImageKey: "wedding-main",
-        featureImageKey: "community-regional",
-        galleryKeys: ["wedding-main", "community-regional", "wedding-thali", "wedding-table"],
+        heroImageKey: "daytime-mandap-ceremony",
+        featureImageKey: "daytime-garden-pavilion",
+        galleryKeys: [
+          "daytime-mandap-ceremony",
+          "daytime-garden-pavilion",
+          "wedding-main",
+          "wedding-thali",
+        ],
       },
       {
         slug: "reception",
@@ -710,9 +747,14 @@ export const eventCategories: readonly EventCategoryData[] = [
           "Attention to temperature, replenishment and calm table care ensures late-arriving guests experience the same standard as the first table served.",
         ],
         closingLine: "A room full of people, brought together for one celebration.",
-        heroImageKey: "detail-menu",
-        featureImageKey: "wedding-dessert",
-        galleryKeys: ["detail-menu", "wedding-hall", "wedding-dessert", "wedding-table"],
+        heroImageKey: "grand-ballroom-reception",
+        featureImageKey: "wedding-royal-buffet",
+        galleryKeys: [
+          "grand-ballroom-reception",
+          "wedding-royal-stage",
+          "crimson-long-table",
+          "wedding-royal-buffet",
+        ],
       },
     ],
   },
@@ -836,9 +878,9 @@ export const eventCategories: readonly EventCategoryData[] = [
         ],
         closingLine:
           "A launch people remember should feel considered from the first welcome to the final conversation.",
-        heroImageKey: "corporate-modern",
+        heroImageKey: "asian-dimsum-counter",
         featureImageKey: "corporate-drinks",
-        galleryKeys: ["corporate-modern", "corporate-drinks", "corporate-main", "detail-featured"],
+        galleryKeys: ["asian-dimsum-counter", "corporate-drinks", "corporate-main", "corporate-dining"],
       },
       {
         slug: "brand-activations",
@@ -878,9 +920,14 @@ export const eventCategories: readonly EventCategoryData[] = [
           "We discuss footprint constraints, prep access and service flow early so the culinary counter integrates cleanly into the activation layout.",
         ],
         closingLine: "An experience is stronger when every part of it feels connected.",
-        heroImageKey: "corporate-drinks",
-        featureImageKey: "wedding-chaat",
-        galleryKeys: ["corporate-drinks", "wedding-chaat", "corporate-modern", "wedding-dessert"],
+        heroImageKey: "asian-dimsum-counter",
+        featureImageKey: "guest-favour-hampers",
+        galleryKeys: [
+          "asian-dimsum-counter",
+          "guest-favour-hampers",
+          "corporate-drinks",
+          "corporate-modern",
+        ],
       },
       {
         slug: "annual-meets",
@@ -963,9 +1010,14 @@ export const eventCategories: readonly EventCategoryData[] = [
         ],
         closingLine:
           "The recognition belongs in the spotlight. The hospitality should make the evening feel complete.",
-        heroImageKey: "corporate-dining",
-        featureImageKey: "wedding-hall",
-        galleryKeys: ["corporate-dining", "wedding-hall", "corporate-modern", "wedding-dessert"],
+        heroImageKey: "grand-red-carpet-entry",
+        featureImageKey: "crimson-long-table",
+        galleryKeys: [
+          "grand-red-carpet-entry",
+          "crimson-long-table",
+          "crimson-pavilion-chefs",
+          "evening-crimson-candelabra",
+        ],
       },
       {
         slug: "conferences",
@@ -1005,12 +1057,12 @@ export const eventCategories: readonly EventCategoryData[] = [
           "For multi-day programmes, rotating flavours and formats keeps returning attendees looking forward to each break.",
         ],
         closingLine: "A well-timed break is part of a well-run conference.",
-        heroImageKey: "corporate-italian",
-        featureImageKey: "corporate-main",
+        heroImageKey: "daytime-garden-pavilion",
+        featureImageKey: "daytime-orchid-table",
         galleryKeys: [
-          "corporate-italian",
+          "daytime-garden-pavilion",
+          "daytime-orchid-table",
           "corporate-main",
-          "private-mediterranean",
           "corporate-dining",
         ],
       },
@@ -1094,9 +1146,9 @@ export const eventCategories: readonly EventCategoryData[] = [
           "Service teams work discreetly around the flow of discussion so hospitality supports the room without ever breaking its focus.",
         ],
         closingLine: "Good hospitality makes room for good conversation.",
-        heroImageKey: "detail-featured",
-        featureImageKey: "corporate-modern",
-        galleryKeys: ["detail-featured", "corporate-modern", "corporate-dining", "private-main"],
+        heroImageKey: "candlelit-citrus-table",
+        featureImageKey: "candlelit-silk-closeup",
+        galleryKeys: ["candlelit-citrus-table", "candlelit-silk-closeup", "corporate-dining", "private-main"],
       },
       {
         slug: "team-celebrations",
@@ -1136,12 +1188,12 @@ export const eventCategories: readonly EventCategoryData[] = [
           "We account for workspace access, setup time and dietary variety so the celebration stays effortless for the organising team.",
         ],
         closingLine: "The best team moments often happen away from the meeting room.",
-        heroImageKey: "private-mediterranean",
-        featureImageKey: "largescale-wok",
+        heroImageKey: "courtyard-cabana-lawn",
+        featureImageKey: "sangeet-diwan-lounge",
         galleryKeys: [
-          "private-mediterranean",
+          "courtyard-cabana-lawn",
+          "sangeet-diwan-lounge",
           "largescale-wok",
-          "corporate-italian",
           "wedding-dessert",
         ],
       },
@@ -1184,9 +1236,9 @@ export const eventCategories: readonly EventCategoryData[] = [
         ],
         closingLine:
           "Thoughtful hospitality starts by understanding who has come together and why.",
-        heroImageKey: "corporate-dining",
+        heroImageKey: "gold-garden-banquet",
         featureImageKey: "detail-menu",
-        galleryKeys: ["corporate-dining", "detail-menu", "corporate-main", "community-main"],
+        galleryKeys: ["gold-garden-banquet", "detail-menu", "corporate-dining", "corporate-main"],
       },
     ],
   },
@@ -1388,9 +1440,14 @@ export const eventCategories: readonly EventCategoryData[] = [
           "Service stays warm and unobtrusive around blessings, photographs and games so hosts can enjoy the celebration fully.",
         ],
         closingLine: "A warm table for the people waiting to welcome someone new.",
-        heroImageKey: "private-gift",
-        featureImageKey: "private-sweets",
-        galleryKeys: ["private-gift", "private-sweets", "private-home", "detail-drinks-2"],
+        heroImageKey: "daytime-garden-pavilion",
+        featureImageKey: "daytime-orchid-table",
+        galleryKeys: [
+          "daytime-garden-pavilion",
+          "daytime-orchid-table",
+          "daytime-orchid-portrait",
+          "private-gift",
+        ],
       },
       {
         slug: "family-gatherings",
@@ -1874,9 +1931,14 @@ export const eventCategories: readonly EventCategoryData[] = [
           "Where backstage artist hospitality or VIP viewing areas exist alongside general spaces, each area is planned with its own appropriate service style.",
         ],
         closingLine: "Make the time between the music count too.",
-        heroImageKey: "largescale-wok",
-        featureImageKey: "corporate-drinks",
-        galleryKeys: ["largescale-wok", "corporate-drinks", "largescale-street", "largescale-main"],
+        heroImageKey: "crimson-pavilion-chefs",
+        featureImageKey: "crimson-pavilion-portrait",
+        galleryKeys: [
+          "crimson-pavilion-chefs",
+          "largescale-wok",
+          "largescale-street",
+          "largescale-main",
+        ],
       },
       {
         slug: "festivals",
@@ -1954,10 +2016,10 @@ export const eventCategories: readonly EventCategoryData[] = [
       "Destination catering needs an early understanding of the practical details. The location, access, venue facilities, guest count, event schedule and menu preferences should all be discussed before the service plan is finalised.",
       "This helps identify what can be prepared at the destination, what needs to be transported and what arrangements may be required on site.",
     ],
-    featureImageKey: "destination-setting",
-    featureSecondaryImageKey: "detail-philosophy",
+    featureImageKey: "courtyard-cabana-lawn",
+    featureSecondaryImageKey: "poolside-orchid-table",
     featureTone: "linen",
-    galleryKeys: ["destination-main", "destination-setting", "wedding-table", "detail-menu"],
+    galleryKeys: ["destination-main", "courtyard-cabana-lawn", "poolside-orchid-table", "diwan-lantern-table"],
     faqs: [
       {
         question: "How early should a destination event be discussed?",

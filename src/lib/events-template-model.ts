@@ -212,12 +212,12 @@ export function buildEventsLandingTemplateProps(): EventUnifiedTemplateData {
     2,
   );
   const [strip1, strip2, strip3] = pickDistinct(
-    ["wedding-chaat", "detail-menu", "wedding-dessert", "corporate-modern"],
+    ["grand-red-carpet-entry", "community-feast", "largescale-outdoor", "wedding-chaat"],
     3,
     [heroBack!],
   );
   const [approachImg, faqImg, closingImg] = pickDistinct(
-    ["detail-featured", "detail-drinks-2", "wedding-hall", "private-mediterranean"],
+    ["evening-crimson-candelabra", "detail-prep", "wedding-hall", "private-mediterranean"],
     3,
     [heroBack!, heroFront!],
   );

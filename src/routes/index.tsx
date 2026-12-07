@@ -11,21 +11,6 @@ import occasionCorporate from "@/assets/diamond-upload-5.jpg.asset.json";
 import occasionPrivate from "@/assets/diamond-upload-6.jpg.asset.json";
 import occasionCommunity from "@/assets/diamond-upload-7.jpg.asset.json";
 import occasionLarge from "@/assets/diamond-upload-8.jpg.asset.json";
-import indianClassics from "@/assets/range-indian-classics.jpg";
-import regionalKitchens from "@/assets/range-regional-kitchens.jpg";
-import asianWok from "@/assets/range-asian-wok.jpg";
-import italian from "@/assets/range-italian.jpg";
-import mediterranean from "@/assets/range-mediterranean.jpg";
-import streetFood from "@/assets/range-street-food.jpg";
-import modernIndian from "@/assets/range-modern-indian.jpg";
-import jainSatvik from "@/assets/range-jain-satvik.jpg";
-import desserts from "@/assets/range-desserts.jpg";
-import chaat from "@/assets/live-chaat.jpg";
-import liveDessert from "@/assets/live-dessert.jpg";
-import heroStill from "@/assets/diamond-hero.jpg";
-import upload2 from "@/assets/diamond-upload-2.jpg.asset.json";
-import aboutImage from "@/assets/diamond-hall.jpg";
-import venueImage from "@/assets/venue-destination.jpg";
 import venueMark16 from "@/assets/venue-mark-16.png.asset.json";
 import venueMark17 from "@/assets/venue-mark-17.png.asset.json";
 import venueMark18 from "@/assets/venue-mark-18.png.asset.json";
@@ -39,10 +24,29 @@ import { OccasionScene, RangeSwitcher, TestimonialCarousel } from "@/components/
 import { AboutUsSection, DiamondLoader, GalleryPreview, StatisticsStrip } from "@/components/home-refinements";
 import { SignatureOfferings } from "@/components/signature-offerings";
 import diamondLogo from "@/assets/diamond-hospitality-logo.png.asset.json";
-import cateringImage from "@/assets/diamond-menu.jpg";
-import tieUpsImage from "@/assets/diamond-wedding.jpg";
-import tailoredMenuImage from "@/assets/diamond-featured.jpg";
 import { SiteFooter, SiteHeader } from "@/components/site";
+
+const officialPavilionDining = "/images/diamond/official/thematic-events/chandelier-pavilion-dining.webp";
+const officialRoyalBuffet = "/images/diamond/official/thematic-events/royal-india-banquet-buffet.webp";
+const officialSilkTablescape = "/images/diamond/official/thematic-events/silk-route-evening-tablescape.webp";
+const officialTwilightHospitality = "/images/diamond/official/thematic-events/twilight-pavilion-hospitality.webp";
+const officialSangeetStage = "/images/diamond/official/thematic-events/sangeet-outdoor-stage-lounge.webp";
+const officialCrimsonStage = "/images/diamond/official/weddings/wedding-crimson-stage-wide.webp";
+const officialSweetHampers = "/images/diamond/official/gifting/victorian-rose-mithai-hampers.webp";
+const officialLawnBanquetChefs = "/images/diamond/official/events/white-gold-lawn-banquet-chefs.webp";
+const officialDestinationCabana = "/images/diamond/official/thematic-events/golden-cabana-courtyard-lounge.webp";
+const officialGardenBuffet = "/images/diamond/official/food/golden-garden-salad-buffet.webp";
+const officialIndianClassics = "/images/diamond/official/food/indian-classics-paneer-feast.webp";
+const officialRegionalKitchens = "/images/diamond/official/food/gujarat-ni-rasoi-swati.webp";
+const officialAsianWok = "/images/diamond/official/food/oriental-wok-noodles.webp";
+const officialItalian = "/images/diamond/official/food/artisan-verdura-pizza.webp";
+const officialMediterranean = "/images/diamond/official/food/mediterranean-fusion-bowl.webp";
+const officialStreetFood = "/images/diamond/official/food/live-chaat-platter.webp";
+const officialModernIndian = "/images/diamond/official/food/modern-indian-plated-curry.webp";
+const officialJainSatvik = "/images/diamond/official/food/jain-satvik-indian-spread.webp";
+const officialDesserts = "/images/diamond/official/food/artisan-mithai-platter.webp";
+const officialLiveChaat = "/images/diamond/official/food/diamond-chaat-cones.webp";
+const officialLiveDessert = "/images/diamond/official/food/french-petite-plated-desserts.webp";
 
 export const Route = createFileRoute("/")({ head: () => ({ meta: [
   { title: "Diamond Hospitality | Good Food Is Just the Beginning" },
@@ -53,24 +57,24 @@ export const Route = createFileRoute("/")({ head: () => ({ meta: [
 ] }), component: Home });
 
 const range = [
-  { name: "Indian Classics", description: "Familiar favourites prepared with depth, balance and consistency.", image: indianClassics },
-  { name: "Regional Kitchens", description: "Gujarati, Maharashtrian and Sindhi traditions with a clear sense of place.", image: regionalKitchens },
-  { name: "Asian Wok", description: "High-heat vegetables, sauces and noodles finished in front of guests.", image: asianWok },
-  { name: "Italian", description: "Pastas, bakes and generous sharing dishes built for an event table.", image: italian },
-  { name: "Mediterranean", description: "Bright vegetables, grains, dips and fire-led flavours.", image: mediterranean },
-  { name: "Street Food", description: "Expressive plates inspired by the energy of India’s streets.", image: streetFood },
-  { name: "Modern Indian", description: "Regional memory translated into a contemporary event menu.", image: modernIndian },
-  { name: "Jain & Satvik", description: "Thoughtful preparations without onion or garlic, never an afterthought.", image: jainSatvik },
-  { name: "Desserts", description: "Indian sweets and contemporary finishes that close the table well.", image: desserts },
+  { name: "Indian Classics", description: "Familiar favourites prepared with depth, balance and consistency.", image: officialIndianClassics },
+  { name: "Regional Kitchens", description: "Gujarati, Maharashtrian and Sindhi traditions with a clear sense of place.", image: officialRegionalKitchens },
+  { name: "Asian Wok", description: "High-heat vegetables, sauces and noodles finished in front of guests.", image: officialAsianWok },
+  { name: "Italian", description: "Pastas, bakes and generous sharing dishes built for an event table.", image: officialItalian },
+  { name: "Mediterranean", description: "Bright vegetables, grains, dips and fire-led flavours.", image: officialMediterranean },
+  { name: "Street Food", description: "Expressive plates inspired by the energy of India’s streets.", image: officialStreetFood },
+  { name: "Modern Indian", description: "Regional memory translated into a contemporary event menu.", image: officialModernIndian },
+  { name: "Jain & Satvik", description: "Thoughtful preparations without onion or garlic, never an afterthought.", image: officialJainSatvik },
+  { name: "Desserts", description: "Indian sweets and contemporary finishes that close the table well.", image: officialDesserts },
 ];
 
 const galleryShots = [
-  { image: heroStill, label: "Wedding & celebration settings" },
-  { image: chaat, label: "Live food preparation" },
-  { image: liveDessert, label: "Food & plated dishes" },
-  { image: assetUrl(upload2.url), label: "Buffet & catering arrangements" },
-  { label: "Tablescapes & presentation" },
-  { label: "People & hospitality moments" },
+  { image: officialPavilionDining, label: "Wedding & celebration settings" },
+  { image: officialLiveChaat, label: "Live food preparation" },
+  { image: officialLiveDessert, label: "Food & plated dishes" },
+  { image: officialRoyalBuffet, label: "Buffet & catering arrangements" },
+  { image: officialSilkTablescape, label: "Tablescapes & presentation" },
+  { image: officialTwilightHospitality, label: "People & hospitality moments" },
 ];
 
 const occasions = [
@@ -82,12 +86,12 @@ const occasions = [
 ];
 
 const offerings = [
-  { title: "Catering", body: "The heart of the business: food, kitchens, chefs, service and everything required to bring the menu to the guest.", image: cateringImage },
-  { title: "Venue Booking", body: "Helping connect the occasion with spaces suited to its size, format, atmosphere and requirements.", image: aboutImage },
-  { title: "Tie-Ups with 5-Star Hotels", body: "A hospitality ecosystem built around distinguished venues and the experience required to work within them.", image: tieUpsImage },
-  { title: "Artisan Mithai", body: "Hand-finished Indian sweets created for celebrations, gifting and festive occasions.", image: desserts },
-  { title: "Tailored Menu", body: "Menus shaped around the people attending, the nature of the occasion and the experience the host wants to create.", image: tailoredMenuImage },
-  { title: "Destination", body: "Taking the Diamond experience beyond the usual venue and adapting the operation to new locations.", image: venueImage },
+  { title: "Catering", body: "The heart of the business: food, kitchens, chefs, service and everything required to bring the menu to the guest.", image: officialLawnBanquetChefs },
+  { title: "Venue Booking", body: "Helping connect the occasion with spaces suited to its size, format, atmosphere and requirements.", image: officialSangeetStage },
+  { title: "Tie-Ups with 5-Star Hotels", body: "A hospitality ecosystem built around distinguished venues and the experience required to work within them.", image: officialCrimsonStage },
+  { title: "Artisan Mithai", body: "Hand-finished Indian sweets created for celebrations, gifting and festive occasions.", image: officialSweetHampers },
+  { title: "Tailored Menu", body: "Menus shaped around the people attending, the nature of the occasion and the experience the host wants to create.", image: officialGardenBuffet },
+  { title: "Destination", body: "Taking the Diamond experience beyond the usual venue and adapting the operation to new locations.", image: officialDestinationCabana },
 ];
 
 const testimonials = Array.from({ length: 6 }, (_, index) => ({ quote: "Verified guest words will appear here once approved by Diamond Hospitality.", source: `Guest review placeholder ${String(index + 1).padStart(2, "0")}` }));
@@ -98,7 +102,7 @@ function Home() {
     [venueMark20, venueMark21, venueMark22, venueAccor],
   ];
   return <main className="bg-ivory text-ink">
-    <DiamondLoader logo={assetUrl(diamondLogo.url)} image={modernIndian} />
+    <DiamondLoader logo={assetUrl(diamondLogo.url)} image={officialModernIndian} />
     <section data-hero-handoff="" className="relative min-h-screen overflow-hidden bg-ink text-ivory">
       <video data-hero-image="" autoPlay muted loop playsInline poster={heroPoster} className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"><source src={heroVideoWebm} type="video/webm" /><source src={heroVideo} type="video/mp4" /></video><img src={heroPoster} alt="A Diamond Hospitality celebration" className="absolute inset-0 hidden h-full w-full object-cover motion-reduce:block" />
       <div className="absolute inset-0 bg-ink/45" /><div className="absolute inset-x-0 bottom-0 h-2/3 bg-[linear-gradient(to_top,var(--ink),transparent)] opacity-70" /><SiteHeader />
@@ -128,9 +132,9 @@ function Home() {
     <OccasionScene occasions={occasions} background={assetUrl(occasionBackground.url)} />
     <SignatureOfferings items={offerings} />
 
-    <section data-header-theme="light" data-about="" className="overflow-hidden bg-ivory py-24 text-ink md:py-40"><div className="editorial-grid grid items-center gap-14 lg:grid-cols-12"><div data-about-copy="" className="relative z-10 lg:col-span-5"><p className="eyebrow text-gold">07 / About Diamond</p><h2 data-mask-heading="" className="display-lg mt-8 text-[clamp(3rem,5vw,5rem)]">Four decades.<br />One way of<br />doing things.</h2><p className="mt-9 max-w-md text-base leading-8 text-ink/65">Founded by Rajesh Shah and carried forward by Viral Shah and Jimit Shah, Diamond has grown around a simple standard: care for every table as though it were the only one in the room.</p><Link to="/house" className="mt-9 inline-flex items-center gap-3 border-b border-ink/50 pb-2 text-xs uppercase tracking-[.14em]">Our story <ArrowRight className="size-3.5" /></Link></div><div data-about-image="" className="overflow-hidden rounded-[48%_0_48%_0] lg:col-span-7"><img src={aboutImage} alt="Diamond Hospitality service and celebration" loading="lazy" className="aspect-[4/3] w-full object-cover" /></div></div></section>
+    <section data-header-theme="light" data-about="" className="overflow-hidden bg-ivory py-24 text-ink md:py-40"><div className="editorial-grid grid items-center gap-14 lg:grid-cols-12"><div data-about-copy="" className="relative z-10 lg:col-span-5"><p className="eyebrow text-gold">07 / About Diamond</p><h2 data-mask-heading="" className="display-lg mt-8 text-[clamp(3rem,5vw,5rem)]">Four decades.<br />One way of<br />doing things.</h2><p className="mt-9 max-w-md text-base leading-8 text-ink/65">Founded by Rajesh Shah and carried forward by Viral Shah and Jimit Shah, Diamond has grown around a simple standard: care for every table as though it were the only one in the room.</p><Link to="/house" className="mt-9 inline-flex items-center gap-3 border-b border-ink/50 pb-2 text-xs uppercase tracking-[.14em]">Our story <ArrowRight className="size-3.5" /></Link></div><div data-about-image="" className="overflow-hidden rounded-[48%_0_48%_0] lg:col-span-7"><img src={officialTwilightHospitality} alt="Diamond Hospitality service and celebration" loading="lazy" className="aspect-[4/3] w-full object-cover" /></div></div></section>
 
-    <section data-venue="" className="overflow-hidden bg-ink py-24 text-ivory md:py-36"><div className="editorial-grid grid items-center gap-14 lg:grid-cols-12"><div className="lg:col-span-5"><p className="eyebrow text-gold">08 / Venue &amp; destination</p><h2 data-mask-heading="" className="display-lg mt-8 text-[clamp(3rem,4.8vw,4.8rem)]">The places where it all comes together.</h2><p className="mt-7 max-w-md text-base leading-7 text-ivory/70">From intimate spaces to hotels, destinations and large grounds, every setting asks for its own rhythm of planning and service.</p><p className="mt-12 text-xs uppercase tracking-[.14em] text-ivory/45">Venue relationships pending confirmation</p></div><div data-venue-image="" className="overflow-hidden rounded-[44%_0_0_44%] lg:col-span-7"><img src={venueImage} alt="Illustrative Indian destination hospitality venue" loading="lazy" width={1600} height={1200} className="aspect-[4/3] w-full object-cover" /></div></div><div data-venue-logos="" className="mt-20 border-y border-ivory/20 py-7 md:mt-24 md:py-9">{venueRows.map((row,rowIndex)=><div key={rowIndex} className={`overflow-hidden ${rowIndex ? "mt-5 border-t border-ivory/10 pt-5" : ""}`}><div className={`venue-marquee-track ${rowIndex === 0 ? "venue-marquee-right" : "venue-marquee-left"}`}>{[0,1].map(copy=><div key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">{row.map((mark,index)=><div key={`${mark.url}-${index}`} className="flex h-20 w-[14rem] shrink-0 items-center justify-center px-8 md:h-24 md:w-[18rem] md:px-12"><img src={assetUrl(mark.url)} alt={copy === 0 ? `Venue mark ${index + 1}, relationship pending confirmation` : ""} className="max-h-14 max-w-full object-contain opacity-75 grayscale brightness-0 invert md:max-h-16" /></div>)}</div>)}</div></div>)}</div></section>
+    <section data-venue="" className="overflow-hidden bg-ink py-24 text-ivory md:py-36"><div className="editorial-grid grid items-center gap-14 lg:grid-cols-12"><div className="lg:col-span-5"><p className="eyebrow text-gold">08 / Venue &amp; destination</p><h2 data-mask-heading="" className="display-lg mt-8 text-[clamp(3rem,4.8vw,4.8rem)]">The places where it all comes together.</h2><p className="mt-7 max-w-md text-base leading-7 text-ivory/70">From intimate spaces to hotels, destinations and large grounds, every setting asks for its own rhythm of planning and service.</p><p className="mt-12 text-xs uppercase tracking-[.14em] text-ivory/45">Venue relationships pending confirmation</p></div><div data-venue-image="" className="overflow-hidden rounded-[44%_0_0_44%] lg:col-span-7"><img src={officialDestinationCabana} alt="Diamond Hospitality draped golden courtyard cabana lounge for destination and outdoor occasions" loading="lazy" width={1600} height={1195} className="aspect-[4/3] w-full object-cover" /></div></div><div data-venue-logos="" className="mt-20 border-y border-ivory/20 py-7 md:mt-24 md:py-9">{venueRows.map((row,rowIndex)=><div key={rowIndex} className={`overflow-hidden ${rowIndex ? "mt-5 border-t border-ivory/10 pt-5" : ""}`}><div className={`venue-marquee-track ${rowIndex === 0 ? "venue-marquee-right" : "venue-marquee-left"}`}>{[0,1].map(copy=><div key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">{row.map((mark,index)=><div key={`${mark.url}-${index}`} className="flex h-20 w-[14rem] shrink-0 items-center justify-center px-8 md:h-24 md:w-[18rem] md:px-12"><img src={assetUrl(mark.url)} alt={copy === 0 ? `Venue mark ${index + 1}, relationship pending confirmation` : ""} className="max-h-14 max-w-full object-contain opacity-75 grayscale brightness-0 invert md:max-h-16" /></div>)}</div>)}</div></div>)}</div></section>
 
     <section data-header-theme="light" className="overflow-hidden bg-ivory pb-28 pt-20 text-ink md:pb-36"><div className="editorial-grid"><div className="grid items-start gap-10 border-t border-ink/20 pt-7 md:grid-cols-12"><h2 data-mask-heading="" className="display-lg text-[clamp(3rem,5vw,5rem)] md:col-span-7">WHAT OUR<br />GUESTS SAY</h2><div className="border border-ink/20 p-5 md:col-span-4 md:col-start-9"><div className="flex justify-between text-gold"><span className="opacity-30">☆☆☆☆☆</span><span className="text-[9px] uppercase tracking-[.14em] text-ink/45">Google · not yet verified</span></div><div className="mt-7 flex items-end justify-between"><strong className="font-display text-4xl font-normal">— / 5</strong><span className="text-right text-[9px] uppercase leading-4 tracking-[.12em] text-ink/45">Verified data<br />pending</span></div></div></div><div className="mt-20"><TestimonialCarousel items={testimonials} /></div></div></section>
 

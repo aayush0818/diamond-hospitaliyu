@@ -37,12 +37,12 @@ const weddingChapterVariants: readonly ChapterVariant[] = [
 ];
 
 const weddingJourneyImageBySlug: Record<string, EventImageKey> = {
-  engagement: "wedding-table",
-  mehendi: "wedding-chaat",
-  haldi: "detail-haveli",
-  sangeet: "wedding-hall",
-  "wedding-ceremony": "wedding-main",
-  reception: "wedding-dessert",
+  engagement: "wedding-engagement-lounge",
+  mehendi: "diwan-lantern-table",
+  haldi: "daytime-mandap-ceremony",
+  sangeet: "wedding-sangeet-stage",
+  "wedding-ceremony": "daytime-garden-pavilion",
+  reception: "grand-ballroom-reception",
 };
 
 export function WeddingsCategoryView({ category }: { category: EventCategoryData }) {

@@ -1,4 +1,3 @@
-import heroWeddingImg from "@/assets/diamond-wedding.jpg";
 import westinIllustrativeImg from "@/assets/diamond-hall.jpg";
 import jwIllustrativeImg from "@/assets/diamond-hero.jpg";
 import type { HotelMediaKey } from "@/lib/venues-data";
@@ -11,10 +10,10 @@ export interface VenueMediaAsset {
 }
 
 export const VENUES_HERO_MEDIA: VenueMediaAsset = {
-  src: heroWeddingImg,
-  alt: "Evening banquet venue prepared beneath warm festoon lights with candlelit long dining tables",
+  src: "/images/diamond/official/events/grand-twilight-banquet-pavilion-buffet.webp",
+  alt: "Grand twilight banquet pavilion styled by Diamond Hospitality with draped ceiling, seated dining tables and a multi-bay chafing buffet line tended by uniformed staff",
   objectPosition: "50% 48%",
-  isActualVenuePhoto: false,
+  isActualVenuePhoto: true,
 };
 
 /**

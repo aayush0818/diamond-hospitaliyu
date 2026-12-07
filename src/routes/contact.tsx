@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
-import wedding from "@/assets/diamond-wedding.jpg";
 import { SiteFooter, SiteHeader } from "@/components/site";
 import { HeroLines } from "@/components/internal";
 import { enquirySchema, eventTypes } from "@/lib/enquiry";
 import { resolveContactPrefill } from "@/lib/events-data";
+
+const contactHeroImage = "/images/diamond/official/thematic-events/twilight-pavilion-hospitality.webp";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -77,7 +78,7 @@ function ContactPage() {
   return <main className="bg-ink text-ivory"><SiteHeader />
     <section className="grid min-h-screen lg:grid-cols-[.85fr_1.15fr]">
       <div className="relative min-h-[60vh] overflow-hidden lg:sticky lg:top-0 lg:h-screen">
-        <img src={wedding} alt="A celebration catered by Diamond Hospitality" className="ih-img absolute inset-0 h-full w-full object-cover opacity-70" />
+        <img src={contactHeroImage} alt="Twilight outdoor hospitality dining pavilion with uniformed Diamond Hospitality service staff and candlelit tables" className="ih-img absolute inset-0 h-full w-full object-cover opacity-70" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-ink/40" />
         <div className="absolute inset-x-0 bottom-0 p-6 md:p-12">
           <p className="eyebrow ih-fade text-gold" style={{ animationDelay: "100ms" }}>Contact</p>

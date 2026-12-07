@@ -1,24 +1,7 @@
-import diamondFeatured from "@/assets/diamond-featured.jpg";
-import diamondHall from "@/assets/diamond-hall.jpg";
-import diamondHero from "@/assets/diamond-hero.jpg";
 import diamondLogoAsset from "@/assets/diamond-hospitality-logo.png.asset.json";
-import diamondMenu from "@/assets/diamond-menu.jpg";
-import diamondPhilosophy from "@/assets/diamond-philosophy-upload.jpg";
 import upload3 from "@/assets/diamond-upload-3.jpg.asset.json";
 import upload4 from "@/assets/diamond-upload-4.jpg.asset.json";
 import upload8 from "@/assets/diamond-upload-8.jpg.asset.json";
-import expBriefPlanning from "@/assets/images/exp_brief_planning_1796284597280.jpg";
-import expChefMentoring from "@/assets/images/exp_chef_mentoring_1796285320234.jpg";
-import expKitchenInfra from "@/assets/images/exp_kitchen_infra_1796284594998.jpg";
-import expSixthSenseService from "@/assets/images/exp_sixth_sense_service_1796285320627.jpg";
-import liveChaat from "@/assets/live-chaat.jpg";
-import liveDessert from "@/assets/live-dessert.jpg";
-import rangeAsianWok from "@/assets/range-asian-wok.jpg";
-import rangeJainSatvik from "@/assets/range-jain-satvik.jpg";
-import rangeModernIndian from "@/assets/range-modern-indian.jpg";
-import rangeRegionalKitchens from "@/assets/range-regional-kitchens.jpg";
-import rangeStreetFood from "@/assets/range-street-food.jpg";
-import rangeWok from "@/assets/range-wok.jpg";
 import { assetUrl } from "@/lib/asset-url";
 import type { ExperienceMediaKey } from "@/lib/experience-data";
 
@@ -31,18 +14,18 @@ export interface ExperienceMediaItem {
 export const DIAMOND_APPROVED_MARK_SRC = assetUrl(diamondLogoAsset.url);
 
 /**
- * 20 completely unique, zero-repeat local photography slots for /diamond-experience.
- * Documented in /public/images/experience/manifest.json.
+ * 20 completely unique, zero-repeat official photography slots for /diamond-experience.
+ * Documented in /public/images/diamond/official/manifest.json.
  */
 export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = {
   "hero-hall": {
-    src: diamondHall,
-    alt: "A prepared evening banquet hall laid with candles, florals and glassware before guests arrive",
+    src: "/images/diamond/official/thematic-events/chandelier-pavilion-dining.webp",
+    alt: "Grand Diamond Hospitality evening dining pavilion laid with crystal chandeliers, gold-draped columns and candlelit tables before guests arrive",
     objectPosition: "object-center",
   },
   "flow-brief": {
-    src: expBriefPlanning,
-    alt: "Event planning table arranged with banquet floorplans, textile swatches, floral stems and brassware samples",
+    src: "/images/diamond/official/events/royal-green-floral-buffet.webp",
+    alt: "Wide evening emerald-and-gold banquet counter crowned by a glowing floral arch, brass domed chafers and architectural uplighting by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "flow-plan": {
@@ -51,13 +34,13 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
     objectPosition: "object-center",
   },
   "flow-table": {
-    src: rangeModernIndian,
-    alt: "Composed contemporary vegetarian courses arranged cleanly for the occasion table",
+    src: "/images/diamond/official/thematic-events/candlelit-silk-table-closeup.webp",
+    alt: "Formal candlelit dining table by Diamond Hospitality dressed in textured taupe linen with silver chargers, slate-blue napkins, amber hurricane candles and golden florals",
     objectPosition: "object-center",
   },
   "flow-preparation": {
-    src: diamondPhilosophy,
-    alt: "Culinary preparation and composed plating sequence coming together before service",
+    src: "/images/diamond/official/events/rustic-wood-soup-station.webp",
+    alt: "Illuminated rustic timber-and-cane outdoor Soup Station live counter glowing beneath lush palms with vintage lanterns and copper urns by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "flow-occasion": {
@@ -66,19 +49,19 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
     objectPosition: "object-center",
   },
   "flow-last-plate": {
-    src: liveDessert,
-    alt: "Chef hands delicately garnishing handcrafted saffron sweets with rose petals on hammered brass",
+    src: "/images/diamond/official/food/french-petite-plated-desserts.webp",
+    alt: "Finely finished French petite patisserie desserts plated with dark chocolate mousse, gold-leaf accents and berry coulis by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "diff-food-range": {
-    src: diamondMenu,
-    alt: "An abundant multi-dish vegetarian banquet spread presented across brass handis and marble risers",
+    src: "/images/diamond/official/food/golden-garden-salad-buffet.webp",
+    alt: "Abundant golden-draped twilight garden buffet spread by Diamond Hospitality with fresh salads, cold starters on brass risers and stacked porcelain plates",
     objectPosition: "object-center",
   },
   "diff-live-culinary": {
-    src: rangeAsianWok,
-    alt: "Chef hands tossing fresh noodles and vegetables over high flame at a live wok station",
-    objectPosition: "object-[50%_38%]",
+    src: "/images/diamond/official/food/oriental-wok-noodles.webp",
+    alt: "Glossy stir-fried Oriental wok noodles and crisp vegetables prepared fresh with dipping sauces by Diamond Hospitality",
+    objectPosition: "object-center",
   },
   "diff-scale": {
     src: assetUrl(upload8.url),
@@ -86,53 +69,53 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
     objectPosition: "object-center",
   },
   "diff-team": {
-    src: rangeStreetFood,
-    alt: "Two hospitality and culinary team members coordinating closely at a live counter",
-    objectPosition: "object-[50%_20%]",
+    src: "/images/diamond/official/events/white-gold-lawn-banquet-chefs.webp",
+    alt: "Uniformed Diamond Hospitality chefs in white coats and toques tending an illuminated outdoor kitchen pavilion behind white-and-gold banquet tables",
+    objectPosition: "object-center",
   },
   "diff-menus": {
-    src: rangeJainSatvik,
-    alt: "A curated variety of plated traditional and Satvik vegetarian dishes in brass bowls",
+    src: "/images/diamond/official/food/jain-satvik-indian-spread.webp",
+    alt: "Clean multi-bowl vegetarian Indian spread of palak, seasonal sabzi, golden kadhi and spiced lentil curry by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "diff-infra": {
-    src: expKitchenInfra,
-    alt: "Commercial catering kitchen prep line with brass handis, spice mise en place and chefs working",
+    src: "/images/diamond/official/events/outdoor-soup-service-counter.webp",
+    alt: "Outdoor Diamond Hospitality catering infrastructure with stacked gold-rimmed porcelain soup bowls, kettles, patio heaters and draped twilight dining pavilion",
     objectPosition: "object-center",
   },
   "diff-heritage": {
-    src: expChefMentoring,
-    alt: "An experienced senior executive chef mentoring a younger chef over a hammered brass vessel",
-    objectPosition: "object-[50%_22%]",
+    src: "/images/diamond/official/events/small-gathering-chef-team.webp",
+    alt: "Three uniformed Diamond Hospitality chefs in white coats and toques standing ready behind an intimate black-and-gold draped buffet counter",
+    objectPosition: "object-[50%_25%]",
   },
   "sense-sight": {
-    src: diamondHero,
-    alt: "A long candlelit evening banquet table glowing with florals, brassware and composed place settings",
+    src: "/images/diamond/official/thematic-events/silk-route-evening-tablescape.webp",
+    alt: "Candlelit evening banquet table by Diamond Hospitality glowing with a pierced brass lantern, cobalt napkins, silver chargers and warm florals",
     objectPosition: "object-center",
   },
   "sense-sound": {
-    src: rangeWok,
-    alt: "Chef hands tossing fresh ingredients in a flaming wok over high heat with rising steam",
-    objectPosition: "object-[50%_40%]",
+    src: "/images/diamond/official/food/khaugalli-mysore-pudla.webp",
+    alt: "Crisp golden Mumbai Khaugalli Mysore Pudla prepared fresh and plated beneath the Diamond Hospitality menu card",
+    objectPosition: "object-[50%_82%]",
   },
   "sense-smell": {
-    src: rangeRegionalKitchens,
-    alt: "Brass platters of freshly tempered spices, kadhi, curry leaves, khaman and warm flatbreads",
-    objectPosition: "object-center",
+    src: "/images/diamond/official/food/gujarat-ni-rasoi-swati.webp",
+    alt: "Authentic Gujarati Swati-inspired vegetarian speciality garnished with fresh herbs, grated coconut and green chutney by Diamond Hospitality",
+    objectPosition: "object-[50%_72%]",
   },
   "sense-taste": {
-    src: diamondFeatured,
-    alt: "Close-up of a richly spiced slow-cooked vegetarian dish garnished with herbs and pomegranate",
-    objectPosition: "object-center",
+    src: "/images/diamond/official/food/diamond-chaat-cones.webp",
+    alt: "Architectural brass display tree holding crisp filled chaat cones beside the official gold-monogrammed Diamond Hospitality card",
+    objectPosition: "object-[50%_62%]",
   },
   "sense-touch": {
-    src: liveChaat,
-    alt: "Hands assembling crisp chaat to order over hammered brass bowls of fresh chutneys",
-    objectPosition: "object-[50%_28%]",
+    src: "/images/diamond/official/food/live-chaat-platter.webp",
+    alt: "Crisp papdi and dahi chaat garnished with ruby pomegranate seeds, golden sev, whipped curd and fresh chutneys by Diamond Hospitality",
+    objectPosition: "object-[50%_62%]",
   },
   "sixth-sense-service": {
-    src: expSixthSenseService,
-    alt: "An attentive hospitality server gently placing a plated vegetarian dish onto a candlelit dining table",
-    objectPosition: "object-[50%_22%]",
+    src: "/images/diamond/official/events/small-gathering-copper-service.webp",
+    alt: "Attentive suited Diamond Hospitality banquet captain standing behind gleaming copper-domed chafing dishes in a warm wood-paneled dining room",
+    objectPosition: "object-[50%_20%]",
   },
 };

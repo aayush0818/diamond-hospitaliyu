@@ -1,0 +1,1834 @@
+{
+  "schemaVersion": "2.0",
+  "project": "Diamond Hospitality \u2014 Official Image Integration & Site-Wide AI Image Replacement",
+  "lastUpdated": "2026-12-05",
+  "batches": [
+    {
+      "batchNumber": 1,
+      "title": "Thematic Events and Thematic Menus",
+      "uploadedFilesCount": 10,
+      "uniquePhotosCount": 9,
+      "duplicatesDetected": [
+        {
+          "duplicateFile": "public/assets/aistudio/image__25___1__affd8da1.png",
+          "matchesOriginal": "public/assets/aistudio/image__22___1__affd8da1.png",
+          "md5": "7d8a723f4e91b0656a676bc762495522",
+          "handling": "Preserved untouched in /public/assets/aistudio/; excluded from WebP export to avoid duplicate rendering."
+        }
+      ]
+    },
+    {
+      "batchNumber": 2,
+      "title": "Thematic Banquets, Grand Entrances, Lounges & Live Catering Operations",
+      "uploadedFilesCount": 10,
+      "uniquePhotosCount": 7,
+      "duplicatesDetected": [
+        {
+          "duplicateFile": "public/assets/aistudio/image__29___1__390ab348.png",
+          "matchesOriginal": "public/assets/aistudio/image__29___1__390ab348.png",
+          "md5": "d9bf5193c2971446800a81fffc06e4e6",
+          "handling": "Exact re-upload of Batch 1 sangeet-outdoor-stage-lounge; reused existing WebP export."
+        },
+        {
+          "duplicateFile": "public/assets/aistudio/image__30___1__e1356896.png",
+          "matchesOriginal": "public/assets/aistudio/image__30___1__e1356896.png",
+          "md5": "2db764c5376567f7e7c59d4048deb5ab",
+          "handling": "Exact re-upload of Batch 1 chandelier-pavilion-dining; reused existing WebP export."
+        },
+        {
+          "duplicateFile": "public/assets/aistudio/image__31___1__f6a0828e.png",
+          "matchesOriginal": "public/assets/aistudio/image__31___1__f6a0828e.png",
+          "md5": "8e996bc4cb3103b94ef772567abc41b8",
+          "handling": "Exact re-upload of Batch 1 twilight-pavilion-hospitality; reused existing WebP export."
+        }
+      ]
+    },
+    {
+      "batchNumber": 3,
+      "title": "Outdoor Buffets, Asian Live Counters, Garden Banquets & Candlelit Thematic Tables",
+      "uploadedFilesCount": 11,
+      "uniquePhotosCount": 11,
+      "duplicatesDetected": []
+    },
+    {
+      "batchNumber": 4,
+      "title": "Daytime Orchid Garden Pavilions, Mandap Ceremony, Crimson Velvet Banquets, Ballroom Reception & Guest Favours",
+      "uploadedFilesCount": 12,
+      "uniquePhotosCount": 10,
+      "duplicatesDetected": [
+        {
+          "duplicateFile": "public/assets/aistudio/image__9___1__18f4f850.png",
+          "matchesOriginal": "public/assets/aistudio/image__12___1__18f4f850.png",
+          "md5": "5ca4a5f58c709f3d61d4f6e6bc82a484",
+          "handling": "Exact duplicate of Batch 4 image__12___1__18f4f850.png; preserved untouched in /public/assets/aistudio/ and excluded from duplicate WebP export."
+        },
+        {
+          "duplicateFile": "public/assets/aistudio/image__21___1__ed213d60.png",
+          "matchesOriginal": "public/assets/aistudio/image__24___1__ed213d60.png",
+          "md5": "462b6e4e68b3519ed6fc98a88eb9c1e1",
+          "handling": "Exact re-upload of Batch 1 wedding-crimson-stage-portrait; preserved untouched in /public/assets/aistudio/ and reused existing Batch 1 WebP export."
+        }
+      ]
+    },
+    {
+      "batchNumber": 5,
+      "title": "Official Google Drive Archive \u2014 Studio Food Shots, Diamond Sweet Affair (2026) & Catering Buffet Setups",
+      "sourceDriveFolderId": "1l74e33nVmUaYOL3_LyyzEbg_iNQGj4lZ",
+      "uploadedFilesCount": 29,
+      "uniquePhotosCount": 29,
+      "excludedStockFolder": "ROOT/ShutterStock (351 stock images intentionally excluded to guarantee 100% authentic Diamond Hospitality photography)",
+      "duplicatesDetected": []
+    },
+    {
+      "batchNumber": 6,
+      "title": "Complete Official Google Drive Archive \u2014 All Remaining Food Shots, Sweet Affair (2025), 6 Themed Events & 12 Catering Buffet Setups",
+      "sourceDriveFolderId": "1l74e33nVmUaYOL3_LyyzEbg_iNQGj4lZ",
+      "uploadedFilesCount": 597,
+      "uniquePhotosCount": 597,
+      "excludedStockFolder": "ROOT/ShutterStock (351 stock images strictly excluded); Rustic Setup/Low File resize duplicates & PSD source duplicates excluded",
+      "duplicatesDetected": []
+    }
+  ],
+  "officialAssets": [
+    {
+      "id": "royal-india-banquet-buffet",
+      "batch": 1,
+      "originalFilename": "image (22) (1).png",
+      "originalPath": "/public/assets/aistudio/image__22___1__affd8da1.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/royal-india-banquet-buffet.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Grand indoor Indian heritage banquet buffet illuminated in warm crimson and amber light with gleaming copper and silver domed chafing dishes on white pleated tables, carving heat-lamp station, patterned heritage carpet, mirror-draped walls, and an illuminated floral jali arch.",
+      "themeOrEvent": "Thematic Menu 07: Royal India; Wedding Reception & Grand Banquet Buffet",
+      "primaryPlacement": "Menu (/menu) \u2014 Thematic Menus: 07 Royal India (theme-royal-india)",
+      "additionalPlacements": [
+        "Homepage (/) \u2014 Gallery Preview slot 04: Buffet & catering arrangements",
+        "Events (/events/weddings/reception & /events/weddings) \u2014 wedding-royal-buffet",
+        "Gallery (/gallery) \u2014 Menu category feature"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-hero.jpg (on Menu 07 Royal India)",
+        "src/assets/diamond-menu.jpg (in Gallery Menu feature)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-1"
+    },
+    {
+      "id": "victorian-rose-mithai-hampers",
+      "batch": 1,
+      "originalFilename": "image (23) (1).png",
+      "originalPath": "/public/assets/aistudio/image__23___1__607b771a.png",
+      "optimisedPath": "/images/diamond/official/gifting/victorian-rose-mithai-hampers.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "gifting",
+      "depicts": "Victorian-styled ivory and antique-gold embossed rose gift boxes and wedding favour hampers, gold tulle gift basket, pearl garland, golden butterfly accent, silver footed sweet stands filled with wrapped confections, white pillar candle, and blush pink carnations.",
+      "themeOrEvent": "Diamond Sweets & Festive/Wedding Gifting; Celebration Favours",
+      "primaryPlacement": "Diamond Sweets (/sweets) \u2014 Diamond Sweet Offerings & Artisan Sweets gifting frames",
+      "additionalPlacements": [
+        "Events (/events/weddings/engagement, /events/private/anniversaries, /events/private/baby-showers) \u2014 private-gift",
+        "Homepage (/) \u2014 Signature Offerings: Artisan Mithai",
+        "Gallery (/gallery) \u2014 Presentation category"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-gift.jpg (AI candle & envelope across /sweets, /events, /gallery)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-1"
+    },
+    {
+      "id": "wedding-crimson-stage-portrait",
+      "batch": 1,
+      "originalFilename": "image (24) (1).png",
+      "originalPath": "/public/assets/aistudio/image__24___1__ed213d60.png",
+      "optimisedPath": "/images/diamond/official/weddings/wedding-crimson-stage-portrait.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2100
+      },
+      "orientation": "portrait",
+      "category": "weddings",
+      "depicts": "Full-height vertical photograph of a royal crimson and gold brocade Indian wedding stage canopy featuring an ornate hanging brass chandelier overhead, carved antique wooden couple sofa, hanging floral strings, white carpeted dais, and floral stage border.",
+      "themeOrEvent": "Weddings \u2014 Reception & Royal Stage Canopy (portrait editorial framing)",
+      "primaryPlacement": "Events (/events/weddings/reception) \u2014 Band 1 portrait back hero frame (aspect-[3/4])",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Mood & Style tall portrait tile (row-span-2 aspect-[3/4])"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-hero.jpg (Gallery tall tile)",
+        "src/assets/diamond-hall.jpg (Reception hero portrait)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-1"
+    },
+    {
+      "id": "wedding-crimson-stage-wide",
+      "batch": 1,
+      "originalFilename": "image (26) (1).png",
+      "originalPath": "/public/assets/aistudio/image__26___1__3c3c6f4e.png",
+      "optimisedPath": "/images/diamond/official/weddings/wedding-crimson-stage-wide.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "weddings",
+      "depicts": "Wide horizontal view of the crimson and antique-gold brocade draped Indian wedding reception stage with carved wooden sofa, cascading floral backdrop, and floral-trimmed white dais.",
+      "themeOrEvent": "Weddings \u2014 Reception & Grand Celebration Stage",
+      "primaryPlacement": "Events (/events/weddings & /events/weddings/reception) \u2014 wedding-royal-stage",
+      "additionalPlacements": [
+        "Homepage (/) \u2014 Signature Offerings: Tie-Ups with 5-Star Hotels",
+        "Gallery (/gallery) \u2014 Mood & Style wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-wedding.jpg (Homepage offerings)",
+        "src/assets/diamond-hall.jpg (Gallery wide tile & Weddings showcase)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-1"
+    },
+    {
+      "id": "engagement-lounge-canopy",
+      "batch": 1,
+      "originalFilename": "image (27) (1).png",
+      "originalPath": "/public/assets/aistudio/image__27___1__2b4de0dc.png",
+      "optimisedPath": "/images/diamond/official/weddings/engagement-lounge-canopy.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "weddings",
+      "depicts": "Vibrant saffron-yellow and magenta draped engagement celebration lounge canopy printed with HAPPY ENGAGEMENT and multilingual script, styled with magenta silk bolsters, lounge seating, decorative hookahs, hanging glass orbs, and white picket edging.",
+      "themeOrEvent": "Weddings \u2014 Engagement Celebration",
+      "primaryPlacement": "Events (/events/weddings/engagement & /events/weddings directory tile 01) \u2014 wedding-engagement-lounge",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Decor tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-wedding.jpg (Engagement hero & Weddings directory tile 01)",
+        "src/assets/diamond-wedding.jpg (Gallery Decor tile)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-1"
+    },
+    {
+      "id": "silk-route-evening-tablescape",
+      "batch": 1,
+      "originalFilename": "image (28) (1).png",
+      "originalPath": "/public/assets/aistudio/image__28___1__ab465b89.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/silk-route-evening-tablescape.webp",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Close-up of an evening outdoor garden dining tablescape under dark drapes featuring a pierced antique brass Moroccan-style lantern, cobalt-blue napkins with gold rings and blue glass votives, vibrant saffron-orange floral centrepiece, amber beaded hurricane candlesticks, silver chargers on textured taupe linen, and white bar counter behind.",
+      "themeOrEvent": "Thematic Menu 05: Silk Route; Evening Wedding & Formal Dining Tablescapes",
+      "primaryPlacement": "Menu (/menu) \u2014 Thematic Menus: 05 Silk Route (theme-silk-route)",
+      "additionalPlacements": [
+        "Homepage (/) \u2014 Gallery Preview slot 05: Tablescapes & presentation (previously empty)",
+        "Events (event-images.ts) \u2014 wedding-table (used across Events landing, Weddings, Engagement, Reception)",
+        "The Experience (/diamond-experience) \u2014 sense-sight",
+        "Gallery (/gallery) \u2014 Presentation"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-featured.jpg (on Menu 05 Silk Route)",
+        "src/assets/diamond-wedding.jpg (across Events wedding-table)",
+        "src/assets/diamond-hero.jpg (on /diamond-experience sense-sight)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-1"
+    },
+    {
+      "id": "sangeet-outdoor-stage-lounge",
+      "batch": 1,
+      "originalFilename": "image (29) (1).png",
+      "originalPath": "/public/assets/aistudio/image__29___1__390ab348.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/sangeet-outdoor-stage-lounge.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Wide evening view of a live musical performance stage under a radial pleated gold satin canopy with turquoise fringed chandelier, acoustic stage setup (tabla, harmonium, microphones), twin monumental carved floral urns, plush cream lounge diwans with cobalt and terracotta bolsters on a manicured lawn, and glowing fretwork fire-pit tables.",
+      "themeOrEvent": "Weddings \u2014 Sangeet Evening Stage & Lounge; Outdoor Destination & Lawn Celebrations",
+      "primaryPlacement": "Events (/events/weddings/sangeet & /events/weddings directory tile 04) \u2014 wedding-sangeet-stage",
+      "additionalPlacements": [
+        "Homepage (/) \u2014 Signature Offerings: Venue Booking",
+        "Gallery (/gallery) \u2014 Mood & Style wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-hall.jpg (on Sangeet hero, Weddings directory tile 04, Homepage Venue Booking)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-1"
+    },
+    {
+      "id": "chandelier-pavilion-dining",
+      "batch": 1,
+      "originalFilename": "image (30) (1).png",
+      "originalPath": "/public/assets/aistudio/image__30___1__e1356896.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/chandelier-pavilion-dining.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1195
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Architectural wide shot of a grand outdoor evening dining pavilion with towering gold-draped columns beneath a black pleated ceiling, glowing crystal chandeliers across bays, rows of candlelit square dining tables with orange florals and cobalt accents, brass patio heaters, and an illuminated buffet and service line in the background.",
+      "themeOrEvent": "Grand Evening Celebrations, Wedding Banquets & Formal Receptions",
+      "primaryPlacement": "Homepage (/) \u2014 Gallery Preview slot 01: Wedding & celebration settings",
+      "additionalPlacements": [
+        "Menu (/menu) \u2014 closing-detail",
+        "Events (event-images.ts) \u2014 wedding-hall (used on Events landing, Weddings, Sangeet, Reception)",
+        "The Experience (/diamond-experience) \u2014 hero-hall",
+        "Gallery (/gallery) \u2014 Decor feature"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-hero.jpg (Homepage Gallery Preview slot 01 & /menu closing-detail)",
+        "src/assets/diamond-hall.jpg (Events wedding-hall & /diamond-experience hero-hall)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-1"
+    },
+    {
+      "id": "twilight-pavilion-hospitality",
+      "batch": 1,
+      "originalFilename": "image (31) (1).png",
+      "originalPath": "/public/assets/aistudio/image__31___1__f6a0828e.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/twilight-pavilion-hospitality.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1195
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Blue-hour twilight view inside a grand open-sided black-and-gold draped outdoor dining pavilion showing uniformed Diamond Hospitality waitstaff attending the long candlelit buffet and plate station in the background, with richly laid square tables featuring citrus and marigold floral centrepieces, gold lanterns, silver chargers, and cobalt napkins in the foreground.",
+      "themeOrEvent": "Hospitality Service in Action; Evening Corporate & Social Banquets",
+      "primaryPlacement": "Homepage (/) \u2014 Gallery Preview slot 06: People & hospitality moments (previously empty) & Section 07 About Diamond",
+      "additionalPlacements": [
+        "Events (event-images.ts) \u2014 corporate-dining (used on Corporate, Award Nights, Product Launches, Boardroom Dinners, Institutional Gatherings)",
+        "Contact (/contact) \u2014 sticky hero photograph"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-hall.jpg (Homepage Section 07 About Diamond)",
+        "src/assets/diamond-hero.jpg (Events corporate-dining)",
+        "src/assets/diamond-wedding.jpg (/contact hero)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-1"
+    },
+    {
+      "id": "golden-cabana-courtyard-lounge",
+      "batch": 2,
+      "originalFilename": "image (32) (1).png",
+      "originalPath": "/public/assets/aistudio/image__32___1__119eb2a0.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/golden-cabana-courtyard-lounge.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1195
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Intimate outdoor golden chiffon draped cabana framed by navy and crimson tassels, featuring a plush beige diwan with teal and rust cushions, carved brass-and-wood low coffee table with pierced brass lantern and marigold florals, patio heaters, glowing fire-pit box, and an illuminated resort courtyard dining hall beyond.",
+      "themeOrEvent": "Destination & Outdoor Courtyard Hospitality; Intimate Private Evening Lounges",
+      "primaryPlacement": "Events (/events/destinations) \u2014 destination-main & Homepage (/) \u2014 Section 08 Venue & Destination + Signature Offerings: Destination",
+      "additionalPlacements": [
+        "Events (/events/private/house-parties) \u2014 golden-cabana-lounge",
+        "Gallery (/gallery) \u2014 Mood & Style wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/venue-destination.jpg (AI palace replaced across Homepage, Events Destinations & Gallery)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-2"
+    },
+    {
+      "id": "sangeet-diwan-lounge-canopy",
+      "batch": 2,
+      "originalFilename": "image (33) (1).png",
+      "originalPath": "/public/assets/aistudio/image__33___1__35159e51.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/sangeet-diwan-lounge-canopy.webp",
+      "dimensions": {
+        "width": 1200,
+        "height": 896
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Wide angled view of the outdoor Sangeet evening lounge under a radial pleated gold satin canopy with turquoise fringed chandelier, foreground plush gold lounge diwans accented with teal and rust-orange cushions, glowing black fretwork side tables, live performance stage behind, and illuminated bar counter on the left.",
+      "themeOrEvent": "Weddings \u2014 Sangeet Lounge & Evening Celebrations; Corporate Team Celebrations",
+      "primaryPlacement": "Events (/events/weddings/sangeet & /events/corporate/team-celebrations) \u2014 sangeet-diwan-lounge",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Mood & Style wide tile"
+      ],
+      "replacesAiImage": [
+        "Duplicate stock/AI rotation across Sangeet & Team Celebrations"
+      ],
+      "confirmationStatus": "verified-authentic-batch-2"
+    },
+    {
+      "id": "victorian-crimson-candelabra-banquet",
+      "batch": 2,
+      "originalFilename": "image (34) (1).png",
+      "originalPath": "/public/assets/aistudio/image__34___1__af8d09e6.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/victorian-crimson-candelabra-banquet.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1195
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Opulent deep-crimson and ruby velvet draped evening outdoor banquet pavilion featuring tall silver candelabra overflowing with crimson roses and glowing glass votives on burgundy-draped round dining tables, hanging crimson canopies, ivy-wrapped floral columns, illuminated white floor orbs, and patio heaters on manicured turf.",
+      "themeOrEvent": "Thematic Menu 02: Victorian; Formal Evening Receptions & Candlelit Anniversaries",
+      "primaryPlacement": "Events (/events/private/anniversaries, /events/corporate/award-nights & /events/weddings/reception) \u2014 evening-crimson-candelabra",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Decor wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/theme_seoul_to_soul_1796061229864.jpg (on Private Anniversaries)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-2"
+    },
+    {
+      "id": "grand-red-carpet-arrival-tunnel",
+      "batch": 2,
+      "originalFilename": "image (35) (1).png",
+      "originalPath": "/public/assets/aistudio/image__35___1__24432ae1.png",
+      "optimisedPath": "/images/diamond/official/weddings/grand-red-carpet-arrival-tunnel.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1195
+      },
+      "orientation": "landscape",
+      "category": "weddings",
+      "depicts": "Dramatic evening ceremonial red-carpet arrival corridor lined with illuminated white architectural columns, crystal pillar sconces, white floral wall arrangements bathed in violet-lilac uplighting, and a shimmering fairy-light ceiling canopy leading to a grand lit banquet hall.",
+      "themeOrEvent": "Corporate Award Nights; Wedding Reception Grand Arrival; Large-Scale Ceremonial Entry",
+      "primaryPlacement": "Events (/events/corporate/award-nights & /events landing) \u2014 grand-red-carpet-entry",
+      "additionalPlacements": [
+        "Events (/events/weddings/reception) \u2014 reception arrival visual",
+        "Gallery (/gallery) \u2014 Decor wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/theme_seoul_to_soul_1796061229864.jpg (on Corporate Award Nights)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-2"
+    },
+    {
+      "id": "grand-twilight-banquet-pavilion-buffet",
+      "batch": 2,
+      "originalFilename": "image (36) (1).png",
+      "originalPath": "/public/assets/aistudio/image__36___1__7d78c546.png",
+      "optimisedPath": "/images/diamond/official/events/grand-twilight-banquet-pavilion-buffet.webp",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "orientation": "landscape",
+      "category": "events",
+      "depicts": "Expansive white-and-lavender pleated fabric banquet pavilion at twilight featuring long rows of white satin bow-tied dining tables with blush floral centrepieces on the left and a massive multi-bay chafing buffet line tended by uniformed Diamond Hospitality waitstaff against an illuminated architectural jali niche wall on the right.",
+      "themeOrEvent": "Large-Scale Banquets, Exhibitions & Corporate Annual Meets; Venues Hero",
+      "primaryPlacement": "Events (/events/large-scale & /events/corporate/annual-meets) \u2014 largescale-outdoor & Venues (/venues) \u2014 hero banner",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Menu wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-wedding.jpg (last remaining import on /venues hero banner)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-2"
+    },
+    {
+      "id": "outdoor-soup-service-counter",
+      "batch": 2,
+      "originalFilename": "image (37) (1).png",
+      "originalPath": "/public/assets/aistudio/image__37___1__8a5623e3.png",
+      "optimisedPath": "/images/diamond/official/events/outdoor-soup-service-counter.webp",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "orientation": "landscape",
+      "category": "events",
+      "depicts": "Close-up of a crisp outdoor soup and starter service counter with stacked gold-rimmed white porcelain bowls and saucers beside black soup kettles, overlooking a white-draped twilight lawn pavilion with fairy lights, chandelier, red carpet, round dining tables and patio heaters.",
+      "themeOrEvent": "Front-of-House Service Readiness, Outdoor Catering Infrastructure & Corporate Conferences",
+      "primaryPlacement": "The Experience (/diamond-experience) \u2014 diff-infra & Events (event-images.ts) \u2014 detail-prep",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Presentation square tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/exp_kitchen_infra_1796284594998.jpg (on /diamond-experience diff-infra)",
+        "src/assets/images/plate_stage_beginning_1796061236154.jpg (on Events detail-prep)",
+        "src/assets/diamond-featured.jpg (in Gallery Presentation)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-2"
+    },
+    {
+      "id": "white-gold-lawn-banquet-chefs",
+      "batch": 2,
+      "originalFilename": "image (38) (1).png",
+      "originalPath": "/public/assets/aistudio/image__38___1__a5301765.png",
+      "optimisedPath": "/images/diamond/official/events/white-gold-lawn-banquet-chefs.webp",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "orientation": "landscape",
+      "category": "events",
+      "depicts": "Twilight outdoor lawn banquet with crisp white-and-gold brocade round dining tables, tea candles and white floral centrepieces in the foreground, and an illuminated paisley-backdrop live kitchen pavilion staffed by five uniformed Diamond Hospitality chefs in white coats and toques beside towering pyramids of golden laddoos and chafing counters.",
+      "themeOrEvent": "Diamond Catering Core Offering, Chef Team in Action, Wedding & Community Lawn Feasts",
+      "primaryPlacement": "Homepage (/) \u2014 Signature Offerings: Catering & The Experience (/diamond-experience) \u2014 diff-team",
+      "additionalPlacements": [
+        "Events (/events/community/community-feasts & /events/weddings/wedding-ceremony) \u2014 community-feast",
+        "Gallery (/gallery) \u2014 Menu feature tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-menu.jpg (on Homepage Signature Offerings Catering & Events community-feast)",
+        "src/assets/range-street-food.jpg (on /diamond-experience diff-team)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-2"
+    },
+    {
+      "id": "gold-lace-garden-banquet",
+      "batch": 3,
+      "originalFilename": "image (39) (1).png",
+      "originalPath": "/public/assets/aistudio/image__39___1__15a79cdc.png",
+      "optimisedPath": "/images/diamond/official/events/gold-lace-garden-banquet.webp",
+      "dimensions": {
+        "width": 1531,
+        "height": 1027
+      },
+      "orientation": "landscape",
+      "category": "events",
+      "depicts": "Warm golden-champagne evening outdoor garden dining lawn with high-back gold satin and lace chair covers, square dining tables with tall cream floral centrepieces, brass patio heaters, fairy-lit trees, a white quilted bar counter staffed by uniformed Diamond bartenders, and a draped pergola lit by lace pendant lamps.",
+      "themeOrEvent": "Outdoor Garden Banquet Dining; Institutional & Wedding Lawn Receptions",
+      "primaryPlacement": "Events (/events/corporate/institutional-gatherings & /events/weddings/wedding-ceremony) \u2014 gold-garden-banquet",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Decor wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-menu.jpg (on Corporate Institutional Gatherings hero)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-3"
+    },
+    {
+      "id": "golden-garden-salad-buffet",
+      "batch": 3,
+      "originalFilename": "image (40) (1).png",
+      "originalPath": "/public/assets/aistudio/image__40___1__4ab2035a.png",
+      "optimisedPath": "/images/diamond/official/food/golden-garden-salad-buffet.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1080
+      },
+      "orientation": "landscape",
+      "category": "food",
+      "depicts": "Three golden-champagne satin draped round buffet tables on a twilight garden lawn beneath fairy-lit trees and sheer white swags, backed by a candle-lit architectural niche wall with yellow florals, loaded with glass bowls of fresh salads and cold starters on brass risers alongside neatly stacked white porcelain plates and gold cutlery.",
+      "themeOrEvent": "Signature Vegetarian Buffet Presentation, Menu Hero & Tailored Menu Showcase",
+      "primaryPlacement": "Menu (/menu) \u2014 hero & Table (/table) \u2014 hero & Homepage (/) \u2014 Signature Offerings: Tailored Menu",
+      "additionalPlacements": [
+        "Events (event-images.ts) \u2014 detail-menu (Events landing, Wedding Ceremony, Corporate Institutional Gatherings, Destinations)",
+        "The Experience (/diamond-experience) \u2014 diff-food-range",
+        "Gallery (/gallery) \u2014 Menu feature tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-menu.jpg (eliminated from /menu, /table, /diamond-experience, and event-images.ts)",
+        "src/assets/diamond-featured.jpg (eliminated from Homepage Signature Offerings Tailored Menu)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-3"
+    },
+    {
+      "id": "asian-dimsum-sushi-lawn-counter",
+      "batch": 3,
+      "originalFilename": "image (41) (1).png",
+      "originalPath": "/public/assets/aistudio/image__41___1__730883bd.png",
+      "optimisedPath": "/images/diamond/official/food/asian-dimsum-sushi-lawn-counter.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1080
+      },
+      "orientation": "landscape",
+      "category": "food",
+      "depicts": "Sleek black lacquered tiered outdoor Asian live counter on a manicured lawn beneath architectural criss-crossed white sheer drapes and fairy-lit palms, displaying twin gleaming silver multi-tier dim-sum steamers on the left and illuminated glass platters of vegetarian sushi, maki rolls, and crystal hors d'oeuvre stands on the right.",
+      "themeOrEvent": "Thematic Menu 08: Around the World; Corporate Product Launches & Brand Activations",
+      "primaryPlacement": "Menu (/menu) \u2014 Thematic Menus: 08 Around the World (theme-around-world)",
+      "additionalPlacements": [
+        "Events (/events/corporate/product-launches & /events/corporate/brand-activations) \u2014 asian-dimsum-counter",
+        "Gallery (/gallery) \u2014 Food wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-philosophy-upload.jpg (temporary stand-in on Menu 08 Around the World)",
+        "src/assets/images/cuisine_american_1796061232355.jpg (on Brand Activations hero)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-3"
+    },
+    {
+      "id": "arabian-silk-route-tent-entrance",
+      "batch": 3,
+      "originalFilename": "image (42) (1).png",
+      "originalPath": "/public/assets/aistudio/image__42___1__dc59b4a2.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/arabian-silk-route-tent-entrance.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Dramatic crimson-draped Arabian and Silk Route themed tent entrance with tasseled valance, palm fronds, carved wooden floral chest overflowing with pink lilies, carnations and red glass hurricanes, Persian carpet runner, vintage steamer trunk, and a themed Arabian caravan vignette beneath lanterns.",
+      "themeOrEvent": "Thematic Event Entrance Decor; Festival & Milestone Celebrations",
+      "primaryPlacement": "Events (/events/large-scale/festivals & /events/private/birthdays) \u2014 arabian-themed-entrance",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Decor wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/cuisine_american_1796061232355.jpg (on Private Birthdays chapter)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-3"
+    },
+    {
+      "id": "poolside-rose-lantern-walkway",
+      "batch": 3,
+      "originalFilename": "image (4) (1).png",
+      "originalPath": "/public/assets/aistudio/image__4___1__837dd7fc.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/poolside-rose-lantern-walkway.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2100
+      },
+      "orientation": "portrait",
+      "category": "thematic-events",
+      "depicts": "Vertical shallow-depth-of-field editorial detail shot of glowing amber and turquoise glass bottle lanterns nestled in fresh crimson rose petals lining a ribbed wooden walkway beside an illuminated evening water feature with arcing fountain jets.",
+      "themeOrEvent": "Evening Hospitality Ambience, Poolside Walkways & Anniversary Mood Detail",
+      "primaryPlacement": "Gallery (/gallery) \u2014 Mood & Style tall portrait tile (row-span-2 aspect-[3/4])",
+      "additionalPlacements": [
+        "Events (/events/private/anniversaries) \u2014 poolside-lantern-detail"
+      ],
+      "replacesAiImage": [
+        "Provides natural portrait hospitality ambience on Private Anniversaries and Gallery"
+      ],
+      "confirmationStatus": "verified-authentic-batch-3"
+    },
+    {
+      "id": "candlelit-citrus-lantern-table",
+      "batch": 3,
+      "originalFilename": "image (2) (1).png",
+      "originalPath": "/public/assets/aistudio/image__2___1__6e04ceba.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/candlelit-citrus-lantern-table.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Intimate warm evening round dining table dressed in dark taupe woven linen featuring a pierced brass lantern, beaded amber hurricane candles, turquoise glass bottle candle, fresh pyramids of tangerines, grape bunches, rust-orange florals, teal votives, and crystal wine glasses.",
+      "themeOrEvent": "Intimate Evening Dining, Corporate Boardroom Dinners & Private Anniversaries",
+      "primaryPlacement": "Events (/events/corporate/boardroom-dinners) \u2014 candlelit-citrus-table",
+      "additionalPlacements": [
+        "Events (/events/private/anniversaries) \u2014 intimate table detail",
+        "Gallery (/gallery) \u2014 Presentation square tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/cuisine_molecular_gastronomy_1796061233446.jpg (on Corporate Boardroom Dinners hero)",
+        "src/assets/diamond-featured.jpg (on Corporate Boardroom Dinners & Private Anniversaries)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-3"
+    },
+    {
+      "id": "poolside-orchid-evening-table",
+      "batch": 3,
+      "originalFilename": "image (3) (1).png",
+      "originalPath": "/public/assets/aistudio/image__3___1__a3d0f8c7.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/poolside-orchid-evening-table.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2100
+      },
+      "orientation": "portrait",
+      "category": "thematic-events",
+      "depicts": "Vertical close-up of a glowing evening dinner table set beside an illuminated courtyard swimming pool, adorned with saffron-orange orchids, pyramid bowls of fresh tangerines, red berry urn, glowing turquoise tea lights, amber candle glow, and crystal stemware.",
+      "themeOrEvent": "Poolside Destination Dining & Evening Presentation Detail (portrait)",
+      "primaryPlacement": "Gallery (/gallery) \u2014 Presentation tall portrait tile (replacing AI live-dessert in tall slot) & Events (/events/destinations) \u2014 poolside-orchid-table",
+      "additionalPlacements": [
+        "Events (/events/private/house-parties) \u2014 poolside evening table accent"
+      ],
+      "replacesAiImage": [
+        "src/assets/live-dessert.jpg (in Gallery Presentation tall portrait slot)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-3"
+    },
+    {
+      "id": "diwan-brass-lantern-table",
+      "batch": 3,
+      "originalFilename": "image (5) (1).png",
+      "originalPath": "/public/assets/aistudio/image__5___1__da922652.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/diwan-brass-lantern-table.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Close-up of a carved octagonal wooden coffee table on a cream lawn diwan accented with turquoise bolsters and saffron-orange silk cushions, styled with a tall antique pierced brass lantern, teal votives, fresh pink grapes, and scattered crimson rose petals beneath glowing white cabanas.",
+      "themeOrEvent": "Lounge Styling Detail; Mehendi, Sangeet & Destination Courtyard Lounges",
+      "primaryPlacement": "Events (/events/weddings/mehendi & /events/destinations) \u2014 diwan-lantern-table",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Presentation square tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/theme_havelis_rajasthan_1796061228218.jpg (on Weddings Mehendi chapter)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-3"
+    },
+    {
+      "id": "candlelit-silk-table-closeup",
+      "batch": 3,
+      "originalFilename": "image (6) (1).png",
+      "originalPath": "/public/assets/aistudio/image__6___1__4b425359.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/candlelit-silk-table-closeup.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Shallow-depth-of-field close-up of a formal square banquet table dressed in textured taupe linen with silver chargers, slate-blue napkins in gold rings, crystal glassware, golden orchid and marigold centrepiece, amber beaded hurricane candles, turquoise votives, brass lantern, tangerines and strawberries against warm bokeh lights.",
+      "themeOrEvent": "The Experience Table Craft; Engagement & Boardroom Formal Table Settings",
+      "primaryPlacement": "The Experience (/diamond-experience) \u2014 flow-table (03 / The Table)",
+      "additionalPlacements": [
+        "Events (/events/corporate/boardroom-dinners & /events/weddings/engagement) \u2014 candlelit-silk-closeup",
+        "Gallery (/gallery) \u2014 Presentation wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/range-modern-indian.jpg (on /diamond-experience flow-table)",
+        "src/assets/diamond-featured.jpg (on Weddings Engagement chapter)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-3"
+    },
+    {
+      "id": "courtyard-cabana-lawn-lounge",
+      "batch": 3,
+      "originalFilename": "image (7) (1).png",
+      "originalPath": "/public/assets/aistudio/image__7___1__eae0de78.png",
+      "optimisedPath": "/images/diamond/official/events/courtyard-cabana-lawn-lounge.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "events",
+      "depicts": "Wide architectural twilight view of an expansive courtyard lounge beneath dramatic black-and-gold draped ceiling trusses and spotlights, filled with multiple white sheer cabanas, cream diwans with turquoise and saffron cushions, glowing fretwork fire-pit boxes, patio heaters, and an illuminated resort bungalow facade with guests mingling.",
+      "themeOrEvent": "Destination Courtyard Lounges; Corporate Team Celebrations & Private Lawn Parties",
+      "primaryPlacement": "Events (/events/destinations & /events/corporate/team-celebrations) \u2014 courtyard-cabana-lawn",
+      "additionalPlacements": [
+        "Events (/events/private/birthdays) \u2014 evening lawn lounge showcase",
+        "Gallery (/gallery) \u2014 Mood & Style feature tile"
+      ],
+      "replacesAiImage": [
+        "Expands authentic Diamond destination and evening lounge photography across Destinations & Team Celebrations"
+      ],
+      "confirmationStatus": "verified-authentic-batch-3"
+    },
+    {
+      "id": "victorian-crimson-dining-tables",
+      "batch": 3,
+      "originalFilename": "image (8) (1).png",
+      "originalPath": "/public/assets/aistudio/image__8___1__d0fce729.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/victorian-crimson-dining-tables.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Crisp closer view inside the deep-crimson velvet draped Victorian banquet pavilion showing round burgundy tables laid with silver chargers, crisp white napkins, crystal stemware, towering silver candelabra overflowing with crimson roses and glowing hurricane votives, ivy-wrapped patio heaters, and a glowing foreground fire pit.",
+      "themeOrEvent": "Thematic Menu 02: Victorian; Formal Receptions & Evening Dining",
+      "primaryPlacement": "Menu (/menu) \u2014 Thematic Menus: 02 Victorian (theme-victorian)",
+      "additionalPlacements": [
+        "Events (/events/weddings/reception) \u2014 victorian-dining-tables",
+        "Gallery (/gallery) \u2014 Decor wide tile"
+      ],
+      "replacesAiImage": [
+        "Upgrades Menu 02 Victorian to a crisp dining-table perspective while Batch 2 wide crimson pavilion remains on Events"
+      ],
+      "confirmationStatus": "verified-authentic-batch-3"
+    },
+    {
+      "id": "victorian-rose-candelabra-portrait",
+      "batch": 4,
+      "originalFilename": "image (10) (1).png",
+      "originalPath": "/public/assets/aistudio/image__10___1__614638f0.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/victorian-rose-candelabra-portrait.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2100
+      },
+      "orientation": "portrait",
+      "category": "thematic-events",
+      "depicts": "Vertical close-up of a towering silver candelabra bursting with crimson roses and glowing glass votives on a burgundy velvet round dining table laid with silver chargers, folded white napkins and crystal stemware against soft crimson pavilion bokeh.",
+      "themeOrEvent": "Victorian Crimson Evening Dining, Private Anniversaries & Formal Gala Tables (portrait)",
+      "primaryPlacement": "Events (/events/private/anniversaries & /events/corporate/award-nights) \u2014 victorian-candelabra-portrait",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Presentation tall portrait tile (row-span-2 aspect-[3/4])"
+      ],
+      "replacesAiImage": [
+        "Provides natural portrait tabletop framing for formal evening dining and Gallery Presentation"
+      ],
+      "confirmationStatus": "verified-authentic-batch-4"
+    },
+    {
+      "id": "crimson-pavilion-chefs-wide",
+      "batch": 4,
+      "originalFilename": "image (12) (1).png",
+      "originalPath": "/public/assets/aistudio/image__12___1__18f4f850.png",
+      "optimisedPath": "/images/diamond/official/events/crimson-pavilion-chefs-wide.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "events",
+      "depicts": "Wide twilight view of the deep-crimson pleated banquet pavilion hung with circular crimson brocade umbrella chandeliers, long crimson head table, fire pits, patio heaters, and uniformed Diamond Hospitality chefs in white coats and red caps tending the crimson buffet line behind.",
+      "themeOrEvent": "Large-Scale Evening Hospitality, Corporate Award Nights & Wedding Receptions",
+      "primaryPlacement": "Events (/events/large-scale/concerts & /events/corporate/award-nights) \u2014 crimson-pavilion-chefs",
+      "additionalPlacements": [
+        "Events (/events/weddings/reception) \u2014 reception evening hospitality showcase",
+        "Gallery (/gallery) \u2014 Decor wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/theme_seoul_to_soul_1796061229864.jpg (eliminated completely from src/lib/event-images.ts)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-4"
+    },
+    {
+      "id": "crimson-long-banquet-table",
+      "batch": 4,
+      "originalFilename": "image (13) (1).png",
+      "originalPath": "/public/assets/aistudio/image__13___1__71a14e02.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/crimson-long-banquet-table.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Candlelit long rectangular burgundy velvet head banquet table lined with tall crimson rose-sphere candelabras, red-stemmed glass pillars, silver chargers, white napkins accented with single red roses, and crystal stemware with uniformed chefs visible in the softly lit pavilion behind.",
+      "themeOrEvent": "Formal Head Table Dining, Corporate Award Nights & Reception Banquets",
+      "primaryPlacement": "Events (/events/corporate/award-nights & /events/weddings/reception) \u2014 crimson-long-table",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Presentation wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-featured.jpg (on Corporate Award Nights chapter)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-4"
+    },
+    {
+      "id": "crimson-pavilion-chandeliers-portrait",
+      "batch": 4,
+      "originalFilename": "image (14) (1).png",
+      "originalPath": "/public/assets/aistudio/image__14___1__be1a1e43.png",
+      "optimisedPath": "/images/diamond/official/thematic-events/crimson-pavilion-chandeliers-portrait.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2100
+      },
+      "orientation": "portrait",
+      "category": "thematic-events",
+      "depicts": "Vertical architectural view inside the deep-crimson velvet banquet pavilion showcasing pleated red ceiling drapes, ornate circular crimson brocade hanging lanterns, flowing column drapes, candlelit burgundy round dining tables, ivy-wrapped patio heaters, and a glowing foreground fire pit.",
+      "themeOrEvent": "Evening Pavilion Architecture, Large-Scale VIP Lounges & Award Night Gala (portrait)",
+      "primaryPlacement": "Events (/events/large-scale/concerts & /events/corporate/award-nights) \u2014 crimson-pavilion-portrait",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Decor tall portrait tile (row-span-2 aspect-[3/4])"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/theme_seoul_to_soul_1796061229864.jpg (replaced on Concerts secondary hero)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-4"
+    },
+    {
+      "id": "daytime-mandap-ceremony-pavilion",
+      "batch": 4,
+      "originalFilename": "image (15) (1).png",
+      "originalPath": "/public/assets/aistudio/image__15___1__fff74b7c.png",
+      "optimisedPath": "/images/diamond/official/weddings/daytime-mandap-ceremony-pavilion.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "weddings",
+      "depicts": "Sunlit open-air daytime wedding ceremony pavilion on a manicured lawn beneath sheer white drapes and cascading green floral strings, featuring rows of pale pistachio satin chairs with blush-pink sashes, low white ceremonial floor cushions, and a pink-rose floral wedding mandap ahead.",
+      "themeOrEvent": "Weddings \u2014 Daytime Wedding Ceremony Mandap & Haldi Morning Lawn",
+      "primaryPlacement": "Events (/events/weddings/wedding-ceremony, /events/weddings/haldi & /events/weddings timeline) \u2014 daytime-mandap-ceremony",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Mood & Style feature tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/theme_havelis_rajasthan_1796061228218.jpg (replaced on Haldi hero & Weddings timeline tile 03)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-4"
+    },
+    {
+      "id": "daytime-pistachio-orchid-table",
+      "batch": 4,
+      "originalFilename": "image (16) (1).png",
+      "originalPath": "/public/assets/aistudio/image__16___1__dc1a8d10.png",
+      "optimisedPath": "/images/diamond/official/events/daytime-pistachio-orchid-table.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "events",
+      "depicts": "Crisp sunlit outdoor lawn dining table dressed in pale pistachio-sage satin linen, hammered gold chargers, white napkins tucked with fresh green-and-burgundy cymbidium orchids, crystal stemware, gold flatware, and a lush central bowl of green orchids with blush-sashed chairs behind.",
+      "themeOrEvent": "Daytime Celebrations \u2014 Baby Showers, Haldi Lawn Dining & Daytime Conferences",
+      "primaryPlacement": "Events (/events/private/baby-showers & /events/weddings/haldi) \u2014 daytime-orchid-table",
+      "additionalPlacements": [
+        "Events (/events/corporate/conferences) \u2014 daytime luncheon setting",
+        "Gallery (/gallery) \u2014 Presentation wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/theme_cherry_blossom_1796061231133.jpg (eliminated completely from src/lib/event-images.ts)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-4"
+    },
+    {
+      "id": "daytime-orchid-chandelier-portrait",
+      "batch": 4,
+      "originalFilename": "image (17) (1).png",
+      "originalPath": "/public/assets/aistudio/image__17___1__d4736909.png",
+      "optimisedPath": "/images/diamond/official/events/daytime-orchid-chandelier-portrait.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2100
+      },
+      "orientation": "portrait",
+      "category": "events",
+      "depicts": "Vertical view inside a sunlit white-and-pistachio sheer draped garden dining pavilion with towering cylindrical chandeliers of fresh white and green orchids hanging above a pistachio satin table with hammered gold chargers and uniformed Diamond waitstaff tending silver chafing dishes behind.",
+      "themeOrEvent": "Daytime Garden Pavilion Hospitality \u2014 Haldi & Baby Showers (portrait)",
+      "primaryPlacement": "Events (/events/weddings/haldi & /events/private/baby-showers) \u2014 daytime-orchid-portrait",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Decor tall portrait tile (row-span-2 aspect-[3/4])"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/theme_cherry_blossom_1796061231133.jpg (replaced on Haldi secondary hero & Baby Showers)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-4"
+    },
+    {
+      "id": "daytime-garden-pavilion-buffet",
+      "batch": 4,
+      "originalFilename": "image (18) (1).png",
+      "originalPath": "/public/assets/aistudio/image__18___1__d7bc7fcb.png",
+      "optimisedPath": "/images/diamond/official/events/daytime-garden-pavilion-buffet.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "events",
+      "depicts": "Wide daylight architectural view inside an airy pale-pistachio and white sheer draped garden dining pavilion lined with cylindrical hanging white orchid chandeliers, round pistachio dining tables with blush-pink chair sashes, and a long matching silver chafing buffet tended by uniformed staff.",
+      "themeOrEvent": "Daytime Garden Dining & Buffet \u2014 Baby Showers, Conferences & Wedding Ceremony Lunch",
+      "primaryPlacement": "Events (/events/private/baby-showers & /events/corporate/conferences) \u2014 daytime-garden-pavilion",
+      "additionalPlacements": [
+        "Events (/events/weddings/wedding-ceremony) \u2014 daytime ceremony dining interlude",
+        "Gallery (/gallery) \u2014 Menu feature tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/theme_cherry_blossom_1796061231133.jpg (replaced on Baby Showers hero)",
+        "src/assets/range-italian.jpg (replaced on Conferences hero)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-4"
+    },
+    {
+      "id": "grand-ballroom-reception-floor",
+      "batch": 4,
+      "originalFilename": "image (19) (1).png",
+      "originalPath": "/public/assets/aistudio/image__19___1__0459f946.png",
+      "optimisedPath": "/images/diamond/official/weddings/grand-ballroom-reception-floor.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "weddings",
+      "depicts": "Expansive indoor hotel ballroom prepared for a wedding reception featuring the crimson and gold brocade stage ahead, sweeping saffron and ivory ceiling drapes beneath grand brass chandeliers, a polished central dance floor, gold-draped cocktail high-tops, and seated dining with chafing buffet along the right wall.",
+      "themeOrEvent": "Weddings \u2014 Grand Indoor Ballroom Reception (generic unattributed hotel ballroom)",
+      "primaryPlacement": "Events (/events/weddings/reception & /events/weddings gallery) \u2014 grand-ballroom-reception",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Mood & Style wide tile"
+      ],
+      "replacesAiImage": [
+        "Adds authentic indoor ballroom scale to Weddings Reception without misattributing to a specific named hotel on /venues"
+      ],
+      "confirmationStatus": "verified-authentic-batch-4"
+    },
+    {
+      "id": "guest-favour-hamper-table",
+      "batch": 4,
+      "originalFilename": "image (20) (1).png",
+      "originalPath": "/public/assets/aistudio/image__20___1__9769060a.png",
+      "optimisedPath": "/images/diamond/official/gifting/guest-favour-hamper-table.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "gifting",
+      "depicts": "Draped celebration gifting table stacked with tall clear cellophane-wrapped cylindrical guest favour cookie tins tied with gold satin ribbons against golden fabric swags and red-and-white florals (note: tins carry third-party retail branding, so deliberately kept off Diamond Sweets /sweets and Homepage).",
+      "themeOrEvent": "Event Guest Favour Station \u2014 Corporate Brand Activations & Celebration Takeaways",
+      "primaryPlacement": "Events (/events/corporate/brand-activations) \u2014 guest-favour-hampers",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Presentation square tile"
+      ],
+      "replacesAiImage": [
+        "Provides authentic event guest-favour hamper station photography while preserving editorial integrity on /sweets"
+      ],
+      "confirmationStatus": "verified-authentic-batch-4"
+    },
+    {
+      "id": "benne-dosa-station",
+      "batch": 5,
+      "originalFilename": "2I2A3695.jpg",
+      "driveSource": {
+        "fileId": "1_qroV2mwZpUFCBmNmGyYSj8xR20nXw_0",
+        "folderPath": "ROOT/Food Shots/Benne Dosa Station"
+      },
+      "optimisedPath": "/images/diamond/official/food/benne-dosa-station.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2046
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Crisp golden South Indian benne dosa served with coconut chutney, sambar and spiced podi on warm cream linen.",
+      "themeOrEvent": "Thematic Menu 01: Temples of India",
+      "primaryPlacement": "Menu (/menu) \u2014 Thematic Menus: 01 Temples of India (theme-temples)",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Food tall tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/range-jain.jpg (Menu 01 Temples of India)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "bangkok-street-fusion",
+      "batch": 5,
+      "originalFilename": "2I2A9060.jpg",
+      "driveSource": {
+        "fileId": "1vOfmjectlSaUeeaBm17E9e_OoZjbIuqC",
+        "folderPath": "ROOT/Food Shots/Bangkok Street"
+      },
+      "optimisedPath": "/images/diamond/official/food/bangkok-street-fusion.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2099
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Vibrant butterfly-pea blue jasmine rice, spiced crispy noodles and golden Thai yellow curry with dipping bowls on blue gingham linen.",
+      "themeOrEvent": "Thematic Menu 03: Global Street Fusion",
+      "primaryPlacement": "Menu (/menu) \u2014 Thematic Menus: 03 Global Street Fusion (theme-global-street)",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Food tall tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/range-wok.jpg (Menu 03 Global Street Fusion)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "live-chaat-platter",
+      "batch": 5,
+      "originalFilename": "2I2A3684.jpg",
+      "driveSource": {
+        "fileId": "1SoquOkRaYRHgnut9ejHckP1-zYFLAuec",
+        "folderPath": "ROOT/Food Shots/Chaat"
+      },
+      "optimisedPath": "/images/diamond/official/food/live-chaat-platter.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2018
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Crisp papdi and dahi chaat garnished with ruby pomegranate seeds, golden sev, whipped curd and fresh chutneys on warm coral linen.",
+      "themeOrEvent": "Thematic Menu 04: Indian Street Carnival; Cuisine: Chaat Bazaar; Homepage Street Food & Gallery Preview",
+      "primaryPlacement": "Menu (/menu) \u2014 Thematic Menus: 04 Indian Street Carnival & Cuisine: Chaat Bazaar",
+      "additionalPlacements": [
+        "Homepage (/) \u2014 Range: Street Food & Gallery Preview 02",
+        "Events (event-images.ts) \u2014 wedding-chaat & largescale-street",
+        "The Experience (/diamond-experience) \u2014 sense-touch",
+        "Gallery (/gallery) \u2014 Food"
+      ],
+      "replacesAiImage": [
+        "src/assets/live-chaat.jpg",
+        "src/assets/range-street-food.jpg"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "diamond-chaat-cones",
+      "batch": 5,
+      "originalFilename": "2I2A4226.jpg",
+      "driveSource": {
+        "fileId": "1Z_1IYm5-ZVawucIFPx_paphvNkycrIaL",
+        "folderPath": "ROOT/Food Shots/Chaat"
+      },
+      "optimisedPath": "/images/diamond/official/food/diamond-chaat-cones.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2099
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Architectural brass display tree holding crisp filled chaat cones beside the official gold-monogrammed Diamond Hospitality menu card.",
+      "themeOrEvent": "Menu One Plate Stage 03: Building; Signature Plated Presentation",
+      "primaryPlacement": "Menu (/menu) \u2014 One Plate Stage 03: Building (plate-building)",
+      "additionalPlacements": [
+        "Events (event-images.ts) \u2014 detail-featured",
+        "The Experience (/diamond-experience) \u2014 sense-taste",
+        "Gallery (/gallery) \u2014 Presentation tall tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-featured.jpg (eliminated from Events & Experience)",
+        "src/assets/live-chaat.jpg (One Plate stage 03)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "indian-classics-paneer-feast",
+      "batch": 5,
+      "originalFilename": "2I2A3639.jpg",
+      "driveSource": {
+        "fileId": "1tVzggFc0OlnTddEzkCG78qisltMQoJLM",
+        "folderPath": "ROOT/Food Shots/Indian Main Course"
+      },
+      "optimisedPath": "/images/diamond/official/food/indian-classics-paneer-feast.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 1915
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Rich crimson paneer makhani topped with paneer triangles, slow-simmered dal and blistered garlic naan in dark copper-toned bowls.",
+      "themeOrEvent": "Cuisine: Indian Classics; Homepage Range & Wedding Thali",
+      "primaryPlacement": "Menu (/menu) \u2014 Cuisine: Indian Classics & Homepage (/) \u2014 Range: Indian Classics",
+      "additionalPlacements": [
+        "Events (event-images.ts) \u2014 wedding-thali",
+        "Gallery (/gallery) \u2014 Menu"
+      ],
+      "replacesAiImage": [
+        "src/assets/range-indian-classics.jpg"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "jain-satvik-indian-spread",
+      "batch": 5,
+      "originalFilename": "2I2A9174.jpg",
+      "driveSource": {
+        "fileId": "1B2PKVhuFjotQTHBXa85AdDCB8_KuZNBE",
+        "folderPath": "ROOT/Food Shots/Indian Main Course"
+      },
+      "optimisedPath": "/images/diamond/official/food/jain-satvik-indian-spread.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2099
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Clean multi-bowl vegetarian Indian spread of emerald palak, seasonal mixed vegetables, golden kadhi and spiced lentil curry on blush gingham linen.",
+      "themeOrEvent": "Cuisine: Jain & Satvik; Community & Ceremony Dining",
+      "primaryPlacement": "Menu (/menu) \u2014 Cuisine: Jain & Satvik & Homepage (/) \u2014 Range: Jain & Satvik",
+      "additionalPlacements": [
+        "Events (event-images.ts) \u2014 community-satvik",
+        "The Experience (/diamond-experience) \u2014 diff-menus",
+        "Gallery (/gallery) \u2014 Food"
+      ],
+      "replacesAiImage": [
+        "src/assets/range-jain-satvik.jpg"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "gujarat-ni-rasoi-swati",
+      "batch": 5,
+      "originalFilename": "2I2A9105.jpg",
+      "driveSource": {
+        "fileId": "10NTS33gKsz0O23RrOE2N8vsc-yXDifTC",
+        "folderPath": "ROOT/Food Shots/Swati Se"
+      },
+      "optimisedPath": "/images/diamond/official/food/gujarat-ni-rasoi-swati.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 1934
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Authentic Swati-inspired Gujarati vegetarian speciality garnished with herbs, grated coconut and green chutney beside the official Diamond Hospitality card.",
+      "themeOrEvent": "Thematic Menu 09: Gujarat ni Rasoi; Regional Kitchens",
+      "primaryPlacement": "Menu (/menu) \u2014 Thematic Menus: 09 Gujarat ni Rasoi & Homepage (/) \u2014 Range: Regional Kitchens",
+      "additionalPlacements": [
+        "Events (event-images.ts) \u2014 community-regional",
+        "The Experience (/diamond-experience) \u2014 sense-smell",
+        "Gallery (/gallery) \u2014 Food"
+      ],
+      "replacesAiImage": [
+        "src/assets/range-regional-kitchens.jpg"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "oriental-wok-noodles",
+      "batch": 5,
+      "originalFilename": "2I2A8546.jpg",
+      "driveSource": {
+        "fileId": "1TRyw7XpFLzd-eajqnavDkzaky1P7QLba",
+        "folderPath": "ROOT/Food Shots/Oriental Kitchen"
+      },
+      "optimisedPath": "/images/diamond/official/food/oriental-wok-noodles.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2099
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Glossy wok-tossed Oriental noodles with crisp seasonal vegetables, chopsticks, chilli oil, soy dips and chilled citrus beverage.",
+      "themeOrEvent": "Thematic Menu 10: Seoul to Soul; Cuisine: Oriental & Asian Wok",
+      "primaryPlacement": "Menu (/menu) \u2014 Thematic Menus: 10 Seoul to Soul & Cuisine: Oriental",
+      "additionalPlacements": [
+        "Homepage (/) \u2014 Range: Asian Wok",
+        "Events (event-images.ts) \u2014 largescale-wok & detail-wok-alt",
+        "The Experience (/diamond-experience) \u2014 diff-live-culinary",
+        "Gallery (/gallery) \u2014 Food"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/theme_seoul_to_soul_1796061229864.jpg",
+        "src/assets/range-asian-wok.jpg",
+        "src/assets/range-wok.jpg"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "cherry-blossom-sushi-maki",
+      "batch": 5,
+      "originalFilename": "2I2A9035.jpg",
+      "driveSource": {
+        "fileId": "1Pxasu3msiO6gAmoXkGAgXtfWitAOoPsC",
+        "folderPath": "ROOT/Food Shots/Sushi"
+      },
+      "optimisedPath": "/images/diamond/official/food/cherry-blossom-sushi-maki.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 1818
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Blush-pink vegetarian sushi maki rolls plated with wasabi, soy dipping bowls and bamboo chopsticks on soft pastel blue linen.",
+      "themeOrEvent": "Thematic Menu 11: Cherry Blossom",
+      "primaryPlacement": "Menu (/menu) \u2014 Thematic Menus: 11 Cherry Blossom (theme-cherry-blossom)",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Food tall tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/theme_cherry_blossom_1796061231133.jpg (eliminated completely site-wide)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "artisan-verdura-pizza",
+      "batch": 5,
+      "originalFilename": "DSC02162.jpg",
+      "driveSource": {
+        "fileId": "1p9bfCDJuYnaVEg3X2kWwdWMzbDeGuA1D",
+        "folderPath": "ROOT/Food Shots/Pizzeria"
+      },
+      "optimisedPath": "/images/diamond/official/food/artisan-verdura-pizza.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1129
+      },
+      "orientation": "landscape",
+      "category": "food",
+      "depicts": "Hand-stretched wood-fired Verdura artisan vegetarian pizza served on a rustic wooden paddle beside the official Diamond Hospitality menu card.",
+      "themeOrEvent": "Cuisine: European / Italian",
+      "primaryPlacement": "Menu (/menu) \u2014 Cuisine: European & Homepage (/) \u2014 Range: Italian",
+      "additionalPlacements": [
+        "Events (event-images.ts) \u2014 corporate-italian",
+        "Gallery (/gallery) \u2014 Food wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/range-italian.jpg"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "mediterranean-fusion-bowl",
+      "batch": 5,
+      "originalFilename": "2I2A8671.jpg",
+      "driveSource": {
+        "fileId": "1BGz6PExfPurNdsosESD42YsRt5HkofL6",
+        "folderPath": "ROOT/Food Shots/Fusion"
+      },
+      "optimisedPath": "/images/diamond/official/food/mediterranean-fusion-bowl.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2004
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Vibrant plated Mediterranean grain-and-crisp sharing bowl surrounded by fresh herb dips, roasted vegetables and accompaniments on sky-blue linen.",
+      "themeOrEvent": "Cuisine: Mediterranean",
+      "primaryPlacement": "Menu (/menu) \u2014 Cuisine: Mediterranean & Homepage (/) \u2014 Range: Mediterranean",
+      "additionalPlacements": [
+        "Events (event-images.ts) \u2014 private-mediterranean",
+        "Gallery (/gallery) \u2014 Food"
+      ],
+      "replacesAiImage": [
+        "src/assets/range-mediterranean.jpg"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "modern-indian-plated-curry",
+      "batch": 5,
+      "originalFilename": "2I2A9110.jpg",
+      "driveSource": {
+        "fileId": "1PXlHhpjU-91Rqv3z9Rij3yIInoKy9u8W",
+        "folderPath": "ROOT/Food Shots/Fusion"
+      },
+      "optimisedPath": "/images/diamond/official/food/modern-indian-plated-curry.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 1959
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Contemporary Modern Indian plated dish with saffron-mustard drizzle, crisp microgreens, spiced pickles and warm naan on dark slate.",
+      "themeOrEvent": "Cuisine: Modern Indian; Menu One Plate Stage 05: Complete; Homepage Loader",
+      "primaryPlacement": "Menu (/menu) \u2014 Cuisine: Modern Indian & One Plate Stage 05",
+      "additionalPlacements": [
+        "Homepage (/) \u2014 Range: Modern Indian & DiamondLoader",
+        "Events (event-images.ts) \u2014 corporate-modern",
+        "Gallery (/gallery) \u2014 Food"
+      ],
+      "replacesAiImage": [
+        "src/assets/range-modern-indian.jpg"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "international-curry-martini",
+      "batch": 5,
+      "originalFilename": "2I2A8602.jpg",
+      "driveSource": {
+        "fileId": "1wiOy3wfPnPbL4J6CwCdzhuZYZlHBrydr",
+        "folderPath": "ROOT/Food Shots/International Curry Martini "
+      },
+      "optimisedPath": "/images/diamond/official/food/international-curry-martini.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2099
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Contemporary vegetarian international curry layered in crystal martini glasses crowned with crisp triangular chips and microgreens.",
+      "themeOrEvent": "Cuisine: Molecular Gastronomy & Modern Culinary",
+      "primaryPlacement": "Menu (/menu) \u2014 Cuisine: Molecular Gastronomy (cuisine-molecular)",
+      "additionalPlacements": [
+        "Events (event-images.ts) \u2014 detail-molecular",
+        "Gallery (/gallery) \u2014 Presentation tall tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/cuisine_molecular_gastronomy_1796061233446.jpg (eliminated completely site-wide)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "artisan-starters-croquettes",
+      "batch": 5,
+      "originalFilename": "2I2A8953.jpg",
+      "driveSource": {
+        "fileId": "1zSSNBbJp4XTI43SKF1LPQSm-6X1sa3gi",
+        "folderPath": "ROOT/Food Shots/Starters"
+      },
+      "optimisedPath": "/images/diamond/official/food/artisan-starters-croquettes.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2099
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Golden hand-rolled savoury croquettes and crisp filled cones served in glass tumblers with mint chutney beside a Diamond Hospitality menu card.",
+      "themeOrEvent": "Cuisine: American & Contemporary Starters",
+      "primaryPlacement": "Menu (/menu) \u2014 Cuisine: American (cuisine-american)",
+      "additionalPlacements": [
+        "Events (event-images.ts) \u2014 detail-american",
+        "Gallery (/gallery) \u2014 Food"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/cuisine_american_1796061232355.jpg (eliminated completely site-wide)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "artisan-dumpling-soup",
+      "batch": 5,
+      "originalFilename": "2I2A4190.jpg",
+      "driveSource": {
+        "fileId": "1C720rMKuDCyWIy_UEQewpmYY-NbToynM",
+        "folderPath": "ROOT/Food Shots/Soup"
+      },
+      "optimisedPath": "/images/diamond/official/food/artisan-dumpling-soup.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 1913
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Steaming clear Asian dumpling soup paired with delicate steamed dim-sum beside the official gold-monogrammed Diamond Hospitality Dumpling Soup card.",
+      "themeOrEvent": "Menu One Plate Stage 01: Beginning",
+      "primaryPlacement": "Menu (/menu) \u2014 One Plate Stage 01: Beginning (plate-beginning)",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Presentation tall tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/plate_stage_beginning_1796061236154.jpg (eliminated completely site-wide)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "khaugalli-mysore-pudla",
+      "batch": 5,
+      "originalFilename": "DSC01920.jpg",
+      "driveSource": {
+        "fileId": "14iCAkJt1hGPezBShUX8BQktW6H6S8fyt",
+        "folderPath": "ROOT/Food Shots/Khaugalli"
+      },
+      "optimisedPath": "/images/diamond/official/food/khaugalli-mysore-pudla.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 1775
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Crisp golden Mumbai Khaugalli Mysore Pudla plated beneath the official Diamond Hospitality menu card.",
+      "themeOrEvent": "Menu One Plate Stage 02: Preparation; The Experience Sound of the Kitchen",
+      "primaryPlacement": "Menu (/menu) \u2014 One Plate Stage 02: Preparation (plate-preparation)",
+      "additionalPlacements": [
+        "The Experience (/diamond-experience) \u2014 sense-sound",
+        "Gallery (/gallery) \u2014 Food"
+      ],
+      "replacesAiImage": [
+        "src/assets/range-asian-wok.jpg (One Plate stage 02)",
+        "src/assets/range-wok.jpg (Experience sense-sound)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "ruby-welcome-refreshments",
+      "batch": 5,
+      "originalFilename": "2I2A3663.jpg",
+      "driveSource": {
+        "fileId": "1k4KI1C1NZiEYZ-VrUDFZUgM8YcncpdIx",
+        "folderPath": "ROOT/Food Shots/Juices"
+      },
+      "optimisedPath": "/images/diamond/official/food/ruby-welcome-refreshments.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2030
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Twin stemmed crystal goblets filled with vibrant ruby pomegranate-berry welcome coolers garnished with fresh arils on cream stone.",
+      "themeOrEvent": "Corporate & Event Arrival Refreshment Service",
+      "primaryPlacement": "Events (event-images.ts) \u2014 corporate-drinks",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Presentation"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-drinks.jpg (eliminated completely from Events)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "daytime-garden-coolers",
+      "batch": 5,
+      "originalFilename": "2I2A8937.jpg",
+      "driveSource": {
+        "fileId": "1Z0Uyi1aEWbHQFjPOmBc3OTk3FBTnk9lY",
+        "folderPath": "ROOT/Food Shots/Juices"
+      },
+      "optimisedPath": "/images/diamond/official/food/daytime-garden-coolers.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2052
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Sunlit quartet of refreshing herb-green, ruby berry, pineapple cream and golden citrus daytime coolers styled on bright garden green.",
+      "themeOrEvent": "Daytime Welcome Beverages & Garden Refreshments",
+      "primaryPlacement": "Events (event-images.ts) \u2014 detail-drinks-2",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Presentation"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-drinks-2.jpg (eliminated completely from Events)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "french-petite-plated-desserts",
+      "batch": 5,
+      "originalFilename": "2I2A9134.jpg",
+      "driveSource": {
+        "fileId": "18PGEzPB9ye6aY9_R2SjqN9r0c-ox0-sJ",
+        "folderPath": "ROOT/Food Shots/Dessert/French Petite"
+      },
+      "optimisedPath": "/images/diamond/official/food/french-petite-plated-desserts.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 1962
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Plated French petite patisserie desserts featuring glossy dark-chocolate mousse logs, gold-leaf accents, fruit coulis and berry tarts on white porcelain.",
+      "themeOrEvent": "Menu One Plate Stage 04: Finishing; Homepage Gallery Preview 03; Reception & Experience Desserts",
+      "primaryPlacement": "Menu (/menu) \u2014 One Plate Stage 04: Finishing & Homepage (/) \u2014 Gallery Preview 03",
+      "additionalPlacements": [
+        "Events (event-images.ts) \u2014 wedding-dessert",
+        "The Experience (/diamond-experience) \u2014 flow-last-plate",
+        "Gallery (/gallery) \u2014 Presentation"
+      ],
+      "replacesAiImage": [
+        "src/assets/live-dessert.jpg (eliminated completely site-wide)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "artisan-mithai-platter",
+      "batch": 5,
+      "originalFilename": "2I2A8987.jpg",
+      "driveSource": {
+        "fileId": "1gCvcJfD0j0J9Jo8cOznsMfmYNOK3M0FV",
+        "folderPath": "ROOT/Food Shots/Sweets"
+      },
+      "optimisedPath": "/images/diamond/official/food/artisan-mithai-platter.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 1889
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Official Diamond Hospitality saffron-pomegranate barfi and rich chocolate-nut mithai served on white fluted porcelain beside the Diamond Hospitality card.",
+      "themeOrEvent": "Diamond Sweets Hero & Artisan Sweets; Cuisine: Desserts; Homepage Range: Desserts",
+      "primaryPlacement": "Diamond Sweets (/sweets) \u2014 Hero & 02 Artisan Sweets & Menu (/menu) \u2014 Cuisine: Desserts",
+      "additionalPlacements": [
+        "Homepage (/) \u2014 Range: Desserts",
+        "Events (event-images.ts) \u2014 private-sweets",
+        "Gallery (/gallery) \u2014 Food"
+      ],
+      "replacesAiImage": [
+        "src/assets/range-desserts.jpg (eliminated completely site-wide)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "royal-rasmalai-mithai",
+      "batch": 5,
+      "originalFilename": "2I2A9004.jpg",
+      "driveSource": {
+        "fileId": "1i4JboTYsLz5IQgAUarawMmE233lct209",
+        "folderPath": "ROOT/Food Shots/Sweets"
+      },
+      "optimisedPath": "/images/diamond/official/food/royal-rasmalai-mithai.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 1996
+      },
+      "orientation": "portrait",
+      "category": "food",
+      "depicts": "Creamy saffron-and-almond rasmalai served in contemporary matte-black handled ceramic bowls beside the official Diamond Hospitality card.",
+      "themeOrEvent": "Diamond Sweets \u2014 01 Diamond Sweet Offerings",
+      "primaryPlacement": "Diamond Sweets (/sweets) \u2014 01 Diamond Sweet Offerings",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Food"
+      ],
+      "replacesAiImage": [
+        "src/assets/live-dessert.jpg (on /sweets 01 Diamond Sweet Offerings)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "diamond-sweet-affair-2026-box",
+      "batch": 5,
+      "originalFilename": "2I2A4134.jpeg",
+      "driveSource": {
+        "fileId": "1T6rHkAVGQYsXrXlnneSDaPU9pw41xz72",
+        "folderPath": "ROOT/Diamond Sweet Affair/2026"
+      },
+      "optimisedPath": "/images/diamond/official/gifting/diamond-sweet-affair-2026-box.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 2099
+      },
+      "orientation": "portrait",
+      "category": "gifting",
+      "depicts": "Official 2026 Diamond Sweet Affair olive-gold botanical gift box opened on champagne silk satin revealing neatly nested artisan nut-studded mithai with a festive diya.",
+      "themeOrEvent": "Diamond Sweet Affair \u2014 Festive-Only Gifting Experience (2026 Edition)",
+      "primaryPlacement": "Diamond Sweets (/sweets) \u2014 03 Diamond Sweet Affair (replaces pending placeholder)",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Presentation tall tile"
+      ],
+      "replacesAiImage": [
+        "AwaitingFrame placeholder on /sweets 03 Diamond Sweet Affair"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "diamond-sweet-affair-collection",
+      "batch": 5,
+      "originalFilename": "2I2A4181.jpeg",
+      "driveSource": {
+        "fileId": "1XZSIec5P5UZx-OFfEU0Spi9e-QtW6tXQ",
+        "folderPath": "ROOT/Diamond Sweet Affair/2026"
+      },
+      "optimisedPath": "/images/diamond/official/gifting/diamond-sweet-affair-collection.webp",
+      "dimensions": {
+        "width": 1400,
+        "height": 1881
+      },
+      "orientation": "portrait",
+      "category": "gifting",
+      "depicts": "Official 2026 Diamond Sweet Affair luxury festive gift box collection in embossed crimson, botanical-gold and indigo arrayed on champagne silk satin with walnuts and diya.",
+      "themeOrEvent": "Diamond Sweet Affair \u2014 Festive Gifting Collection (2026 Edition)",
+      "primaryPlacement": "Diamond Sweets (/sweets) \u2014 02 Artisan Sweets inset & 03 Festive Collection",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Presentation tall tile"
+      ],
+      "replacesAiImage": [
+        "Enhances /sweets with authentic festive collection photography"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "haveli-brass-arch-buffet",
+      "batch": 5,
+      "originalFilename": "2I2A3367.jpg",
+      "driveSource": {
+        "fileId": "1nEA7y6qSDtL6c2obKOEzqJKVwQn_I02R",
+        "folderPath": "ROOT/Catering buffet/Golden Setup"
+      },
+      "optimisedPath": "/images/diamond/official/thematic-events/haveli-brass-arch-buffet.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 958
+      },
+      "orientation": "landscape",
+      "category": "thematic-events",
+      "depicts": "Architectural carved jali-arch ivory-and-gold buffet counter crowned with hammered brass domed chafing vessels, glowing lanterns and warm heritage timber backdrop.",
+      "themeOrEvent": "Thematic Menu 06: Havelis of Rajasthan; Heritage Courtyard Hospitality",
+      "primaryPlacement": "Menu (/menu) \u2014 Thematic Menus: 06 Havelis of Rajasthan (theme-havelis)",
+      "additionalPlacements": [
+        "Events (event-images.ts) \u2014 detail-haveli",
+        "Gallery (/gallery) \u2014 Decor wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/theme_havelis_rajasthan_1796061228218.jpg (eliminated completely site-wide)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "royal-green-floral-buffet",
+      "batch": 5,
+      "originalFilename": "DSC02016.jpg",
+      "driveSource": {
+        "fileId": "18COiozmL6-R6OLcaUysf3elq5KbgI-FJ",
+        "folderPath": "ROOT/Catering buffet/Royal Green"
+      },
+      "optimisedPath": "/images/diamond/official/events/royal-green-floral-buffet.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 871
+      },
+      "orientation": "landscape",
+      "category": "events",
+      "depicts": "Wide evening emerald-and-gold banquet counter crowned by a glowing floral arch, brass domed chafing dishes and architectural uplighting.",
+      "themeOrEvent": "The Experience \u2014 01 The Brief & Structured Event Staging",
+      "primaryPlacement": "The Experience (/diamond-experience) \u2014 flow-brief",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Decor wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/exp_brief_planning_1796284597280.jpg (eliminated from /diamond-experience)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "small-gathering-chef-team",
+      "batch": 5,
+      "originalFilename": "IMG_3647.JPG",
+      "driveSource": {
+        "fileId": "1TgetqApbYTa6rV0D5Iv_ddEyjhKkXvFH",
+        "folderPath": "ROOT/Catering buffet/small gathering"
+      },
+      "optimisedPath": "/images/diamond/official/events/small-gathering-chef-team.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1200
+      },
+      "orientation": "landscape",
+      "category": "events",
+      "depicts": "Three uniformed Diamond Hospitality chefs in white coats and crisp toques standing ready behind an intimate black-and-gold draped indoor dining hall buffet.",
+      "themeOrEvent": "The Experience \u2014 07 Heritage & Chef Team; Intimate Indoor Gatherings",
+      "primaryPlacement": "The Experience (/diamond-experience) \u2014 diff-heritage",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Menu wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/exp_chef_mentoring_1796285320234.jpg (eliminated from /diamond-experience)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "small-gathering-copper-service",
+      "batch": 5,
+      "originalFilename": "IMG_3645.JPG",
+      "driveSource": {
+        "fileId": "1LlN3eG8KxhiwOCF8MucwoD1gl6Ua8Ypo",
+        "folderPath": "ROOT/Catering buffet/small gathering"
+      },
+      "optimisedPath": "/images/diamond/official/events/small-gathering-copper-service.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1200
+      },
+      "orientation": "landscape",
+      "category": "events",
+      "depicts": "Attentive suited Diamond Hospitality banquet captain standing behind gleaming copper-domed chafing dishes and sculptural gold accents in a warm timber-paneled room.",
+      "themeOrEvent": "The Experience \u2014 The Sixth Sense: Service",
+      "primaryPlacement": "The Experience (/diamond-experience) \u2014 sixth-sense-service",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Presentation wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/images/exp_sixth_sense_service_1796285320627.jpg (eliminated from /diamond-experience)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "rustic-wood-soup-station",
+      "batch": 5,
+      "originalFilename": "IMG_0784.jpg",
+      "driveSource": {
+        "fileId": "131O_-8X5l4_5hfolqgoa0QJNAPHsl3w9",
+        "folderPath": "ROOT/Catering buffet/Rustic Setup"
+      },
+      "optimisedPath": "/images/diamond/official/events/rustic-wood-soup-station.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1067
+      },
+      "orientation": "landscape",
+      "category": "events",
+      "depicts": "Illuminated rustic timber-and-cane outdoor Soup Station live counter glowing beneath lush palms with vintage lanterns, copper urns and warm signage.",
+      "themeOrEvent": "The Experience \u2014 04 Preparation & Live Counter Craft",
+      "primaryPlacement": "The Experience (/diamond-experience) \u2014 flow-preparation",
+      "additionalPlacements": [
+        "Gallery (/gallery) \u2014 Decor wide tile"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-philosophy-upload.jpg (replaced on /diamond-experience flow-preparation)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    },
+    {
+      "id": "white-wooden-garden-buffet",
+      "batch": 5,
+      "originalFilename": "2I2A3701.jpg",
+      "driveSource": {
+        "fileId": "13kjV7FNOKmXh-PfnAkHji0s30iVy66xY",
+        "folderPath": "ROOT/Catering buffet/White Wooden Rustic"
+      },
+      "optimisedPath": "/images/diamond/official/events/white-wooden-garden-buffet.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1036
+      },
+      "orientation": "landscape",
+      "category": "events",
+      "depicts": "Sunlit daytime white carved-jali wooden garden buffet counter framed by a floral timber arch and emerald tropical foliage.",
+      "themeOrEvent": "Daytime Outdoor Catering & Destination Garden Buffets",
+      "primaryPlacement": "Gallery (/gallery) \u2014 Menu wide tile",
+      "additionalPlacements": [
+        "Events (event-images.ts) \u2014 detail-gem"
+      ],
+      "replacesAiImage": [
+        "src/assets/diamond-gem.jpg (eliminated from Events)"
+      ],
+      "confirmationStatus": "verified-authentic-batch-5-drive"
+    }
+  ],
+  "siteWideInventory": {
+    "alreadyAuthenticPreserved": [
+      {
+        "asset": "src/assets/diamond-upload-2..8.jpg.asset.json",
+        "pages": [
+          "Homepage (Occasions)",
+          "The House (Hero)",
+          "Events (Category heroes)",
+          "The Experience (Flow & Scale)"
+        ],
+        "sourceType": "existing-diamond-upload",
+        "status": "preserved"
+      },
+      {
+        "asset": "src/assets/diamond-philosophy-upload.jpg",
+        "pages": [
+          "Homepage (About Us placeholder)",
+          "The Experience (Preparation)"
+        ],
+        "sourceType": "existing-upload-temporary-for-family-photo",
+        "status": "preserved-until-family-and-food-batches"
+      },
+      {
+        "asset": "public/images/venues/empanelled/* (16 photos) + five-star/sahara-star-atrium.webp",
+        "pages": [
+          "Venues (/venues)"
+        ],
+        "sourceType": "verified-official-venue-photography",
+        "status": "preserved"
+      }
+    ],
+    "remainingAiOrIllustrativeAwaitingFutureBatches": [
+      {
+        "group": "Remaining Five-Star Hotel Interiors (2 specific named hotels)",
+        "assets": [
+          "src/assets/diamond-hall.jpg & src/assets/diamond-hero.jpg (Explicitly labelled illustrative stand-ins on /venues for Westin Mumbai Powai Lake & JW Marriott Mumbai only; never misattributed to generic ballrooms)"
+        ],
+        "neededBatch": "Hotel-specific verified venue photography"
+      },
+      {
+        "group": "The House \u2014 Leadership & Historical Archive (Awaiting Supply Frames)",
+        "assets": [
+          "The House (/house): Family portrait & individual founder portraits (Rajesh Shah, Viral Shah, Jimit Shah) + Kutch 2001 archive"
+        ],
+        "neededBatch": "Approved founder portraits & historical archive"
+      }
+    ]
+  },
+  "driveArchiveSummary": {
+    "totalOfficialAssets": 663,
+    "curatedCoreAssets": 66,
+    "archiveAssets": 597,
+    "archiveDirectory": "/images/diamond/official/archive/",
+    "collectionsCount": 45,
+    "categoryBreakdown": {
+      "Themed Events": 116,
+      "Food": 58,
+      "Sweets & Gifting": 14,
+      "Tablescapes": 99,
+      "Buffet & Decor": 376
+    }
+  }
+}
