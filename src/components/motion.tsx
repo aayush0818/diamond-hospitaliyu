@@ -143,6 +143,60 @@ export function MotionRuntime() {
           gsap.fromTo(logos, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.07, scrollTrigger: { trigger: section, start: "top 62%", once: true } });
         });
 
+        document.querySelectorAll<HTMLElement>("[data-venue-showcase]").forEach((section) => {
+          const clips = Array.from(section.querySelectorAll<HTMLElement>("[data-venue-clip]"));
+          const headers = Array.from(section.querySelectorAll<HTMLElement>("[data-venue-header]"));
+          const line = section.querySelector<HTMLElement>("[data-venue-line]");
+          if (clips.length) {
+            gsap.fromTo(
+              clips,
+              { clipPath: "inset(100% 0% 0% 0%)" },
+              { clipPath: "inset(0% 0% 0% 0%)", duration: 0.95, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 78%", once: true } }
+            );
+          }
+          if (headers.length) {
+            gsap.fromTo(
+              headers,
+              { opacity: 0, y: 14 },
+              { opacity: 1, y: 0, duration: 0.7, stagger: 0.12, delay: 0.15, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 78%", once: true } }
+            );
+          }
+          if (line) {
+            gsap.fromTo(
+              line,
+              { scaleX: 0 },
+              { scaleX: 1, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: line, start: "top 90%", once: true } }
+            );
+          }
+        });
+
+        document.querySelectorAll<HTMLElement>("[data-final-cta]").forEach((section) => {
+          const lines = Array.from(section.querySelectorAll<HTMLElement>("[data-cta-line] > span"));
+          const copy = section.querySelector<HTMLElement>("[data-cta-copy]");
+          const btn = section.querySelector<HTMLElement>("[data-cta-btn]");
+          const timeline = gsap.timeline({ scrollTrigger: { trigger: section, start: "top 82%", once: true } });
+          if (lines.length) timeline.fromTo(lines, { yPercent: 108 }, { yPercent: 0, duration: 0.85, stagger: 0.12, ease: "power3.out" }, 0);
+          if (copy) timeline.fromTo(copy, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.35);
+          if (btn) timeline.fromTo(btn, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.55);
+        });
+
+        document.querySelectorAll<HTMLElement>("[data-community-entry]").forEach((entry) => {
+          const date = entry.querySelector<HTMLElement>("[data-community-date]");
+          const tl = gsap.timeline({ scrollTrigger: { trigger: entry, start: "top 84%", once: true } });
+          if (date) {
+            tl.fromTo(date, { yPercent: 75, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.72, ease: "power3.out" }, 0);
+          }
+          tl.fromTo(entry, { opacity: 0.35, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0);
+        });
+
+        document.querySelectorAll<HTMLElement>("[data-community-org-grid]").forEach((grid) => {
+          gsap.fromTo(
+            Array.from(grid.children),
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.65, stagger: 0.06, ease: "power3.out", scrollTrigger: { trigger: grid, start: "top 84%", once: true } }
+          );
+        });
+
         document.querySelectorAll<HTMLElement>("[data-scale-build]").forEach((section) => {
           const number = section.querySelector<HTMLElement>("[data-scale-number]");
           const label = section.querySelector<HTMLElement>("[data-scale-label]");

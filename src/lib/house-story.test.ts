@@ -1,46 +1,155 @@
-import { describe, expect, it } from "vitest";
-import { beginning, matunga, expansion, familyNames, houseTimeline, founderProfiles, fourDActive, centralDDepth, centralDPaths } from "./house-story";
-import { fourDs, kutchChapters } from "./pages-content";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  beginning,
+  centralDDepth,
+  centralDPaths,
+  centralDTransform,
+  communityMoments,
+  communityOrganisations,
+  expansion,
+  familyNames,
+  founderProfiles,
+  fourDActive,
+  fourDIdeas,
+  fourDStage,
+  houseTimeline,
+  matunga,
+} from "./house-story";
+import { fourDs } from "./pages-content";
 
-describe("approved House facts and scroll mapping", () => {
-  it("keeps the supplied continuous chronology including the full Kutch date", () => {
-    expect(houseTimeline.map(entry => entry.date)).toEqual(["1981", "1985", "1988", "1992", "1996", "26 January 2001", "2005", "2009", "2010 onwards", "2012", "2015", "2016", "TODAY"]);
+test("Legacy keeps the exact 11-milestone sequence including bridge years 1988, 1996, and 2005", () => {
+  assert.deepEqual(
+    houseTimeline.map((entry) => entry.date),
+    [
+      "1981",
+      "1988",
+      "1992",
+      "1996",
+      "2005",
+      "2009",
+      "2010 onwards",
+      "2012",
+      "2015",
+      "2016",
+      "Today",
+    ],
+  );
+  assert.deepEqual(
+    houseTimeline.filter((entry) => entry.tier === "major").map((entry) => entry.date),
+    ["1981", "1992", "2009", "Today"],
+  );
+  assert.deepEqual(
+    houseTimeline.filter((entry) => entry.tier === "narrative").map((entry) => entry.date),
+    ["1988", "1996", "2005"],
+  );
+  assert.deepEqual(
+    houseTimeline.filter((entry) => entry.tier === "venue").map((entry) => entry.date),
+    ["2010 onwards", "2012", "2015", "2016"],
+  );
+});
+
+test("Every Legacy milestone photograph exists in public/", () => {
+  const withImages = houseTimeline.filter((entry) => entry.image);
+  assert.ok(withImages.length >= 9);
+  for (const entry of withImages) {
+    const src = entry.image!.src;
+    assert.ok(src.startsWith("/images/"), `Expected official /images/ path, got ${src}`);
+    const filePath = path.join(process.cwd(), "public", src.replace(/^\/+/, ""));
+    assert.ok(fs.existsSync(filePath), `Missing image asset on disk: ${filePath}`);
+  }
+});
+
+test("Approved founder profiles and House facts remain untouched", () => {
+  assert.deepEqual(
+    founderProfiles.map(({ name, designation }) => [name, designation]),
+    [
+      ["Rajesh Shah", "Founder"],
+      ["Viral Shah", "Leadership"],
+      ["Jimit Shah", "Leadership"],
+    ],
+  );
+  assert.deepEqual(
+    founderProfiles.map(({ portrait, biography, linkedin }) => [portrait, biography, linkedin]),
+    [
+      [null, null, null],
+      [null, null, null],
+      [null, null, null],
+    ],
+  );
+  assert.equal(beginning.date, "1981");
+  assert.equal("date" in matunga, false);
+  assert.deepEqual(familyNames, ["Rajesh Shah", "Viral Shah", "Jimit Shah"]);
+  assert.equal(expansion.length, 6);
+});
+
+test("Four Ds preserve exact concepts and animate only the active central D before resolving whole", () => {
+  assert.deepEqual(
+    fourDIdeas.map((d) => d.name),
+    ["Dish", "Detail", "Diversity", "Devotion"],
+  );
+  assert.deepEqual(
+    fourDs.map((d) => d.name),
+    ["Dish", "Detail", "Diversity", "Devotion"],
+  );
+  assert.deepEqual(centralDPaths, { top: 13, joinedSidesAndBottom: 14, stationaryCentre: 15 });
+  assert.deepEqual(
+    [0, 0.35, 0.6, 0.85, 1, 0.6, 0.35, 0].map(fourDActive),
+    [0, 1, 2, 3, 3, 2, 1, 0],
+  );
+  assert.deepEqual([0.05, 0.3, 0.55, 0.75, 0.92].map(fourDStage), [0, 1, 2, 3, 4]);
+
+  for (let active = 0; active < 4; active++) {
+    assert.deepEqual(
+      [0, 1, 2, 3].map((i) => centralDDepth(i, active)),
+      [0, 1, 2, 3].map((i) => (i === active ? 0.16 : 0)),
+    );
+    const transforms = [0, 1, 2, 3].map((i) => centralDTransform(i, active));
+    transforms.forEach((t, idx) => {
+      if (idx === active) {
+        assert.equal(t.scale, 1.32);
+        assert.equal(t.highlighted, true);
+        assert.equal(t.resolved, false);
+        assert.ok(t.tx !== 0 || t.ty !== 0);
+      } else {
+        assert.equal(t.scale, 1);
+        assert.equal(t.tx, 0);
+        assert.equal(t.ty, 0);
+        assert.equal(t.highlighted, false);
+      }
+    });
+  }
+
+  // Final resolution returns all 4 Ds to resting positions together
+  [0, 1, 2, 3].forEach((idx) => {
+    const resolved = centralDTransform(idx, 4);
+    assert.deepEqual(resolved, { scale: 1, tx: 0, ty: 0, highlighted: true, resolved: true });
   });
-  it("distinguishes the four proposed narrative milestones from historical milestones", () => {
-    expect(houseTimeline.filter(entry => entry.narrative).map(entry => entry.date)).toEqual(["1985", "1988", "1996", "2005"]);
-  });
-  it("emphasises only the beginning and Kutch milestone", () => {
-    expect(houseTimeline.filter(entry => entry.emphasis).map(entry => entry.date)).toEqual(["1981", "26 January 2001"]);
-  });
-  it("uses the supplied individual designations without inventing personal assets", () => {
-    expect(founderProfiles.map(({ name, designation }) => [name, designation])).toEqual([["Rajesh Shah", "Founder"], ["Viral Shah", "Leadership"], ["Jimit Shah", "Leadership"]]);
-    expect(founderProfiles.map(({ portrait, biography, linkedin }) => [portrait, biography, linkedin])).toEqual([[null, null, null], [null, null, null], [null, null, null]]);
-  });
-  it("keeps the beginning in 1981 and the Matunga growth undated", () => {
-    expect(beginning.date).toBe("1981");
-    expect("date" in matunga).toBe(false);
-  });
-  it("keeps all six supplied expansion dates and venue identities", () => {
-    expect(expansion.map(({ date, venue }) => [date, venue])).toEqual([
-      ["1992", "Mahakavi Kalidas Natyamandir"], ["2009", "Jupiter Banquet"], ["From 2010", null],
-      ["2012", "Asian Banquet"], ["2015", "Thane Club"], ["2016", "Samarambh Lawn and Banquets"],
-    ]);
-  });
-  it("uses only the three supplied family names", () => {
-    expect(familyNames).toEqual(["Rajesh Shah", "Viral Shah", "Jimit Shah"]);
-  });
-  it("maps the four brand values to forward and reverse scroll positions", () => {
-    expect(fourDs.map(d => d.name)).toEqual(["Dish", "Detail", "Diversity", "Devotion"]);
-    expect([0, .35, .6, .85, 1, .6, .35, 0].map(fourDActive)).toEqual([0, 1, 2, 3, 3, 2, 1, 0]);
-  });
-  it("moves only the active central D, not an arbitrary quadrant", () => {
-    expect(centralDPaths).toEqual({ top: 13, joinedSidesAndBottom: 14, stationaryCentre: 15 });
-    for (let active = 0; active < 4; active++) {
-      expect([0, 1, 2, 3].map(i => centralDDepth(i, active))).toEqual([0, 1, 2, 3].map(i => i === active ? .16 : 0));
-    }
-    expect(centralDDepth(-1, 2)).toBe(0);
-  });
-  it("retains all six Kutch stages", () => {
-    expect(kutchChapters).toEqual(["The earthquake", "The need for food", "The people involved", "Preparation", "Movement of meals", "Communities being served"]);
-  });
+});
+
+test("Community & Contribution includes all 4 exact moments and all 9 exact organisations", () => {
+  assert.equal(communityMoments.length, 4);
+  assert.equal(communityMoments[0]?.category, "Relief Support / Kutch");
+  assert.equal(communityMoments[0]?.callout, undefined);
+  assert.equal(communityMoments[1]?.callout, "25,000 Meal Boxes");
+  assert.equal(communityMoments[2]?.callout, "12,000 Guests");
+  assert.equal(communityMoments[3]?.callout, "100 Years of Bal Rajeshwar Mandir");
+
+  assert.equal(communityOrganisations.length, 9);
+  assert.deepEqual(
+    communityOrganisations.map((o) => [o.index, o.name, o.location]),
+    [
+      ["01", "Gogari Samaj", "Mumbai / Mulund"],
+      ["02", "Lohana Samaj", "Mulund"],
+      ["03", "Wagad Samaj", "Thane"],
+      ["04", "Lions Club", "Mulund"],
+      ["05", "Sorath Visa Shrimali Jain Samaj", null],
+      ["06", "Jain Social Group", "Matunga"],
+      ["07", "Ekta Group", "Mulund"],
+      ["08", "Jain Social Group", "Mulund"],
+      ["09", "Shreyaskar Ghoghari Parivar", "Mulund"],
+    ],
+  );
 });

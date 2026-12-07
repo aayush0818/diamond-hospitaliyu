@@ -1,10 +1,10 @@
 /** Approved copy for the internal pages (Final Implementation Addendum). Reproduce exactly. */
 
 export const fourDs = [
-  { name: "Dish", sub: "What brings people to the table.", body: "Food is at the heart of Diamond. From Indian classics and regional specialities to global cuisines, live preparations and handcrafted sweets, every dish carries the experience forward." },
-  { name: "Detail", sub: "What makes the difference.", body: "The little things matter. The way a dish is presented, the balance of flavours, the timing of service and the care that goes into every part of the experience." },
-  { name: "Diversity", sub: "A world of food at one table.", body: "From traditional Indian cooking and regional specialities to international cuisines, Diamond's journey has always been shaped by an appreciation for different flavours, cultures and food traditions." },
-  { name: "Devotion", sub: "A commitment carried through generations.", body: "Built by a family and carried forward by the next generation, Diamond's story is rooted in dedication to its food, its people and the trust placed in the name." },
+  { name: "Dish", sub: "What brings people to the table.", body: "Food is at the heart of everything. From familiar favourites to regional specialities and cuisines from around the world, the dish is where every Diamond experience begins." },
+  { name: "Detail", sub: "What makes the difference.", body: "The experience is shaped by the little things: the presentation, the balance of flavours, the timing of service and the attention given to every part of the table." },
+  { name: "Diversity", sub: "Many flavours. One table.", body: "Different regions, traditions and culinary influences bring different tastes to the same table. Diversity is the ability to bring these flavours together while allowing each one to keep its character." },
+  { name: "Devotion", sub: "The spirit behind the name.", body: "It is the commitment that carries a family business across generations. The care behind the preparation, the pride in the work and the responsibility of bringing people together." },
 ] as const;
 
 export const kutchChapters = ["The earthquake", "The need for food", "The people involved", "Preparation", "Movement of meals", "Communities being served"] as const;
