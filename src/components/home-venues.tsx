@@ -1,130 +1,150 @@
+import { useCallback, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import {
-  HOME_EVENT_CITIES,
-  HOME_FINAL_CTA,
-  HOME_VENUES_SECTION,
-  HOME_VENUE_CATEGORIES,
-} from "@/lib/home-data";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import useEmblaCarousel from "embla-carousel-react";
+import { HOME_FINAL_CTA, HOME_VENUES_SECTION, HOME_VENUE_LOGOS } from "@/lib/home-data";
 
 /**
- * Redesigned Venue & Destination homepage preview (Part 06).
- * - Symmetrical 3-column venue showcase with equal 4:3 official photographs.
- * - Confirmed empanelled venues, selected 5-star hotel venues, and previous event locations.
- * - 7-city horizontal strip (2-col on mobile) + clear CTA linking to /venues.
+ * Refined Venue Logo Carousel on the homepage (Part 07).
+ * - Compact, single-band horizontal strip of official venue logos on clean ivory.
+ * - Calm automatic advance that pauses on hover/focus, supports desktop drag and
+ *   mobile touch swipe, offers accessible prev/next controls, and respects reduced motion.
  */
 export function HomeVenueSection() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: true,
+    align: "start",
+    dragFree: true,
+    containScroll: false,
+  });
+  const pausedRef = useRef(false);
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setInterval(() => {
+      if (!pausedRef.current) {
+        emblaApi.scrollNext();
+      }
+    }, 3400);
+
+    return () => window.clearInterval(timer);
+  }, [emblaApi]);
+
   return (
     <section
-      data-header-theme="dark"
-      data-venue-showcase=""
-      className="bg-ink py-20 text-ivory md:py-28"
+      data-header-theme="light"
+      data-venue-carousel=""
+      aria-label="Venues Diamond has worked with"
+      className="border-t border-ink/15 bg-ivory py-20 text-ink md:py-24"
     >
       <div className="editorial-grid">
-        <div className="grid gap-6 border-t border-ivory/15 pt-8 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <div className="lg:col-span-7">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
             <p className="eyebrow text-gold">{HOME_VENUES_SECTION.eyebrow}</p>
             <h2 data-mask-heading="" className="display-lg mt-4">
               {HOME_VENUES_SECTION.headline}
             </h2>
+            <p className="t-body mt-4 text-ink/70">{HOME_VENUES_SECTION.copy}</p>
           </div>
-          <div className="lg:col-span-5">
-            <p className="t-body text-ivory/72">{HOME_VENUES_SECTION.copy}</p>
+
+          <div className="flex items-center gap-2.5 self-start lg:self-end">
+            <button
+              type="button"
+              onClick={scrollPrev}
+              aria-label="Previous venues"
+              className="flex size-10 items-center justify-center border border-ink/20 text-ink/75 transition-colors duration-200 hover:border-gold hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              <ArrowLeft className="size-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={scrollNext}
+              aria-label="Next venues"
+              className="flex size-10 items-center justify-center border border-ink/20 text-ink/75 transition-colors duration-200 hover:border-gold hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </button>
           </div>
         </div>
 
+        {/* Horizontal logo carousel */}
         <div
-          data-testid="home-venue-grid"
-          className="mt-12 grid grid-cols-1 gap-x-7 gap-y-12 md:mt-16 md:grid-cols-2 lg:grid-cols-3"
+          data-testid="home-venue-carousel"
+          onMouseEnter={() => {
+            pausedRef.current = true;
+          }}
+          onMouseLeave={() => {
+            pausedRef.current = false;
+          }}
+          onFocusCapture={() => {
+            pausedRef.current = true;
+          }}
+          onBlurCapture={() => {
+            pausedRef.current = false;
+          }}
+          className="relative mt-12 border-y border-ink/15 py-10 md:mt-14 md:py-12"
         >
-          {HOME_VENUE_CATEGORIES.map((category) => (
-            <article
-              key={category.id}
-              data-testid={`venue-category-${category.id}`}
-              className="group flex flex-col"
-            >
-              <div
-                data-venue-clip=""
-                className="relative aspect-[4/3] w-full overflow-hidden bg-ivory/8"
-              >
-                <img
-                  src={category.image}
-                  alt={category.alt}
-                  loading="lazy"
-                  style={{ objectPosition: category.objectPosition }}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.025]"
-                />
-              </div>
+          {/* Subtle edge fades matching ivory background */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-12 bg-gradient-to-r from-ivory to-transparent md:block"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-12 bg-gradient-to-l from-ivory to-transparent md:block"
+          />
 
-              <div data-venue-header="" className="mt-6">
-                <p className="eyebrow text-gold">{category.label}</p>
-                <h3 className="t-h3 mt-3 text-ivory lg:min-h-[2.3em]">{category.heading}</h3>
-              </div>
-
-              <p className="t-support mt-4 text-ivory/70 lg:min-h-[6.5rem]">{category.description}</p>
-
-              <ul
-                className={`mt-6 border-t border-ivory/15 pt-4 ${
-                  category.id === "beyond"
-                    ? "grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
-                    : "space-y-2.5"
-                }`}
-              >
-                {category.locations.map((place) => (
-                  <li
-                    key={place}
-                    className="border-b border-ivory/10 pb-2 text-[14px] leading-snug text-ivory/88"
-                  >
-                    {place}
-                  </li>
-                ))}
-              </ul>
-
-              {category.footnote ? (
-                <p className="t-caption mt-4 text-ivory/50">{category.footnote}</p>
-              ) : null}
-            </article>
-          ))}
-        </div>
-
-        {/* Selected event cities strip */}
-        <div className="mt-14 pt-8 md:mt-16">
-          <div data-venue-line="" className="h-px w-full origin-left bg-ivory/20" />
-          <div className="mt-7 flex flex-col gap-5 lg:flex-row lg:items-baseline lg:justify-between">
-            <p className="eyebrow shrink-0 text-gold">
-              {HOME_VENUES_SECTION.citiesEyebrow}
-            </p>
-            <ul
-              data-testid="home-event-cities"
-              aria-label="Selected event cities"
-              className="grid grid-cols-2 gap-x-6 gap-y-2.5 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-0 sm:gap-y-2"
-            >
-              {HOME_EVENT_CITIES.map((city, index) => (
-                <li
-                  key={city}
-                  className="inline-flex items-baseline text-[12px] font-medium uppercase tracking-[0.11em] text-ivory/85 sm:text-[13px]"
+          <div ref={emblaRef} className="cursor-grab overflow-hidden active:cursor-grabbing">
+            <div className="flex items-center">
+              {HOME_VENUE_LOGOS.map((venue) => (
+                <div
+                  key={venue.id}
+                  data-testid="venue-logo-slide"
+                  title={venue.name}
+                  className="flex min-w-0 flex-[0_0_50%] flex-col items-center justify-center px-5 sm:flex-[0_0_33.333%] md:flex-[0_0_25%] md:px-7 lg:flex-[0_0_20%] xl:flex-[0_0_16.666%]"
                 >
-                  <span>{city}</span>
-                  {index < HOME_EVENT_CITIES.length - 1 ? (
-                    <span
-                      aria-hidden="true"
-                      className="mx-3.5 hidden text-ivory/30 sm:inline"
-                    >
-                      /
-                    </span>
-                  ) : null}
-                </li>
+                  <div className="flex h-20 w-full flex-col items-center justify-center">
+                    {venue.logo ? (
+                      <>
+                        <img
+                          src={venue.logo}
+                          alt={venue.name}
+                          loading="lazy"
+                          decoding="async"
+                          draggable={false}
+                          className={`w-auto max-w-[155px] select-none object-contain transition-opacity duration-300 hover:opacity-100 ${
+                            venue.heightClass ?? "h-12"
+                          } ${
+                            venue.invertOnLight ? "opacity-85 brightness-0" : "opacity-90"
+                          } ${venue.framedBadge ? "rounded-[3px]" : ""}`}
+                        />
+                        {venue.sublabel ? (
+                          <span className="mt-2 text-center text-[10px] font-medium uppercase tracking-[0.14em] text-ink/65">
+                            {venue.sublabel}
+                          </span>
+                        ) : null}
+                      </>
+                    ) : (
+                      <span className="max-w-[160px] text-center font-display text-[17px] leading-snug tracking-[-0.01em] text-ink/82 transition-colors duration-300 hover:text-ink">
+                        {venue.name}
+                      </span>
+                    )}
+                  </div>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
 
-        {/* Venue CTA */}
-        <div className="mt-10 flex flex-col gap-5 border-t border-ivory/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="eyebrow text-ivory/60">{HOME_VENUES_SECTION.ctaPrompt}</p>
+        <div className="mt-10 flex justify-start">
           <Link
             to="/venues"
-            className="t-button group inline-flex w-full items-center justify-center gap-3 border border-gold/80 px-7 py-4 uppercase text-ivory transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-[#161915] sm:w-auto"
+            className="t-button group inline-flex w-full items-center justify-center gap-3 border border-ink bg-ink px-7 py-4 uppercase text-ivory transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-[#161915] sm:w-auto"
           >
             <span>{HOME_VENUES_SECTION.ctaLabel}</span>
             <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />

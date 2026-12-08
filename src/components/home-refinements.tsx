@@ -1,9 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Pause, Play } from "lucide-react";
-import { HOME_GALLERY_SECTION, type HomeGalleryShot } from "@/lib/home-data";
+import { HOME_ABOUT_COPY, HOME_GALLERY_SECTION, type HomeGalleryShot } from "@/lib/home-data";
 
-/** About Us — approved top About Diamond section ("Built around the table."). */
+/** About Us — refined family story ("More than four decades of food and family."). */
 export function AboutUsSection({ image }: { image: string }) {
   return (
     <section
@@ -23,34 +22,28 @@ export function AboutUsSection({ image }: { image: string }) {
             className="absolute inset-x-0 -top-[5%] h-[110%] w-full object-cover will-change-transform"
           />
         </div>
-        <div className="flex flex-col justify-center lg:w-[88%]">
+        <div className="flex flex-col justify-center lg:w-[90%]">
           <p data-about-label="" className="eyebrow text-gold">
-            02 / About us
+            {HOME_ABOUT_COPY.eyebrow}
           </p>
           <h2 className="display-lg mt-6">
-            <span data-about-line="" className="block overflow-hidden">
-              <span className="block will-change-transform">Built around</span>
-            </span>
-            <span data-about-line="" className="block overflow-hidden">
-              <span className="block will-change-transform">the table.</span>
-            </span>
+            {HOME_ABOUT_COPY.headlineLines.map((line) => (
+              <span key={line} data-about-line="" className="block overflow-hidden">
+                <span className="block will-change-transform">{line}</span>
+              </span>
+            ))}
           </h2>
-          <p data-about-p="" className="t-lead mt-8 text-ink/82">
-            Founded in 1981, Diamond Hospitality began as a family-led catering business with a
-            simple belief: bringing people together starts with bringing the right things to the
-            table.
+          <p data-about-p="" className="t-lead mt-8 text-ink/84">
+            {HOME_ABOUT_COPY.paragraphs[0]}
           </p>
-          <p data-about-p="" className="t-body mt-5 text-ink/68">
-            Over the years, that belief has grown into a hospitality business spanning weddings,
-            private celebrations, corporate gatherings, community occasions and large-scale events.
-            From the food and the people behind it to the planning, preparation and service that
-            hold everything together, we look after the details that make an occasion feel complete.
+          <p data-about-p="" className="t-body mt-5 text-ink/70">
+            {HOME_ABOUT_COPY.paragraphs[1]}
+          </p>
+          <p data-about-p="" className="t-body mt-5 text-ink/70">
+            {HOME_ABOUT_COPY.paragraphs[2]}
           </p>
           <blockquote data-about-p="" className="mt-9 border-t border-gold/45 pt-6">
-            <p className="text-ink">
-              Because the best occasions are about more than what is served. They are about everyone
-              who comes together.
-            </p>
+            <p className="text-ink">{HOME_ABOUT_COPY.closingLine}</p>
           </blockquote>
         </div>
       </div>
@@ -149,45 +142,7 @@ export function DiamondLoader({ logo, image }: { logo: string; image: string }) 
   );
 }
 
-function GalleryRibbonCard({ shot, duplicate }: { shot: HomeGalleryShot; duplicate?: boolean }) {
-  const widthClass =
-    shot.orientation === "portrait"
-      ? "w-[210px] sm:w-[235px] lg:w-[265px]"
-      : "w-[320px] sm:w-[390px] lg:w-[450px]";
-
-  return (
-    <figure
-      data-testid={duplicate ? undefined : "home-gallery-tile"}
-      className={`group/card shrink-0 flex flex-col ${widthClass}`}
-    >
-      <Link
-        to="/gallery"
-        tabIndex={duplicate ? -1 : undefined}
-        aria-label={duplicate ? undefined : `${shot.category} — explore in gallery`}
-        className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-      >
-        <div className="relative h-[230px] w-full overflow-hidden bg-ink/8 sm:h-[268px] lg:h-[306px]">
-          <img
-            src={shot.image}
-            alt={duplicate ? "" : shot.alt}
-            loading="eager"
-            decoding="async"
-            style={{ objectPosition: shot.objectPosition }}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover/card:scale-[1.035]"
-          />
-        </div>
-        <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-ink/12 pt-2.5">
-          <span className="t-caption text-ink/85 transition-colors duration-300 group-hover/card:text-ink">
-            {shot.category}
-          </span>
-          <span className="t-num shrink-0 text-gold">{shot.index}</span>
-        </figcaption>
-      </Link>
-    </figure>
-  );
-}
-
-/** Editorial dual-row opposing moving gallery ribbon showcasing curated official Google Drive photography. */
+/** Symmetrical 3-column x 2-row homepage gallery grid with clean editorial captions. */
 export function GalleryPreview({
   shots,
   cta,
@@ -195,117 +150,62 @@ export function GalleryPreview({
   shots: readonly HomeGalleryShot[];
   cta: ReactNode;
 }) {
-  const [paused, setPaused] = useState(false);
-  const row1 = shots.filter((s) => s.row === 1);
-  const row2 = shots.filter((s) => s.row === 2);
-
   return (
     <section
       data-header-theme="light"
       data-gallery-preview=""
-      data-gallery-paused={paused}
       className="bg-ivory py-20 text-ink md:py-28"
     >
       <div className="editorial-grid">
-        <div className="grid gap-6 border-t border-ink/15 pt-8 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <div className="lg:col-span-7">
-            <p className="eyebrow text-gold">{HOME_GALLERY_SECTION.eyebrow}</p>
-            <h2 data-mask-heading="" className="display-lg mt-4">
+        <div className="border-t border-ink/15 pt-8">
+          <p className="eyebrow text-gold">{HOME_GALLERY_SECTION.eyebrow}</p>
+          <div className="mt-4 grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <h2 data-mask-heading="" className="display-lg lg:col-span-6">
               {HOME_GALLERY_SECTION.headline}
             </h2>
-          </div>
-          <div className="space-y-3 lg:col-span-5">
-            {HOME_GALLERY_SECTION.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="t-body text-ink/70">
-                {paragraph}
-              </p>
-            ))}
+            <p className="t-body text-ink/70 lg:col-span-5 lg:col-start-8">
+              {HOME_GALLERY_SECTION.supporting}
+            </p>
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-between gap-4 border-t border-ink/12 pt-4">
-          <p className="t-caption uppercase tracking-[0.14em] text-ink/55">
-            Hover any frame to pause · Click to open full archive
-          </p>
-          <button
-            type="button"
-            aria-pressed={paused}
-            onClick={() => setPaused((prev) => !prev)}
-            className="t-caption inline-flex shrink-0 items-center gap-2 whitespace-nowrap border border-ink/20 px-3.5 py-2 uppercase tracking-[0.12em] text-ink/80 transition-colors duration-200 hover:border-gold hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-          >
-            {paused ? (
-              <Play className="size-3.5 text-gold" aria-hidden="true" />
-            ) : (
-              <Pause className="size-3.5 text-gold" aria-hidden="true" />
-            )}
-            <span>{paused ? "Resume motion" : "Pause motion"}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Full-bleed dual-row moving editorial gallery */}
-      <div
-        data-testid="home-gallery-grid"
-        className="relative mt-9 space-y-6 overflow-x-clip sm:space-y-7 md:mt-11"
-      >
-        {/* Subtle edge fades matching paper surface */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-16 bg-gradient-to-r from-ivory to-transparent md:block lg:w-24"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-16 bg-gradient-to-l from-ivory to-transparent md:block lg:w-24"
-        />
-
-        {/* Row 1: Celebrations, Decor, Tablescapes & Hospitality (drifts left) */}
-        <div className="home-gallery-row overflow-x-clip">
-          <div
-            data-testid="home-gallery-track-1"
-            className={`home-gallery-track home-gallery-track-left flex w-max gap-4 sm:gap-5 ${
-              paused ? "home-gallery-paused" : ""
-            }`}
-          >
-            <div className="flex shrink-0 gap-4 sm:gap-5">
-              {row1.map((shot) => (
-                <GalleryRibbonCard key={shot.index} shot={shot} />
-              ))}
-            </div>
-            <div aria-hidden="true" className="flex shrink-0 gap-4 sm:gap-5">
-              {row1.map((shot) => (
-                <GalleryRibbonCard key={`dup-${shot.index}`} shot={shot} duplicate />
-              ))}
-            </div>
-          </div>
+          data-testid="home-gallery-grid"
+          className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-x-7 lg:gap-y-11"
+        >
+          {shots.map((shot) => (
+            <figure
+              key={shot.index}
+              data-testid="home-gallery-tile"
+              className="group flex flex-col"
+            >
+              <Link
+                to="/gallery"
+                aria-label={`${shot.category} — explore in gallery`}
+                className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink/8">
+                  <img
+                    src={shot.image}
+                    alt={shot.alt}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ objectPosition: shot.objectPosition }}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.025] motion-reduce:transition-none"
+                  />
+                </div>
+                <figcaption className="mt-3.5 flex items-baseline justify-between gap-4 border-t border-ink/12 pt-3">
+                  <span className="t-caption text-ink/85 transition-colors duration-300 group-hover:text-ink">
+                    {shot.category}
+                  </span>
+                  <span className="t-num shrink-0 text-gold">{shot.index}</span>
+                </figcaption>
+              </Link>
+            </figure>
+          ))}
         </div>
 
-        {/* Row 2: Studio Culinary Craft, Twilight Buffets & Sweet Affair (drifts right) */}
-        <div className="home-gallery-row overflow-x-clip">
-          <div
-            data-testid="home-gallery-track-2"
-            className={`home-gallery-track home-gallery-track-right flex w-max gap-4 sm:gap-5 ${
-              paused ? "home-gallery-paused" : ""
-            }`}
-          >
-            <div className="flex shrink-0 gap-4 sm:gap-5">
-              {row2.map((shot) => (
-                <GalleryRibbonCard key={shot.index} shot={shot} />
-              ))}
-            </div>
-            <div aria-hidden="true" className="flex shrink-0 gap-4 sm:gap-5">
-              {row2.map((shot) => (
-                <GalleryRibbonCard key={`dup-${shot.index}`} shot={shot} duplicate />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="editorial-grid">
-        <div className="mt-12 flex flex-col gap-5 border-t border-ink/15 pt-7 sm:flex-row sm:items-center sm:justify-between md:mt-14">
-          <p className="eyebrow text-ink/60">{HOME_GALLERY_SECTION.ctaPrompt}</p>
-          <div className="sm:shrink-0">{cta}</div>
-        </div>
+        <div className="mt-12 flex justify-start border-t border-ink/15 pt-8 md:mt-14">{cta}</div>
       </div>
     </section>
   );

@@ -1,13 +1,21 @@
 import { DRIVE_PHOTOS } from "./drive-highlights";
 
+export interface HomeRangeItem {
+  number: string;
+  name: string;
+  description: string;
+  image: string;
+  alt: string;
+  orientation: "portrait" | "landscape";
+  objectPosition: string;
+}
+
 export interface HomeGalleryShot {
   index: string;
   category: string;
   image: string;
   alt: string;
   objectPosition: string;
-  orientation: "landscape" | "portrait";
-  row: 1 | 2;
 }
 
 export interface HomeOffering {
@@ -19,45 +27,164 @@ export interface HomeOffering {
   objectPosition: string;
 }
 
-export interface HomeVenueCategory {
-  id: "empanelled" | "hotels" | "beyond";
-  number: string;
-  label: string;
-  heading: string;
-  description: string;
-  image: string;
-  alt: string;
-  objectPosition: string;
-  locations: readonly string[];
-  footnote?: string;
+export interface HomeVenueLogo {
+  id: string;
+  name: string;
+  logo?: string;
+  sublabel?: string;
+  /** Applied when an official transparent PNG is white-only and needs dark ink rendering on ivory. */
+  invertOnLight?: boolean;
+  /** Fine-tunes optical balance across wide wordmarks vs taller crests. */
+  heightClass?: string;
+  /** Clean subtle rounding for full-bleed square venue emblem assets. */
+  framedBadge?: boolean;
 }
 
-export const HOME_GALLERY_SECTION = {
-  eyebrow: "04 / A glimpse of Diamond",
-  headline: "A closer look at what comes together.",
+export const HOME_HERO_COPY = {
+  headlineLines: ["Catering with a sense", "of occasion."] as const,
+  supporting:
+    "45+ years of bringing exceptional food and thoughtful service to life's most meaningful celebrations.",
+} as const;
+
+export const HOME_ABOUT_COPY = {
+  eyebrow: "02 / About us",
+  headlineLines: ["More than four decades", "of food and family."] as const,
   paragraphs: [
-    "From the first details of a setting to the food, people and moments around the table, every occasion has something worth remembering.",
-    "The Gallery is where visitors get a visual sense of Diamond's work across celebrations, cuisines, large gatherings and hospitality experiences.",
-  ],
-  ctaPrompt: "A little more to explore",
+    "Founded in 1981, Diamond began with a small kitchen in Matunga, preparing food for just ten people.",
+    "Over the years, the work grew across weddings, private celebrations, corporate gatherings, community events and large-scale celebrations. The settings and scale have changed, but the focus has remained on thoughtful food, careful preparation and the people gathered around it.",
+    "Today, the next generation carries that story forward, building on the foundations laid by the family.",
+  ] as const,
+  closingLine: "More than four decades later, the story continues.",
+} as const;
+
+export const HOME_RANGE_SECTION = {
+  eyebrow: "03 / THE RANGE",
+  headlineLines: ["Ten culinary directions.", "One table."] as const,
+  supporting:
+    "From Indian classics and regional favourites to global influences and contemporary creations, explore ten selected directions from the Diamond menu.",
+} as const;
+
+export const HOME_RANGE_ITEMS: readonly HomeRangeItem[] = [
+  {
+    number: "01",
+    name: "Indian Classics",
+    description:
+      "Timeless North and regional Indian preparations — slow-simmered gravies, fragrant dals and tandoor breads made for gatherings of every kind.",
+    image: DRIVE_PHOTOS.foodIndianNaanCurry,
+    alt: "Indian classics spread by Diamond Hospitality with slow-simmered vegetarian curries and blistered garlic naan",
+    orientation: "portrait",
+    objectPosition: "50% 50%",
+  },
+  {
+    number: "02",
+    name: "European",
+    description:
+      "Artisan wood-fired pizzas, baked pastas and refined continental plates shaped by seasonal European kitchens.",
+    image: DRIVE_PHOTOS.foodWoodFiredPizzeria,
+    alt: "Artisan wood-fired pizzas and European bakes presented freshly from Diamond Hospitality's ovens",
+    orientation: "portrait",
+    objectPosition: "50% 50%",
+  },
+  {
+    number: "03",
+    name: "Oriental",
+    description:
+      "Steamed dim sum baskets, crisp aromatics, wok-tossed noodles and layered Asian flavours balanced with clarity and restraint.",
+    image: DRIVE_PHOTOS.foodOrientalWok,
+    alt: "Glossy high-flame Oriental wok vegetables and mushrooms plated in porcelain by Diamond Hospitality",
+    orientation: "portrait",
+    objectPosition: "50% 50%",
+  },
+  {
+    number: "04",
+    name: "American",
+    description:
+      "Bold comfort-food favourites, char-grilled wraps, golden starters and hearty contemporary plates crafted for lively evening service.",
+    image: "/images/diamond/official/food/mexican-burrito-wraps.webp",
+    alt: "Char-grilled wraps overflowing with roasted vegetables, black beans, sweet corn and fresh herbs by Diamond Hospitality",
+    orientation: "landscape",
+    objectPosition: "50% 50%",
+  },
+  {
+    number: "05",
+    name: "Mediterranean",
+    description:
+      "Crisp herb falafel, warm flatbreads, bright olive oil, fresh herbs and generous mezze tables built around shared abundance.",
+    image: "/images/diamond/official/food/mediterranean-fusion-bowl.webp",
+    alt: "Vibrant plated Mediterranean grain and herb sharing bowl with fresh dips and roasted vegetables by Diamond Hospitality",
+    orientation: "portrait",
+    objectPosition: "50% 50%",
+  },
+  {
+    number: "06",
+    name: "Molecular Gastronomy",
+    description:
+      "Playful technique, layered textures and unexpected plated vessels that give familiar ingredients a contemporary expression.",
+    image: "/images/diamond/official/food/international-curry-martini.webp",
+    alt: "Contemporary layered savoury dish presented in crystal martini vessels with crisp garnishes by Diamond Hospitality",
+    orientation: "portrait",
+    objectPosition: "50% 48%",
+  },
+  {
+    number: "07",
+    name: "Modern Indian",
+    description:
+      "Recognisable regional Indian flavours reimagined with refined plating, bright contemporary finishes and thoughtful balance.",
+    image: "/images/diamond/official/food/modern-indian-plated-curry.webp",
+    alt: "Contemporary Modern Indian plated dish with saffron drizzle, microgreens and warm flatbread on dark slate",
+    orientation: "portrait",
+    objectPosition: "50% 50%",
+  },
+  {
+    number: "08",
+    name: "Chaat Bazaar",
+    description:
+      "Sweet, tangy, crisp and spiced — classic dahi vada, freshly assembled street chaats and nostalgic live bazaar counters.",
+    image: DRIVE_PHOTOS.foodChaatCrystalCoupes,
+    alt: "Layered Indian chaat presented in crystal coupes on a hammered brass tray by Diamond Hospitality",
+    orientation: "portrait",
+    objectPosition: "50% 50%",
+  },
+  {
+    number: "09",
+    name: "Jain & Satvik",
+    description:
+      "Pure vegetarian dishes prepared with strict care for Jain and Satvik culinary traditions, without compromising depth of flavour.",
+    image: DRIVE_PHOTOS.foodJainSatvikSpread,
+    alt: "Pure Jain and Satvik vegetarian spread arranged with seasonal sabzi, slow-simmered curry and warm breads",
+    orientation: "portrait",
+    objectPosition: "50% 50%",
+  },
+  {
+    number: "10",
+    name: "Desserts and more",
+    description:
+      "Handcrafted mithai, warm Indian classics, plated patisserie and indulgent finales that linger well past the last course.",
+    image: DRIVE_PHOTOS.foodPlatedChocolateCylinder,
+    alt: "Sculpted fine-dining dark chocolate cylinder dessert plated on porcelain by Diamond Hospitality",
+    orientation: "portrait",
+    objectPosition: "50% 50%",
+  },
+];
+
+export const HOME_GALLERY_SECTION = {
+  eyebrow: "04 / GALLERY",
+  headline: "A glimpse of Diamond.",
+  supporting: "Food, settings and moments from the celebrations we bring together.",
   ctaLabel: "Explore the gallery",
 } as const;
 
 /**
- * 14 visually curated official Google Drive photographs arranged across two
- * opposing editorial motion ribbons (Row 1: settings, decor, tablescapes &
- * live service; Row 2: studio culinary craft, architectural buffets & mithai).
+ * Six strongest genuine Diamond Hospitality photographs arranged in a
+ * symmetrical 3-column x 2-row 4:3 editorial grid.
  */
 export const HOME_GALLERY_SHOTS: readonly HomeGalleryShot[] = [
-  // ROW 1 — Celebrations, Decor, Tablescapes & Live Architecture (drifting left)
   {
     index: "01",
     category: "Weddings & Celebrations",
     image: DRIVE_PHOTOS.redRoseCandelabraBanquet,
     alt: "Deep-crimson velvet evening wedding banquet pavilion styled with tall silver rose candelabras and candlelit round dining tables",
     objectPosition: "50% 50%",
-    orientation: "landscape",
-    row: 1,
   },
   {
     index: "02",
@@ -65,120 +192,44 @@ export const HOME_GALLERY_SHOTS: readonly HomeGalleryShot[] = [
     image: DRIVE_PHOTOS.qawaliCandlelitTable,
     alt: "Candlelit outdoor celebration table laid with silver chargers, cobalt napkins, pierced brass lanterns and warm florals",
     objectPosition: "50% 52%",
-    orientation: "landscape",
-    row: 1,
   },
   {
     index: "03",
-    category: "Live Counter Architecture",
+    category: "Live Food Experiences",
     image: DRIVE_PHOTOS.oliveGreenTrolley,
-    alt: "Bespoke olive-green outdoor buffet trolley and architectural catering line framed by twilight palms and botanicals",
+    alt: "Bespoke olive-green outdoor buffet trolley and live catering counter framed by twilight palms and botanicals",
     objectPosition: "50% 48%",
-    orientation: "landscape",
-    row: 1,
   },
   {
     index: "04",
     category: "Grand Receptions",
     image: DRIVE_PHOTOS.dubaiBallroomChandeliers,
-    alt: "Grand indoor wedding reception ballroom with sweeping crimson ceiling drapes, glowing chandeliers and polished celebration floor",
+    alt: "Grand indoor wedding reception ballroom with sweeping crimson ceiling drapes, glowing chandeliers and celebration floor",
     objectPosition: "50% 50%",
-    orientation: "landscape",
-    row: 1,
   },
   {
     index: "05",
     category: "Hospitality & Service",
     image: DRIVE_PHOTOS.rusticWoodenHosts,
     alt: "Uniformed Diamond Hospitality hosts tending an architectural timber-and-brass buffet station beneath floral installations",
-    objectPosition: "50% 38%",
-    orientation: "landscape",
-    row: 1,
+    objectPosition: "50% 34%",
   },
   {
     index: "06",
-    category: "Botanical Dining",
-    image: DRIVE_PHOTOS.forestCanopyChandeliers,
-    alt: "Crystal chandeliers suspended through a lush botanical canopy above an expansive evening dining hall and uniformed staff",
-    objectPosition: "50% 48%",
-    orientation: "landscape",
-    row: 1,
-  },
-  {
-    index: "07",
-    category: "Daytime Celebrations",
-    image: DRIVE_PHOTOS.greenFlowerPavilion,
-    alt: "Sunlit pistachio-and-white draped garden wedding pavilion with cascading hanging floral chandeliers and dressed round tables",
+    category: "Food & Culinary Craft",
+    image: "/images/diamond/official/food/dal-makhani.webp",
+    alt: "Slow-simmered Punjabi dal makhani finished with cream swirl and fresh coriander in a hand-turned timber bowl by Diamond Hospitality",
     objectPosition: "50% 50%",
-    orientation: "landscape",
-    row: 1,
-  },
-
-  // ROW 2 — Studio Culinary Craft, Buffet Design & Sweet Affair (drifting right)
-  {
-    index: "08",
-    category: "Indian Classics",
-    image: DRIVE_PHOTOS.foodIndianNaanCurry,
-    alt: "Slow-simmered Indian vegetarian curries plated alongside blistered garlic naan in sunlit editorial presentation",
-    objectPosition: "50% 50%",
-    orientation: "portrait",
-    row: 2,
-  },
-  {
-    index: "09",
-    category: "Twilight Buffets",
-    image: DRIVE_PHOTOS.whiteWoodenTwilightBuffet,
-    alt: "Carved ivory-and-terracotta outdoor garden buffet pavilion glowing beneath banyan trees and arched floral frames",
-    objectPosition: "50% 48%",
-    orientation: "landscape",
-    row: 2,
-  },
-  {
-    index: "10",
-    category: "Asian & Global",
-    image: DRIVE_PHOTOS.foodBangkokBlueRice,
-    alt: "Butterfly-pea blue jasmine rice paired with vibrant golden Thai curry and garnishes from Diamond's Asian kitchens",
-    objectPosition: "50% 50%",
-    orientation: "portrait",
-    row: 2,
-  },
-  {
-    index: "11",
-    category: "Signature Setups",
-    image: DRIVE_PHOTOS.canePavilionCounter,
-    alt: "Warm woven-cane and teak architectural live-cooking pavilion illuminated beneath evening fairy lights",
-    objectPosition: "50% 50%",
-    orientation: "landscape",
-    row: 2,
-  },
-  {
-    index: "12",
-    category: "Plated Desserts",
-    image: DRIVE_PHOTOS.foodPlatedChocolateCylinder,
-    alt: "Sculpted fine-dining dark chocolate cylinder dessert plated on porcelain with clean minimalist garnishes",
-    objectPosition: "50% 50%",
-    orientation: "portrait",
-    row: 2,
-  },
-  {
-    index: "13",
-    category: "Destination Lounges",
-    image: DRIVE_PHOTOS.qawaliCourtyardCabana,
-    alt: "Parted golden chiffon courtyard cabana lounge styled with brass lanterns and low diwan seating at twilight",
-    objectPosition: "50% 50%",
-    orientation: "landscape",
-    row: 2,
-  },
-  {
-    index: "14",
-    category: "Diamond Sweet Affair",
-    image: DRIVE_PHOTOS.sweetAffair2025Boxes,
-    alt: "Embossed blush and royal-blue Diamond Sweet Affair festive mithai gift hampers crafted for celebrations",
-    objectPosition: "50% 50%",
-    orientation: "portrait",
-    row: 2,
   },
 ];
+
+export const HOME_EVENTS_SECTION = {
+  eyebrow: "05 / EVENTS",
+  headline: "Every event has its own rhythm.",
+  supporting:
+    "Weddings, corporate gatherings, private celebrations, community events and large-scale productions. Each calls for a different approach, pace and attention to detail.",
+  ctaLabel: "Plan your event",
+} as const;
 
 export const HOME_OFFERINGS_SECTION = {
   eyebrow: "06 / Signature offerings",
@@ -237,77 +288,90 @@ export const HOME_SIGNATURE_OFFERINGS: readonly HomeOffering[] = [
 ];
 
 export const HOME_VENUES_SECTION = {
-  eyebrow: "07 / Venues & destinations",
-  headline: "The places where it all comes together.",
-  copy: "The setting shapes the way an occasion unfolds. From empanelled banquet venues in Mumbai and Thane to selected five-star hotels, event spaces and destinations beyond the city, Diamond works across a range of settings to bring the food and the occasion together.",
-  citiesEyebrow: "Selected event cities",
-  ctaPrompt: "Explore the full venue portfolio",
-  ctaLabel: "Venues & destinations",
+  eyebrow: "07 / VENUES",
+  headline: "Places Diamond has worked.",
+  copy: "A selection of venues and event spaces across Mumbai and beyond.",
+  ctaLabel: "Explore venues & destinations",
 } as const;
 
-export const HOME_VENUE_CATEGORIES: readonly HomeVenueCategory[] = [
+export const HOME_VENUE_LOGOS: readonly HomeVenueLogo[] = [
   {
-    id: "empanelled",
-    number: "01",
-    label: "01 / Empanelled venues",
-    heading: "Spaces to make your own.",
-    description:
-      "Four empanelled venue partners offer different settings for occasions across Mumbai and Thane, from banquet halls to open lawns.",
-    image: "/images/venues/empanelled/asian-01.webp",
-    alt: "Asian Banquets indoor ballroom prepared with warm seating and floral stage in Bhandup West, Mumbai",
-    objectPosition: "50% 48%",
-    locations: [
-      "Asian Banquets, Bhandup West",
-      "Adara Banquets, The Thane Club, Thane",
-      "Samarambh Lawn and Banquets, Ovala",
-      "Welcome Lawns & Banquet, Owala",
-    ],
+    id: "asian-banquets",
+    name: "Asian Banquets",
+    logo: "/images/venues/logos/asian-banquets.png",
+    invertOnLight: true,
+    heightClass: "h-[52px]",
   },
   {
-    id: "hotels",
-    number: "02",
-    label: "02 / Selected hotel venues",
-    heading: "A different setting for grand occasions.",
-    description:
-      "Diamond's catering experience also extends to selected five-star hotel settings in Mumbai, bringing its food and service to established luxury hospitality environments.",
-    image: "/images/venues/five-star/sahara-star-atrium.webp",
-    alt: "Hotel Sahara Star Mumbai glass-domed lagoon atrium dressed for an evening wedding celebration",
-    objectPosition: "50% 48%",
-    locations: ["The Westin Mumbai Powai Lake", "Hotel Sahara Star", "JW Marriott Mumbai"],
+    id: "adara-banquets",
+    name: "Adara Banquets, The Thane Club",
+    logo: "/images/venues/logos/the-thane-club.png",
+    sublabel: "ADARA BANQUETS",
+    heightClass: "h-[34px]",
   },
   {
-    id: "beyond",
-    number: "03",
-    label: "03 / Beyond the city",
-    heading: "More places. More possibilities.",
-    description:
-      "From exhibition grounds and clubs to resort settings and destination occasions, Diamond's work extends beyond conventional banquet spaces.",
-    image: DRIVE_PHOTOS.qawaliCourtyardCabana,
-    alt: "Open-air evening destination lounge pavilion and golden chiffon courtyard cabanas prepared by Diamond Hospitality",
-    objectPosition: "50% 50%",
-    locations: [
-      "Bombay Exhibition Centre, NESCO",
-      "NSCI, Worli",
-      "Royal Western India Turf Club, Mahalaxmi",
-      "Parsi Gymkhana",
-      "Andheri Sports Complex",
-      "Aamby Valley City, Lonavala",
-      "Suraj Water Park",
-      "Shangrila Resort",
-      "Aayush Resort",
-    ],
-    footnote: "Selected previous event locations & destination settings",
+    id: "samarambh-lawn",
+    name: "Samarambh Lawn and Banquets",
+    logo: "/images/venues/logos/samarambh.svg",
+    heightClass: "h-[54px]",
   },
-];
-
-export const HOME_EVENT_CITIES: readonly string[] = [
-  "Delhi",
-  "Jaipur",
-  "Jodhpur",
-  "Udaipur",
-  "Indore",
-  "Mumbai",
-  "Bengaluru",
+  {
+    id: "welcome-lawns",
+    name: "Welcome Lawns & Banquet",
+    logo: "/images/venues/logos/welcome-lawns.webp",
+    heightClass: "h-[54px]",
+    framedBadge: true,
+  },
+  {
+    id: "westin-powai",
+    name: "The Westin Mumbai Powai Lake",
+    logo: "/images/venues/logos/westin.svg",
+    heightClass: "h-[40px]",
+  },
+  {
+    id: "hotel-sahara-star",
+    name: "Hotel Sahara Star",
+    logo: "/images/venues/logos/sahara-star.svg",
+    heightClass: "h-[42px]",
+  },
+  {
+    id: "jw-marriott-mumbai",
+    name: "JW Marriott Mumbai",
+    logo: "/images/venues/logos/jw-marriott.svg",
+    heightClass: "h-[44px]",
+  },
+  {
+    id: "nesco-bec",
+    name: "Bombay Exhibition Centre, NESCO",
+    logo: "/images/venues/logos/nesco.png",
+    heightClass: "h-[34px]",
+  },
+  {
+    id: "nsci-worli",
+    name: "NSCI, Worli",
+    logo: "/images/venues/logos/nsci.png",
+    heightClass: "h-[52px]",
+  },
+  {
+    id: "rwitc",
+    name: "Royal Western India Turf Club",
+  },
+  {
+    id: "parsi-gymkhana",
+    name: "Parsi Gymkhana",
+    logo: "/images/venues/logos/parsi-gymkhana.png",
+    heightClass: "h-[52px]",
+  },
+  {
+    id: "andheri-sports-complex",
+    name: "Andheri Sports Complex",
+  },
+  {
+    id: "aamby-valley-city",
+    name: "Aamby Valley City",
+    logo: "/images/venues/logos/aamby-valley.svg",
+    heightClass: "h-[54px]",
+  },
 ];
 
 export const HOME_FINAL_CTA = {
