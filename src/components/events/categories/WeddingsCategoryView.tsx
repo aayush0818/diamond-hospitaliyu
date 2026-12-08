@@ -38,10 +38,10 @@ const weddingChapterVariants: readonly ChapterVariant[] = [
 
 const weddingJourneyImageBySlug: Record<string, EventImageKey> = {
   engagement: "wedding-engagement-lounge",
-  mehendi: "diwan-lantern-table",
-  haldi: "daytime-mandap-ceremony",
-  sangeet: "wedding-sangeet-stage",
-  "wedding-ceremony": "daytime-garden-pavilion",
+  mehendi: "editorial-mehendi-hands",
+  haldi: "editorial-haldi-ceremony",
+  sangeet: "editorial-sangeet-evening",
+  "wedding-ceremony": "editorial-wedding-ritual",
   reception: "grand-ballroom-reception",
 };
 

@@ -35,8 +35,10 @@ function ContrastingPairChapters({
   leftSpan?: string;
   rightSpan?: string;
 }) {
-  const leftMedia = eventMedia[left.heroImageKey];
-  const rightMedia = eventMedia[right.heroImageKey];
+  const leftCfg = getOccasionVisualConfig("corporate", left.slug);
+  const rightCfg = getOccasionVisualConfig("corporate", right.slug);
+  const leftMedia = eventMedia[leftCfg.heroImageOverride ?? left.heroImageKey];
+  const rightMedia = eventMedia[rightCfg.heroImageOverride ?? right.heroImageKey];
 
   return (
     <div className="grid gap-10 border-t border-[#252A23]/14 py-14 md:py-20 lg:grid-cols-12 lg:gap-10">

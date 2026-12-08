@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { EventUnifiedTemplate } from "@/components/events/EventUnifiedTemplate";
+import { EventsLandingView } from "@/components/events/EventsLandingView";
 import { SiteFooter, SiteHeader } from "@/components/site";
-import { buildEventsLandingTemplateProps } from "@/lib/events-template-model";
 
 export const Route = createFileRoute("/events")({
   head: () => ({
@@ -27,8 +26,8 @@ export const Route = createFileRoute("/events")({
 function EventsPage() {
   return (
     <main className="overflow-x-clip bg-[#FAF8F3] text-[#252A23]">
-      <SiteHeader light />
-      <EventUnifiedTemplate key="events-landing" data={buildEventsLandingTemplateProps()} />
+      <SiteHeader />
+      <EventsLandingView />
       <SiteFooter />
     </main>
   );

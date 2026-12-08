@@ -101,7 +101,7 @@ export const MENU_CUISINE_LINKS: Record<string, MenuConnectionLink> = {
     imageKey: "wedding-chaat",
   },
   desserts: {
-    cuisineId: "desserts",
+    cuisineId: "desserts-and-more",
     title: "Desserts",
     note: "Traditional mithai and handcrafted finales that bring the table together.",
     imageKey: "wedding-dessert",
@@ -353,7 +353,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
     heroTone: "light",
     secondaryHeroImageKey: "wedding-table",
     heroImageOverride: "wedding-engagement-lounge",
-    chapterImages: ["wedding-table", "private-gift", "candlelit-silk-closeup"],
+    chapterImages: ["wedding-engagement-lounge", "private-sweets", "candlelit-silk-closeup"],
     chapterCaptions: [
       "Table composition for two families meeting formally",
       "Ornate gifting hampers welcoming guests into the celebration",
@@ -380,7 +380,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "A generous shared meal and sweets that linger with conversation.",
       },
     ],
-    photoStoryKeys: ["wedding-engagement-lounge", "wedding-table", "private-gift"],
+    photoStoryKeys: ["wedding-engagement-lounge", "wedding-table", "editorial-sangeet-evening"],
     menuLinks: [
       MENU_CUISINE_LINKS["indian-classics"]!,
       MENU_CUISINE_LINKS["modern-indian"]!,
@@ -391,9 +391,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "weddings/mehendi": {
     heroVariant: "panoramic",
     heroTone: "dark",
-    secondaryHeroImageKey: "wedding-chaat",
-    heroImageOverride: "wedding-chaat",
-    chapterImages: ["largescale-street", "detail-drinks-2", "diwan-lantern-table"],
+    secondaryHeroImageKey: "diwan-lantern-table",
+    heroImageOverride: "editorial-mehendi-hands",
+    chapterImages: ["editorial-mehendi-hands", "wedding-chaat", "diwan-lantern-table"],
     chapterCaptions: [
       "Crisp street-inspired plates assembled fresh to order",
       "Chilled daytime beverages suited to sunlit afternoons",
@@ -420,7 +420,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Interactive counters and comforting dishes guests revisit at leisure.",
       },
     ],
-    photoStoryKeys: ["wedding-chaat", "detail-drinks-2", "largescale-street"],
+    photoStoryKeys: ["editorial-mehendi-hands", "diwan-lantern-table", "golden-cabana-lounge"],
     menuLinks: [
       MENU_CUISINE_LINKS["chaat-bazaar"]!,
       MENU_CUISINE_LINKS["indian-classics"]!,
@@ -431,9 +431,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "weddings/haldi": {
     heroVariant: "full-bleed",
     heroTone: "dark",
-    secondaryHeroImageKey: "daytime-orchid-portrait",
-    heroImageOverride: "daytime-mandap-ceremony",
-    chapterImages: ["daytime-orchid-table", "daytime-garden-pavilion", "community-satvik"],
+    secondaryHeroImageKey: "editorial-haldi-turmeric",
+    heroImageOverride: "editorial-haldi-ceremony",
+    chapterImages: ["editorial-haldi-ceremony", "detail-drinks-2", "daytime-orchid-table"],
     chapterCaptions: [
       "Sunlit pistachio satin tables styled with fresh green cymbidium orchids and gold chargers",
       "Airy daytime garden dining pavilion and silver chafing buffet tended by Diamond staff",
@@ -461,7 +461,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "A comforting, fresh daytime meal that brings everyone back to the table.",
       },
     ],
-    photoStoryKeys: ["daytime-mandap-ceremony", "daytime-orchid-table", "daytime-garden-pavilion"],
+    photoStoryKeys: [
+      "editorial-haldi-ceremony",
+      "editorial-haldi-turmeric",
+      "daytime-orchid-table",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["indian-classics"]!,
       MENU_CUISINE_LINKS["jain-satvik"]!,
@@ -473,8 +477,8 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
     heroVariant: "dark-full",
     heroTone: "dark",
     secondaryHeroImageKey: "sangeet-diwan-lounge",
-    heroImageOverride: "wedding-sangeet-stage",
-    chapterImages: ["sangeet-diwan-lounge", "wedding-hall", "largescale-wok"],
+    heroImageOverride: "editorial-sangeet-evening",
+    chapterImages: ["editorial-sangeet-evening", "largescale-wok", "wedding-sangeet-stage"],
     chapterCaptions: [
       "Plush lawn diwan lounges under a pleated gold canopy ready for guests between sets",
       "Crystal-chandeliered evening pavilion laid for formal dining",
@@ -506,7 +510,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Sustained hospitality and desserts as the dance floor takes over.",
       },
     ],
-    photoStoryKeys: ["wedding-sangeet-stage", "sangeet-diwan-lounge", "wedding-table"],
+    photoStoryKeys: ["editorial-sangeet-evening", "wedding-sangeet-stage", "sangeet-diwan-lounge"],
     menuLinks: [
       MENU_CUISINE_LINKS["modern-indian"]!,
       MENU_CUISINE_LINKS["oriental"]!,
@@ -518,8 +522,8 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
     heroVariant: "split",
     heroTone: "light",
     secondaryHeroImageKey: "daytime-mandap-ceremony",
-    heroImageOverride: "daytime-mandap-ceremony",
-    chapterImages: ["daytime-garden-pavilion", "wedding-thali", "community-satvik"],
+    heroImageOverride: "editorial-wedding-ritual",
+    chapterImages: ["editorial-wedding-ritual", "wedding-thali", "daytime-garden-pavilion"],
     chapterCaptions: [
       "Sunlit garden dining pavilion with hanging white orchid chandeliers ready for post-ceremony dining",
       "Traditional brass service honouring heritage flavours",
@@ -547,7 +551,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "A dignified, generous wedding meal honouring tradition and preference.",
       },
     ],
-    photoStoryKeys: ["daytime-mandap-ceremony", "daytime-garden-pavilion", "gold-garden-banquet"],
+    photoStoryKeys: [
+      "editorial-wedding-ritual",
+      "daytime-mandap-ceremony",
+      "daytime-garden-pavilion",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["indian-classics"]!,
       MENU_CUISINE_LINKS["jain-satvik"]!,
@@ -558,9 +566,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "weddings/reception": {
     heroVariant: "panoramic",
     heroTone: "dark",
-    secondaryHeroImageKey: "wedding-royal-buffet",
-    heroImageOverride: "wedding-royal-stage-portrait",
-    chapterImages: ["grand-ballroom-reception", "crimson-long-table", "crimson-pavilion-chefs"],
+    secondaryHeroImageKey: "crimson-long-table",
+    heroImageOverride: "grand-ballroom-reception",
+    chapterImages: ["grand-ballroom-reception", "corporate-modern", "crimson-pavilion-chefs"],
     chapterCaptions: [
       "Grand indoor ballroom framed with crimson stage drapes, brass chandeliers and central dance floor",
       "Candlelit long burgundy head banquet table with rose candelabras and crystal stemware",
@@ -587,7 +595,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Full banquet dining and desserts bringing the wedding to a memorable close.",
       },
     ],
-    photoStoryKeys: ["grand-ballroom-reception", "grand-red-carpet-entry", "wedding-royal-stage"],
+    photoStoryKeys: [
+      "grand-ballroom-reception",
+      "grand-red-carpet-entry",
+      "evening-crimson-candelabra",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["indian-classics"]!,
       MENU_CUISINE_LINKS["modern-indian"]!,
@@ -600,9 +612,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "corporate/product-launches": {
     heroVariant: "split",
     heroTone: "light",
-    secondaryHeroImageKey: "asian-dimsum-counter",
-    heroImageOverride: "asian-dimsum-counter",
-    chapterImages: ["asian-dimsum-counter", "corporate-drinks", "corporate-dining"],
+    secondaryHeroImageKey: "corporate-dining",
+    heroImageOverride: "editorial-product-launch",
+    chapterImages: ["editorial-product-launch", "asian-dimsum-counter", "corporate-dining"],
     chapterCaptions: [
       "Sleek outdoor Asian dim-sum and sushi counter aligned with a contemporary reveal",
       "Clean arrival refreshments ready ahead of the presentation",
@@ -629,7 +641,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Refined, effortless plates that encourage conversation around the launch.",
       },
     ],
-    photoStoryKeys: ["asian-dimsum-counter", "corporate-main", "corporate-drinks"],
+    photoStoryKeys: ["editorial-product-launch", "corporate-dining", "editorial-corporate-gala"],
     menuLinks: [
       MENU_CUISINE_LINKS["european"]!,
       MENU_CUISINE_LINKS["molecular-gastronomy"]!,
@@ -640,9 +652,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "corporate/brand-activations": {
     heroVariant: "asymmetric-two",
     heroTone: "light",
-    secondaryHeroImageKey: "guest-favour-hampers",
-    heroImageOverride: "asian-dimsum-counter",
-    chapterImages: ["asian-dimsum-counter", "guest-favour-hampers", "corporate-drinks"],
+    secondaryHeroImageKey: "editorial-exhibition-hall",
+    heroImageOverride: "editorial-product-launch",
+    chapterImages: ["editorial-product-launch", "corporate-drinks", "editorial-exhibition-hall"],
     chapterCaptions: [
       "Visually sharp live Asian tasting formats built for standing guests",
       "Ribbon-tied guest favour tins staged neatly for event takeaways",
@@ -669,7 +681,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Consistent quality maintained across continuous waves of guests.",
       },
     ],
-    photoStoryKeys: ["asian-dimsum-counter", "guest-favour-hampers", "corporate-drinks"],
+    photoStoryKeys: ["editorial-product-launch", "editorial-exhibition-hall", "corporate-dining"],
     menuLinks: [
       MENU_CUISINE_LINKS["european"]!,
       MENU_CUISINE_LINKS["oriental"]!,
@@ -680,9 +692,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "corporate/annual-meets": {
     heroVariant: "panoramic",
     heroTone: "dark",
-    secondaryHeroImageKey: "largescale-outdoor",
-    heroImageOverride: "corporate-main",
-    chapterImages: ["largescale-outdoor", "corporate-drinks", "detail-prep"],
+    secondaryHeroImageKey: "editorial-corporate-gala",
+    heroImageOverride: "editorial-conference-stage",
+    chapterImages: ["editorial-conference-stage", "corporate-italian", "editorial-corporate-gala"],
     chapterCaptions: [
       "Expansive draped banquet hall and buffet line serving full organisations smoothly",
       "Structured refreshment service between leadership addresses",
@@ -714,7 +726,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Warm evening hospitality or closing refreshments as the meet wraps.",
       },
     ],
-    photoStoryKeys: ["corporate-main", "largescale-outdoor", "detail-prep"],
+    photoStoryKeys: [
+      "editorial-conference-stage",
+      "editorial-corporate-gala",
+      "largescale-outdoor",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["indian-classics"]!,
       MENU_CUISINE_LINKS["european"]!,
@@ -725,9 +741,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "corporate/award-nights": {
     heroVariant: "dark-full",
     heroTone: "dark",
-    secondaryHeroImageKey: "crimson-pavilion-portrait",
-    heroImageOverride: "grand-red-carpet-entry",
-    chapterImages: ["crimson-long-table", "crimson-pavilion-chefs", "evening-crimson-candelabra"],
+    secondaryHeroImageKey: "evening-crimson-candelabra",
+    heroImageOverride: "editorial-corporate-gala",
+    chapterImages: ["editorial-corporate-gala", "corporate-modern", "grand-red-carpet-entry"],
     chapterCaptions: [
       "Candlelit burgundy head banquet table with rose candelabras prepared before recognition begins",
       "Uniformed Diamond chefs standing ready behind the crimson buffet pavilion",
@@ -759,7 +775,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Desserts and closing hospitality as winners and teams celebrate.",
       },
     ],
-    photoStoryKeys: ["grand-red-carpet-entry", "crimson-long-table", "crimson-pavilion-chefs"],
+    photoStoryKeys: [
+      "editorial-corporate-gala",
+      "grand-red-carpet-entry",
+      "evening-crimson-candelabra",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["european"]!,
       MENU_CUISINE_LINKS["modern-indian"]!,
@@ -770,9 +790,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "corporate/conferences": {
     heroVariant: "split",
     heroTone: "light",
-    secondaryHeroImageKey: "daytime-orchid-table",
-    heroImageOverride: "daytime-garden-pavilion",
-    chapterImages: ["daytime-orchid-table", "detail-prep", "corporate-drinks"],
+    secondaryHeroImageKey: "editorial-exhibition-hall",
+    heroImageOverride: "editorial-conference-stage",
+    chapterImages: ["editorial-conference-stage", "detail-menu", "editorial-exhibition-hall"],
     chapterCaptions: [
       "Bright daytime luncheon tables laid cleanly for multi-session delegates",
       "Organised front-of-house staging ahead of punctual break windows",
@@ -809,7 +829,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Afternoon refreshments keeping energy steady until closing remarks.",
       },
     ],
-    photoStoryKeys: ["daytime-garden-pavilion", "daytime-orchid-table", "detail-prep"],
+    photoStoryKeys: ["editorial-conference-stage", "editorial-exhibition-hall", "detail-prep"],
     menuLinks: [
       MENU_CUISINE_LINKS["european"]!,
       MENU_CUISINE_LINKS["mediterranean"]!,
@@ -820,9 +840,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "corporate/town-halls": {
     heroVariant: "panoramic",
     heroTone: "dark",
-    secondaryHeroImageKey: "corporate-main",
-    heroImageOverride: "events-hero",
-    chapterImages: ["corporate-main", "detail-prep", "corporate-drinks"],
+    secondaryHeroImageKey: "editorial-conference-stage",
+    heroImageOverride: "editorial-exhibition-hall",
+    chapterImages: ["editorial-exhibition-hall", "corporate-drinks", "editorial-conference-stage"],
     chapterCaptions: [
       "Accessible counter layouts serving an entire organisation at once",
       "Prepared ahead of schedule for punctual shared breaks",
@@ -855,7 +875,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
       },
     ],
     hasVenueDiagram: true,
-    photoStoryKeys: ["events-hero", "corporate-main", "corporate-drinks"],
+    photoStoryKeys: ["editorial-exhibition-hall", "editorial-conference-stage", "detail-prep"],
     menuLinks: [
       MENU_CUISINE_LINKS["indian-classics"]!,
       MENU_CUISINE_LINKS["european"]!,
@@ -867,8 +887,8 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
     heroVariant: "split",
     heroTone: "light",
     secondaryHeroImageKey: "candlelit-silk-closeup",
-    heroImageOverride: "candlelit-citrus-table",
-    chapterImages: ["candlelit-silk-closeup", "candlelit-citrus-table", "corporate-dining"],
+    heroImageOverride: "editorial-boardroom-dining",
+    chapterImages: ["editorial-boardroom-dining", "corporate-modern", "candlelit-silk-closeup"],
     chapterCaptions: [
       "Measured silver chargers, crystal stemware and candlelight for quiet conversation",
       "Intimate round evening table dressed with warm lanterns and fresh citrus",
@@ -900,7 +920,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Refined closing bites and beverages without interrupting the room.",
       },
     ],
-    photoStoryKeys: ["candlelit-citrus-table", "candlelit-silk-closeup", "corporate-dining"],
+    photoStoryKeys: [
+      "editorial-boardroom-dining",
+      "candlelit-citrus-table",
+      "editorial-institutional-hall",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["european"]!,
       MENU_CUISINE_LINKS["modern-indian"]!,
@@ -911,9 +935,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "corporate/team-celebrations": {
     heroVariant: "asymmetric-two",
     heroTone: "light",
-    secondaryHeroImageKey: "sangeet-diwan-lounge",
-    heroImageOverride: "courtyard-cabana-lawn",
-    chapterImages: ["sangeet-diwan-lounge", "largescale-wok", "wedding-dessert"],
+    secondaryHeroImageKey: "courtyard-cabana-lawn",
+    heroImageOverride: "editorial-private-courtyard",
+    chapterImages: ["editorial-private-courtyard", "largescale-wok", "courtyard-cabana-lawn"],
     chapterCaptions: [
       "Relaxed outdoor lounge seating encouraging informal conversation",
       "Live stations adding energy as the workday shifts to celebration",
@@ -945,7 +969,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Sweets and lively closing moments that feel genuinely celebratory.",
       },
     ],
-    photoStoryKeys: ["courtyard-cabana-lawn", "sangeet-diwan-lounge", "largescale-wok"],
+    photoStoryKeys: [
+      "editorial-private-courtyard",
+      "courtyard-cabana-lawn",
+      "editorial-product-launch",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["oriental"]!,
       MENU_CUISINE_LINKS["american"]!,
@@ -956,9 +984,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "corporate/institutional-gatherings": {
     heroVariant: "split",
     heroTone: "light",
-    secondaryHeroImageKey: "detail-menu",
-    heroImageOverride: "gold-garden-banquet",
-    chapterImages: ["detail-menu", "gold-garden-banquet", "wedding-thali"],
+    secondaryHeroImageKey: "gold-garden-banquet",
+    heroImageOverride: "editorial-institutional-hall",
+    chapterImages: ["editorial-institutional-hall", "wedding-thali", "gold-garden-banquet"],
     chapterCaptions: [
       "Abundant golden garden buffet layouts reflecting institutional poise",
       "Formal outdoor lawn seating with attentive bar and dining service",
@@ -990,7 +1018,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Graceful wrap-up maintaining the decorum of the institution.",
       },
     ],
-    photoStoryKeys: ["gold-garden-banquet", "detail-menu", "corporate-dining"],
+    photoStoryKeys: [
+      "editorial-institutional-hall",
+      "gold-garden-banquet",
+      "editorial-corporate-gala",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["indian-classics"]!,
       MENU_CUISINE_LINKS["european"]!,
@@ -1003,9 +1035,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "private/birthdays": {
     heroVariant: "full-bleed",
     heroTone: "dark",
-    secondaryHeroImageKey: "private-sweets",
-    heroImageOverride: "private-main",
-    chapterImages: ["courtyard-cabana-lawn", "arabian-themed-entrance", "private-sweets"],
+    secondaryHeroImageKey: "courtyard-cabana-lawn",
+    heroImageOverride: "editorial-private-courtyard",
+    chapterImages: ["editorial-private-courtyard", "private-sweets", "courtyard-cabana-lawn"],
     chapterCaptions: [
       "Warm evening lawn cabanas and fire-pit lounges built for milestone gatherings",
       "Thematic entrance styling setting a memorable celebration tone from arrival",
@@ -1032,7 +1064,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Comforting favourites and desserts that feel chosen for the host.",
       },
     ],
-    photoStoryKeys: ["courtyard-cabana-lawn", "arabian-themed-entrance", "private-sweets"],
+    photoStoryKeys: [
+      "editorial-private-courtyard",
+      "courtyard-cabana-lawn",
+      "arabian-themed-entrance",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["chaat-bazaar"]!,
       MENU_CUISINE_LINKS["indian-classics"]!,
@@ -1043,9 +1079,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "private/anniversaries": {
     heroVariant: "split",
     heroTone: "light",
-    secondaryHeroImageKey: "victorian-candelabra-portrait",
-    heroImageOverride: "candlelit-citrus-table",
-    chapterImages: ["victorian-candelabra-portrait", "poolside-lantern-detail", "private-gift"],
+    secondaryHeroImageKey: "candlelit-citrus-table",
+    heroImageOverride: "editorial-boardroom-dining",
+    chapterImages: ["editorial-boardroom-dining", "wedding-dessert", "poolside-lantern-detail"],
     chapterCaptions: [
       "Silver rose candelabra and crystal stemware styled for an intimate evening",
       "Rose-petal and glass-lantern walkways welcoming guests beside the water",
@@ -1078,7 +1114,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
       },
     ],
     photoStoryKeys: [
-      "victorian-candelabra-portrait",
+      "editorial-boardroom-dining",
       "candlelit-citrus-table",
       "evening-crimson-candelabra",
     ],
@@ -1094,7 +1130,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
     heroTone: "light",
     secondaryHeroImageKey: "daytime-orchid-portrait",
     heroImageOverride: "daytime-garden-pavilion",
-    chapterImages: ["daytime-orchid-table", "daytime-orchid-portrait", "private-gift"],
+    chapterImages: ["daytime-garden-pavilion", "private-mediterranean", "daytime-orchid-table"],
     chapterCaptions: [
       "Pistachio satin tables tucked with fresh green orchids for a sunlit gathering",
       "Cascading white orchid chandeliers framing daytime buffet hospitality",
@@ -1126,7 +1162,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Delicate sweets and warm farewells as the afternoon closes.",
       },
     ],
-    photoStoryKeys: ["daytime-garden-pavilion", "daytime-orchid-table", "private-gift"],
+    photoStoryKeys: ["daytime-garden-pavilion", "daytime-orchid-table", "daytime-orchid-portrait"],
     menuLinks: [
       MENU_CUISINE_LINKS["mediterranean"]!,
       MENU_CUISINE_LINKS["indian-classics"]!,
@@ -1137,9 +1173,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "private/family-gatherings": {
     heroVariant: "panoramic",
     heroTone: "dark",
-    secondaryHeroImageKey: "wedding-thali",
-    heroImageOverride: "private-main",
-    chapterImages: ["wedding-thali", "community-regional", "private-sweets"],
+    secondaryHeroImageKey: "golden-cabana-lounge",
+    heroImageOverride: "editorial-private-courtyard",
+    chapterImages: ["editorial-private-courtyard", "wedding-thali", "golden-cabana-lounge"],
     chapterCaptions: [
       "Generous Indian dishes bridging three generations",
       "Regional comfort foods prepared with familiar care",
@@ -1171,7 +1207,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Sweets, warm drinks and unhurried hosting that lets the family stay present.",
       },
     ],
-    photoStoryKeys: ["private-main", "wedding-thali", "community-regional"],
+    photoStoryKeys: [
+      "editorial-private-courtyard",
+      "golden-cabana-lounge",
+      "candlelit-citrus-table",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["indian-classics"]!,
       MENU_CUISINE_LINKS["jain-satvik"]!,
@@ -1183,8 +1223,8 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
     heroVariant: "full-bleed",
     heroTone: "dark",
     secondaryHeroImageKey: "poolside-orchid-table",
-    heroImageOverride: "private-home",
-    chapterImages: ["golden-cabana-lounge", "poolside-orchid-table", "detail-prep"],
+    heroImageOverride: "editorial-private-courtyard",
+    chapterImages: ["editorial-private-courtyard", "private-mediterranean", "golden-cabana-lounge"],
     chapterCaptions: [
       "Intimate courtyard cabana lounge draped for unhurried evening hosting",
       "Poolside evening table glowing with orchids, citrus and turquoise candlelight",
@@ -1211,7 +1251,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Warm comfort plates and desserts while the host stays with friends.",
       },
     ],
-    photoStoryKeys: ["golden-cabana-lounge", "private-mediterranean", "detail-prep"],
+    photoStoryKeys: [
+      "editorial-private-courtyard",
+      "golden-cabana-lounge",
+      "poolside-orchid-table",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["mediterranean"]!,
       MENU_CUISINE_LINKS["chaat-bazaar"]!,
@@ -1224,9 +1268,13 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "community/religious-cultural-gatherings": {
     heroVariant: "split",
     heroTone: "light",
-    secondaryHeroImageKey: "community-satvik",
-    heroImageOverride: "community-satvik",
-    chapterImages: ["community-satvik", "community-regional", "detail-prep"],
+    secondaryHeroImageKey: "editorial-community-rangoli",
+    heroImageOverride: "editorial-community-diwali",
+    chapterImages: [
+      "editorial-community-diwali",
+      "community-satvik",
+      "editorial-community-rangoli",
+    ],
     chapterCaptions: [
       "Pure Satvik and traditional preparations handled with respect",
       "Familiar heritage flavours tailored to community customs",
@@ -1253,7 +1301,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Warm, generous vegetarian dining welcoming every generation equally.",
       },
     ],
-    photoStoryKeys: ["community-satvik", "community-regional", "detail-prep"],
+    photoStoryKeys: [
+      "editorial-community-diwali",
+      "editorial-community-rangoli",
+      "community-feast",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["jain-satvik"]!,
       MENU_CUISINE_LINKS["indian-classics"]!,
@@ -1264,9 +1316,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "community/community-feasts": {
     heroVariant: "panoramic",
     heroTone: "dark",
-    secondaryHeroImageKey: "community-feast",
+    secondaryHeroImageKey: "detail-haveli",
     heroImageOverride: "community-feast",
-    chapterImages: ["detail-prep", "wedding-thali", "community-main"],
+    chapterImages: ["community-feast", "wedding-thali", "detail-haveli"],
     chapterCaptions: [
       "Steady kitchen preparation sustaining quality across sittings",
       "Generous brass and traditional service welcoming large groups",
@@ -1294,7 +1346,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Abundant, familiar dishes served with equal care to every guest.",
       },
     ],
-    photoStoryKeys: ["community-feast", "wedding-thali", "community-main"],
+    photoStoryKeys: ["community-feast", "editorial-community-gate", "detail-haveli"],
     menuLinks: [
       MENU_CUISINE_LINKS["indian-classics"]!,
       MENU_CUISINE_LINKS["jain-satvik"]!,
@@ -1305,9 +1357,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "community/festival-gatherings": {
     heroVariant: "full-bleed",
     heroTone: "dark",
-    secondaryHeroImageKey: "detail-haveli",
-    heroImageOverride: "community-main",
-    chapterImages: ["detail-haveli", "largescale-street", "private-sweets"],
+    secondaryHeroImageKey: "editorial-community-diwali",
+    heroImageOverride: "editorial-community-gate",
+    chapterImages: ["editorial-community-gate", "largescale-street", "editorial-community-diwali"],
     chapterCaptions: [
       "Festive seasonal spreads honouring cultural celebrations",
       "Lively snack and chaat stations suited to joyful evenings",
@@ -1334,7 +1386,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Generous festive food and mithai keeping the energy vibrant throughout.",
       },
     ],
-    photoStoryKeys: ["community-main", "detail-haveli", "private-sweets"],
+    photoStoryKeys: ["editorial-community-gate", "editorial-community-diwali", "detail-haveli"],
     menuLinks: [
       MENU_CUISINE_LINKS["indian-classics"]!,
       MENU_CUISINE_LINKS["chaat-bazaar"]!,
@@ -1348,8 +1400,8 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
     heroVariant: "panoramic",
     heroTone: "dark",
     secondaryHeroImageKey: "largescale-outdoor",
-    heroImageOverride: "largescale-main",
-    chapterImages: ["largescale-outdoor", "corporate-italian", "detail-prep"],
+    heroImageOverride: "editorial-exhibition-hall",
+    chapterImages: ["editorial-exhibition-hall", "corporate-italian", "largescale-outdoor"],
     chapterCaptions: [
       "Venue-aligned service zones designed for steady footfall",
       "Clean, practical food options built for busy exhibition hours",
@@ -1382,7 +1434,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
       },
     ],
     hasVenueDiagram: true,
-    photoStoryKeys: ["largescale-main", "largescale-outdoor", "corporate-italian"],
+    photoStoryKeys: [
+      "editorial-exhibition-hall",
+      "largescale-outdoor",
+      "editorial-conference-stage",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["indian-classics"]!,
       MENU_CUISINE_LINKS["european"]!,
@@ -1393,9 +1449,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "large-scale/sports-events": {
     heroVariant: "full-bleed",
     heroTone: "dark",
-    secondaryHeroImageKey: "detail-american",
-    heroImageOverride: "largescale-outdoor",
-    chapterImages: ["detail-american", "detail-drinks-2", "largescale-street"],
+    secondaryHeroImageKey: "largescale-outdoor",
+    heroImageOverride: "editorial-sports-terrace",
+    chapterImages: ["editorial-sports-terrace", "detail-american", "largescale-outdoor"],
     chapterCaptions: [
       "Practical, hearty plates ready for intense interval surges",
       "Hydrating, fast-moving refreshment service for open venues",
@@ -1427,7 +1483,7 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Sustained hospitality through the closing rounds and presentations.",
       },
     ],
-    photoStoryKeys: ["largescale-outdoor", "detail-american", "detail-drinks-2"],
+    photoStoryKeys: ["editorial-sports-terrace", "largescale-outdoor", "editorial-exhibition-hall"],
     menuLinks: [
       MENU_CUISINE_LINKS["american"]!,
       MENU_CUISINE_LINKS["chaat-bazaar"]!,
@@ -1438,9 +1494,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "large-scale/concerts": {
     heroVariant: "dark-full",
     heroTone: "dark",
-    secondaryHeroImageKey: "crimson-pavilion-portrait",
-    heroImageOverride: "largescale-main",
-    chapterImages: ["crimson-pavilion-chefs", "largescale-wok", "largescale-street"],
+    secondaryHeroImageKey: "crimson-pavilion-chefs",
+    heroImageOverride: "editorial-concert-night",
+    chapterImages: ["editorial-concert-night", "largescale-wok", "crimson-pavilion-chefs"],
     chapterCaptions: [
       "Evening VIP hospitality pavilion tended by uniformed Diamond chefs behind the buffet",
       "Fast, aromatic live stations handling evening crowd waves",
@@ -1472,7 +1528,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Orderly late-evening wrap-up as crowds depart.",
       },
     ],
-    photoStoryKeys: ["crimson-pavilion-chefs", "largescale-main", "largescale-wok"],
+    photoStoryKeys: [
+      "editorial-concert-night",
+      "crimson-pavilion-chefs",
+      "editorial-community-gate",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["oriental"]!,
       MENU_CUISINE_LINKS["chaat-bazaar"]!,
@@ -1483,9 +1543,9 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
   "large-scale/festivals": {
     heroVariant: "asymmetric-two",
     heroTone: "light",
-    secondaryHeroImageKey: "largescale-street",
-    heroImageOverride: "arabian-themed-entrance",
-    chapterImages: ["largescale-street", "largescale-wok", "wedding-chaat"],
+    secondaryHeroImageKey: "editorial-concert-night",
+    heroImageOverride: "editorial-community-gate",
+    chapterImages: ["editorial-community-gate", "wedding-chaat", "editorial-concert-night"],
     chapterCaptions: [
       "Vibrant food stalls matching an open-air festival atmosphere",
       "Live cooking counters adding energy and aroma across the grounds",
@@ -1517,7 +1577,11 @@ export const occasionVisualConfigs: Record<string, OccasionVisualConfig> = {
         caption: "Reliable service carrying cleanly from afternoon into evening crowds.",
       },
     ],
-    photoStoryKeys: ["arabian-themed-entrance", "largescale-street", "largescale-wok"],
+    photoStoryKeys: [
+      "editorial-community-gate",
+      "editorial-concert-night",
+      "arabian-themed-entrance",
+    ],
     menuLinks: [
       MENU_CUISINE_LINKS["chaat-bazaar"]!,
       MENU_CUISINE_LINKS["indian-classics"]!,

@@ -72,7 +72,27 @@ export type EventImageKey =
   | "detail-molecular"
   | "detail-american"
   | "detail-haveli"
-  | "detail-wok-alt";
+  | "detail-wok-alt"
+  | "editorial-sangeet-evening"
+  | "editorial-haldi-ceremony"
+  | "editorial-haldi-turmeric"
+  | "editorial-mehendi-hands"
+  | "editorial-wedding-ritual"
+  | "editorial-corporate-gala"
+  | "editorial-product-launch"
+  | "editorial-conference-stage"
+  | "editorial-boardroom-dining"
+  | "editorial-institutional-hall"
+  | "editorial-private-courtyard"
+  | "editorial-community-diwali"
+  | "editorial-community-rangoli"
+  | "editorial-community-gate"
+  | "editorial-exhibition-hall"
+  | "editorial-sports-terrace"
+  | "editorial-concert-night"
+  | "editorial-destination-udaipur"
+  | "editorial-destination-jaipur"
+  | "editorial-destination-lakepalace";
 
 export interface EventFaqItem {
   question: string;
@@ -529,7 +549,12 @@ export const eventCategories: readonly EventCategoryData[] = [
         closingLine: "A new chapter, with everyone who matters around the table.",
         heroImageKey: "wedding-engagement-lounge",
         featureImageKey: "wedding-table",
-        galleryKeys: ["wedding-engagement-lounge", "wedding-table", "wedding-dessert", "wedding-main"],
+        galleryKeys: [
+          "wedding-engagement-lounge",
+          "wedding-table",
+          "wedding-dessert",
+          "wedding-main",
+        ],
       },
       {
         slug: "mehendi",
@@ -880,7 +905,12 @@ export const eventCategories: readonly EventCategoryData[] = [
           "A launch people remember should feel considered from the first welcome to the final conversation.",
         heroImageKey: "asian-dimsum-counter",
         featureImageKey: "corporate-drinks",
-        galleryKeys: ["asian-dimsum-counter", "corporate-drinks", "corporate-main", "corporate-dining"],
+        galleryKeys: [
+          "asian-dimsum-counter",
+          "corporate-drinks",
+          "corporate-main",
+          "corporate-dining",
+        ],
       },
       {
         slug: "brand-activations",
@@ -1148,7 +1178,12 @@ export const eventCategories: readonly EventCategoryData[] = [
         closingLine: "Good hospitality makes room for good conversation.",
         heroImageKey: "candlelit-citrus-table",
         featureImageKey: "candlelit-silk-closeup",
-        galleryKeys: ["candlelit-citrus-table", "candlelit-silk-closeup", "corporate-dining", "private-main"],
+        galleryKeys: [
+          "candlelit-citrus-table",
+          "candlelit-silk-closeup",
+          "corporate-dining",
+          "private-main",
+        ],
       },
       {
         slug: "team-celebrations",
@@ -2019,7 +2054,12 @@ export const eventCategories: readonly EventCategoryData[] = [
     featureImageKey: "courtyard-cabana-lawn",
     featureSecondaryImageKey: "poolside-orchid-table",
     featureTone: "linen",
-    galleryKeys: ["destination-main", "courtyard-cabana-lawn", "poolside-orchid-table", "diwan-lantern-table"],
+    galleryKeys: [
+      "destination-main",
+      "courtyard-cabana-lawn",
+      "poolside-orchid-table",
+      "diwan-lantern-table",
+    ],
     faqs: [
       {
         question: "How early should a destination event be discussed?",

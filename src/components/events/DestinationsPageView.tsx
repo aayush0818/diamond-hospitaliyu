@@ -19,9 +19,9 @@ import {
 import { categoryMenuLinks, destinationPlanningPath } from "@/lib/events-visuals";
 
 const destinationShowcaseKeys: readonly [EventImageKey, EventImageKey, EventImageKey] = [
-  "destination-main",
-  "destination-setting",
-  "detail-haveli",
+  "editorial-destination-udaipur",
+  "editorial-destination-jaipur",
+  "editorial-destination-lakepalace",
 ];
 
 /**
@@ -36,7 +36,7 @@ export function DestinationsPageView({ category }: { category: EventCategoryData
   const { prev: prevCategory, next: nextCategory } = getAdjacentCategories(category.slug);
   const contactTarget = buildContactHref("destinations");
 
-  const introMain = eventMedia["destination-setting"];
+  const introMain = eventMedia["editorial-destination-jaipur"];
   const introDetail = eventMedia["detail-haveli"];
   const showcaseItems: EventMediaAsset[] = destinationShowcaseKeys.map((k) => eventMedia[k]);
 

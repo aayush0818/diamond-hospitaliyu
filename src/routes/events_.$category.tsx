@@ -1,8 +1,7 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
-import { EventUnifiedTemplate } from "@/components/events/EventUnifiedTemplate";
+import { CategoryPageView } from "@/components/events/CategoryPageView";
 import { SiteFooter, SiteHeader } from "@/components/site";
 import { getCategoryBySlug, resolveLegacyCategoryRedirect } from "@/lib/events-data";
-import { buildCategoryTemplateProps } from "@/lib/events-template-model";
 
 export const Route = createFileRoute("/events_/$category")({
   beforeLoad: ({ params }) => {
@@ -64,8 +63,8 @@ function CategoryPage() {
 
   return (
     <main className="overflow-x-clip bg-[#FAF8F3] text-[#252A23]">
-      <SiteHeader light />
-      <EventUnifiedTemplate key={category.slug} data={buildCategoryTemplateProps(category)} />
+      <SiteHeader />
+      <CategoryPageView key={category.slug} category={category} />
       <SiteFooter />
     </main>
   );

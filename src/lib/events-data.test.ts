@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -12,6 +14,7 @@ import {
   resolveLegacyCategoryRedirect,
   resolveLegacySubRedirect,
 } from "./events-data";
+import { eventMedia } from "./event-images";
 import { cuisineCollectionItems } from "./menu-data";
 import {
   categoryMenuLinks,
@@ -23,7 +26,7 @@ import {
   occasionVisualConfigs,
   weddingJourneyDescriptors,
 } from "./events-visuals";
-import { getAllEventsTemplateModels } from "./events-template-model";
+import { getAllOccasionTemplateModels } from "./events-template-model";
 
 test("all 6 categories exist in exact prescribed order with plural destinations slug", () => {
   assert.deepEqual(
@@ -204,9 +207,9 @@ test("every one of the 27 occasions has an explicit visual config, verbatim pull
   assert.equal(destinationPlanningPath.length, 4);
 });
 
-test("unified template builds valid, photo-deduplicated 9-band models for all 34 Events pages", () => {
-  const models = getAllEventsTemplateModels();
-  assert.equal(models.length, 34);
+test("sub-event template builds valid, photo-deduplicated models for all 27 individual occasion pages", () => {
+  const models = getAllOccasionTemplateModels();
+  assert.equal(models.length, 27);
 
   for (const { route, data } of models) {
     assert.ok(data.hero.headline.trim().length > 0, `${route} missing hero headline`);
@@ -219,20 +222,38 @@ test("unified template builds valid, photo-deduplicated 9-band models for all 34
       `${route} hero back and front images must be distinct`,
     );
 
+    // Band 2: Occasion in Context has 3 numbered items (01/02/03), each with its own distinct photo
     assert.equal(data.overview.items.length, 3, `${route} must have 3 numbered overview items`);
     assert.deepEqual(
       data.overview.items.map((item) => item.number),
       ["01", "02", "03"],
       `${route} overview items must be numbered 01/02/03`,
     );
-
     assert.equal(
-      new Set(data.showcase.images).size,
+      new Set(data.overview.items.map((item) => item.imageKey)).size,
       3,
-      `${route} showcase strip must have 3 distinct images`,
+      `${route} overview items (Gathering, Menu, Rhythm) must have 3 distinct photos`,
     );
 
-    assert.ok(data.directory.tiles.length >= 3, `${route} directory must have at least 3 tiles`);
+    // Band 3: Single consolidated Diamond Kitchen food section with 3 cuisine tiles
+    assert.equal(data.foodSection.linkTo, "/menu");
+    assert.equal(
+      data.foodSection.tiles.length,
+      3,
+      `${route} consolidated food section must have 3 cuisine tiles`,
+    );
+
+    // Band 4: Dedicated Event Atmosphere photo gallery with 3 distinct images, none matching hero back
+    assert.equal(
+      new Set(data.eventGallery.images).size,
+      3,
+      `${route} event gallery must have 3 distinct images`,
+    );
+    assert.ok(
+      !data.eventGallery.images.includes(data.hero.backImageKey),
+      `${route} event gallery should not duplicate the hero backdrop`,
+    );
+
     assert.ok(data.faq.items.length >= 4, `${route} must have at least 4 FAQ items`);
     assert.equal(data.highlights.pillars.length, 2, `${route} must have 2 highlight pillars`);
     assert.equal(data.closing.cta.to, "/contact", `${route} closing CTA must link to /contact`);
@@ -240,8 +261,9 @@ test("unified template builds valid, photo-deduplicated 9-band models for all 34
     const allUsedImages = [
       data.hero.backImageKey,
       data.hero.frontImageKey,
-      ...data.showcase.images,
-      ...data.directory.tiles.map((t) => t.imageKey),
+      ...data.overview.items.map((i) => i.imageKey),
+      ...data.foodSection.tiles.map((t) => t.imageKey),
+      ...data.eventGallery.images,
       data.approach.imageKey,
       data.faq.imageKey,
       data.closing.imageKey,
@@ -251,18 +273,21 @@ test("unified template builds valid, photo-deduplicated 9-band models for all 34
       `${route} must never render the 3D detail-gem image`,
     );
   }
+});
 
-  const landing = models.find((m) => m.route === "/events");
-  assert.ok(landing);
-  assert.deepEqual(
-    landing.data.directory.tiles.map((t) => t.id),
-    ["weddings", "corporate", "private", "community", "large-scale", "destinations"],
+test("all local editorial event photographs referenced by eventMedia exist on disk", () => {
+  const editorialEntries = Object.entries(eventMedia).filter(([key]) =>
+    key.startsWith("editorial-"),
   );
+  assert.equal(editorialEntries.length, 20);
 
-  const weddings = models.find((m) => m.route === "/events/weddings");
-  assert.ok(weddings);
-  assert.deepEqual(
-    weddings.data.directory.tiles.map((t) => t.id),
-    ["engagement", "mehendi", "haldi", "sangeet", "wedding-ceremony", "reception"],
-  );
+  for (const [key, asset] of editorialEntries) {
+    assert.ok(
+      asset.src.startsWith("/images/events-editorial/"),
+      `${key} must live under /images/events-editorial/`,
+    );
+    const fullPath = path.resolve(process.cwd(), "public", asset.src.replace(/^\//, ""));
+    assert.ok(fs.existsSync(fullPath), `Missing file on disk for ${key}: ${fullPath}`);
+    assert.ok(fs.statSync(fullPath).size > 10_000, `Editorial photo too small for ${key}`);
+  }
 });

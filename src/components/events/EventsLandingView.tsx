@@ -59,22 +59,22 @@ const categoryMosaicLayout: readonly {
 ];
 
 const storyImageBySlug: Record<string, EventImageKey> = {
-  weddings: "wedding-table",
-  corporate: "corporate-modern",
-  private: "private-home",
-  community: "community-feast",
-  "large-scale": "largescale-wok",
-  destinations: "destination-setting",
+  weddings: "editorial-sangeet-evening",
+  corporate: "editorial-corporate-gala",
+  private: "editorial-private-courtyard",
+  community: "editorial-community-diwali",
+  "large-scale": "editorial-concert-night",
+  destinations: "editorial-destination-udaipur",
 };
 
 const landingGalleryKeys: readonly EventImageKey[] = [
-  "wedding-main",
+  "editorial-wedding-ritual",
   "detail-menu",
-  "corporate-main",
+  "editorial-product-launch",
   "wedding-chaat",
-  "private-main",
-  "community-main",
-  "largescale-main",
+  "editorial-private-courtyard",
+  "editorial-community-diwali",
+  "editorial-sports-terrace",
   "wedding-dessert",
 ];
 

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Heading } from "@/components/internal";
 import { eventMedia } from "@/lib/event-images";
 import type { EventCategorySlug, EventImageKey, OccasionData } from "@/lib/events-data";
-import { largeScaleVenueFactors } from "@/lib/events-visuals";
+import { getOccasionVisualConfig, largeScaleVenueFactors } from "@/lib/events-visuals";
 
 /**
  * Editorial Treatment B: Verbatim pull quote extracted from approved copy.
@@ -254,7 +254,12 @@ export function EventChapterFeature({
   secondaryImageKey?: EventImageKey;
   extraContent?: React.ReactNode;
 }) {
-  const media = eventMedia[occasion.heroImageKey];
+  const visualCfg = getOccasionVisualConfig(categorySlug, occasion.slug);
+  const primaryKey =
+    visualCfg.heroImageOverride && visualCfg.heroImageOverride !== "detail-gem"
+      ? visualCfg.heroImageOverride
+      : occasion.heroImageKey;
+  const media = eventMedia[primaryKey];
   const rawSecondary = secondaryImageKey
     ? eventMedia[secondaryImageKey]
     : eventMedia[occasion.featureImageKey];

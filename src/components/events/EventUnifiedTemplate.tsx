@@ -33,21 +33,21 @@ function PillarIcon({ icon }: { icon: TemplateHighlightPillar["icon"] }) {
 }
 
 /**
- * Unified 9-band luxury hospitality editorial template used across ALL 34 Events pages
- * (/events, all 6 category pages, and all 27 individual occasion pages).
+ * Sub-event editorial template reserved exclusively for Diamond Hospitality's
+ * 27 individual occasion pages (/events/:category/:sub).
  *
- * Structure matches the approved reference cadence cleanly in Diamond Hospitality's
- * design system (#FAF8F3 Softwhite, #F4F0E8 Paper, #252A23 Charcoal, #161915 Deep Charcoal,
- * #4A5046 Muted Charcoal, #65715C Olive, #7A382B Terracotta, #C1984C Ochre):
+ * Main /events and the 6 main category pages use their own bespoke layouts.
+ *
+ * Band Cadence:
  *   1. Overlapping Two-Photo Split Hero (#FAF8F3)
- *   2. Two-Column Feature Overview + Numbered 01 / 02 / 03 List (#FAF8F3)
- *   3. Warm Paper Band + Overlapping Staggered 3-Photo Showcase Strip (#F4F0E8 -> #FAF8F3)
- *   4. Structured Showcase Grid — Categories / Occasions / Cuisines (#FAF8F3)
+ *   2. The Occasion in Context — Interactive 01 Gathering / 02 Menu / 03 Rhythm with synced photography (#FAF8F3)
+ *   3. Consolidated Food & Culinary Craft — "From the Diamond Kitchen" + 3 Diamond cuisine cards (#F4F0E8)
+ *   4. Moments from the Occasion — Curated Event Atmosphere Photography Gallery + Lightbox (#FAF8F3)
  *   5. Centered Warm Paper Enquiry Band (#F4F0E8)
  *   6. Editorial Photo Left + Overlapping Deep Charcoal Statement Box + Narrative Right (#FAF8F3)
  *   7. Left Display Heading + Two Architectural Highlight Pillars Right (#FAF8F3)
  *   8. FAQ Accordion Left + Editorial Photo with Two Overlapping Olive & Charcoal Fact Blocks (#FAF8F3)
- *   9. Asymmetric Closing CTA Split Left + Full-Bleed Culinary Photo Right (#F4F0E8)
+ *   9. Asymmetric Closing CTA Split Left + Full-Bleed Photo Right (#F4F0E8)
  */
 export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData }) {
   const [activeOverviewIndex, setActiveOverviewIndex] = useState<number>(0);
@@ -57,7 +57,11 @@ export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData 
 
   const heroBack = eventMedia[data.hero.backImageKey];
   const heroFront = eventMedia[data.hero.frontImageKey];
-  const showcaseMedia: EventMediaAsset[] = data.showcase.images.map((key) => eventMedia[key]);
+  const activeOverviewItem = data.overview.items[activeOverviewIndex] ?? data.overview.items[0];
+  const activeOverviewMedia = eventMedia[activeOverviewItem.imageKey];
+  const eventGalleryMedia: EventMediaAsset[] = data.eventGallery.images.map(
+    (key) => eventMedia[key],
+  );
   const approachMedia = eventMedia[data.approach.imageKey];
   const faqMedia = eventMedia[data.faq.imageKey];
   const closingMedia = eventMedia[data.closing.imageKey];
@@ -66,10 +70,10 @@ export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData 
   const handleStepLightbox = useCallback(
     (delta: number) => {
       setLightboxIndex((curr) =>
-        curr === null ? null : (curr + delta + showcaseMedia.length) % showcaseMedia.length,
+        curr === null ? null : (curr + delta + eventGalleryMedia.length) % eventGalleryMedia.length,
       );
     },
-    [showcaseMedia.length],
+    [eventGalleryMedia.length],
   );
 
   return (
@@ -82,7 +86,6 @@ export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData 
         className="bg-[#FAF8F3] pb-16 pt-24 text-[#252A23] md:pb-24 md:pt-30 lg:pt-32"
       >
         <div className="editorial-grid">
-          {/* Clean unboxed breadcrumb trail */}
           <nav
             aria-label="Breadcrumb"
             className="mb-7 flex flex-wrap items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4A5046] md:mb-9"
@@ -161,167 +164,191 @@ export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData 
       </section>
 
       {/* =====================================================================
-       * BAND 2: TWO-COLUMN FEATURE OVERVIEW + NUMBERED 01 / 02 / 03 LIST
+       * BAND 2: THE OCCASION IN CONTEXT (01 GATHERING / 02 MENU / 03 RHYTHM)
+       * Dedicated photography for all three pillars synced with interactive rows
        * ===================================================================== */}
-      <section data-header-theme="light" className="bg-[#FAF8F3] py-18 text-[#252A23] md:py-28">
-        <div className="editorial-grid grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
-            <p className="eyebrow text-[#65715C]">{data.overview.eyebrow}</p>
-            <h2 className="display-lg mt-4 text-balance text-[#252A23]">
-              {data.overview.headline}
-            </h2>
-          </div>
+      <section
+        data-header-theme="light"
+        data-testid="occasion-context-section"
+        className="border-t border-[#252A23]/10 bg-[#FAF8F3] py-18 text-[#252A23] md:py-28"
+      >
+        <div className="editorial-grid">
+          <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
+              <p className="eyebrow text-[#65715C]">{data.overview.eyebrow}</p>
+              <h2 className="display-lg mt-4 text-balance text-[#252A23]">
+                {data.overview.headline}
+              </h2>
+            </div>
 
-          <div className="lg:col-span-6 lg:col-start-7">
-            <div className="space-y-5 text-[#4A5046]">
+            <div className="space-y-4 text-[#4A5046] lg:col-span-6 lg:col-start-7">
               <p className="t-body leading-[1.8]">{data.overview.paragraphs[0]}</p>
               <p className="t-body leading-[1.8]">{data.overview.paragraphs[1]}</p>
             </div>
+          </div>
 
-            {/* Clean stacked 01. / 02. / 03. numbered editorial rows */}
-            <ol className="mt-10 divide-y divide-[#252A23]/12 border-y border-[#252A23]/12">
-              {data.overview.items.map((item, idx) => {
-                const isSelected = activeOverviewIndex === idx;
-                return (
-                  <li key={item.number}>
+          <div className="mt-12 grid items-start gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-14">
+            {/* Left 6 cols: Synchronized active photograph + 3-point photo selector strip */}
+            <div className="lg:col-span-6">
+              <figure>
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#161915]">
+                  <img
+                    key={activeOverviewItem.imageKey}
+                    src={activeOverviewMedia.src}
+                    alt={activeOverviewMedia.alt}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className={`h-full w-full object-cover transition-opacity duration-500 ${
+                      activeOverviewMedia.objectPosition ?? "object-center"
+                    }`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#161915]/78 via-[#161915]/25 to-transparent"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-3 px-5 py-4 text-[#FAF8F3]">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C1984C]">
+                      {activeOverviewItem.number} · {activeOverviewItem.title}
+                    </span>
+                  </div>
+                </div>
+                <figcaption className="mt-3 text-xs leading-relaxed tracking-[0.02em] text-[#4A5046]">
+                  {activeOverviewMedia.caption ??
+                    activeOverviewItem.caption ??
+                    activeOverviewMedia.alt}
+                </figcaption>
+              </figure>
+
+              {/* All 3 points visible simultaneously as interactive photographic thumbnails */}
+              <div className="mt-5 grid grid-cols-3 gap-3 sm:gap-4">
+                {data.overview.items.map((item, idx) => {
+                  const thumb = eventMedia[item.imageKey];
+                  const isSelected = activeOverviewIndex === idx;
+                  return (
                     <button
+                      key={item.number}
                       type="button"
                       onClick={() => setActiveOverviewIndex(idx)}
-                      aria-expanded={isSelected}
-                      className="group flex w-full cursor-pointer items-baseline gap-5 py-5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65715C]"
+                      aria-pressed={isSelected}
+                      className={`group cursor-pointer text-left transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65715C] ${
+                        isSelected ? "opacity-100" : "opacity-68 hover:opacity-100"
+                      }`}
                     >
-                      <span className="font-display text-lg tabular-nums text-[#65715C]">
-                        {item.number}.
-                      </span>
-                      <span className="flex-1">
+                      <div
+                        className={`relative aspect-[4/3] w-full overflow-hidden bg-[#161915] border-b-2 transition-colors ${
+                          isSelected ? "border-[#65715C]" : "border-transparent"
+                        }`}
+                      >
+                        <img
+                          src={thumb.src}
+                          alt={thumb.alt}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
+                            thumb.objectPosition ?? "object-center"
+                          }`}
+                        />
+                      </div>
+                      <p className="mt-2 flex items-baseline gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em]">
+                        <span className={isSelected ? "text-[#7A382B]" : "text-[#65715C]"}>
+                          {item.number}
+                        </span>
+                        <span className="truncate text-[#252A23]">{item.title}</span>
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Right 6 cols: Interactive 01. / 02. / 03. editorial accordion rows */}
+            <div className="lg:col-span-6 lg:pl-4">
+              <ol className="divide-y divide-[#252A23]/14 border-y border-[#252A23]/14">
+                {data.overview.items.map((item, idx) => {
+                  const isSelected = activeOverviewIndex === idx;
+                  return (
+                    <li key={item.number}>
+                      <button
+                        type="button"
+                        onClick={() => setActiveOverviewIndex(idx)}
+                        aria-expanded={isSelected}
+                        className="group flex w-full cursor-pointer items-baseline gap-5 py-6 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65715C]"
+                      >
                         <span
-                          className={`block font-display text-lg uppercase tracking-[0.06em] transition-colors md:text-xl ${
-                            isSelected
-                              ? "text-[#252A23]"
-                              : "text-[#252A23]/75 group-hover:text-[#252A23]"
+                          className={`font-display text-xl tabular-nums transition-colors ${
+                            isSelected ? "text-[#7A382B]" : "text-[#65715C]"
                           }`}
                         >
-                          {item.title}
+                          {item.number}.
                         </span>
-                        {isSelected ? (
-                          <span className="mt-2.5 block text-sm leading-relaxed text-[#4A5046] md:text-[15px]">
+                        <span className="flex-1">
+                          <span
+                            className={`block font-display text-xl uppercase tracking-[0.06em] transition-colors md:text-2xl ${
+                              isSelected
+                                ? "text-[#252A23]"
+                                : "text-[#252A23]/72 group-hover:text-[#252A23]"
+                            }`}
+                          >
+                            {item.title}
+                          </span>
+                          <span
+                            className={`mt-3 block text-sm leading-[1.78] transition-colors md:text-[15px] ${
+                              isSelected ? "text-[#4A5046]" : "line-clamp-2 text-[#4A5046]/72"
+                            }`}
+                          >
                             {item.body}
                           </span>
-                        ) : null}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-       * BAND 3: WARM PAPER BAND + STAGGERED 3-PHOTO OVERLAPPING GALLERY STRIP
+       * BAND 3: CONSOLIDATED FOOD SECTION — FROM THE DIAMOND KITCHEN (#F4F0E8)
+       * Combines culinary narrative, Menu CTA, and Diamond's own food photography
        * ===================================================================== */}
-      <section data-header-theme="light" className="relative bg-[#FAF8F3] pt-0">
-        {/* Warm Paper upper backdrop covering top 76% so the 3 photos straddle onto Softwhite */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 bottom-20 bg-[#F4F0E8] md:bottom-28"
-        />
-
-        <div className="editorial-grid relative z-10 pt-18 pb-10 md:pt-28 md:pb-14">
+      <section
+        data-header-theme="light"
+        data-testid="occasion-food-section"
+        className="bg-[#F4F0E8] py-20 text-[#252A23] md:py-28"
+      >
+        <div className="editorial-grid">
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
-              <p className="eyebrow text-[#65715C]">{data.showcase.eyebrow}</p>
+              <p className="eyebrow text-[#65715C]">{data.foodSection.eyebrow}</p>
               <h2 className="display-lg mt-4 text-balance text-[#252A23]">
-                {data.showcase.headline}
+                {data.foodSection.headline}
               </h2>
             </div>
 
             <div className="lg:col-span-6 lg:col-start-7">
               <div className="space-y-5 text-[#4A5046]">
-                <p className="t-body leading-[1.8]">{data.showcase.paragraphs[0]}</p>
-                <p className="t-body leading-[1.8]">{data.showcase.paragraphs[1]}</p>
+                <p className="t-body leading-[1.8]">{data.foodSection.paragraphs[0]}</p>
+                <p className="t-body leading-[1.8]">{data.foodSection.paragraphs[1]}</p>
               </div>
               <div className="mt-8">
                 <Link
-                  to={data.showcase.linkTo}
-                  className="inline-flex min-h-[44px] items-center gap-2.5 border-b-2 border-[#252A23] pb-1 font-display text-base font-medium text-[#252A23] transition-colors hover:border-[#7A382B] hover:text-[#7A382B]"
+                  to={data.foodSection.linkTo}
+                  className="group inline-flex min-h-[44px] items-center gap-2.5 border-b-2 border-[#252A23] pb-1 font-display text-base font-medium text-[#252A23] transition-colors hover:border-[#7A382B] hover:text-[#7A382B]"
                 >
-                  <span>{data.showcase.linkLabel}</span>
+                  <span>{data.foodSection.linkLabel}</span>
+                  <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>
           </div>
 
-          {/* Signature staggered 3-photo strip: Left 4:5 portrait, Center 4:3 centered, Right 4:5 portrait */}
-          <div className="mt-14 grid grid-cols-1 items-center gap-6 md:mt-20 md:grid-cols-12 md:gap-8">
-            {showcaseMedia.map((media, idx) => {
-              const isCenter = idx === 1;
-              return (
-                <button
-                  key={`${media.src}-${idx}`}
-                  type="button"
-                  onClick={() => setLightboxIndex(idx)}
-                  aria-label={`View ${media.caption ?? media.alt} larger`}
-                  className={`group relative w-full cursor-pointer overflow-hidden bg-[#161915] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65715C] md:col-span-4 ${
-                    isCenter ? "aspect-[4/3]" : "aspect-[4/5]"
-                  }`}
-                >
-                  <img
-                    src={media.src}
-                    alt={media.alt}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className={`h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.035] ${
-                      media.objectPosition ?? "object-center"
-                    }`}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-3.5 top-3.5 flex size-8 items-center justify-center bg-[#161915]/65 text-[#FAF8F3] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                  >
-                    <Expand className="size-3.5" />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <EventLightbox
-          items={showcaseMedia}
-          activeIndex={lightboxIndex}
-          onClose={handleCloseLightbox}
-          onStep={handleStepLightbox}
-        />
-      </section>
-
-      {/* =====================================================================
-       * BAND 4: STRUCTURED VISUAL DIRECTORY (Categories / Occasions / Cuisines)
-       * ===================================================================== */}
-      <section data-header-theme="light" className="bg-[#FAF8F3] py-18 text-[#252A23] md:py-28">
-        <div className="editorial-grid">
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-5">
-              <p className="eyebrow text-[#65715C]">{data.directory.eyebrow}</p>
-              <h2 className="display-lg mt-4 text-balance text-[#252A23]">
-                {data.directory.headline}
-              </h2>
-            </div>
-
-            <div className="space-y-5 text-[#4A5046] lg:col-span-6 lg:col-start-7">
-              <p className="t-body leading-[1.8]">{data.directory.paragraphs[0]}</p>
-              <p className="t-body leading-[1.8]">{data.directory.paragraphs[1]}</p>
-            </div>
-          </div>
-
-          <div
-            className={`mt-14 grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 ${
-              data.directory.columns === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
-            }`}
-          >
-            {data.directory.tiles.map((tile) => {
+          {/* 3 Diamond Cuisine Directions showcasing Diamond's own food photography */}
+          <div className="mt-14 grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+            {data.foodSection.tiles.map((tile) => {
               const tileMedia = eventMedia[tile.imageKey];
               const cardBody = (
                 <>
@@ -337,7 +364,7 @@ export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData 
                       }`}
                     />
                   </div>
-                  <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-[#252A23]/12 pt-4">
+                  <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-[#252A23]/14 pt-4">
                     <div className="flex items-baseline gap-2.5">
                       <span className="font-display text-sm tabular-nums text-[#65715C]">
                         {tile.number}
@@ -379,6 +406,91 @@ export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData 
       </section>
 
       {/* =====================================================================
+       * BAND 4: DEDICATED EVENT PHOTOGRAPHY SHOWCASE (#FAF8F3 Softwhite)
+       * Curated editorial event atmosphere images with interactive Lightbox
+       * ===================================================================== */}
+      <section
+        data-header-theme="light"
+        data-testid="occasion-event-gallery"
+        className="bg-[#FAF8F3] py-20 text-[#252A23] md:py-28"
+      >
+        <div className="editorial-grid">
+          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
+              <p className="eyebrow text-[#65715C]">{data.eventGallery.eyebrow}</p>
+              <h2 className="display-lg mt-4 text-balance text-[#252A23]">
+                {data.eventGallery.headline}
+              </h2>
+            </div>
+
+            <div className="lg:col-span-6 lg:col-start-7">
+              <div className="space-y-4 text-[#4A5046]">
+                <p className="t-body leading-[1.8]">{data.eventGallery.paragraphs[0]}</p>
+                <p className="t-body leading-[1.8]">{data.eventGallery.paragraphs[1]}</p>
+              </div>
+              <div className="mt-7">
+                <Link
+                  to={data.eventGallery.linkTo}
+                  className="group inline-flex min-h-[44px] items-center gap-2.5 border-b-2 border-[#252A23] pb-1 font-display text-base font-medium text-[#252A23] transition-colors hover:border-[#7A382B] hover:text-[#7A382B]"
+                >
+                  <span>{data.eventGallery.linkLabel}</span>
+                  <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Staggered 3-photo event atmosphere strip: Left 4:5 portrait, Center 4:3 wide, Right 4:5 portrait */}
+          <div className="mt-14 grid grid-cols-1 items-center gap-6 md:mt-18 md:grid-cols-12 md:gap-8">
+            {eventGalleryMedia.map((media, idx) => {
+              const isCenter = idx === 1;
+              return (
+                <figure key={`${media.src}-${idx}`} className="md:col-span-4">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(idx)}
+                    aria-label={`View ${media.caption ?? media.alt} larger`}
+                    className={`group relative block w-full cursor-pointer overflow-hidden bg-[#161915] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65715C] ${
+                      isCenter ? "aspect-[4/3]" : "aspect-[4/5]"
+                    }`}
+                  >
+                    <img
+                      src={media.src}
+                      alt={media.alt}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className={`h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.035] ${
+                        media.objectPosition ?? "object-center"
+                      }`}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute right-3.5 top-3.5 flex size-8 items-center justify-center bg-[#161915]/65 text-[#FAF8F3] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                    >
+                      <Expand className="size-3.5" />
+                    </span>
+                  </button>
+                  {media.caption ? (
+                    <figcaption className="mt-3 text-xs tracking-[0.02em] text-[#4A5046]">
+                      {media.caption}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              );
+            })}
+          </div>
+        </div>
+
+        <EventLightbox
+          items={eventGalleryMedia}
+          activeIndex={lightboxIndex}
+          onClose={handleCloseLightbox}
+          onStep={handleStepLightbox}
+        />
+      </section>
+
+      {/* =====================================================================
        * BAND 5: CENTERED WARM PAPER ENQUIRY STATEMENT BAND (#F4F0E8)
        * ===================================================================== */}
       <section data-header-theme="light" className="bg-[#F4F0E8] py-20 text-[#252A23] md:py-28">
@@ -414,7 +526,6 @@ export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData 
        * ===================================================================== */}
       <section data-header-theme="light" className="bg-[#FAF8F3] py-20 text-[#252A23] md:py-28">
         <div className="editorial-grid grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left 6 cols: Portrait photo + overlapping Deep Charcoal editorial callout */}
           <div className="lg:col-span-6">
             <div className="relative">
               <div className="aspect-[4/4.6] w-full overflow-hidden bg-[#161915] sm:w-[86%]">
@@ -435,7 +546,6 @@ export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData 
             </div>
           </div>
 
-          {/* Right 6 cols: Eyebrow, Display H2, 2 Narrative Paragraphs */}
           <div className="lg:col-span-6 lg:pl-6">
             <p className="eyebrow text-[#65715C]">{data.approach.eyebrow}</p>
             <h2 className="display-lg mt-4 text-balance text-[#252A23]">
@@ -485,7 +595,6 @@ export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData 
        * ===================================================================== */}
       <section data-header-theme="light" className="bg-[#FAF8F3] py-20 text-[#252A23] md:py-28">
         <div className="editorial-grid grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left 6 cols: FAQ Accordion */}
           <div className="lg:col-span-6">
             <p className="eyebrow text-[#65715C]">{data.faq.eyebrow}</p>
             <h2 className="display-lg mt-4 text-balance text-[#252A23]">{data.faq.headline}</h2>
@@ -534,7 +643,6 @@ export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData 
             </div>
           </div>
 
-          {/* Right 6 cols: Food photograph + two overlapping Olive & Charcoal fact blocks */}
           <div className="lg:col-span-6">
             <div className="relative">
               <div className="ml-auto aspect-[4/4.5] w-full overflow-hidden bg-[#161915] sm:w-[82%]">
@@ -579,7 +687,7 @@ export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData 
       </section>
 
       {/* =====================================================================
-       * BAND 9: ASYMMETRIC CLOSING CTA SPLIT LEFT + CULINARY PHOTO RIGHT
+       * BAND 9: ASYMMETRIC CLOSING CTA SPLIT LEFT + FULL-BLEED PHOTO RIGHT
        * ===================================================================== */}
       <section data-header-theme="light" className="bg-[#F4F0E8] text-[#252A23]">
         <div className="grid items-stretch lg:grid-cols-12">
