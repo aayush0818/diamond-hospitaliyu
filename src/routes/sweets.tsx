@@ -1,14 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter, SiteHeader } from "@/components/site";
 import { ClosingPlan, Frame, Heading, PageOpening } from "@/components/internal";
+import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
 
 const officialMithaiPlatter = "/images/diamond/official/food/artisan-mithai-platter.webp";
-const officialCoconutLaddoos = "/images/diamond/official/food/artisan-coconut-laddoos.webp";
-const officialRasmalai = "/images/diamond/official/food/royal-rasmalai-mithai.webp";
 const officialSweetHampers = "/images/diamond/official/gifting/victorian-rose-mithai-hampers.webp";
 const officialSweetAffair2026 = "/images/diamond/official/gifting/diamond-sweet-affair-2026-box.webp";
-const officialSweetAffairCollection =
-  "/images/diamond/official/gifting/diamond-sweet-affair-collection.webp";
 
 export const Route = createFileRoute("/sweets")({
   head: () => ({ meta: [
@@ -28,18 +25,18 @@ function SweetsPage() {
     <section data-header-theme="light" className="py-24 md:py-32"><div className="editorial-grid">
       <p className="eyebrow text-gold">01</p><Heading className="mt-6" lines={[<>Diamond <em>Sweet Offerings</em></>]} mobile={["Diamond Sweet", <><em>Offerings</em></>]} />
       <div data-stagger="" className="mt-14 grid gap-6 lg:grid-cols-12">
-        <Frame src={officialRasmalai} alt="Creamy saffron-almond rasmalai served in matte-black ceramic bowls beside the Diamond Hospitality card" className="aspect-[16/10] lg:col-span-8" />
-        <Frame src={officialSweetHampers} alt="Ornate ivory and antique-gold rose sweet gift boxes and silver confection stands by Diamond Hospitality" className="aspect-[4/5] lg:col-span-4 lg:aspect-auto" />
+        <Frame src={officialSweetHampers} alt="Ornate ivory and antique-gold rose sweet gift boxes and silver confection stands by Diamond Hospitality" className="aspect-[16/10] lg:col-span-8" />
+        <Frame src={DRIVE_PHOTOS.sweetAffair2025Boxes} alt="Embossed blush and royal-blue Diamond Sweet Affair festive celebration mithai hampers" className="aspect-[4/5] lg:col-span-4 lg:aspect-auto" />
       </div>
     </div></section>
 
     <section className="bg-linen/60 py-24 md:py-32" data-header-theme="light"><div className="editorial-grid grid items-end gap-10 lg:grid-cols-12">
-      <Frame src={officialCoconutLaddoos} alt="Hand-rolled snowy coconut laddoos presented in a hammered silver goblet by Diamond Hospitality" className="aspect-[4/5] lg:col-span-6" imgClassName="object-[28%_50%]" />
+      <Frame src={DRIVE_PHOTOS.sweetAffairNutMithai} alt="Handcrafted roasted-nut and dark-cocoa artisan mithai crafted by Diamond Sweets" className="aspect-[4/5] lg:col-span-6" />
       <div className="lg:col-span-5 lg:col-start-8">
         <p className="eyebrow text-gold">02 / Artisan sweets</p>
         <Heading className="mt-6" lines={["Made to be given.", <>Made to be <em>remembered.</em></>]} mobile={["Made to", "be given.", "Made to be", <><em>remembered.</em></>]} />
         <p data-reveal="" className="mt-6 max-w-[430px] text-base leading-8 text-ink/70">Hand-finished mithai and considered sweet offerings designed for celebrations, gifting and festive occasions.</p>
-        <Frame src={officialSweetAffairCollection} alt="Embossed crimson, botanical-gold and indigo Diamond Sweet Affair gift boxes on champagne silk" className="mt-10 aspect-square w-40" />
+        <Frame src={DRIVE_PHOTOS.sweetsArtisanJalebi} alt="Warm golden saffron mithai and traditional Indian sweets prepared by Diamond Hospitality" className="mt-10 aspect-square w-44" />
       </div>
     </div></section>
 

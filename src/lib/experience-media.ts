@@ -1,8 +1,6 @@
 import diamondLogoAsset from "@/assets/diamond-hospitality-logo.png.asset.json";
-import upload3 from "@/assets/diamond-upload-3.jpg.asset.json";
-import upload4 from "@/assets/diamond-upload-4.jpg.asset.json";
-import upload8 from "@/assets/diamond-upload-8.jpg.asset.json";
 import { assetUrl } from "@/lib/asset-url";
+import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
 import type { ExperienceMediaKey } from "@/lib/experience-data";
 
 export interface ExperienceMediaItem {
@@ -29,8 +27,8 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
     objectPosition: "object-center",
   },
   "flow-plan": {
-    src: assetUrl(upload3.url),
-    alt: "Banquet dining layout and floral staging coordinated into a considered event plan",
+    src: DRIVE_PHOTOS.oliveGreenTrolley,
+    alt: "Architectural olive-green outdoor buffet trolley and spatial counter plan arranged beneath twilight palms by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "flow-table": {
@@ -44,8 +42,8 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
     objectPosition: "object-center",
   },
   "flow-occasion": {
-    src: assetUrl(upload4.url),
-    alt: "Guests gathered across a warmly lit banquet hall as hospitality unfolds around the room",
+    src: DRIVE_PHOTOS.redRoseCandelabraBanquet,
+    alt: "Warmly lit crimson evening banquet pavilion dressed with rose candelabras as hospitality unfolds around the room",
     objectPosition: "object-center",
   },
   "flow-last-plate": {
@@ -59,13 +57,13 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
     objectPosition: "object-center",
   },
   "diff-live-culinary": {
-    src: "/images/diamond/official/food/oriental-wok-noodles.webp",
-    alt: "Glossy stir-fried Oriental wok noodles and crisp vegetables prepared fresh with dipping sauces by Diamond Hospitality",
+    src: DRIVE_PHOTOS.canePavilionCounter,
+    alt: "Woven-cane and teak live culinary station illuminated beneath evening fairy lights by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "diff-scale": {
-    src: assetUrl(upload8.url),
-    alt: "An expansive banquet hall arranged for a large-scale catered celebration",
+    src: DRIVE_PHOTOS.forestCanopyChandeliers,
+    alt: "Expansive botanical chandelier banquet hall prepared by Diamond Hospitality for large-scale catered celebrations",
     objectPosition: "object-center",
   },
   "diff-team": {
@@ -99,14 +97,14 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
     objectPosition: "object-[50%_82%]",
   },
   "sense-smell": {
-    src: "/images/diamond/official/food/gujarat-ni-rasoi-swati.webp",
-    alt: "Authentic Gujarati Swati-inspired vegetarian speciality garnished with fresh herbs, grated coconut and green chutney by Diamond Hospitality",
-    objectPosition: "object-[50%_72%]",
+    src: DRIVE_PHOTOS.foodBangkokBlueRice,
+    alt: "Aromatic butterfly-pea blue jasmine rice paired with fragrant golden Thai yellow curry by Diamond Hospitality",
+    objectPosition: "object-center",
   },
   "sense-taste": {
-    src: "/images/diamond/official/food/diamond-chaat-cones.webp",
-    alt: "Architectural brass display tree holding crisp filled chaat cones beside the official gold-monogrammed Diamond Hospitality card",
-    objectPosition: "object-[50%_62%]",
+    src: DRIVE_PHOTOS.foodChaatCrystalCoupes,
+    alt: "Jewel-like layered Indian chaat presented in crystal coupes on a hammered brass tray by Diamond Hospitality",
+    objectPosition: "object-center",
   },
   "sense-touch": {
     src: "/images/diamond/official/food/live-chaat-platter.webp",

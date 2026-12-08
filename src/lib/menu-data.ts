@@ -1,22 +1,24 @@
 /**
- * Structured editorial data and pure scroll/index helpers for the /menu page.
- * Kept free of image/DOM imports so it runs cleanly in both SSR and node:test.
+ * Structured editorial data and helpers for the /menu page.
+ * Kept free of DOM/WebGL imports so it runs cleanly in SSR and node:test.
  */
 
-export type MenuImageKey =
+export type MenuEventImageKey =
   | "hero"
   | "closing-detail"
-  | "theme-temples"
   | "theme-victorian"
-  | "theme-global-street"
-  | "theme-indian-street"
   | "theme-silk-route"
   | "theme-havelis"
   | "theme-royal-india"
-  | "theme-around-world"
-  | "theme-gujarat"
-  | "theme-seoul"
-  | "theme-cherry-blossom"
+  | "theme-around-world";
+
+export type MenuFoodImageKey =
+  | "note-temples"
+  | "note-global-street"
+  | "note-indian-street"
+  | "note-gujarat"
+  | "note-seoul"
+  | "note-cherry-blossom"
   | "cuisine-indian-classics"
   | "cuisine-european"
   | "cuisine-oriental"
@@ -26,12 +28,22 @@ export type MenuImageKey =
   | "cuisine-modern-indian"
   | "cuisine-chaat-bazaar"
   | "cuisine-jain-satvik"
-  | "cuisine-desserts"
-  | "plate-beginning"
-  | "plate-preparation"
-  | "plate-building"
-  | "plate-finishing"
-  | "plate-complete";
+  | "cuisine-desserts";
+
+export type MenuImageKey = MenuEventImageKey | MenuFoodImageKey;
+
+export interface EditorialThemePlate {
+  /** Subtle deep architectural background hex for bespoke typographic plate. */
+  surface: string;
+  /** Subtle hairline accent hex. */
+  accent: string;
+  /** Light editorial ink color on the plate. */
+  ink: string;
+  /** Short architectural motif line describing the room & setting. */
+  settingTag: string;
+  /** Architectural geometric motif identifier for restrained hairline drawing. */
+  motif: "sanctum" | "crossroads" | "bazaar" | "courtyard" | "lantern" | "blossom";
+}
 
 export interface ThematicMenu {
   id: string;
@@ -39,7 +51,12 @@ export interface ThematicMenu {
   title: string;
   descriptor: string;
   description: string;
-  imageKey: MenuImageKey;
+  /** Verified official event-environment photograph key (ONLY when a genuine themed event photo exists). */
+  eventImageKey: MenuEventImageKey | null;
+  /** Optional official dish photograph shown ONLY inside the Theme Detail Drawer as culinary context. */
+  culinaryNoteImageKey?: MenuFoodImageKey;
+  /** Deliberate typographic plate styling used when official event photography is not yet supplied. */
+  editorialPlate?: EditorialThemePlate;
   tableNotes: string[];
   atmosphere: string;
   idealFor: string;
@@ -50,33 +67,22 @@ export interface CuisineCategory {
   number: string;
   title: string;
   description: string;
-  imageKey: MenuImageKey;
-}
-
-export interface PlatingStage {
-  index: number;
-  number: string;
-  title: string;
-  summary: string;
-  imageKey: MenuImageKey;
+  imageKey: MenuFoodImageKey;
 }
 
 export const menuHeroCopy = {
-  eyebrow: "THE DIAMOND MENU",
+  eyebrow: "DIAMOND / THE MENU",
   headline: "Come to the table.",
   supporting:
-    "The first bite sets the tone. The next brings everyone closer. From familiar Indian favourites to menus built around a theme, Diamond brings a wide-ranging kitchen to one table.",
-  scrollLabel: "EXPLORE THE MENU",
+    "A menu sets the tone long before the first plate is served. From familiar favourites and regional traditions to global cuisines, live culinary experiences and thoughtfully imagined themes, every menu has its own way of bringing people together.",
 } as const;
 
 export const thematicSectionCopy = {
-  eyebrow: "THEMATIC EXPERIENCES",
-  headline: "Give the occasion a point of view.",
-  paragraphs: [
-    "An Indian street carnival. A Victorian evening. A journey along the Silk Route.",
-    "Each theme starts with a world of its own. The food, presentation and setting bring that world to the table.",
-  ],
-  exploreLabel: "EXPLORE THIS THEME",
+  eyebrow: "01 / THEMATIC EXPERIENCES",
+  headline: "A menu can change the room.",
+  supporting:
+    "Some occasions call for tradition. Others ask for theatre, nostalgia, colour or something unexpected. Diamond's thematic experiences bring the setting and the menu together, turning food into part of the atmosphere.",
+  exploreLabel: "VIEW THEME NOTES",
 } as const;
 
 export const thematicMenuItems: readonly ThematicMenu[] = [
@@ -84,10 +90,18 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     id: "temples-of-india",
     number: "01",
     title: "Temples of India",
-    descriptor: "AN OFFERING TO TRADITION",
+    descriptor: "DEVOTION, SIMPLICITY & SACRED HOSPITALITY",
     description:
-      "A considered Satvik experience inspired by India's temple kitchens and food traditions. Seasonal ingredients, thoughtful preparations and a menu that keeps simplicity at its centre.",
-    imageKey: "theme-temples",
+      "A considered Satvik experience inspired by India's temple kitchens, traditional hospitality and food rooted in devotion and simplicity.",
+    eventImageKey: null,
+    culinaryNoteImageKey: "note-temples",
+    editorialPlate: {
+      surface: "#221E19",
+      accent: "#C1984C",
+      ink: "#F4F0E8",
+      settingTag: "HAND-HAMMERED BRASS · FRESH JASMINE · SATVIK SANCTUM",
+      motif: "sanctum",
+    },
     tableNotes: [
       "Hand-hammered brass thalis, katoris and traditional serving vessels",
       "Pure Satvik preparations shaped without onion or garlic",
@@ -102,25 +116,33 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     title: "Victorian",
     descriptor: "AN EVENING WITH OLD-WORLD CHARACTER",
     description:
-      "Inspired by the elegance of the Victorian era, this experience brings together elaborate table settings, period-inspired presentation and food suited to an evening with character.",
-    imageKey: "theme-victorian",
+      "Inspired by the formality and atmosphere of the Victorian era, bringing period character, table styling and evening elegance together.",
+    eventImageKey: "theme-victorian",
     tableNotes: [
       "Candlelit long-table styling with cut crystal and antique metal accents",
       "Coursed European and heritage Anglo-Indian vegetarian plates",
       "Formal service cadence from aperitif hors d'oeuvres to plated desserts",
     ],
     atmosphere:
-      "Tall tapers, deep floral runners and the quiet theatre of a stately evening supper.",
+      "Tall silver candelabra, deep crimson drapery and the quiet theatre of a stately evening supper.",
     idealFor: "Formal receptions, anniversary dinners, black-tie evenings and private galas",
   },
   {
     id: "global-street-fusion",
     number: "03",
     title: "Global Street Fusion",
-    descriptor: "STREET FOOD WITHOUT BORDERS",
+    descriptor: "STREET CULTURES WITHOUT BORDERS",
     description:
-      "Street-food influences from different parts of the world meet in unexpected combinations. Familiar formats, bold flavours and a little room for surprise.",
-    imageKey: "theme-global-street",
+      "Street food cultures from different parts of the world reimagined in one lively, high-energy dining experience.",
+    eventImageKey: null,
+    culinaryNoteImageKey: "note-global-street",
+    editorialPlate: {
+      surface: "#1E221F",
+      accent: "#C68B59",
+      ink: "#F4F0E8",
+      settingTag: "OPEN FLAME COUNTERS · TIMBER STALLS · NIGHT MARKET ENERGY",
+      motif: "crossroads",
+    },
     tableNotes: [
       "Live high-flame woks, griddles and handheld tasting formats",
       "Cross-cultural pairings uniting Asian aromatics, Latin brightness and Indian spice",
@@ -135,8 +157,16 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     title: "Indian Street Carnival",
     descriptor: "THE STREETS COME TO THE TABLE",
     description:
-      "A lively celebration of India's street-food culture. Chaat, regional favourites, beloved snacks and the energy of a bustling Indian food bazaar.",
-    imageKey: "theme-indian-street",
+      "The colour, sound, warmth and unmistakable energy of India's street-food bazaars brought into a celebratory setting.",
+    eventImageKey: null,
+    culinaryNoteImageKey: "note-indian-street",
+    editorialPlate: {
+      surface: "#2C1D1B",
+      accent: "#D4A359",
+      ink: "#F4F0E8",
+      settingTag: "FESTIVE CANOPIES · LIVE CHAAT COUNTERS · BAZAAR WARMTH",
+      motif: "bazaar",
+    },
     tableNotes: [
       "Hand-assembled pani puri, crispy katori chaat and regional tawa favourites",
       "Earthenware kulhads, hammered brass bowls and freshly ground spice blends",
@@ -152,32 +182,32 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     title: "Silk Route",
     descriptor: "FLAVOURS ALONG AN ANCIENT JOURNEY",
     description:
-      "Inspired by the culinary cultures connected by historic trade routes. Fragrant spices, rich preparations and flavours shaped by generations of exchange.",
-    imageKey: "theme-silk-route",
+      "A richly atmospheric theme inspired by the flavours, spices and dining traditions along historic trade routes.",
+    eventImageKey: "theme-silk-route",
     tableNotes: [
       "Saffron-scented rice dishes, pomegranate glazes and slow-braised gravies",
       "Char-grilled skewers, flatbreads and spiced nut-and-herb accompaniments",
-      "Warm lantern-lit styling with textured stone and burnished metalware",
+      "Warm lantern-lit styling with pierced brass and deep indigo accents",
     ],
     atmosphere:
-      "Deep spice aromas, candlelit warmth and a sense of culinary storytelling across borders.",
+      "Pierced brass lanterns, candlelit warmth and culinary storytelling across historic borders.",
     idealFor: "Evening receptions, destination dinners and intimate gourmet gatherings",
   },
   {
     id: "havelis-of-rajasthan",
     number: "06",
     title: "Havelis of Rajasthan",
-    descriptor: "A TASTE OF ROYAL RAJASTHAN",
+    descriptor: "HERITAGE COURTYARDS & DESERT HOSPITALITY",
     description:
-      "Inspired by the warmth and grandeur of Rajasthan's traditional havelis. Regional food, traditional favourites and the generosity of Rajasthani hospitality.",
-    imageKey: "theme-havelis",
+      "Rooted in the architecture, hospitality and regional warmth of Rajasthan's heritage havelis.",
+    eventImageKey: "theme-havelis",
     tableNotes: [
       "Dal baati churma, ker sangri, gatte ki sabzi and warm millet breads",
-      "Sandstone-toned presentation, hammered brass thalis and heritage textiles",
+      "Sandstone-toned presentation, hammered brass thalis and draped cabanas",
       "Generous hospitality paced around conversation and traditional sweets",
     ],
     atmosphere:
-      "Golden courtyard light, carved architectural detail and warm desert-spice richness.",
+      "Golden courtyard light, carved heritage detail and warm desert-spice generosity.",
     idealFor: "Destination weddings, heritage venues, welcome lunches and family feasts",
   },
   {
@@ -186,14 +216,14 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     title: "Royal India",
     descriptor: "THE GRANDEUR OF INDIA'S ROYAL KITCHENS",
     description:
-      "A menu inspired by the culinary traditions of India's royal households. Distinctive spices, rich preparations and a sense of occasion.",
-    imageKey: "theme-royal-india",
+      "A theme shaped by India's royal courts, ceremonial dining and the quiet grandeur of formal hospitality.",
+    eventImageKey: "theme-royal-india",
     tableNotes: [
       "Slow-simmered shahi gravies, saffron pulaos and delicate tandoor breads",
       "Regal brass and silver-toned serviceware across grand banquet tables",
       "Ceremonial desserts finished with silver leaf, pistachio and rose",
     ],
-    atmosphere: "Architectural grandeur, glowing candlelight and composed, gracious table service.",
+    atmosphere: "Chandelier-lit pavilions, gold drapery and composed, gracious table service.",
     idealFor: "Grand wedding banquets, milestone receptions and formal celebratory dinners",
   },
   {
@@ -202,14 +232,14 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     title: "Around the World",
     descriptor: "MANY DESTINATIONS. ONE TABLE.",
     description:
-      "A culinary journey across borders, bringing together dishes and influences from different parts of the world.",
-    imageKey: "theme-around-world",
+      "A multi-cuisine event experience that brings international flavours, stations and dining styles into one cohesive occasion.",
+    eventImageKey: "theme-around-world",
     tableNotes: [
       "Curated tasting stations spanning European, Mediterranean, Asian and American plates",
       "Bite-sized passed hors d'oeuvres alongside abundant grazing tables",
       "Balanced menu pacing so every guest finds both comfort and surprise",
     ],
-    atmosphere: "Cosmopolitan, abundant and visually diverse from the first station to the last.",
+    atmosphere: "Cosmopolitan open-air pavilions with seamless movement from one kitchen to the next.",
     idealFor: "Multi-generational receptions, corporate galas and international guest lists",
   },
   {
@@ -218,8 +248,16 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     title: "Gujarat ni Rasoi",
     descriptor: "THE WARMTH OF A GUJARATI KITCHEN",
     description:
-      "A celebration of Gujarati food and the generosity of its kitchens. Traditional favourites, farsan, comforting preparations and the sweet notes that complete a Gujarati meal.",
-    imageKey: "theme-gujarat",
+      "A celebration of Gujarati hospitality, regional cooking and the unmistakable warmth of traditional home-style abundance.",
+    eventImageKey: null,
+    culinaryNoteImageKey: "note-gujarat",
+    editorialPlate: {
+      surface: "#29221A",
+      accent: "#C99A49",
+      ink: "#F4F0E8",
+      settingTag: "WARM COURTYARD TABLES · FARSAN & THALI · GENEROUS HOSPITALITY",
+      motif: "courtyard",
+    },
     tableNotes: [
       "Steamed khaman, crisp farsan, seasonal undhiyu and fragrant kadhi",
       "Warm puris, hand-rolled rotis, chutneys and traditional pickles",
@@ -235,8 +273,16 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     title: "Seoul to Soul",
     descriptor: "FROM KOREAN KITCHENS TO THE TABLE",
     description:
-      "An experience inspired by Korean food culture. Bold sauces, layered flavours, comforting bowls and the lively character of Seoul's food scene.",
-    imageKey: "theme-seoul",
+      "A contemporary theme inspired by Korean dining culture, bold flavours and the vibrant energy of Seoul's food scene.",
+    eventImageKey: null,
+    culinaryNoteImageKey: "note-seoul",
+    editorialPlate: {
+      surface: "#1C2022",
+      accent: "#C9785C",
+      ink: "#F4F0E8",
+      settingTag: "DARK SLATE COUNTERS · WARM LANTERN LIGHT · CONTEMPORARY SEOUL",
+      motif: "lantern",
+    },
     tableNotes: [
       "Stone-bowl bibimbap, glossy glass-noodle japchae and crisp savoury pancakes",
       "House-style vegetarian kimchi, sesame greens and bright pickled banchan",
@@ -251,8 +297,16 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     title: "Cherry Blossom",
     descriptor: "A LITTLE SEASON OF BEAUTY",
     description:
-      "Inspired by Japanese spring and the beauty of cherry blossom season. Delicate presentation, Japanese-inspired flavours and an atmosphere of quiet elegance.",
-    imageKey: "theme-cherry-blossom",
+      "An understated spring-inspired experience shaped by Japanese aesthetics, delicate detail and calm visual elegance.",
+    eventImageKey: null,
+    culinaryNoteImageKey: "note-cherry-blossom",
+    editorialPlate: {
+      surface: "#272323",
+      accent: "#D9B3B0",
+      ink: "#F4F0E8",
+      settingTag: "PALE TIMBER · SPECKLED CERAMICS · SPRING RESTRAINT",
+      motif: "blossom",
+    },
     tableNotes: [
       "Botanical maki rolls, crisp vegetable tempura and chilled sesame soba",
       "Speckled ceramics, pale timber surfaces and understated seasonal garnishes",
@@ -264,14 +318,13 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
 ];
 
 export const cuisineSectionCopy = {
-  eyebrow: "FROM THE MENU",
-  headline: "Ten ways into the Diamond kitchen.",
+  eyebrow: "02 / THE CUISINE COLLECTION",
+  headline: "From the Menu",
   supporting:
-    "Some flavours feel like home. Others take you somewhere new. Our menu brings together familiar culinary traditions, contemporary interpretations and distinctive food cultures, all with room to make the experience your own.",
-  subline: "A selection of ten. And plenty more beyond them.",
-  closingLabel: "TEN SELECTIONS. NO FIXED LIMITS.",
+    "Ten selected culinary directions, each with its own traditions, ingredients and character. From familiar Indian favourites to global cuisines and contemporary interpretations, this is a selection of the food Diamond brings to the table.",
+  closingLabel: "TEN SELECTIONS. SHAPED AROUND YOUR OCCASION.",
   closingBody:
-    "These are starting points, not boundaries. Menus can be adapted around the occasion, the guest list, dietary preferences and the flavours you want to bring to the table.",
+    "Every menu is tailored around the guest list, setting and dietary traditions of the gathering — with dedicated vegetarian, Jain and Satvik kitchens running to the same standard.",
 } as const;
 
 export const cuisineCollectionItems: readonly CuisineCategory[] = [
@@ -280,7 +333,7 @@ export const cuisineCollectionItems: readonly CuisineCategory[] = [
     number: "01",
     title: "Indian Classics",
     description:
-      "The dishes that have earned a permanent place at the Indian table. Familiar favourites and traditional preparations, made for gatherings of every kind.",
+      "Timeless North and regional Indian preparations — slow-simmered gravies, fragrant dals and tandoor breads made for gatherings of every kind.",
     imageKey: "cuisine-indian-classics",
   },
   {
@@ -288,7 +341,7 @@ export const cuisineCollectionItems: readonly CuisineCategory[] = [
     number: "02",
     title: "European",
     description:
-      "From rustic favourites to refined contemporary preparations, a selection inspired by the diverse culinary traditions of Europe.",
+      "From chilled Andalusian gazpacho and baked pastas to refined continental plates shaped by seasonal European kitchens.",
     imageKey: "cuisine-european",
   },
   {
@@ -296,7 +349,7 @@ export const cuisineCollectionItems: readonly CuisineCategory[] = [
     number: "03",
     title: "Oriental",
     description:
-      "A range of Asian-inspired flavours, textures and cooking traditions, from aromatic preparations to comforting favourites.",
+      "Steamed dim sum baskets, crisp aromatics, wok-tossed noodles and layered Asian flavours balanced with clarity and restraint.",
     imageKey: "cuisine-oriental",
   },
   {
@@ -304,7 +357,7 @@ export const cuisineCollectionItems: readonly CuisineCategory[] = [
     number: "04",
     title: "American",
     description:
-      "Bold flavours, hearty plates and familiar comfort-food favourites, alongside contemporary interpretations.",
+      "Bold comfort-food favourites, golden-fried starters and hearty contemporary plates crafted for lively evening service.",
     imageKey: "cuisine-american",
   },
   {
@@ -312,7 +365,7 @@ export const cuisineCollectionItems: readonly CuisineCategory[] = [
     number: "05",
     title: "Mediterranean",
     description:
-      "Fresh ingredients, vibrant herbs, grains, olive oil and the bright, generous flavours associated with Mediterranean cooking.",
+      "Crisp herb falafel, warm flatbreads, bright olive oil, fresh herbs and generous mezze tables built around shared abundance.",
     imageKey: "cuisine-mediterranean",
   },
   {
@@ -320,7 +373,7 @@ export const cuisineCollectionItems: readonly CuisineCategory[] = [
     number: "06",
     title: "Molecular Gastronomy",
     description:
-      "An experimental side of the menu, exploring technique, texture, temperature and presentation to give familiar ingredients an unexpected expression.",
+      "Playful technique, layered textures and unexpected plated vessels that give familiar ingredients a contemporary expression.",
     imageKey: "cuisine-molecular",
   },
   {
@@ -328,7 +381,7 @@ export const cuisineCollectionItems: readonly CuisineCategory[] = [
     number: "07",
     title: "Modern Indian",
     description:
-      "Regional ingredients and recognisable Indian flavours, reinterpreted with a contemporary perspective and thoughtful presentation.",
+      "Recognisable regional Indian flavours reimagined with refined plating, bright contemporary finishes and thoughtful balance.",
     imageKey: "cuisine-modern-indian",
   },
   {
@@ -336,7 +389,7 @@ export const cuisineCollectionItems: readonly CuisineCategory[] = [
     number: "08",
     title: "Chaat Bazaar",
     description:
-      "Sweet, sour, spicy, crunchy and tangy. A celebration of India's much-loved chaat counters and street-side favourites.",
+      "Sweet, tangy, crisp and spiced — classic dahi vada, freshly assembled street chaats and nostalgic live bazaar counters.",
     imageKey: "cuisine-chaat-bazaar",
   },
   {
@@ -344,69 +397,27 @@ export const cuisineCollectionItems: readonly CuisineCategory[] = [
     number: "09",
     title: "Jain & Satvik",
     description:
-      "Thoughtfully prepared options for Jain and Satvik preferences, with menus planned around the dietary requirements of each occasion.",
+      "Pure vegetarian dishes prepared with strict care for Jain and Satvik culinary traditions, without compromising depth of flavour.",
     imageKey: "cuisine-jain-satvik",
   },
   {
-    id: "desserts",
+    id: "desserts-and-more",
     number: "10",
-    title: "Desserts",
+    title: "Desserts and more",
     description:
-      "Traditional mithai, contemporary desserts and small indulgences. A final course that deserves its own moment.",
+      "Warm cardamom-scented payasam, handcrafted mithai, classic patisserie and indulgent finales that linger well past the last course.",
     imageKey: "cuisine-desserts",
   },
 ];
 
 export const onePlateCopy = {
-  eyebrow: "BEHIND EVERY PLATE",
-  headline: "One plate. Many hands.",
-  paragraphs: [
-    "A dish arrives as one finished thing. It never begins that way.",
-    "Before the plate reaches the table, ingredients are prepared, flavours are balanced, different elements are cooked, and the final details are brought together.",
-    "It is a chain of people, decisions and practiced movements, all meeting in one place.",
-  ],
+  eyebrow: "03 / THE MAKING OF A PLATE",
+  headline: "A dish does not arrive at the table by itself.",
+  supporting:
+    "Every finished plate carries the work of many hands. Preparation, cooking, finishing and presentation come together through a sequence of people and decisions, long before the dish reaches the guest.",
   closingLine:
-    "The finished plate is the work of many hands. The pleasure of it is shared by everyone at the table.",
+    "Every finished plate is the result of many people, decisions and movements.",
 } as const;
-
-export const platingStages: readonly PlatingStage[] = [
-  {
-    index: 0,
-    number: "01",
-    title: "Mise en place",
-    summary:
-      "The work starts before the cooking. Ingredients are selected, washed, cut, measured and made ready.",
-    imageKey: "plate-beginning",
-  },
-  {
-    index: 1,
-    number: "02",
-    title: "The first layer",
-    summary: "The plate begins to take shape as its base and first elements are placed.",
-    imageKey: "plate-preparation",
-  },
-  {
-    index: 2,
-    number: "03",
-    title: "Building flavour",
-    summary: "Each component brings a different texture, temperature and flavour to the dish.",
-    imageKey: "plate-building",
-  },
-  {
-    index: 3,
-    number: "04",
-    title: "The finishing touch",
-    summary: "A little adjustment, a final seasoning, the detail that completes the composition.",
-    imageKey: "plate-finishing",
-  },
-  {
-    index: 4,
-    number: "05",
-    title: "Ready for the table",
-    summary: "What began with many separate preparations arrives as one finished plate.",
-    imageKey: "plate-complete",
-  },
-];
 
 export const menuClosingCopy = {
   eyebrow: "YOUR OCCASION, YOUR MENU",
@@ -422,82 +433,6 @@ export const menuClosingCopy = {
     to: "/diamond-experience" as const,
   },
 } as const;
-
-export interface PlatingStageState {
-  /** Normalized scroll progress clamped to [0, 1]. */
-  clampedProgress: number;
-  /** Currently active stage index in [0, stageCount - 1]. */
-  activeIndex: number;
-  /** Opacity weights (0..1) for each photographic stage layer. */
-  layerOpacities: number[];
-  /** Vertical reveal progress (0..1) for restrained mask transition per layer. */
-  layerMasks: number[];
-  /** 0..1 visibility of the closing reflection line. */
-  closingOpacity: number;
-}
-
-const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-
-const smoothstep = (edge0: number, edge1: number, x: number) => {
-  const t = clamp01((x - edge0) / (edge1 - edge0));
-  return t * t * (3 - 2 * t);
-};
-
-/**
- * Maps normalized vertical scroll progress [0..1] to the 5-stage plating sequence.
- * Guarantees monotonic progression, restrained crossfade + mask reveals without
- * random object transforms or blank frames, and a clean hold on Stage 05.
- */
-export function getPlatingStageState(
-  rawProgress: number,
-  stageCount: number = platingStages.length,
-): PlatingStageState {
-  const p = clamp01(Number.isFinite(rawProgress) ? rawProgress : 0);
-  const lastIndex = Math.max(0, stageCount - 1);
-
-  // Reserve the final 14% of scroll travel for a natural hold on the completed plate.
-  const sequenceEnd = 0.86;
-  const normalized = clamp01(p / sequenceEnd);
-  const activeIndex = lastIndex > 0 ? Math.min(lastIndex, Math.round(normalized * lastIndex)) : 0;
-
-  const layerOpacities: number[] = [];
-  const layerMasks: number[] = [];
-
-  for (let i = 0; i < stageCount; i++) {
-    if (i === 0) {
-      // Base plate layer remains anchored underneath so there is never an empty frame.
-      layerOpacities.push(1);
-      layerMasks.push(1);
-    } else {
-      const enterStart = (i - 0.52) / lastIndex;
-      const enterEnd = (i - 0.04) / lastIndex;
-      const weight = smoothstep(enterStart, enterEnd, normalized);
-      layerOpacities.push(Number(weight.toFixed(4)));
-      layerMasks.push(Number(weight.toFixed(4)));
-    }
-  }
-
-  const closingOpacity = Number(smoothstep(0.76, 0.92, p).toFixed(4));
-
-  return {
-    clampedProgress: p,
-    activeIndex,
-    layerOpacities,
-    layerMasks,
-    closingOpacity,
-  };
-}
-
-/** Returns the target normalized progress [0..1] for jumping to a specific plating stage. */
-export function getProgressForStage(
-  stageIndex: number,
-  stageCount: number = platingStages.length,
-): number {
-  const lastIndex = Math.max(1, stageCount - 1);
-  const safeIndex = Math.min(lastIndex, Math.max(0, stageIndex));
-  if (safeIndex === lastIndex) return 0.94;
-  return Number(((safeIndex / lastIndex) * 0.86).toFixed(4));
-}
 
 /** Returns adjacent theme IDs (wrapping circularly) for keyboard & drawer navigation. */
 export function getAdjacentThemeIds(

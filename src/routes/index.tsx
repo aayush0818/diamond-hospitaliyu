@@ -4,30 +4,17 @@ import { assetUrl } from "@/lib/asset-url";
 import heroVideo from "@/assets/diamond-hero-web.mp4";
 import heroVideoWebm from "@/assets/diamond-hero-web.webm";
 import heroPoster from "@/assets/diamond-hero-web-poster.jpg";
-import philosophy from "@/assets/diamond-philosophy-upload.jpg";
-import occasionBackground from "@/assets/diamond-upload-3.jpg.asset.json";
-import occasionWedding from "@/assets/diamond-upload-4.jpg.asset.json";
-import occasionCorporate from "@/assets/diamond-upload-5.jpg.asset.json";
-import occasionPrivate from "@/assets/diamond-upload-6.jpg.asset.json";
-import occasionCommunity from "@/assets/diamond-upload-7.jpg.asset.json";
-import occasionLarge from "@/assets/diamond-upload-8.jpg.asset.json";
 import { OccasionScene, RangeSwitcher } from "@/components/home-scenes";
 import { AboutUsSection, DiamondLoader, GalleryPreview, StatisticsStrip } from "@/components/home-refinements";
 import { SignatureOfferings } from "@/components/signature-offerings";
 import { HomeFinalCta, HomeVenueSection } from "@/components/home-venues";
+import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
 import { HOME_GALLERY_SECTION, HOME_GALLERY_SHOTS, HOME_SIGNATURE_OFFERINGS } from "@/lib/home-data";
 import diamondLogo from "@/assets/diamond-hospitality-logo.png.asset.json";
 import { SiteFooter, SiteHeader } from "@/components/site";
 
-const officialIndianClassics = "/images/diamond/official/food/indian-classics-paneer-feast.webp";
-const officialRegionalKitchens = "/images/diamond/official/food/gujarat-ni-rasoi-swati.webp";
-const officialAsianWok = "/images/diamond/official/food/oriental-wok-noodles.webp";
-const officialItalian = "/images/diamond/official/food/artisan-verdura-pizza.webp";
 const officialMediterranean = "/images/diamond/official/food/mediterranean-fusion-bowl.webp";
-const officialStreetFood = "/images/diamond/official/food/live-chaat-platter.webp";
-const officialModernIndian = "/images/diamond/official/food/modern-indian-plated-curry.webp";
-const officialJainSatvik = "/images/diamond/official/food/jain-satvik-indian-spread.webp";
-const officialDesserts = "/images/diamond/official/food/artisan-mithai-platter.webp";
+const officialLoaderPhoto = "/images/diamond/official/thematic-events/chandelier-pavilion-dining.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -51,29 +38,29 @@ export const Route = createFileRoute("/")({
 });
 
 const range = [
-  { name: "Indian Classics", description: "Familiar favourites prepared with depth, balance and consistency.", image: officialIndianClassics },
-  { name: "Regional Kitchens", description: "Gujarati, Maharashtrian and Sindhi traditions with a clear sense of place.", image: officialRegionalKitchens },
-  { name: "Asian Wok", description: "High-heat vegetables, sauces and noodles finished in front of guests.", image: officialAsianWok },
-  { name: "Italian", description: "Pastas, bakes and generous sharing dishes built for an event table.", image: officialItalian },
+  { name: "Indian Classics", description: "Familiar favourites prepared with depth, balance and consistency.", image: DRIVE_PHOTOS.foodIndianNaanCurry },
+  { name: "Regional Kitchens", description: "Gujarati, Maharashtrian and Sindhi traditions with a clear sense of place.", image: DRIVE_PHOTOS.foodIndianDalTadka },
+  { name: "Asian Wok", description: "High-heat vegetables, sauces and noodles finished in front of guests.", image: DRIVE_PHOTOS.foodOrientalWok },
+  { name: "Italian", description: "Pastas, bakes and generous sharing dishes built for an event table.", image: DRIVE_PHOTOS.foodWoodFiredPizzeria },
   { name: "Mediterranean", description: "Bright vegetables, grains, dips and fire-led flavours.", image: officialMediterranean },
-  { name: "Street Food", description: "Expressive plates inspired by the energy of India’s streets.", image: officialStreetFood },
-  { name: "Modern Indian", description: "Regional memory translated into a contemporary event menu.", image: officialModernIndian },
-  { name: "Jain & Satvik", description: "Thoughtful preparations without onion or garlic, never an afterthought.", image: officialJainSatvik },
-  { name: "Desserts", description: "Indian sweets and contemporary finishes that close the table well.", image: officialDesserts },
+  { name: "Street Food", description: "Expressive plates inspired by the energy of India’s streets.", image: DRIVE_PHOTOS.foodChaatCrystalCoupes },
+  { name: "Modern Indian", description: "Regional memory translated into a contemporary event menu.", image: DRIVE_PHOTOS.foodGlobalFusionBowl },
+  { name: "Jain & Satvik", description: "Thoughtful preparations without onion or garlic, never an afterthought.", image: DRIVE_PHOTOS.foodJainSatvikSpread },
+  { name: "Desserts", description: "Indian sweets and contemporary finishes that close the table well.", image: DRIVE_PHOTOS.foodPlatedChocolateCylinder },
 ];
 
 const occasions = [
-  { title: "Weddings", body: "A multi-part celebration held together by menus, timings and service that feel effortless.", image: assetUrl(occasionWedding.url) },
-  { title: "Corporate", body: "Clear planning, disciplined service and food that gives a working room energy.", image: assetUrl(occasionCorporate.url) },
-  { title: "Private", body: "An intimate table with the attention usually reserved for a much larger room.", image: assetUrl(occasionPrivate.url) },
-  { title: "Community", body: "Generous food and considered flow for gatherings built around belonging.", image: assetUrl(occasionCommunity.url) },
-  { title: "Large Scale", body: "Teams, kitchens and service systems designed to move as one.", image: assetUrl(occasionLarge.url) },
+  { title: "Weddings", body: "A multi-part celebration held together by menus, timings and service that feel effortless.", image: DRIVE_PHOTOS.redRoseCandelabraBanquet },
+  { title: "Corporate", body: "Clear planning, disciplined service and food that gives a working room energy.", image: DRIVE_PHOTOS.tablescapeIndoorBrass },
+  { title: "Private", body: "An intimate table with the attention usually reserved for a much larger room.", image: DRIVE_PHOTOS.qawaliCandlelitTable },
+  { title: "Community", body: "Generous food and considered flow for gatherings built around belonging.", image: DRIVE_PHOTOS.forestBanquetGathering },
+  { title: "Large Scale", body: "Teams, kitchens and service systems designed to move as one.", image: DRIVE_PHOTOS.whiteWoodenTwilightBuffet },
 ];
 
 function Home() {
   return (
     <main className="bg-ivory text-ink">
-      <DiamondLoader logo={assetUrl(diamondLogo.url)} image={officialModernIndian} />
+      <DiamondLoader logo={assetUrl(diamondLogo.url)} image={officialLoaderPhoto} />
 
       <section data-hero-handoff="" className="relative min-h-screen overflow-hidden bg-ink text-ivory">
         <video data-hero-image="" autoPlay muted loop playsInline poster={heroPoster} className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden">
@@ -122,7 +109,7 @@ function Home() {
         </div>
       </section>
 
-      <AboutUsSection image={philosophy} />
+      <AboutUsSection image={DRIVE_PHOTOS.qawaliLanternDetail} />
 
       <RangeSwitcher items={range} />
       <StatisticsStrip />
@@ -140,7 +127,7 @@ function Home() {
         }
       />
 
-      <OccasionScene occasions={occasions} background={assetUrl(occasionBackground.url)} />
+      <OccasionScene occasions={occasions} background={DRIVE_PHOTOS.qawaliGoldenCanopy} />
 
       <SignatureOfferings items={HOME_SIGNATURE_OFFERINGS} />
 

@@ -1,9 +1,13 @@
+import { DRIVE_PHOTOS } from "./drive-highlights";
+
 export interface HomeGalleryShot {
   index: string;
   category: string;
   image: string;
   alt: string;
   objectPosition: string;
+  orientation: "landscape" | "portrait";
+  row: 1 | 2;
 }
 
 export interface HomeOffering {
@@ -39,48 +43,140 @@ export const HOME_GALLERY_SECTION = {
   ctaLabel: "Explore the gallery",
 } as const;
 
+/**
+ * 14 visually curated official Google Drive photographs arranged across two
+ * opposing editorial motion ribbons (Row 1: settings, decor, tablescapes &
+ * live service; Row 2: studio culinary craft, architectural buffets & mithai).
+ */
 export const HOME_GALLERY_SHOTS: readonly HomeGalleryShot[] = [
+  // ROW 1 — Celebrations, Decor, Tablescapes & Live Architecture (drifting left)
   {
     index: "01",
     category: "Weddings & Celebrations",
-    image: "/images/diamond/official/thematic-events/chandelier-pavilion-dining.webp",
-    alt: "Warmly illuminated outdoor wedding dining pavilion with draped ceilings, crystal chandeliers and dressed celebration tables",
-    objectPosition: "50% 52%",
+    image: DRIVE_PHOTOS.redRoseCandelabraBanquet,
+    alt: "Deep-crimson velvet evening wedding banquet pavilion styled with tall silver rose candelabras and candlelit round dining tables",
+    objectPosition: "50% 50%",
+    orientation: "landscape",
+    row: 1,
   },
   {
     index: "02",
-    category: "Live Food Experiences",
-    image: "/images/diamond/official/events/white-gold-lawn-banquet-chefs.webp",
-    alt: "Uniformed Diamond Hospitality chefs preparing live food stations behind an evening white-and-gold lawn banquet",
-    objectPosition: "50% 42%",
+    category: "Evening Tablescapes",
+    image: DRIVE_PHOTOS.qawaliCandlelitTable,
+    alt: "Candlelit outdoor celebration table laid with silver chargers, cobalt napkins, pierced brass lanterns and warm florals",
+    objectPosition: "50% 52%",
+    orientation: "landscape",
+    row: 1,
   },
   {
     index: "03",
-    category: "Food & Culinary Craft",
-    image: "/images/diamond/official/food/dal-makhani.webp",
-    alt: "Slow-simmered Dal Makhani finished with cream and fresh coriander in a carved wooden bowl on golden linen",
-    objectPosition: "50% 50%",
+    category: "Live Counter Architecture",
+    image: DRIVE_PHOTOS.oliveGreenTrolley,
+    alt: "Bespoke olive-green outdoor buffet trolley and architectural catering line framed by twilight palms and botanicals",
+    objectPosition: "50% 48%",
+    orientation: "landscape",
+    row: 1,
   },
   {
     index: "04",
-    category: "Large Gatherings",
-    image: "/images/diamond/official/events/grand-twilight-banquet-pavilion-buffet.webp",
-    alt: "Monumental twilight banquet pavilion arranged for a large-scale gathering with extensive dining tables and staffed buffet service",
-    objectPosition: "50% 58%",
+    category: "Grand Receptions",
+    image: DRIVE_PHOTOS.dubaiBallroomChandeliers,
+    alt: "Grand indoor wedding reception ballroom with sweeping crimson ceiling drapes, glowing chandeliers and polished celebration floor",
+    objectPosition: "50% 50%",
+    orientation: "landscape",
+    row: 1,
   },
   {
     index: "05",
-    category: "Venues & Destinations",
-    image: "/images/diamond/official/thematic-events/golden-cabana-courtyard-lounge.webp",
-    alt: "Draped golden courtyard cabana lounge styled with brass lanterns and seating for a destination occasion",
-    objectPosition: "50% 55%",
+    category: "Hospitality & Service",
+    image: DRIVE_PHOTOS.rusticWoodenHosts,
+    alt: "Uniformed Diamond Hospitality hosts tending an architectural timber-and-brass buffet station beneath floral installations",
+    objectPosition: "50% 38%",
+    orientation: "landscape",
+    row: 1,
   },
   {
     index: "06",
-    category: "People & Hospitality",
-    image: "/images/diamond/official/events/small-gathering-chef-team.webp",
-    alt: "Three uniformed Diamond Hospitality chefs standing ready behind a curated Delhi-6 live hospitality counter",
-    objectPosition: "50% 32%",
+    category: "Botanical Dining",
+    image: DRIVE_PHOTOS.forestCanopyChandeliers,
+    alt: "Crystal chandeliers suspended through a lush botanical canopy above an expansive evening dining hall and uniformed staff",
+    objectPosition: "50% 48%",
+    orientation: "landscape",
+    row: 1,
+  },
+  {
+    index: "07",
+    category: "Daytime Celebrations",
+    image: DRIVE_PHOTOS.greenFlowerPavilion,
+    alt: "Sunlit pistachio-and-white draped garden wedding pavilion with cascading hanging floral chandeliers and dressed round tables",
+    objectPosition: "50% 50%",
+    orientation: "landscape",
+    row: 1,
+  },
+
+  // ROW 2 — Studio Culinary Craft, Buffet Design & Sweet Affair (drifting right)
+  {
+    index: "08",
+    category: "Indian Classics",
+    image: DRIVE_PHOTOS.foodIndianNaanCurry,
+    alt: "Slow-simmered Indian vegetarian curries plated alongside blistered garlic naan in sunlit editorial presentation",
+    objectPosition: "50% 50%",
+    orientation: "portrait",
+    row: 2,
+  },
+  {
+    index: "09",
+    category: "Twilight Buffets",
+    image: DRIVE_PHOTOS.whiteWoodenTwilightBuffet,
+    alt: "Carved ivory-and-terracotta outdoor garden buffet pavilion glowing beneath banyan trees and arched floral frames",
+    objectPosition: "50% 48%",
+    orientation: "landscape",
+    row: 2,
+  },
+  {
+    index: "10",
+    category: "Asian & Global",
+    image: DRIVE_PHOTOS.foodBangkokBlueRice,
+    alt: "Butterfly-pea blue jasmine rice paired with vibrant golden Thai curry and garnishes from Diamond's Asian kitchens",
+    objectPosition: "50% 50%",
+    orientation: "portrait",
+    row: 2,
+  },
+  {
+    index: "11",
+    category: "Signature Setups",
+    image: DRIVE_PHOTOS.canePavilionCounter,
+    alt: "Warm woven-cane and teak architectural live-cooking pavilion illuminated beneath evening fairy lights",
+    objectPosition: "50% 50%",
+    orientation: "landscape",
+    row: 2,
+  },
+  {
+    index: "12",
+    category: "Plated Desserts",
+    image: DRIVE_PHOTOS.foodPlatedChocolateCylinder,
+    alt: "Sculpted fine-dining dark chocolate cylinder dessert plated on porcelain with clean minimalist garnishes",
+    objectPosition: "50% 50%",
+    orientation: "portrait",
+    row: 2,
+  },
+  {
+    index: "13",
+    category: "Destination Lounges",
+    image: DRIVE_PHOTOS.qawaliCourtyardCabana,
+    alt: "Parted golden chiffon courtyard cabana lounge styled with brass lanterns and low diwan seating at twilight",
+    objectPosition: "50% 50%",
+    orientation: "landscape",
+    row: 2,
+  },
+  {
+    index: "14",
+    category: "Diamond Sweet Affair",
+    image: DRIVE_PHOTOS.sweetAffair2025Boxes,
+    alt: "Embossed blush and royal-blue Diamond Sweet Affair festive mithai gift hampers crafted for celebrations",
+    objectPosition: "50% 50%",
+    orientation: "portrait",
+    row: 2,
   },
 ];
 
@@ -94,9 +190,9 @@ export const HOME_SIGNATURE_OFFERINGS: readonly HomeOffering[] = [
     number: "01",
     title: "Catering",
     body: "Food and service shaped around the occasion, from the first menu conversation to the final plate.",
-    image: "/images/diamond/official/events/crimson-pavilion-chefs-wide.webp",
-    alt: "Diamond Hospitality chefs and service captains tending an evening crimson draped banquet pavilion",
-    objectPosition: "50% 52%",
+    image: DRIVE_PHOTOS.rusticWoodenCounterWide,
+    alt: "Diamond Hospitality culinary and hospitality team tending an illuminated handcrafted timber-and-brass evening buffet counter",
+    objectPosition: "50% 42%",
   },
   {
     number: "02",
@@ -118,24 +214,24 @@ export const HOME_SIGNATURE_OFFERINGS: readonly HomeOffering[] = [
     number: "04",
     title: "Artisan Mithai",
     body: "Traditional Indian sweets and handcrafted mithai made to bring a special finish to celebrations, festivities and thoughtful gifting.",
-    image: "/images/diamond/official/gifting/victorian-rose-mithai-hampers.webp",
-    alt: "Handcrafted Diamond Sweets mithai hampers styled with roses for celebrations and festive gifting",
+    image: DRIVE_PHOTOS.sweetAffair2025Boxes,
+    alt: "Handcrafted Diamond Sweet Affair embossed celebration mithai gift boxes prepared for weddings and festive gifting",
     objectPosition: "50% 50%",
   },
   {
     number: "05",
     title: "Tailored Menu",
     body: "Menus shaped around the occasion, guest preferences and the experience the host wants to create.",
-    image: "/images/diamond/official/food/golden-garden-salad-buffet.webp",
-    alt: "Tailored garden salad and culinary buffet arranged on golden draped tables beneath warm evening lights",
-    objectPosition: "50% 54%",
+    image: DRIVE_PHOTOS.royalGreenFloralArch,
+    alt: "Emerald-and-gold architectural buffet counter crowned by a fresh floral arch and brass chafing vessels",
+    objectPosition: "50% 50%",
   },
   {
     number: "06",
     title: "Destination",
     body: "Hospitality and catering for gatherings beyond the city, with food, preparation and service considered around the destination.",
-    image: "/images/diamond/official/thematic-events/sangeet-outdoor-stage-lounge.webp",
-    alt: "Open-air evening destination lounge and draped celebration stage set across manicured lawns",
+    image: DRIVE_PHOTOS.qawaliGoldenCanopy,
+    alt: "Open-air evening destination celebration beneath a radial pleated gold satin canopy framed by twilight palms",
     objectPosition: "50% 50%",
   },
 ];
@@ -177,11 +273,7 @@ export const HOME_VENUE_CATEGORIES: readonly HomeVenueCategory[] = [
     image: "/images/venues/five-star/sahara-star-atrium.webp",
     alt: "Hotel Sahara Star Mumbai glass-domed lagoon atrium dressed for an evening wedding celebration",
     objectPosition: "50% 48%",
-    locations: [
-      "The Westin Mumbai Powai Lake",
-      "Hotel Sahara Star",
-      "JW Marriott Mumbai",
-    ],
+    locations: ["The Westin Mumbai Powai Lake", "Hotel Sahara Star", "JW Marriott Mumbai"],
   },
   {
     id: "beyond",
@@ -190,8 +282,8 @@ export const HOME_VENUE_CATEGORIES: readonly HomeVenueCategory[] = [
     heading: "More places. More possibilities.",
     description:
       "From exhibition grounds and clubs to resort settings and destination occasions, Diamond's work extends beyond conventional banquet spaces.",
-    image: "/images/diamond/official/thematic-events/sangeet-outdoor-stage-lounge.webp",
-    alt: "Open-air evening celebration pavilion and landscaped lounge prepared by Diamond Hospitality",
+    image: DRIVE_PHOTOS.qawaliCourtyardCabana,
+    alt: "Open-air evening destination lounge pavilion and golden chiffon courtyard cabanas prepared by Diamond Hospitality",
     objectPosition: "50% 50%",
     locations: [
       "Bombay Exhibition Centre, NESCO",

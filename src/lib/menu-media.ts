@@ -1,3 +1,4 @@
+import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
 import type { MenuImageKey } from "@/lib/menu-data";
 
 export interface MenuMediaAsset {
@@ -8,13 +9,13 @@ export interface MenuMediaAsset {
 
 export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
   hero: {
-    src: "/images/diamond/official/food/golden-garden-salad-buffet.webp",
-    alt: "Twilight outdoor garden buffet spread by Diamond Hospitality with golden satin round tables, abundant fresh salads and starters on brass risers, illuminated candle wall and neat stacks of porcelain plates",
+    src: DRIVE_PHOTOS.royalGreenFloralArch,
+    alt: "Twilight emerald-and-gold Diamond Hospitality outdoor banquet counter framed by a glowing floral arch and gleaming brass chafing vessels",
     objectPosition: "object-center",
   },
   "closing-detail": {
-    src: "/images/diamond/official/thematic-events/chandelier-pavilion-dining.webp",
-    alt: "Grand Diamond Hospitality evening dining pavilion with crystal chandeliers, gold-draped columns and candlelit tables",
+    src: DRIVE_PHOTOS.redRoseCandelabraBanquet,
+    alt: "Deep-crimson evening dining pavilion by Diamond Hospitality laid with silver rose candelabras and candlelit round tables",
     objectPosition: "object-center",
   },
   "theme-temples": {
@@ -28,18 +29,18 @@ export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
     objectPosition: "object-center",
   },
   "theme-global-street": {
-    src: "/images/diamond/official/food/bangkok-street-fusion.webp",
-    alt: "Bangkok Street culinary spread by Diamond Hospitality featuring butterfly-pea blue jasmine rice, spiced crispy noodles and golden Thai yellow curry with dipping bowls",
+    src: DRIVE_PHOTOS.foodBangkokBlueRice,
+    alt: "Bangkok Street culinary spread by Diamond Hospitality featuring butterfly-pea blue jasmine rice and golden Thai yellow curry",
     objectPosition: "object-center",
   },
   "theme-indian-street": {
-    src: "/images/diamond/official/food/live-chaat-platter.webp",
-    alt: "Crisp papdi and dahi chaat by Diamond Hospitality garnished with pomegranate jewels, golden sev, whipped curd and fresh chutneys",
+    src: DRIVE_PHOTOS.foodChaatCrystalCoupes,
+    alt: "Jewel-like layered Indian chaat presented in crystal coupes on a hammered brass tray by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "theme-silk-route": {
-    src: "/images/diamond/official/thematic-events/silk-route-evening-tablescape.webp",
-    alt: "Silk Route evening dining tablescape by Diamond Hospitality with pierced antique brass lantern, cobalt-blue napkins and glass votives, saffron florals and hurricane candles under dark drapes",
+    src: DRIVE_PHOTOS.qawaliCandlelitTable,
+    alt: "Silk Route evening dining tablescape by Diamond Hospitality with pierced antique brass lantern, cobalt-blue napkins, silver chargers and warm candlelit bokeh",
     objectPosition: "object-center",
   },
   "theme-havelis": {
@@ -48,19 +49,19 @@ export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
     objectPosition: "object-center",
   },
   "theme-royal-india": {
-    src: "/images/diamond/official/thematic-events/royal-india-banquet-buffet.webp",
-    alt: "Royal India heritage banquet buffet by Diamond Hospitality with gleaming copper and silver domed chafing dishes, warm crimson lighting and a floral carved jali arch",
+    src: DRIVE_PHOTOS.goldenBuffetChefs,
+    alt: "Royal India heritage banquet buffet by Diamond Hospitality with golden architectural lattice, uniformed chefs and gleaming copper chafing vessels",
     objectPosition: "object-center",
   },
   "theme-around-world": {
-    src: "/images/diamond/official/food/asian-dimsum-sushi-lawn-counter.webp",
-    alt: "Outdoor international live counter by Diamond Hospitality beneath criss-crossed white drapes featuring twin tiered silver dim-sum steamers, vegetarian sushi platters and crystal canape stands",
+    src: DRIVE_PHOTOS.canePavilionCounter,
+    alt: "Woven-cane and teak international live-cooking pavilion illuminated beneath evening fairy lights by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "theme-gujarat": {
-    src: "/images/diamond/official/food/gujarat-ni-rasoi-swati.webp",
-    alt: "Authentic Gujarati Swati-inspired plated dish garnished with fresh herbs, grated coconut and green chutney beside the Diamond Hospitality card",
-    objectPosition: "object-[50%_72%]",
+    src: DRIVE_PHOTOS.foodIndianDalTadka,
+    alt: "Authentic regional Indian homestyle dal and vegetarian specialities plated in sunlit ceramics by Diamond Hospitality",
+    objectPosition: "object-center",
   },
   "theme-seoul": {
     src: "/images/diamond/official/food/korean-kimchi.webp",
@@ -68,23 +69,23 @@ export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
     objectPosition: "object-center",
   },
   "theme-cherry-blossom": {
-    src: "/images/diamond/official/food/cherry-blossom-sushi-maki.webp",
-    alt: "Delicate blush-pink vegetarian sushi maki rolls plated with wasabi, soy dipping bowls and bamboo chopsticks by Diamond Hospitality",
+    src: DRIVE_PHOTOS.foodVegetarianSushi,
+    alt: "Handcrafted blue-pea and vegetarian sushi maki rolls plated delicately on porcelain by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-indian-classics": {
-    src: "/images/diamond/official/food/indian-classics-paneer-feast.webp",
-    alt: "Indian classics spread by Diamond Hospitality with crimson paneer makhani, slow-simmered dal and blistered garlic naan",
+    src: DRIVE_PHOTOS.foodIndianNaanCurry,
+    alt: "Indian classics spread by Diamond Hospitality with slow-simmered vegetarian curries and blistered garlic naan",
     objectPosition: "object-center",
   },
   "cuisine-european": {
-    src: "/images/diamond/official/food/creamy-spinach-lasagna.webp",
-    alt: "Creamy golden-baked multi-layer spinach and cheese lasagna garnished with fresh basil by Diamond Hospitality",
+    src: DRIVE_PHOTOS.foodWoodFiredPizzeria,
+    alt: "Artisan wood-fired pizzas and European bakes presented freshly from Diamond Hospitality's ovens",
     objectPosition: "object-center",
   },
   "cuisine-oriental": {
-    src: "/images/diamond/official/food/savory-vegan-dumplings.webp",
-    alt: "Glazed savoury vegan Asian dumplings garnished with fresh herbs on a crimson lacquer plate with chopsticks by Diamond Hospitality",
+    src: DRIVE_PHOTOS.foodOrientalWok,
+    alt: "Glossy high-flame Oriental wok vegetables and mushrooms plated in porcelain by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-american": {
@@ -98,28 +99,28 @@ export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
     objectPosition: "object-center",
   },
   "cuisine-molecular": {
-    src: "/images/diamond/official/food/international-curry-martini.webp",
-    alt: "Contemporary vegetarian international curry layered in coupe martini glasses with crisp garnishes and microgreens by Diamond Hospitality",
+    src: DRIVE_PHOTOS.foodSushiAvocadoRoll,
+    alt: "Contemporary plated avocado and vegetable maki rolls with artisan sauces by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-modern-indian": {
-    src: "/images/diamond/official/food/modern-indian-plated-curry.webp",
-    alt: "Contemporary plated Modern Indian dish with saffron-mustard drizzle, microgreens, spiced pickles and warm naan by Diamond Hospitality",
+    src: DRIVE_PHOTOS.foodGlobalFusionBowl,
+    alt: "Contemporary plated fusion bowl layered with crispy aromatics and herb dressings by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-chaat-bazaar": {
-    src: "/images/diamond/official/food/classic-dahi-vada.webp",
-    alt: "Classic soft lentil dahi vada bathed in chilled whipped curd, roasted cumin, red chilli and fresh mint beside tamarind chutney by Diamond Hospitality",
+    src: DRIVE_PHOTOS.foodArtisanStarterPatty,
+    alt: "Crisp golden artisan chaat patty served with fresh mint chutney on dark stoneware by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-jain-satvik": {
-    src: "/images/diamond/official/food/jain-satvik-indian-spread.webp",
-    alt: "Pure Jain and Satvik vegetarian spread arranged with freshly cooked palak, seasonal sabzi, golden kadhi and lentil curry by Diamond Hospitality",
+    src: DRIVE_PHOTOS.foodJainSatvikSpread,
+    alt: "Pure Jain and Satvik vegetarian spread arranged with seasonal sabzi, slow-simmered curry and warm breads by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-desserts": {
-    src: "/images/diamond/official/food/tantalizing-tiramisu.webp",
-    alt: "Tantalizing classic Italian tiramisu layered with espresso-soaked sponge and mascarpone dusted in dark cocoa with coffee beans and mint on dark slate by Diamond Hospitality",
+    src: DRIVE_PHOTOS.foodPlatedChocolateCylinder,
+    alt: "Sculpted fine-dining chocolate cylinder dessert finished with delicate cocoa dusting by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "plate-beginning": {
@@ -138,13 +139,13 @@ export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
     objectPosition: "object-[50%_62%]",
   },
   "plate-finishing": {
-    src: "/images/diamond/official/food/french-petite-plated-desserts.webp",
-    alt: "Finely finished French petite patisserie plates with chocolate mousse, gold-leaf accents and berry coulis by Diamond Hospitality",
+    src: DRIVE_PHOTOS.foodFrenchPetite,
+    alt: "Finely finished French petite patisserie plates with glazed mousse and delicate cocoa accents by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "plate-complete": {
-    src: "/images/diamond/official/food/modern-indian-plated-curry.webp",
-    alt: "The finished Modern Indian plate by Diamond Hospitality complete with saffron-mustard garnish, microgreens and accompaniments",
+    src: DRIVE_PHOTOS.foodIndianPaneerRich,
+    alt: "The finished Indian course plated cleanly in artisan ceramic bowls by Diamond Hospitality",
     objectPosition: "object-center",
   },
 };

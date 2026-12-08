@@ -50,6 +50,7 @@ export function MenuClosingSection() {
             <div className="mt-8 flex flex-col items-start gap-5">
               <Link
                 to={menuClosingCopy.primaryCta.to}
+                search={{ event: undefined, occasion: undefined }}
                 className="t-button group inline-flex min-h-[48px] items-center gap-3.5 border border-[#C1984C] bg-transparent px-7 py-3.5 uppercase tracking-[0.14em] text-[#FAF8F3] transition-colors duration-[250ms] ease-out hover:bg-[#C1984C] hover:text-[#161915] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C1984C]"
               >
                 <span className="whitespace-nowrap">{menuClosingCopy.primaryCta.label}</span>

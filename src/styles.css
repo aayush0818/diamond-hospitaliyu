@@ -556,3 +556,37 @@ h3.house-d-heading {
     opacity: 1 !important;
   }
 }
+
+/* Homepage moving gallery ribbon: calm opposing horizontal drift, pauses on hover/focus/toggle. */
+@keyframes home-gallery-drift-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes home-gallery-drift-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+.home-gallery-track-left {
+  animation: home-gallery-drift-left 58s linear infinite;
+  will-change: transform;
+}
+.home-gallery-track-right {
+  animation: home-gallery-drift-right 64s linear infinite;
+  will-change: transform;
+}
+.home-gallery-row:hover .home-gallery-track,
+.home-gallery-row:focus-within .home-gallery-track,
+.home-gallery-paused {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-gallery-row {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .home-gallery-track-left,
+  .home-gallery-track-right {
+    animation: none !important;
+    transform: none !important;
+  }
+}

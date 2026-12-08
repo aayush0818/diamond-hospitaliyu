@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import hero from "@/assets/diamond-upload-2.jpg.asset.json";
 import { assetUrl } from "@/lib/asset-url";
+import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
 import { SiteFooter, SiteHeader } from "@/components/site";
 import { AwaitingFrame, ClosingPlan, Heading, PageOpening } from "@/components/internal";
 import { HouseLegacy } from "@/components/house-legacy";
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/house")({
 
 function HousePage() {
   return <main className="bg-ivory text-ink"><SiteHeader />
-    <PageOpening eyebrow="The House" lines={["Built around the table.", "Carried across generations."]} mobile={["Built around", "the table.", "Carried across", "generations."]} image={assetUrl(hero.url)} alt="A Diamond occasion prepared for guests" />
+    <PageOpening eyebrow="The House" lines={["Built around the table.", "Carried across generations."]} mobile={["Built around", "the table.", "Carried across", "generations."]} image={DRIVE_PHOTOS.redRoseEveningHall} alt="A grand evening Diamond Hospitality celebration hall prepared for guests" />
     <AboutDiamond />
     <HouseLegacy />
     <FamilyContinues />

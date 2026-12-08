@@ -1,3 +1,5 @@
+import { DRIVE_PHOTOS } from "./drive-highlights";
+
 /** Approved House story, Legacy timeline, Four Ds, and Community & Contribution data. */
 
 export const houseAbout = [
@@ -141,8 +143,8 @@ export const houseTimeline: readonly LegacyMilestone[] = [
     emphasis: true,
     narrative: false,
     image: {
-      src: "/images/diamond/official/events/white-gold-lawn-banquet-chefs.webp",
-      alt: "Diamond Hospitality culinary team serving guests at a large community banquet setting",
+      src: DRIVE_PHOTOS.goldenBuffetChefs,
+      alt: "Diamond Hospitality culinary team serving behind a golden architectural buffet at a large community gathering",
       objectPosition: "50% 42%",
       caption: "Bringing the Diamond table to a wider community",
     },
@@ -159,8 +161,8 @@ export const houseTimeline: readonly LegacyMilestone[] = [
     emphasis: false,
     narrative: true,
     image: {
-      src: "/images/diamond/official/food/dal-makhani.webp",
-      alt: "Slow-simmered Dal Makhani crafted by Diamond Hospitality chefs representing Indian culinary depth",
+      src: DRIVE_PHOTOS.tablescapeCopperUrns,
+      alt: "Hammered copper urns and gleaming brass chafing vessels styled across a crisp Diamond Hospitality buffet",
       objectPosition: "50% 50%",
     },
   },
@@ -176,8 +178,8 @@ export const houseTimeline: readonly LegacyMilestone[] = [
     emphasis: false,
     narrative: true,
     image: {
-      src: "/images/diamond/official/food/asian-dimsum-sushi-lawn-counter.webp",
-      alt: "Multi-cuisine live dim sum and vegetarian sushi service counter prepared by Diamond Hospitality",
+      src: DRIVE_PHOTOS.oliveGreenGardenSetup,
+      alt: "Bespoke olive-green outdoor buffet architecture and live culinary stations arranged by Diamond Hospitality",
       objectPosition: "50% 50%",
     },
   },
@@ -194,8 +196,8 @@ export const houseTimeline: readonly LegacyMilestone[] = [
     emphasis: true,
     narrative: false,
     image: {
-      src: "/images/diamond/official/thematic-events/royal-india-banquet-buffet.webp",
-      alt: "Grand indoor banquet hall and illuminated copper chafing buffet line styled by Diamond Hospitality",
+      src: DRIVE_PHOTOS.dubaiBallroomChandeliers,
+      alt: "Grand indoor banquet ballroom draped in crimson and antique gold with chandeliers styled by Diamond Hospitality",
       objectPosition: "50% 50%",
       caption: "Extending the craft into a dedicated banquet space",
     },
@@ -285,9 +287,9 @@ export const houseTimeline: readonly LegacyMilestone[] = [
     emphasis: true,
     narrative: false,
     image: {
-      src: "/images/diamond/official/thematic-events/twilight-pavilion-hospitality.webp",
-      alt: "Contemporary Diamond Hospitality outdoor pavilion at twilight with uniformed waitstaff tending the dining room",
-      objectPosition: "50% 50%",
+      src: DRIVE_PHOTOS.rusticWoodenCounterWide,
+      alt: "Contemporary Diamond Hospitality culinary and hospitality hosts welcoming guests behind a glowing carved timber buffet",
+      objectPosition: "50% 42%",
       caption: "More than four decades of family-led hospitality",
     },
   },

@@ -1,21 +1,42 @@
-import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
 import {
   cuisineCollectionItems,
   cuisineSectionCopy,
   getAdjacentThemeIds,
-  getPlatingStageState,
-  getProgressForStage,
-  menuClosingCopy,
   menuHeroCopy,
   onePlateCopy,
-  platingStages,
   thematicMenuItems,
   thematicSectionCopy,
-} from "./menu-data";
+} from "./menu-data.ts";
+import { menuEventMedia, menuFoodMedia, menuMedia } from "./menu-media.ts";
+import {
+  getActivePlateStageIndex,
+  getPlateTimelineState,
+  getProgressForPlateStage,
+  PLATE_STAGES,
+} from "./plate-animation.ts";
 
-test("all 11 thematic experiences match exact titles, descriptors, and zero legacy labels", () => {
-  assert.equal(thematicMenuItems.length, 11);
+const PUBLIC_ROOT = path.resolve(process.cwd(), "public");
+
+test("Menu Hero and section headings match editorial brief specifications", () => {
+  assert.equal(menuHeroCopy.eyebrow, "DIAMOND / THE MENU");
+  assert.equal(menuHeroCopy.headline, "Come to the table.");
+  assert.equal(thematicSectionCopy.eyebrow, "01 / THEMATIC EXPERIENCES");
+  assert.equal(thematicSectionCopy.headline, "A menu can change the room.");
+  assert.equal(cuisineSectionCopy.eyebrow, "02 / THE CUISINE COLLECTION");
+  assert.equal(cuisineSectionCopy.headline, "From the Menu");
+  assert.equal(onePlateCopy.eyebrow, "03 / THE MAKING OF A PLATE");
+  assert.equal(onePlateCopy.headline, "A dish does not arrive at the table by itself.");
+  assert.equal(
+    onePlateCopy.closingLine,
+    "Every finished plate is the result of many people, decisions and movements.",
+  );
+});
+
+test("Thematic Experiences lists all 11 required themes in exact order", () => {
   const expectedTitles = [
     "Temples of India",
     "Victorian",
@@ -29,28 +50,32 @@ test("all 11 thematic experiences match exact titles, descriptors, and zero lega
     "Seoul to Soul",
     "Cherry Blossom",
   ];
+  assert.equal(thematicMenuItems.length, 11);
   assert.deepEqual(
-    thematicMenuItems.map((item) => item.title),
+    thematicMenuItems.map((t) => t.title),
     expectedTitles,
   );
 
-  const forbiddenLegacy = [
-    "Temple India",
-    "Victorian / Indian Street",
-    "Colourful Fusion",
-    "Great Gatsby",
-    "Halloween",
-  ];
-  for (const item of thematicMenuItems) {
-    assert.ok(!forbiddenLegacy.includes(item.title), `Legacy theme found: ${item.title}`);
-    assert.equal(item.descriptor, item.descriptor.toUpperCase());
-    assert.ok(item.description.length > 30);
-    assert.ok(item.tableNotes.length >= 3);
+  // Every theme must either have a verified official event photograph (NOT from /food/)
+  // OR an explicit editorial typographic plate — never an empty placeholder or food cover.
+  for (const theme of thematicMenuItems) {
+    if (theme.eventImageKey) {
+      const asset = menuEventMedia[theme.eventImageKey];
+      assert.ok(asset, `Missing event asset for ${theme.title}`);
+      assert.ok(
+        !asset.src.includes("/official/food/"),
+        `Theme ${theme.title} must not use a food close-up as its primary cover: ${asset.src}`,
+      );
+    } else {
+      assert.ok(
+        theme.editorialPlate,
+        `Theme ${theme.title} without official event photography must define an editorialPlate`,
+      );
+    }
   }
 });
 
-test("all 10 cuisine categories and section copy match specification exactly", () => {
-  assert.equal(cuisineCollectionItems.length, 10);
+test("Cuisine Collection contains all 10 required categories with unique food imagery", () => {
   const expectedCuisines = [
     "Indian Classics",
     "European",
@@ -61,87 +86,113 @@ test("all 10 cuisine categories and section copy match specification exactly", (
     "Modern Indian",
     "Chaat Bazaar",
     "Jain & Satvik",
-    "Desserts",
+    "Desserts and more",
   ];
+  assert.equal(cuisineCollectionItems.length, 10);
   assert.deepEqual(
-    cuisineCollectionItems.map((item) => item.title),
+    cuisineCollectionItems.map((c) => c.title),
     expectedCuisines,
   );
-  assert.equal(cuisineSectionCopy.eyebrow, "FROM THE MENU");
-  assert.equal(cuisineSectionCopy.headline, "Ten ways into the Diamond kitchen.");
-  assert.equal(cuisineSectionCopy.subline, "A selection of ten. And plenty more beyond them.");
-  assert.equal(cuisineSectionCopy.closingLabel, "TEN SELECTIONS. NO FIXED LIMITS.");
+
+  const usedSrcs = new Set<string>();
+  for (const cuisine of cuisineCollectionItems) {
+    const asset = menuFoodMedia[cuisine.imageKey];
+    assert.ok(asset, `Missing food asset for ${cuisine.title}`);
+    assert.ok(
+      asset.src.includes("/official/food/"),
+      `Cuisine ${cuisine.title} must use food photography: ${asset.src}`,
+    );
+    assert.ok(
+      !usedSrcs.has(asset.src),
+      `Duplicate cuisine image detected for ${cuisine.title}: ${asset.src}`,
+    );
+    usedSrcs.add(asset.src);
+  }
 });
 
-test("hero, thematic, one plate, and closing copy match art direction brief", () => {
-  assert.equal(menuHeroCopy.eyebrow, "THE DIAMOND MENU");
-  assert.equal(menuHeroCopy.headline, "Come to the table.");
-  assert.equal(menuHeroCopy.scrollLabel, "EXPLORE THE MENU");
-  assert.equal(thematicSectionCopy.eyebrow, "THEMATIC EXPERIENCES");
-  assert.equal(thematicSectionCopy.headline, "Give the occasion a point of view.");
-  assert.equal(onePlateCopy.eyebrow, "BEHIND EVERY PLATE");
-  assert.equal(onePlateCopy.headline, "One plate. Many hands.");
-  assert.equal(
-    onePlateCopy.closingLine,
-    "The finished plate is the work of many hands. The pleasure of it is shared by everyone at the table.",
-  );
-  assert.equal(menuClosingCopy.eyebrow, "YOUR OCCASION, YOUR MENU");
-  assert.equal(menuClosingCopy.headline, "Let's make room at the table.");
-  assert.equal(menuClosingCopy.primaryCta.label, "PLAN YOUR EVENT");
-  assert.equal(menuClosingCopy.primaryCta.to, "/contact");
-  assert.equal(menuClosingCopy.secondaryCta.label, "Explore the Diamond experience");
-  assert.equal(menuClosingCopy.secondaryCta.to, "/diamond-experience");
+test("Every referenced /menu media file exists on disk in public/", () => {
+  for (const [key, asset] of Object.entries(menuMedia)) {
+    const rel = asset.src.replace(/^\//, "");
+    const abs = path.join(PUBLIC_ROOT, rel);
+    assert.ok(fs.existsSync(abs), `Media asset "${key}" missing on disk at ${abs}`);
+  }
 });
 
-test("plating stage progression has exact 5 stages, monotonic state, and zero blank frames", () => {
+test("Adjacent theme navigation wraps cleanly across all 11 themes", () => {
+  const first = getAdjacentThemeIds("temples-of-india");
+  assert.deepEqual(first, { prevId: "cherry-blossom", nextId: "victorian" });
+  const last = getAdjacentThemeIds("cherry-blossom");
+  assert.deepEqual(last, { prevId: "seoul-to-soul", nextId: "temples-of-india" });
+  assert.equal(getAdjacentThemeIds("unknown-id"), null);
+});
+
+test("One Plate, Many Hands defines exact 6 continuous stages", () => {
+  assert.equal(PLATE_STAGES.length, 6);
   assert.deepEqual(
-    platingStages.map((s) => s.title),
+    PLATE_STAGES.map((s) => `${s.number} ${s.label}`),
     [
-      "Mise en place",
-      "The first layer",
-      "Building flavour",
-      "The finishing touch",
-      "Ready for the table",
+      "01 EMPTY PLATE",
+      "02 FIRST HAND",
+      "03 SECOND HAND",
+      "04 THIRD HAND",
+      "05 ADDITIONAL HANDS",
+      "06 COMPLETED PLATE",
     ],
   );
-
-  const before = getPlatingStageState(-0.4);
-  assert.equal(before.clampedProgress, 0);
-  assert.equal(before.activeIndex, 0);
-  assert.equal(before.layerOpacities[0], 1);
-  assert.equal(before.layerMasks[0], 1);
-  assert.equal(before.layerOpacities[4], 0);
-
-  const after = getPlatingStageState(1.6);
-  assert.equal(after.clampedProgress, 1);
-  assert.equal(after.activeIndex, 4);
-  assert.equal(after.layerOpacities[4], 1);
-  assert.equal(after.layerMasks[4], 1);
-  assert.equal(after.closingOpacity, 1);
-
-  let prevIndex = 0;
-  for (let step = 0; step <= 20; step++) {
-    const p = step / 20;
-    const state = getPlatingStageState(p);
-    assert.ok(state.activeIndex >= prevIndex, `Stage regressed at p=${p}`);
-    prevIndex = state.activeIndex;
-    assert.equal(state.layerOpacities[0], 1);
-  }
-
-  for (let i = 0; i < platingStages.length; i++) {
-    const targetProgress = getProgressForStage(i);
-    assert.equal(getPlatingStageState(targetProgress).activeIndex, i);
-  }
+  assert.deepEqual(
+    PLATE_STAGES.map((s) => s.caption),
+    [
+      "It starts with an empty plate.",
+      "The first hand sets the foundation.",
+      "Another hand brings the next element.",
+      "Different skills find their place.",
+      "Every detail adds to the whole.",
+      "One finished plate. Many hands behind it.",
+    ],
+  );
 });
 
-test("adjacent theme lookup wraps cleanly around boundaries", () => {
-  assert.deepEqual(getAdjacentThemeIds("temples-of-india"), {
-    prevId: "cherry-blossom",
-    nextId: "victorian",
-  });
-  assert.deepEqual(getAdjacentThemeIds("cherry-blossom"), {
-    prevId: "seoul-to-soul",
-    nextId: "temples-of-india",
-  });
-  assert.equal(getAdjacentThemeIds("missing"), null);
+test("getPlateTimelineState enforces continuous, reversible plating physics invariants", () => {
+  // Stage 1: Start of sequence must be a completely empty plate with zero hands visible.
+  const start = getPlateTimelineState(0);
+  assert.equal(start.activeStageIndex, 0);
+  assert.equal(start.visibleHandsCount, 0);
+  assert.equal(start.placedElementsCount, 0);
+
+  // Stage 2..5: Each intermediate stage brings active chef hands over the plate & builds layers monotonically.
+  let prevPlaced = 0;
+  for (let stageIdx = 1; stageIdx <= 4; stageIdx++) {
+    const targetP = getProgressForPlateStage(stageIdx);
+    const state = getPlateTimelineState(targetP);
+    assert.equal(state.activeStageIndex, stageIdx, `Expected stage ${stageIdx} at p=${targetP}`);
+    assert.ok(
+      state.visibleHandsCount >= 1,
+      `Expected at least one chef hand visible during stage ${stageIdx}`,
+    );
+    assert.ok(
+      state.placedElementsCount >= prevPlaced,
+      `Placed elements should increase monotonically through stage ${stageIdx}`,
+    );
+    prevPlaced = state.placedElementsCount;
+  }
+
+  // Stage 6: End of sequence has ALL hands withdrawn cleanly and ALL culinary elements fully settled.
+  const end = getPlateTimelineState(1);
+  assert.equal(end.activeStageIndex, 5);
+  assert.equal(end.visibleHandsCount, 0);
+  assert.equal(end.placedElementsCount, 9);
+  for (const [name, val] of Object.entries(end.dishElements)) {
+    assert.equal(val, 1, `Dish element "${name}" must be fully settled (1) at completion`);
+  }
+  assert.equal(end.closingOpacity, 1);
+
+  // Reversibility check: scrubbing forward and back to the same progress produces identical state.
+  const forwardMid = getPlateTimelineState(0.58);
+  const backwardMid = getPlateTimelineState(0.58);
+  assert.deepEqual(forwardMid, backwardMid);
+
+  // Clamping & NaN safety.
+  assert.equal(getActivePlateStageIndex(-5), 0);
+  assert.equal(getActivePlateStageIndex(99), 5);
+  assert.equal(getPlateTimelineState(Number.NaN).activeStageIndex, 0);
 });

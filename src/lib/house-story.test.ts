@@ -51,14 +51,22 @@ test("Legacy keeps the exact 11-milestone sequence including bridge years 1988, 
   );
 });
 
-test("Every Legacy milestone photograph exists in public/", () => {
+test("Every Legacy milestone photograph is a verified official asset", () => {
+  const galleryDataTs = fs.readFileSync(
+    path.join(process.cwd(), "src/lib/gallery-data.ts"),
+    "utf8",
+  );
   const withImages = houseTimeline.filter((entry) => entry.image);
   assert.ok(withImages.length >= 9);
   for (const entry of withImages) {
     const src = entry.image!.src;
-    assert.ok(src.startsWith("/images/"), `Expected official /images/ path, got ${src}`);
-    const filePath = path.join(process.cwd(), "public", src.replace(/^\/+/, ""));
-    assert.ok(fs.existsSync(filePath), `Missing image asset on disk: ${filePath}`);
+    if (src.startsWith("https://lh3.googleusercontent.com/d/")) {
+      assert.ok(galleryDataTs.includes(src), `Drive URL missing from gallery-data.ts: ${src}`);
+    } else {
+      assert.ok(src.startsWith("/images/"), `Expected official /images/ path, got ${src}`);
+      const filePath = path.join(process.cwd(), "public", src.replace(/^\/+/, ""));
+      assert.ok(fs.existsSync(filePath), `Missing image asset on disk: ${filePath}`);
+    }
   }
 });
 

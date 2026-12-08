@@ -1,5 +1,4 @@
-import westinIllustrativeImg from "@/assets/diamond-hall.jpg";
-import jwIllustrativeImg from "@/assets/diamond-hero.jpg";
+import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
 import type { HotelMediaKey } from "@/lib/venues-data";
 
 export interface VenueMediaAsset {
@@ -18,13 +17,14 @@ export const VENUES_HERO_MEDIA: VenueMediaAsset = {
 
 /**
  * Five-star hotel visual assets. Hotel Sahara Star uses verified official atrium
- * photography; Marriott properties use curated local Diamond Hospitality
- * illustrative imagery transparently documented in /public/images/venues/manifest.json.
+ * photography; Westin and JW Marriott use authentic official Diamond Hospitality
+ * grand ballroom & formal banquet photographs from the Drive archive, transparently
+ * marked illustrative of five-star hospitality settings.
  */
 export const HOTEL_MEDIA: Record<HotelMediaKey, VenueMediaAsset> = {
   "hotel-westin": {
-    src: westinIllustrativeImg,
-    alt: "Illustrative candlelit formal dining hall setting for luxury hotel celebrations",
+    src: DRIVE_PHOTOS.lavenderReceptionHall,
+    alt: "Illustrative grand draped reception ballroom arranged for luxury hotel celebrations by Diamond Hospitality",
     objectPosition: "50% 50%",
     isActualVenuePhoto: false,
   },
@@ -35,8 +35,8 @@ export const HOTEL_MEDIA: Record<HotelMediaKey, VenueMediaAsset> = {
     isActualVenuePhoto: true,
   },
   "hotel-jw-marriott": {
-    src: jwIllustrativeImg,
-    alt: "Illustrative formal five-star banquet dining table arranged with warm candles and floral centrepieces",
+    src: DRIVE_PHOTOS.redRoseTwilightTables,
+    alt: "Illustrative candlelit formal crimson-and-gold banquet dining pavilion for five-star celebrations by Diamond Hospitality",
     objectPosition: "50% 50%",
     isActualVenuePhoto: false,
   },

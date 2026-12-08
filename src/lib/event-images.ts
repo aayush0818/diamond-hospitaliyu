@@ -1,11 +1,4 @@
-import upload2 from "@/assets/diamond-upload-2.jpg.asset.json";
-import upload3 from "@/assets/diamond-upload-3.jpg.asset.json";
-import upload4 from "@/assets/diamond-upload-4.jpg.asset.json";
-import upload5 from "@/assets/diamond-upload-5.jpg.asset.json";
-import upload6 from "@/assets/diamond-upload-6.jpg.asset.json";
-import upload7 from "@/assets/diamond-upload-7.jpg.asset.json";
-import upload8 from "@/assets/diamond-upload-8.jpg.asset.json";
-import { assetUrl } from "@/lib/asset-url";
+import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
 import type { EventCategorySlug, EventImageKey } from "@/lib/events-data";
 
 export interface EventMediaAsset {
@@ -20,15 +13,15 @@ export interface EventMediaAsset {
 
 export const eventMedia: Record<EventImageKey, EventMediaAsset> = {
   "events-hero": {
-    src: assetUrl(upload3.url),
-    alt: "An outdoor Diamond Hospitality event dining setup arranged for guests",
-    caption: "Outdoor dining prepared by Diamond Hospitality",
+    src: DRIVE_PHOTOS.redRoseGrandPavilion,
+    alt: "Grand deep-crimson evening celebration pavilion styled by Diamond Hospitality with draped arches, floral installations and warm dining lights",
+    caption: "Grand evening dining pavilion by Diamond Hospitality",
     categoryLabel: "Events",
     objectPosition: "object-center",
   },
   "wedding-main": {
-    src: assetUrl(upload4.url),
-    alt: "A wedding celebration catered by Diamond Hospitality",
+    src: DRIVE_PHOTOS.dubaiBallroomChandeliers,
+    alt: "Grand indoor wedding reception ballroom draped in crimson and antique gold with crystal chandeliers and floral stage by Diamond Hospitality",
     caption: "Wedding celebration hospitality",
     categoryLabel: "Weddings",
     objectPosition: "object-center",
@@ -272,8 +265,8 @@ export const eventMedia: Record<EventImageKey, EventMediaAsset> = {
     objectPosition: "object-center",
   },
   "corporate-main": {
-    src: assetUrl(upload5.url),
-    alt: "A corporate gathering catered with structured buffet presentation",
+    src: DRIVE_PHOTOS.tablescapeIndoorBrass,
+    alt: "Structured indoor architectural ivory-and-brass banquet buffet arranged by Diamond Hospitality for formal corporate dining",
     caption: "Corporate event hospitality",
     categoryLabel: "Corporate",
     objectPosition: "object-center",
@@ -307,15 +300,15 @@ export const eventMedia: Record<EventImageKey, EventMediaAsset> = {
     objectPosition: "object-center",
   },
   "private-main": {
-    src: assetUrl(upload6.url),
-    alt: "An intimate private dinner table prepared for family and friends",
+    src: DRIVE_PHOTOS.qawaliCandlelitTable,
+    alt: "Intimate candlelit evening celebration table laid with silver chargers, brass lanterns and cobalt linens by Diamond Hospitality",
     caption: "Private celebration table",
     categoryLabel: "Private",
     objectPosition: "object-center",
   },
   "private-home": {
-    src: assetUrl(upload2.url),
-    alt: "A warm celebration setting styled for personal hospitality",
+    src: DRIVE_PHOTOS.qawaliLanternDetail,
+    alt: "Warm candlelit evening tablescape styled with pierced brass lanterns and seasonal florals for personal hospitality",
     caption: "Intimate celebration setting",
     categoryLabel: "Private",
     objectPosition: "object-center",
@@ -342,8 +335,8 @@ export const eventMedia: Record<EventImageKey, EventMediaAsset> = {
     objectPosition: "object-center",
   },
   "community-main": {
-    src: assetUrl(upload7.url),
-    alt: "A community gathering hosted with generous vegetarian hospitality",
+    src: DRIVE_PHOTOS.forestBanquetGathering,
+    alt: "Expansive botanical chandelier dining hall prepared by Diamond Hospitality for a large community gathering",
     caption: "Community gathering service",
     categoryLabel: "Community",
     objectPosition: "object-center",
@@ -370,8 +363,8 @@ export const eventMedia: Record<EventImageKey, EventMediaAsset> = {
     objectPosition: "object-center",
   },
   "largescale-main": {
-    src: assetUrl(upload8.url),
-    alt: "A large-scale Diamond Hospitality catering operation arranged for high attendance",
+    src: DRIVE_PHOTOS.tablescapeChefBrigade,
+    alt: "Full Diamond Hospitality culinary brigade standing ready behind an expansive illuminated outdoor banquet buffet line",
     caption: "Large-scale catering service",
     categoryLabel: "Large Scale",
     objectPosition: "object-center",
@@ -405,8 +398,8 @@ export const eventMedia: Record<EventImageKey, EventMediaAsset> = {
     objectPosition: "object-center",
   },
   "destination-setting": {
-    src: assetUrl(upload2.url),
-    alt: "An event dining atmosphere adapted to a distinctive venue setting",
+    src: DRIVE_PHOTOS.greenFlowerPavilion,
+    alt: "Sunlit pistachio-and-white outdoor destination garden pavilion styled with hanging orchid chandeliers and dressed tables",
     caption: "Setting-led table arrangement",
     categoryLabel: "Destinations",
     objectPosition: "object-center",
