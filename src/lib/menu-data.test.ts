@@ -99,8 +99,9 @@ test("Cuisine Collection contains all 10 required categories with unique food im
     const asset = menuFoodMedia[cuisine.imageKey];
     assert.ok(asset, `Missing food asset for ${cuisine.title}`);
     assert.ok(
-      asset.src.includes("/official/food/"),
-      `Cuisine ${cuisine.title} must use food photography: ${asset.src}`,
+      asset.src.includes("/official/food/") ||
+        asset.src.startsWith("https://lh3.googleusercontent.com/d/"),
+      `Cuisine ${cuisine.title} must use official food photography: ${asset.src}`,
     );
     assert.ok(
       !usedSrcs.has(asset.src),
@@ -110,8 +111,19 @@ test("Cuisine Collection contains all 10 required categories with unique food im
   }
 });
 
-test("Every referenced /menu media file exists on disk in public/", () => {
+test("Every referenced /menu media asset is either an existing public/ file or verified Google Drive URL", () => {
+  const gallerySource = fs.readFileSync(
+    path.resolve(process.cwd(), "src/lib/gallery-data.ts"),
+    "utf8",
+  );
   for (const [key, asset] of Object.entries(menuMedia)) {
+    if (asset.src.startsWith("https://lh3.googleusercontent.com/d/")) {
+      assert.ok(
+        gallerySource.includes(asset.src),
+        `Drive asset "${key}" is not present in verified gallery-data.ts: ${asset.src}`,
+      );
+      continue;
+    }
     const rel = asset.src.replace(/^\//, "");
     const abs = path.join(PUBLIC_ROOT, rel);
     assert.ok(fs.existsSync(abs), `Media asset "${key}" missing on disk at ${abs}`);

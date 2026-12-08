@@ -1,5 +1,5 @@
 import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
-import type { MenuImageKey } from "@/lib/menu-data";
+import type { MenuEventImageKey, MenuFoodImageKey, MenuImageKey } from "@/lib/menu-data";
 
 export interface MenuMediaAsset {
   src: string;
@@ -7,7 +7,8 @@ export interface MenuMediaAsset {
   objectPosition?: string;
 }
 
-export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
+/** Event-setting and hospitality atmosphere photography (never food close-ups). */
+export const menuEventMedia: Record<MenuEventImageKey, MenuMediaAsset> = {
   hero: {
     src: DRIVE_PHOTOS.royalGreenFloralArch,
     alt: "Twilight emerald-and-gold Diamond Hospitality outdoor banquet counter framed by a glowing floral arch and gleaming brass chafing vessels",
@@ -18,24 +19,9 @@ export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
     alt: "Deep-crimson evening dining pavilion by Diamond Hospitality laid with silver rose candelabras and candlelit round tables",
     objectPosition: "object-center",
   },
-  "theme-temples": {
-    src: "/images/diamond/official/food/benne-dosa-station.webp",
-    alt: "Crisp golden South Indian benne dosa served with fresh coconut chutney, sambar and spiced podi by Diamond Hospitality",
-    objectPosition: "object-center",
-  },
   "theme-victorian": {
     src: "/images/diamond/official/thematic-events/victorian-crimson-dining-tables.webp",
     alt: "Victorian evening banquet pavilion by Diamond Hospitality dressed in deep crimson velvet drapes, burgundy round tables laid with silver chargers, crisp white napkins, crystal stemware and tall silver candelabra overflowing with crimson roses",
-    objectPosition: "object-center",
-  },
-  "theme-global-street": {
-    src: DRIVE_PHOTOS.foodBangkokBlueRice,
-    alt: "Bangkok Street culinary spread by Diamond Hospitality featuring butterfly-pea blue jasmine rice and golden Thai yellow curry",
-    objectPosition: "object-center",
-  },
-  "theme-indian-street": {
-    src: DRIVE_PHOTOS.foodChaatCrystalCoupes,
-    alt: "Jewel-like layered Indian chaat presented in crystal coupes on a hammered brass tray by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "theme-silk-route": {
@@ -58,17 +44,36 @@ export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
     alt: "Woven-cane and teak international live-cooking pavilion illuminated beneath evening fairy lights by Diamond Hospitality",
     objectPosition: "object-center",
   },
-  "theme-gujarat": {
+};
+
+/** Culinary photography for cuisine categories and drawer culinary notes. */
+export const menuFoodMedia: Record<MenuFoodImageKey, MenuMediaAsset> = {
+  "note-temples": {
+    src: "/images/diamond/official/food/benne-dosa-station.webp",
+    alt: "Crisp golden South Indian benne dosa served with fresh coconut chutney, sambar and spiced podi by Diamond Hospitality",
+    objectPosition: "object-center",
+  },
+  "note-global-street": {
+    src: DRIVE_PHOTOS.foodBangkokBlueRice,
+    alt: "Bangkok Street culinary spread by Diamond Hospitality featuring butterfly-pea blue jasmine rice and golden Thai yellow curry",
+    objectPosition: "object-center",
+  },
+  "note-indian-street": {
+    src: DRIVE_PHOTOS.foodChaatCrystalCoupes,
+    alt: "Jewel-like layered Indian chaat presented in crystal coupes on a hammered brass tray by Diamond Hospitality",
+    objectPosition: "object-center",
+  },
+  "note-gujarat": {
     src: DRIVE_PHOTOS.foodIndianDalTadka,
     alt: "Authentic regional Indian homestyle dal and vegetarian specialities plated in sunlit ceramics by Diamond Hospitality",
     objectPosition: "object-center",
   },
-  "theme-seoul": {
+  "note-seoul": {
     src: "/images/diamond/official/food/korean-kimchi.webp",
     alt: "Spicy fermented house-style Korean kimchi served in a hand-turned wooden bowl with chopsticks and fresh Napa cabbage by Diamond Hospitality",
     objectPosition: "object-center",
   },
-  "theme-cherry-blossom": {
+  "note-cherry-blossom": {
     src: DRIVE_PHOTOS.foodVegetarianSushi,
     alt: "Handcrafted blue-pea and vegetarian sushi maki rolls plated delicately on porcelain by Diamond Hospitality",
     objectPosition: "object-center",
@@ -123,29 +128,9 @@ export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
     alt: "Sculpted fine-dining chocolate cylinder dessert finished with delicate cocoa dusting by Diamond Hospitality",
     objectPosition: "object-center",
   },
-  "plate-beginning": {
-    src: "/images/diamond/official/food/artisan-dumpling-soup.webp",
-    alt: "Steaming clear Asian dumpling soup paired with delicate steamed dim-sum beside the official Diamond Hospitality Dumpling Soup card",
-    objectPosition: "object-[50%_68%]",
-  },
-  "plate-preparation": {
-    src: "/images/diamond/official/food/khaugalli-mysore-pudla.webp",
-    alt: "Crisp golden Mumbai Khaugalli Mysore Pudla prepared fresh and plated beneath the Diamond Hospitality card",
-    objectPosition: "object-[50%_82%]",
-  },
-  "plate-building": {
-    src: "/images/diamond/official/food/diamond-chaat-cones.webp",
-    alt: "Architectural brass display tree holding crisp filled chaat cones beside the official gold-monogrammed Diamond Hospitality card",
-    objectPosition: "object-[50%_62%]",
-  },
-  "plate-finishing": {
-    src: DRIVE_PHOTOS.foodFrenchPetite,
-    alt: "Finely finished French petite patisserie plates with glazed mousse and delicate cocoa accents by Diamond Hospitality",
-    objectPosition: "object-center",
-  },
-  "plate-complete": {
-    src: DRIVE_PHOTOS.foodIndianPaneerRich,
-    alt: "The finished Indian course plated cleanly in artisan ceramic bowls by Diamond Hospitality",
-    objectPosition: "object-center",
-  },
+};
+
+export const menuMedia: Record<MenuImageKey, MenuMediaAsset> = {
+  ...menuEventMedia,
+  ...menuFoodMedia,
 };
