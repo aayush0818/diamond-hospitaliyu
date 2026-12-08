@@ -6,7 +6,6 @@ export interface HomeRangeItem {
   description: string;
   image: string;
   alt: string;
-  orientation: "portrait" | "landscape";
   objectPosition: string;
 }
 
@@ -72,7 +71,6 @@ export const HOME_RANGE_ITEMS: readonly HomeRangeItem[] = [
       "Timeless North and regional Indian preparations — slow-simmered gravies, fragrant dals and tandoor breads made for gatherings of every kind.",
     image: DRIVE_PHOTOS.foodIndianNaanCurry,
     alt: "Indian classics spread by Diamond Hospitality with slow-simmered vegetarian curries and blistered garlic naan",
-    orientation: "portrait",
     objectPosition: "50% 50%",
   },
   {
@@ -82,7 +80,6 @@ export const HOME_RANGE_ITEMS: readonly HomeRangeItem[] = [
       "Artisan wood-fired pizzas, baked pastas and refined continental plates shaped by seasonal European kitchens.",
     image: DRIVE_PHOTOS.foodWoodFiredPizzeria,
     alt: "Artisan wood-fired pizzas and European bakes presented freshly from Diamond Hospitality's ovens",
-    orientation: "portrait",
     objectPosition: "50% 50%",
   },
   {
@@ -92,7 +89,6 @@ export const HOME_RANGE_ITEMS: readonly HomeRangeItem[] = [
       "Steamed dim sum baskets, crisp aromatics, wok-tossed noodles and layered Asian flavours balanced with clarity and restraint.",
     image: DRIVE_PHOTOS.foodOrientalWok,
     alt: "Glossy high-flame Oriental wok vegetables and mushrooms plated in porcelain by Diamond Hospitality",
-    orientation: "portrait",
     objectPosition: "50% 50%",
   },
   {
@@ -102,28 +98,25 @@ export const HOME_RANGE_ITEMS: readonly HomeRangeItem[] = [
       "Bold comfort-food favourites, char-grilled wraps, golden starters and hearty contemporary plates crafted for lively evening service.",
     image: "/images/diamond/official/food/mexican-burrito-wraps.webp",
     alt: "Char-grilled wraps overflowing with roasted vegetables, black beans, sweet corn and fresh herbs by Diamond Hospitality",
-    orientation: "landscape",
-    objectPosition: "50% 50%",
+    objectPosition: "56% 56%",
   },
   {
     number: "05",
     name: "Mediterranean",
     description:
       "Crisp herb falafel, warm flatbreads, bright olive oil, fresh herbs and generous mezze tables built around shared abundance.",
-    image: "/images/diamond/official/food/mediterranean-fusion-bowl.webp",
-    alt: "Vibrant plated Mediterranean grain and herb sharing bowl with fresh dips and roasted vegetables by Diamond Hospitality",
-    orientation: "portrait",
-    objectPosition: "50% 50%",
+    image: "/images/diamond/official/food/pita-falafel-tahini.webp",
+    alt: "Warm pita bread, crisp herb falafel and creamy tahini dip plated on rustic timber by Diamond Hospitality",
+    objectPosition: "74% 50%",
   },
   {
     number: "06",
     name: "Molecular Gastronomy",
     description:
       "Playful technique, layered textures and unexpected plated vessels that give familiar ingredients a contemporary expression.",
-    image: "/images/diamond/official/food/international-curry-martini.webp",
-    alt: "Contemporary layered savoury dish presented in crystal martini vessels with crisp garnishes by Diamond Hospitality",
-    orientation: "portrait",
-    objectPosition: "50% 48%",
+    image: "/images/diamond/official/food/diamond-chaat-cones.webp",
+    alt: "Sculptural spiral tasting stand presenting crisp savoury cones in banana leaf by Diamond Hospitality",
+    objectPosition: "56% 52%",
   },
   {
     number: "07",
@@ -131,9 +124,8 @@ export const HOME_RANGE_ITEMS: readonly HomeRangeItem[] = [
     description:
       "Recognisable regional Indian flavours reimagined with refined plating, bright contemporary finishes and thoughtful balance.",
     image: "/images/diamond/official/food/modern-indian-plated-curry.webp",
-    alt: "Contemporary Modern Indian plated dish with saffron drizzle, microgreens and warm flatbread on dark slate",
-    orientation: "portrait",
-    objectPosition: "50% 50%",
+    alt: "Contemporary Modern Indian plated dish with saffron drizzle, microgreens and warm flatbread on terracotta",
+    objectPosition: "50% 58%",
   },
   {
     number: "08",
@@ -142,7 +134,6 @@ export const HOME_RANGE_ITEMS: readonly HomeRangeItem[] = [
       "Sweet, tangy, crisp and spiced — classic dahi vada, freshly assembled street chaats and nostalgic live bazaar counters.",
     image: DRIVE_PHOTOS.foodChaatCrystalCoupes,
     alt: "Layered Indian chaat presented in crystal coupes on a hammered brass tray by Diamond Hospitality",
-    orientation: "portrait",
     objectPosition: "50% 50%",
   },
   {
@@ -152,7 +143,6 @@ export const HOME_RANGE_ITEMS: readonly HomeRangeItem[] = [
       "Pure vegetarian dishes prepared with strict care for Jain and Satvik culinary traditions, without compromising depth of flavour.",
     image: DRIVE_PHOTOS.foodJainSatvikSpread,
     alt: "Pure Jain and Satvik vegetarian spread arranged with seasonal sabzi, slow-simmered curry and warm breads",
-    orientation: "portrait",
     objectPosition: "50% 50%",
   },
   {
@@ -162,7 +152,6 @@ export const HOME_RANGE_ITEMS: readonly HomeRangeItem[] = [
       "Handcrafted mithai, warm Indian classics, plated patisserie and indulgent finales that linger well past the last course.",
     image: DRIVE_PHOTOS.foodPlatedChocolateCylinder,
     alt: "Sculpted fine-dining dark chocolate cylinder dessert plated on porcelain by Diamond Hospitality",
-    orientation: "portrait",
     objectPosition: "50% 50%",
   },
 ];
@@ -175,8 +164,8 @@ export const HOME_GALLERY_SECTION = {
 } as const;
 
 /**
- * Six strongest genuine Diamond Hospitality photographs arranged in a
- * symmetrical 3-column x 2-row 4:3 editorial grid.
+ * Twelve strongest genuine Diamond Hospitality photographs arranged across
+ * two calm opposing horizontal moving ribbons (6 per row).
  */
 export const HOME_GALLERY_SHOTS: readonly HomeGalleryShot[] = [
   {
@@ -219,6 +208,48 @@ export const HOME_GALLERY_SHOTS: readonly HomeGalleryShot[] = [
     category: "Food & Culinary Craft",
     image: "/images/diamond/official/food/dal-makhani.webp",
     alt: "Slow-simmered Punjabi dal makhani finished with cream swirl and fresh coriander in a hand-turned timber bowl by Diamond Hospitality",
+    objectPosition: "50% 50%",
+  },
+  {
+    index: "07",
+    category: "Destination Canopies",
+    image: DRIVE_PHOTOS.qawaliGoldenCanopy,
+    alt: "Open-air evening destination celebration beneath a radial pleated gold satin canopy framed by twilight palms",
+    objectPosition: "50% 50%",
+  },
+  {
+    index: "08",
+    category: "Architectural Buffets",
+    image: DRIVE_PHOTOS.royalGreenFloralArch,
+    alt: "Emerald-and-gold architectural buffet counter crowned by a fresh floral arch and gleaming brass chafing vessels",
+    objectPosition: "50% 50%",
+  },
+  {
+    index: "09",
+    category: "Artisan Mithai",
+    image: DRIVE_PHOTOS.sweetAffair2025Boxes,
+    alt: "Handcrafted Diamond Sweet Affair embossed celebration mithai gift boxes prepared for weddings and festive gifting",
+    objectPosition: "50% 50%",
+  },
+  {
+    index: "10",
+    category: "Garden Celebrations",
+    image: DRIVE_PHOTOS.forestCanopyChandeliers,
+    alt: "Botanical garden dining canopy illuminated with cascading chandeliers and crisp banquet tablescapes",
+    objectPosition: "50% 50%",
+  },
+  {
+    index: "11",
+    category: "Chaat & Live Counters",
+    image: DRIVE_PHOTOS.goldenBuffetBrass,
+    alt: "Illuminated golden catering line with hammered brass service ware and floral detailing by Diamond Hospitality",
+    objectPosition: "50% 48%",
+  },
+  {
+    index: "12",
+    category: "Sunlit Gatherings",
+    image: DRIVE_PHOTOS.tablescapeSunlitLawn,
+    alt: "Sunlit outdoor lawn celebration dining arrangement prepared by Diamond Hospitality",
     objectPosition: "50% 50%",
   },
 ];

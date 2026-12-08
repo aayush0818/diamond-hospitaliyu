@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Minus, Plus } from "lucide-react";
 import { HOME_OFFERINGS_SECTION, type HomeOffering } from "@/lib/home-data";
 
 const steps = [
@@ -11,11 +10,13 @@ const steps = [
 ];
 
 /**
- * Restored animated Signature Offerings showcase.
- * - Desktop (lg+): smooth scroll-linked sticky editorial presentation with
- *   synchronized clip-path image choreography, progress indicator, and click-to-jump
- *   navigation across all 6 offerings (reversible on scroll up/down, never scroll-jacking).
- * - Tablet/Mobile (< lg) & reduced-motion: crisp interactive accordion with zero extra scroll height.
+ * Original Signature Offerings presentation & scroll choreography:
+ * - Stepped architectural intro bridging the dark Events section into ivory.
+ * - Sticky dark "SIGNATURE OFFERINGS" bar with active index & gold progress rail.
+ * - Desktop (lg+): six full-width stacked panels that smoothly expand and collapse
+ *   as you scroll (and on click), revealing a 68/32 editorial split with offering copy
+ *   on the left and its dedicated photograph on the right.
+ * - Mobile & Tablet (< lg): clean stacked editorial cards with no scroll trapping.
  */
 export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }) {
   const [active, setActive] = useState(0);
@@ -61,10 +62,10 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
     };
   }, [items.length, reducedMotion]);
 
-  const handleDesktopSelect = useCallback(
+  const handleSelectPanel = useCallback(
     (index: number) => {
       setActive(index);
-      setProgress(items.length > 1 ? index / (items.length - 1) : 0);
+      setProgress(items.length > 1 ? (index + 0.5) / items.length : 1);
       const track = trackRef.current;
       if (reducedMotion || !track || window.innerWidth < 1024) return;
       const top = track.getBoundingClientRect().top + window.scrollY;
@@ -77,8 +78,6 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
     },
     [items.length, reducedMotion],
   );
-
-  const current = items[active] ?? items[0];
 
   return (
     <section
@@ -105,29 +104,32 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
         </div>
       </div>
 
-      {/* DESKTOP (lg+): Animated sticky scroll-linked showcase */}
+      {/* DESKTOP (lg+): Sticky dark bar + 6 full-width scroll-expanding 68/32 panels */}
       <div
         ref={trackRef}
         data-testid="signature-offerings-desktop"
-        className={`hidden lg:block ${reducedMotion ? "py-24" : "min-h-[340svh]"}`}
+        className={`hidden lg:block ${reducedMotion ? "py-20" : "min-h-[280svh]"}`}
       >
         <div
-          className={`${reducedMotion ? "" : "sticky top-0 flex min-h-screen items-center pb-10 pt-28"}`}
+          className={`${reducedMotion ? "" : "sticky top-0 flex min-h-screen flex-col justify-center pb-8 pt-[84px]"}`}
         >
           <div className="editorial-grid w-full">
-            {/* Section header + scroll progress rail */}
-            <div className="flex items-end justify-between gap-8 border-b border-ink/15 pb-6">
+            {/* Sticky dark SIGNATURE OFFERINGS header bar */}
+            <div
+              data-testid="signature-offerings-bar"
+              className="flex items-end justify-between gap-8 bg-ink px-7 py-5 text-ivory xl:px-9 xl:py-6"
+            >
               <div>
                 <p className="eyebrow text-gold">{HOME_OFFERINGS_SECTION.eyebrow}</p>
-                <h2 data-mask-heading="" className="display-lg mt-3">
+                <h2 className="font-display mt-2 text-[clamp(1.75rem,2.4vw,2.45rem)] leading-[1.08] tracking-[-0.025em] text-ivory">
                   {HOME_OFFERINGS_SECTION.headline}
                 </h2>
               </div>
-              <div className="flex flex-col items-end gap-3 pb-1">
-                <p className="t-num text-ink/65" aria-live="polite">
+              <div className="flex flex-col items-end gap-2.5 pb-0.5">
+                <p className="t-num text-ivory/75" aria-live="polite">
                   {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
                 </p>
-                <div aria-hidden="true" className="h-px w-36 overflow-hidden bg-ink/15">
+                <div aria-hidden="true" className="h-px w-36 overflow-hidden bg-ivory/20">
                   <span
                     className="block h-full w-full origin-left bg-gold transition-transform duration-300 ease-out"
                     style={{
@@ -141,193 +143,139 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
               </div>
             </div>
 
-            {/* Synchronized 2-column animated editorial presentation */}
-            <div className="mt-10 grid grid-cols-12 items-center gap-12 xl:gap-16">
-              <div className="col-span-6">
-                <div className="border-t border-ink/15">
-                  {items.map((item, index) => {
-                    const isOpen = index === active;
-                    return (
-                      <article
-                        key={item.title}
-                        data-signature-panel=""
-                        data-active={isOpen ? "true" : "false"}
-                        className={`relative border-b border-ink/15 transition-colors duration-400 ${
-                          isOpen ? "bg-linen/50" : "bg-transparent hover:bg-linen/25"
-                        }`}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={`absolute inset-y-0 left-0 w-[2px] bg-gold transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
-                            isOpen ? "scale-y-100" : "scale-y-0"
-                          }`}
-                        />
-                        <button
-                          type="button"
-                          aria-expanded={isOpen}
-                          onClick={() => handleDesktopSelect(index)}
-                          className="flex w-full items-baseline gap-6 px-5 py-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold"
-                        >
-                          <span
-                            className={`t-num shrink-0 transition-colors duration-300 ${
-                              isOpen ? "text-gold" : "text-ink/40"
-                            }`}
-                          >
-                            {item.number}
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span
-                              className={`t-accordion block transition-colors duration-300 ${
-                                isOpen ? "text-ink" : "text-ink/60"
-                              }`}
-                            >
-                              {item.title}
-                            </span>
-                            <span
-                              className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
-                                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                              }`}
-                            >
-                              <span className="overflow-hidden">
-                                <span className="mt-2.5 block max-w-lg text-[15px] font-normal leading-relaxed text-ink/75">
-                                  {item.body}
-                                </span>
-                              </span>
-                            </span>
-                          </span>
-                        </button>
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
+            {/* Six large panels expanding and collapsing in a 68/32 split */}
+            <div className="border-x border-b border-ink/15 bg-ivory">
+              {items.map((item, index) => {
+                const isOpen = index === active;
 
-              {/* Right synchronized visual stage */}
-              <div className="col-span-6">
-                <div className="relative aspect-[4/3] w-full overflow-hidden border border-ink/12 bg-ink/8">
-                  {items.map((item, index) => {
-                    const isOpen = index === active;
-                    return (
-                      <div
-                        key={item.title}
-                        aria-hidden={!isOpen}
-                        className={`absolute inset-0 transition-[clip-path,opacity,transform] duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
-                          isOpen
-                            ? "z-10 scale-100 opacity-100 [clip-path:inset(0%_0%_0%_0%)]"
-                            : "pointer-events-none z-0 scale-[1.045] opacity-0 [clip-path:inset(8%_0%_0%_0%)]"
+                return (
+                  <article
+                    key={item.title}
+                    data-signature-panel=""
+                    data-active={isOpen ? "true" : "false"}
+                    className={`relative border-t border-ink/15 transition-colors duration-500 first:border-t-0 ${
+                      isOpen ? "bg-linen/75" : "bg-ivory hover:bg-linen/35"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-y-0 left-0 w-[3px] bg-gold transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+                        isOpen ? "scale-y-100" : "scale-y-0"
+                      }`}
+                    />
+
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => handleSelectPanel(index)}
+                      className={`flex w-full items-center justify-between gap-6 px-7 text-left transition-all duration-400 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold xl:px-9 ${
+                        isOpen ? "pb-3 pt-6" : "py-4"
+                      }`}
+                    >
+                      <span className="flex items-baseline gap-6">
+                        <span
+                          className={`t-num w-8 shrink-0 transition-colors duration-300 ${
+                            isOpen ? "text-gold" : "text-ink/45"
+                          }`}
+                        >
+                          {item.number}
+                        </span>
+                        <span
+                          className={`font-display transition-colors duration-300 ${
+                            isOpen
+                              ? "text-[clamp(1.8rem,2.3vw,2.4rem)] leading-[1.08] tracking-[-0.025em] text-ink"
+                              : "text-[1.35rem] leading-tight tracking-[-0.02em] text-ink/65"
+                          }`}
+                        >
+                          {item.title}
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`eyebrow shrink-0 transition-opacity duration-300 ${
+                          isOpen ? "text-gold opacity-100" : "text-ink/40 opacity-75"
                         }`}
                       >
-                        <img
-                          src={item.image}
-                          alt={item.alt}
-                          loading={index === 0 ? "eager" : "lazy"}
-                          decoding="async"
-                          style={{ objectPosition: item.objectPosition }}
-                          className="h-full w-full object-cover"
-                        />
+                        {isOpen ? "Active" : "View"}
+                      </span>
+                    </button>
+
+                    {/* Expandable 68 / 32 split body + dedicated right photograph */}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
+                        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="grid grid-cols-12 items-stretch gap-8 px-7 pb-6 pt-1 xl:gap-10 xl:px-9 xl:pb-7">
+                          {/* Left 68% (~col-span-8): Offering narrative */}
+                          <div className="col-span-8 flex flex-col justify-between pl-14 pt-1">
+                            <p className="t-lead max-w-xl text-ink/82">{item.body}</p>
+                            <div className="mt-6 flex items-center gap-4 border-t border-ink/12 pt-3.5">
+                              <span className="eyebrow text-gold">Diamond Hospitality</span>
+                              <span className="h-px w-10 bg-ink/20" aria-hidden="true" />
+                              <span className="t-caption text-ink/55">
+                                {item.number} — {item.title}
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Right 32% (~col-span-4): Dedicated panel photograph */}
+                          <div className="col-span-4">
+                            <div className="relative aspect-[16/10] w-full overflow-hidden border border-ink/12 bg-ink/8">
+                              <img
+                                src={item.image}
+                                alt={item.alt}
+                                loading={index === 0 ? "eager" : "lazy"}
+                                decoding="async"
+                                style={{ objectPosition: item.objectPosition }}
+                                className={`h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
+                                  isOpen ? "scale-100" : "scale-[1.06]"
+                                }`}
+                              />
+                            </div>
+                          </div>
+                        </div>
                       </div>
-                    );
-                  })}
-                </div>
-                <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-ink/15 pt-3.5">
-                  <span className="eyebrow text-gold">{current?.number}</span>
-                  <span className="font-display text-xl text-ink">{current?.title}</span>
-                </div>
-              </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </div>
       </div>
 
-      {/* MOBILE & TABLET (< lg): Interactive animated editorial accordion */}
-      <div className="editorial-grid pb-20 pt-14 md:pb-24 md:pt-20 lg:hidden">
-        <div className="flex items-end justify-between gap-4 pb-8">
-          <div>
-            <p className="eyebrow text-gold">{HOME_OFFERINGS_SECTION.eyebrow}</p>
-            <h2 className="display-lg mt-4">{HOME_OFFERINGS_SECTION.headline}</h2>
-          </div>
-          <p className="t-num shrink-0 text-ink/55" aria-live="polite">
-            {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
-          </p>
+      {/* MOBILE & TABLET (< lg): Stacked editorial cards */}
+      <div className="editorial-grid pb-20 pt-10 md:pb-24 md:pt-14 lg:hidden">
+        <div className="bg-ink px-5 py-6 text-ivory md:px-7">
+          <p className="eyebrow text-gold">{HOME_OFFERINGS_SECTION.eyebrow}</p>
+          <h2 className="display-lg mt-3 text-ivory">{HOME_OFFERINGS_SECTION.headline}</h2>
         </div>
 
-        <div className="border-t border-ink/20" data-testid="signature-offerings-accordion">
-          {items.map((item, index) => {
-            const isOpen = index === active;
-            const panelId = `offering-panel-${item.number}`;
-            const triggerId = `offering-trigger-${item.number}`;
-
-            return (
-              <article
-                key={item.title}
-                data-signature-panel=""
-                data-active={isOpen ? "true" : "false"}
-                className={`border-b border-ink/15 transition-colors duration-300 ${
-                  isOpen ? "bg-linen/55" : "bg-transparent hover:bg-linen/25"
-                }`}
-              >
-                <button
-                  id={triggerId}
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => setActive(index)}
-                  className="flex w-full items-center justify-between gap-5 px-3 py-5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold md:px-5 md:py-6"
-                >
-                  <span className="flex items-baseline gap-4 md:gap-6">
-                    <span
-                      className={`t-num transition-colors duration-300 ${
-                        isOpen ? "text-gold" : "text-ink/45"
-                      }`}
-                    >
-                      {item.number}
-                    </span>
-                    <span
-                      className={`t-accordion transition-colors duration-300 ${
-                        isOpen ? "text-ink" : "text-ink/75"
-                      }`}
-                    >
-                      {item.title}
-                    </span>
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className={`flex size-8 shrink-0 items-center justify-center border transition-colors duration-300 ${
-                      isOpen ? "border-gold text-gold" : "border-ink/20 text-ink/55"
-                    }`}
-                  >
-                    {isOpen ? <Minus className="size-3.5" /> : <Plus className="size-3.5" />}
-                  </span>
-                </button>
-
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={triggerId}
-                  className={`grid transition-[grid-template-rows,opacity] duration-400 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
-                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <div className="space-y-5 px-3 pb-7 pt-1 md:px-5 md:pb-8">
-                      <p className="t-lead text-ink/78">{item.body}</p>
-                      <div className="relative aspect-[4/3] max-h-[340px] w-full overflow-hidden bg-ink/8">
-                        <img
-                          src={item.image}
-                          alt={item.alt}
-                          loading="lazy"
-                          style={{ objectPosition: item.objectPosition }}
-                          className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${
-                            isOpen ? "scale-100" : "scale-[1.04]"
-                          }`}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+        <div
+          className="divide-y divide-ink/15 border-x border-b border-ink/15 bg-ivory"
+          data-testid="signature-offerings-mobile"
+        >
+          {items.map((item) => (
+            <article key={item.title} data-signature-panel="" className="px-5 py-7 md:px-7 md:py-9">
+              <div className="flex items-baseline gap-4">
+                <span className="t-num text-gold">{item.number}</span>
+                <h3 className="t-accordion text-ink">{item.title}</h3>
+              </div>
+              <p className="t-body mt-3.5 text-ink/75">{item.body}</p>
+              <div className="relative mt-5 aspect-[16/10] w-full overflow-hidden bg-ink/8">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ objectPosition: item.objectPosition }}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

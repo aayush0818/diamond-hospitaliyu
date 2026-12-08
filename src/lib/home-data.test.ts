@@ -87,33 +87,24 @@ test("homepage range section contains all 10 culinary directions in order with v
   }
 });
 
-test("homepage gallery section uses a clean 6-photo symmetrical grid without marquee or pause controls", () => {
+test("homepage gallery section uses a moving two-row ribbon of 12 unique Diamond photos without clutter", () => {
   assert.equal(HOME_GALLERY_SECTION.eyebrow, "04 / GALLERY");
   assert.equal(HOME_GALLERY_SECTION.headline, "A glimpse of Diamond.");
   assert.equal(
     HOME_GALLERY_SECTION.supporting,
     "Food, settings and moments from the celebrations we bring together.",
   );
-  assert.equal(HOME_GALLERY_SHOTS.length, 6);
-  assert.deepEqual(
-    HOME_GALLERY_SHOTS.map((shot) => shot.category),
-    [
-      "Weddings & Celebrations",
-      "Evening Tablescapes",
-      "Live Food Experiences",
-      "Grand Receptions",
-      "Hospitality & Service",
-      "Food & Culinary Craft",
-    ],
-  );
+  assert.equal(HOME_GALLERY_SHOTS.length, 12);
 
   const uniqueImages = new Set(HOME_GALLERY_SHOTS.map((s) => s.image));
-  assert.equal(uniqueImages.size, 6, "All 6 gallery photographs must be unique");
+  assert.equal(uniqueImages.size, 12, "All 12 gallery photographs must be unique");
 
   for (const shot of HOME_GALLERY_SHOTS) {
     assertValidOfficialMedia(shot.image, `HOME_GALLERY_SHOTS[${shot.index}]`);
   }
 
+  assert.equal(homeRefinementsTsx.includes("home-gallery-track-left"), true);
+  assert.equal(homeRefinementsTsx.includes("home-gallery-track-right"), true);
   assert.equal(homeRefinementsTsx.includes("Pause motion"), false);
   assert.equal(homeRefinementsTsx.includes("Hover any frame to pause"), false);
   assert.equal(homeRefinementsTsx.includes("A little more to explore"), false);

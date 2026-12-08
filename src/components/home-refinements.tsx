@@ -142,7 +142,7 @@ export function DiamondLoader({ logo, image }: { logo: string; image: string }) 
   );
 }
 
-/** Symmetrical 3-column x 2-row homepage gallery grid with clean editorial captions. */
+/** Two-row opposing moving homepage gallery ribbon with clean editorial framing. */
 export function GalleryPreview({
   shots,
   cta,
@@ -150,6 +150,68 @@ export function GalleryPreview({
   shots: readonly HomeGalleryShot[];
   cta: ReactNode;
 }) {
+  const splitAt = Math.ceil(shots.length / 2);
+  const rowOne = shots.slice(0, splitAt);
+  const rowTwo = shots.slice(splitAt);
+
+  const renderRibbon = (
+    items: readonly HomeGalleryShot[],
+    direction: "left" | "right",
+    rowIndex: number,
+  ) => (
+    <div
+      key={rowIndex}
+      data-testid={`home-gallery-ribbon-${rowIndex + 1}`}
+      className="home-gallery-row overflow-hidden"
+    >
+      <div
+        className={`home-gallery-track flex w-max gap-5 md:gap-6 ${
+          direction === "left" ? "home-gallery-track-left" : "home-gallery-track-right"
+        }`}
+      >
+        {[0, 1].map((pass) => (
+          <div
+            key={pass}
+            aria-hidden={pass === 1 || undefined}
+            className="flex shrink-0 gap-5 md:gap-6"
+          >
+            {items.map((shot) => (
+              <figure
+                key={`${pass}-${shot.index}`}
+                data-testid={pass === 0 ? "home-gallery-tile" : undefined}
+                className="group flex w-[76vw] shrink-0 flex-col sm:w-[46vw] md:w-[36vw] lg:w-[29vw] xl:w-[25vw]"
+              >
+                <Link
+                  to="/gallery"
+                  tabIndex={pass === 1 ? -1 : undefined}
+                  aria-label={`${shot.category} — explore in gallery`}
+                  className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink/8">
+                    <img
+                      src={shot.image}
+                      alt={pass === 0 ? shot.alt : ""}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ objectPosition: shot.objectPosition }}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
+                    />
+                  </div>
+                  <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-ink/12 pt-2.5">
+                    <span className="t-caption text-ink/85 transition-colors duration-300 group-hover:text-ink">
+                      {shot.category}
+                    </span>
+                    <span className="t-num shrink-0 text-gold">{shot.index}</span>
+                  </figcaption>
+                </Link>
+              </figure>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <section
       data-header-theme="light"
@@ -168,44 +230,15 @@ export function GalleryPreview({
             </p>
           </div>
         </div>
+      </div>
 
-        <div
-          data-testid="home-gallery-grid"
-          className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-x-7 lg:gap-y-11"
-        >
-          {shots.map((shot) => (
-            <figure
-              key={shot.index}
-              data-testid="home-gallery-tile"
-              className="group flex flex-col"
-            >
-              <Link
-                to="/gallery"
-                aria-label={`${shot.category} — explore in gallery`}
-                className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink/8">
-                  <img
-                    src={shot.image}
-                    alt={shot.alt}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectPosition: shot.objectPosition }}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.025] motion-reduce:transition-none"
-                  />
-                </div>
-                <figcaption className="mt-3.5 flex items-baseline justify-between gap-4 border-t border-ink/12 pt-3">
-                  <span className="t-caption text-ink/85 transition-colors duration-300 group-hover:text-ink">
-                    {shot.category}
-                  </span>
-                  <span className="t-num shrink-0 text-gold">{shot.index}</span>
-                </figcaption>
-              </Link>
-            </figure>
-          ))}
-        </div>
+      <div data-testid="home-gallery-grid" className="mt-12 space-y-6 lg:mt-14 lg:space-y-7">
+        {renderRibbon(rowOne, "left", 0)}
+        {rowTwo.length > 0 ? renderRibbon(rowTwo, "right", 1) : null}
+      </div>
 
-        <div className="mt-12 flex justify-start border-t border-ink/15 pt-8 md:mt-14">{cta}</div>
+      <div className="editorial-grid mt-12 md:mt-14">
+        <div className="flex justify-start border-t border-ink/15 pt-8">{cta}</div>
       </div>
     </section>
   );

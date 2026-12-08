@@ -18,55 +18,51 @@ export function RangeSwitcher({ items }: { items: readonly RangeItem[] }) {
       aria-label="The culinary range"
       className="bg-ink text-ivory"
     >
-      <div className="editorial-grid grid gap-12 py-20 md:py-24 lg:grid-cols-12 lg:items-start lg:gap-14 lg:py-28">
-        {/* Left sticky framed culinary stage — calibrated to natural dish proportions */}
-        <div className="lg:sticky lg:top-28 lg:col-span-6">
-          <div className="mx-auto w-full max-w-[540px]">
-            <div className="flex min-h-[340px] items-center justify-center sm:min-h-[440px] lg:min-h-[540px]">
+      <div className="grid lg:grid-cols-2 lg:items-start">
+        {/* Left full-bleed sticky visual half — covers entire left side edge-to-edge */}
+        <div
+          data-testid="range-stage-frame"
+          className="relative h-[62svh] min-h-[400px] w-full overflow-hidden bg-[#141713] lg:sticky lg:top-0 lg:h-screen"
+        >
+          {items.map((item, index) => {
+            const isActive = active === index;
+
+            return (
               <div
-                data-testid="range-stage-frame"
-                className={`relative w-full overflow-hidden border border-ivory/15 bg-[#141713] transition-[aspect-ratio] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
-                  current?.orientation === "landscape" ? "aspect-[3/2]" : "aspect-[4/5]"
+                key={item.name}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
+                  isActive
+                    ? "z-10 scale-100 opacity-100"
+                    : "pointer-events-none z-0 scale-[1.035] opacity-0"
                 }`}
               >
-                {items.map((item, index) => {
-                  const isActive = active === index;
-
-                  return (
-                    <div
-                      key={item.name}
-                      aria-hidden={!isActive}
-                      className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
-                        isActive
-                          ? "z-10 scale-100 opacity-100"
-                          : "pointer-events-none z-0 scale-[1.02] opacity-0"
-                      }`}
-                    >
-                      <img
-                        src={item.image}
-                        alt={item.alt}
-                        loading={index === 0 ? "eager" : "lazy"}
-                        decoding="async"
-                        style={{ objectPosition: item.objectPosition }}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  );
-                })}
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  style={{ objectPosition: item.objectPosition }}
+                  className="h-full w-full object-cover"
+                />
               </div>
-            </div>
+            );
+          })}
 
-            <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-ivory/15 pt-3.5">
-              <span className="t-num text-gold">
-                {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
-              </span>
-              <span className="font-display text-xl text-ivory md:text-2xl">{current?.name}</span>
-            </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent"
+          />
+          <div className="absolute inset-x-0 bottom-0 z-20 flex items-baseline justify-between gap-4 px-6 pb-6 md:px-10 md:pb-8">
+            <span className="t-num text-gold">
+              {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+            </span>
+            <span className="font-display text-xl text-ivory md:text-2xl">{current?.name}</span>
           </div>
         </div>
 
         {/* Right interactive 10-cuisine editorial index */}
-        <div className="lg:col-span-6">
+        <div className="px-6 py-16 md:px-12 md:py-24 lg:px-14 lg:py-28 xl:px-20">
           <p className="eyebrow text-gold">{HOME_RANGE_SECTION.eyebrow}</p>
           <h2 data-mask-heading="" className="display-lg mt-5 max-w-xl">
             {HOME_RANGE_SECTION.headlineLines[0]}
