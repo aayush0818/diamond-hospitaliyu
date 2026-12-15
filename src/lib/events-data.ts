@@ -215,9 +215,9 @@ export const eventsLandingCopy = {
   },
   mosaic: {
     eyebrow: "FIND YOUR OCCASION",
-    headline: "Six settings. Countless ways to gather.",
+    headline: "Different occasions. Distinct ways to celebrate",
     supporting:
-      "From the rituals of a wedding to the energy of a public celebration, explore the different occasions Diamond caters.",
+      "Weddings, private celebrations, corporate gatherings and large-scale public events, each catered with care.",
   },
   pillars: {
     eyebrow: "BEYOND THE INVITATION",
@@ -444,10 +444,10 @@ export const eventCategories: readonly EventCategoryData[] = [
     tileDescription:
       "From the first celebration to the reception, every moment has its own atmosphere, traditions and place at the table.",
     eyebrow: "EVENTS / WEDDINGS",
-    heroLines: ["Every ritual,", "remembered at the table."],
-    heroMobileLines: ["Every ritual,", "remembered at", "the table."],
+    heroLines: ["From the first ritual to", "the final celebration."],
+    heroMobileLines: ["From the first ritual", "to the final", "celebration."],
     heroSupporting:
-      "From sunlit haldi mornings to chandelier receptions, each celebration carries its own table, cadence and craft.",
+      "From intimate ceremonies to grand receptions, every wedding is brought to life through thoughtful menus, considered details and warm hospitality.",
     heroImageKey: "wedding-main",
     introEyebrow: "THE WEDDING JOURNEY",
     introHeadline: "Different rituals ask for different tables.",

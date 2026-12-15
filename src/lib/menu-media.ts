@@ -15,67 +15,67 @@ export const ONE_PLATE_POSTER_SRC = "/images/diamond/menu-one-plate-poster.jpg";
 /** Thematic artwork & hospitality atmosphere photography for /menu. */
 export const menuEventMedia: Record<MenuEventImageKey, MenuMediaAsset> = {
   hero: {
-    src: "/images/diamond/official/food/dal-makhani.webp",
-    alt: "Slow-simmered signature Dal Makhani presented in a hand-turned timber bowl on warm gold linen by Diamond Hospitality",
-    objectPosition: "object-center",
+    src: DRIVE_PHOTOS.royalGreenNightFloralArch,
+    alt: "Illuminated emerald and white floral arched night buffet pavilion with hanging crystal chandeliers and gleaming brass chafers by Diamond Hospitality",
+    objectPosition: "object-[50%_46%]",
   },
   "closing-detail": {
-    src: DRIVE_PHOTOS.redRoseCandelabraBanquet,
-    alt: "Deep-crimson evening dining pavilion by Diamond Hospitality laid with silver rose candelabras and candlelit round tables",
+    src: DRIVE_PHOTOS.royalGreenTwilightArch,
+    alt: "Illuminated fluted royal-green architectural catering buffet crowned with a glowing floral arch and fairy lights by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "theme-temples": {
-    src: "/assets/aistudio/image_39a7164b.png",
+    src: "/images/diamond/thematic/temples.webp",
     alt: "Temples of India editorial illustration depicting a Satvik banana-leaf thali with brass ladle pouring dal, marigold garlands, brass diya, temple bell and warm hospitality",
     objectPosition: "object-center",
   },
   "theme-victorian": {
-    src: "/assets/aistudio/image_e3cd7e1a.png",
+    src: "/images/diamond/thematic/victorian.webp",
     alt: "Victorian editorial illustration depicting a tiered floral porcelain afternoon tea stand, silver teapot pouring tea, warm scones, finger sandwiches and candlelit crimson linen",
     objectPosition: "object-center",
   },
   "theme-global-street": {
-    src: "/assets/aistudio/image_73be6c30.png",
+    src: "/images/diamond/thematic/global-street.webp",
     alt: "Global Street Fusion editorial illustration depicting tacos, steamed bao buns in bamboo baskets, dumplings, loaded fries, elote corn, churros and boba tea shared around a vibrant table",
     objectPosition: "object-center",
   },
   "theme-indian-street": {
-    src: "/assets/aistudio/image_cb296e61.png",
+    src: "/images/diamond/thematic/indian-street.webp",
     alt: "Indian Street Carnival editorial illustration depicting pani puri trays, buttered pav bhaji, crisp jalebi, samosas, chaat, kulhad chai, roasted corn and festive bunting",
     objectPosition: "object-center",
   },
   "theme-silk-route": {
-    src: "/assets/aistudio/image_9c9b1fbf.png",
+    src: "/images/diamond/thematic/silk-route.webp",
     alt: "Silk Route editorial illustration depicting saffron plov with apricots, steamed dumplings, tandoor flatbread, copper teapot pouring tea, skewers and woven ikat textiles",
     objectPosition: "object-center",
   },
   "theme-havelis": {
-    src: "/assets/aistudio/image_7d349dd1.png",
+    src: "/images/diamond/thematic/havelis.webp",
     alt: "Havelis of Rajasthan editorial illustration depicting brass thalis with dal baati churma, ghewar, bajra rotis, brass lassi tumblers, earthen diyas and bandhani textiles",
     objectPosition: "object-center",
   },
   "theme-royal-india": {
-    src: "/assets/aistudio/image_f9b2face.png",
+    src: "/images/diamond/thematic/royal-india.webp",
     alt: "Royal India editorial illustration depicting ornate silver handis with saffron biryani, shahi tukda, kebabs, rasmalai, silver surahi and rose petals on emerald and crimson silk",
     objectPosition: "object-center",
   },
   "theme-around-world": {
-    src: "/assets/aistudio/image_451f84ab.png",
+    src: "/images/diamond/thematic/around-world.webp",
     alt: "Around the World editorial illustration depicting wood-fired pizza, vegetable paella, falafel and hummus, bamboo dim sum, sushi rolls, tacos, Ethiopian injera and churros shared together",
     objectPosition: "object-center",
   },
   "theme-gujarat": {
-    src: "/assets/aistudio/image_5949a7e0.png",
+    src: "/images/diamond/thematic/gujarat.webp",
     alt: "Gujarat ni Rasoi editorial illustration depicting brass thalis with khaman dhokla, khandvi, patra, undhiyu, fafda, jalebi, warm theplas, shrikhand and buttermilk on festive bandhani textiles",
     objectPosition: "object-center",
   },
   "theme-seoul": {
-    src: "/assets/aistudio/image_005143c9.png",
+    src: "/images/diamond/thematic/seoul.webp",
     alt: "Seoul to Soul editorial illustration depicting cast-iron kimchi mac and cheese, cheesy tteokbokki, gochujang cauliflower, cornbread, biscuits and sliders on gingham and Korean patchwork",
     objectPosition: "object-center",
   },
   "theme-cherry-blossom": {
-    src: "/assets/aistudio/image_b0b4d75d.png",
+    src: "/images/diamond/thematic/cherry-blossom.webp",
     alt: "Cherry Blossom editorial illustration depicting lacquer sakura bento boxes, chirashi sushi with lotus root, tricolor dango, sakura mochi, soba, onigiri and sakura tea pouring amid blossoms",
     objectPosition: "object-center",
   },
@@ -139,18 +139,18 @@ export const menuFoodMedia: Record<MenuFoodImageKey, MenuMediaAsset> = {
     objectPosition: "object-center",
   },
   "cuisine-molecular": {
-    src: DRIVE_PHOTOS.foodSushiAvocadoRoll,
-    alt: "Contemporary plated avocado and vegetable maki rolls with artisan sauces by Diamond Hospitality",
+    src: "/images/diamond/official/food/diamond-chaat-cones.webp",
+    alt: "Sculptural spiral brass tasting stand holding crisp molecular savoury cones garnished with micro-herbs by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-modern-indian": {
-    src: DRIVE_PHOTOS.foodGlobalFusionBowl,
-    alt: "Contemporary plated fusion bowl layered with crispy aromatics and herb dressings by Diamond Hospitality",
+    src: "/images/diamond/official/food/modern-indian-plated-curry.webp",
+    alt: "Refined plated modern Indian vegetarian dish with layered gravies and crisp garnishes by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-chaat-bazaar": {
-    src: DRIVE_PHOTOS.foodArtisanStarterPatty,
-    alt: "Crisp golden artisan chaat patty served with fresh mint chutney on dark stoneware by Diamond Hospitality",
+    src: "/images/diamond/official/food/chaat-bazaar-panipuri.jpg",
+    alt: "Crisp golden Indian pani puri arranged on hammered brass with spiced mint pani and tamarind chutney by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-jain-satvik": {

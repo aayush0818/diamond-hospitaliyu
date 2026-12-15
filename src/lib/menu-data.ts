@@ -78,16 +78,16 @@ export interface CuisineCategory {
 
 export const menuHeroCopy = {
   eyebrow: "DIAMOND / THE MENU",
-  headline: "Food shaped around the occasion.",
+  headline: "A world of flavours. Countless ways to celebrate.",
   supporting:
-    "From heirloom Indian kitchens and pure Satvik traditions to contemporary global plates and live stations, every menu is composed for the guests you are welcoming and the mood of the celebration.",
+    "From regional favourites to global cuisines, every menu finds its own expression.",
 } as const;
 
 export const thematicSectionCopy = {
-  eyebrow: "01 / THEMATIC EXPERIENCES",
-  headline: "Menus that transform the room.",
+  eyebrow: "02 / THEMATIC EXPERIENCES",
+  headline: "Step into a world of its own.",
   supporting:
-    "When food and setting belong to the same story, hospitality becomes theatre. Explore eleven thematic worlds where regional craft, bespoke serveware, and live cooking set the tone.",
+    "Discover thoughtfully imagined themes that bring food, décor and atmosphere together.",
   exploreLabel: "VIEW THEME NOTES",
 } as const;
 
@@ -324,10 +324,10 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
 ];
 
 export const cuisineSectionCopy = {
-  eyebrow: "02 / THE CUISINE COLLECTION",
-  headline: "From the Kitchens",
+  eyebrow: "01 / THE CUISINE COLLECTION",
+  headline: "A World of Flavours",
   supporting:
-    "Ten distinct culinary directions spanning regional Indian heritage, global kitchens, live street bazaars, and artisan desserts — each prepared across dedicated vegetarian, Jain, and Satvik kitchens.",
+    "From Indian classics to international cuisines, street food to artisan desserts, explore ten culinary directions prepared across dedicated vegetarian, Jain and Satvik kitchens.",
   closingLabel: "TEN DIRECTIONS. SHAPED AROUND YOUR OCCASION.",
   closingBody:
     "Every menu is tailored around your guest list, venue, and dietary traditions — with dedicated vegetarian, Jain, and Satvik kitchens running to the same standard.",

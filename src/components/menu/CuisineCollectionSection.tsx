@@ -1,258 +1,271 @@
+import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { useState, type KeyboardEvent } from "react";
-import { LUXURY_EASE, LuxuryReveal } from "@/components/framer-motion-primitives";
-import { getEditorialIndexState, getEditorialPlateSlot } from "@/lib/editorial-layouts";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import {
+  CurtainImage,
+  LUXURY_EASE,
+  LuxuryReveal,
+  LuxuryStagger,
+  LuxuryStaggerItem,
+  MaskedEditorialLines,
+} from "@/components/framer-motion-primitives";
 import { cuisineCollectionItems, cuisineSectionCopy } from "@/lib/menu-data";
 import { menuFoodMedia } from "@/lib/menu-media";
 import { buildResponsiveImageProps } from "@/lib/responsive-image";
 
-export function CuisineCollectionSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const indexState = getEditorialIndexState(activeIndex, cuisineCollectionItems.length);
-  const activeCuisine = cuisineCollectionItems[indexState.index] ?? cuisineCollectionItems[0]!;
-  const activeAsset = menuFoodMedia[activeCuisine.imageKey];
+const CUISINE_REGIONAL_NOTES: Record<string, string> = {
+  "indian-classics": "Slow-simmered gravies, hand-ground spice blends & clay-oven breads",
+  european: "Wood-fired flatbreads, artisanal pastas & seasonal herb emulsions",
+  oriental: "High-flame wok choreography, hand-pleated dim sum & fragrant broths",
+  american: "Char-grilled wraps, golden starters & lively evening comfort plates",
+  mediterranean: "Warm pita, crisp herb falafel, tahini & generous mezze tables",
+  "molecular-gastronomy": "Layered textures, sculptural vessels & contemporary plating craft",
+  "modern-indian": "Regional Indian flavours reimagined with refined modern balance",
+  "chaat-bazaar": "Crisp pani puri, hand-assembled street chaats & house chutneys",
+  "jain-satvik": "Dedicated pure kitchens observing strict Jain & Satvik traditions",
+  "desserts-and-more": "Handcrafted mithai, saffron classics & sculptural plated patisserie",
+};
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, idx: number) => {
-    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-      event.preventDefault();
-      setActiveIndex((idx + 1) % cuisineCollectionItems.length);
-    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
-      event.preventDefault();
-      setActiveIndex(
-        (idx - 1 + cuisineCollectionItems.length) % cuisineCollectionItems.length,
-      );
-    }
-  };
+/**
+ * 02 / THE CUISINE COLLECTION — Clean Light-Ivory Editorial Culinary Grid.
+ * Switched layout: 10 culinary directions presented as crisp museum-grade food
+ * plates with perimeter metadata and tap-to-open tasting note popup.
+ */
+export function CuisineCollectionSection() {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const selectedIndex = selectedId
+    ? cuisineCollectionItems.findIndex((item) => item.id === selectedId)
+    : -1;
+  const selectedCuisine = selectedIndex >= 0 ? cuisineCollectionItems[selectedIndex]! : null;
+  const selectedAsset = selectedCuisine ? menuFoodMedia[selectedCuisine.imageKey] : null;
+
+  const closeModal = useCallback(() => setSelectedId(null), []);
+
+  const stepModal = useCallback(
+    (delta: number) => {
+      if (selectedIndex < 0) return;
+      const next =
+        (selectedIndex + delta + cuisineCollectionItems.length) % cuisineCollectionItems.length;
+      setSelectedId(cuisineCollectionItems[next]!.id);
+    },
+    [selectedIndex],
+  );
+
+  useEffect(() => {
+    if (!selectedId) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeModal();
+      else if (event.key === "ArrowRight") stepModal(1);
+      else if (event.key === "ArrowLeft") stepModal(-1);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedId, closeModal, stepModal]);
 
   return (
     <section
       id="cuisine-collection"
-      data-header-theme="dark"
+      data-header-theme="light"
       data-testid="cuisine-tasting-folio"
-      data-active-cuisine={activeCuisine.id}
-      className="border-t border-ivory/10 bg-ink py-20 text-ivory md:py-28 lg:py-32"
+      data-active-cuisine={selectedCuisine?.id ?? cuisineCollectionItems[0]!.id}
+      className="border-t border-ink/10 bg-ivory py-20 text-ink md:py-28 lg:py-32"
     >
       <div className="editorial-grid">
-        {/* Section header — crisp upright typography */}
-        <LuxuryReveal className="grid items-end gap-8 border-b border-ivory/15 pb-10 lg:grid-cols-12 lg:gap-10 lg:pb-14">
+        {/* Section Header */}
+        <LuxuryReveal className="grid items-end gap-8 border-b border-ink/10 pb-10 lg:grid-cols-12 lg:gap-10 lg:pb-14">
           <div className="lg:col-span-6">
             <div className="flex items-center gap-3.5">
-              <span aria-hidden="true" className="h-px w-7 bg-gold/75" />
-              <p className="eyebrow text-gold">{cuisineSectionCopy.eyebrow}</p>
+              <span aria-hidden="true" className="h-px w-8 bg-antique-gold" />
+              <p className="eyebrow text-antique-gold">{cuisineSectionCopy.eyebrow}</p>
             </div>
-            <h2 className="menu-section-title mt-4 not-italic text-ivory">
-              {cuisineSectionCopy.headline}
-            </h2>
+            <MaskedEditorialLines
+              as="h2"
+              text={cuisineSectionCopy.headline}
+              maxCharsPerLine={28}
+              className="t-h2 mt-4 text-ink"
+            />
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <p className="t-body text-ivory/78">{cuisineSectionCopy.supporting}</p>
+            <p className="t-body text-ink/72">{cuisineSectionCopy.supporting}</p>
           </div>
         </LuxuryReveal>
 
-        {/* DESKTOP (>= 1024px): Interactive Sticky Split Tasting Folio */}
-        <div className="mt-14 hidden lg:grid lg:grid-cols-12 lg:items-start lg:gap-12">
-          {/* LEFT 6 COLS: Monumental Vertical Index of 10 Cuisines */}
-          <div
-            role="tablist"
-            aria-label="Curated cuisines"
-            aria-orientation="vertical"
-            className="border-t border-ivory/15 lg:col-span-6"
-          >
-            {cuisineCollectionItems.map((cuisine, idx) => {
-              const isSelected = idx === indexState.index;
-              return (
-                <button
-                  key={cuisine.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  data-cuisine-id={cuisine.id}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onFocus={() => setActiveIndex(idx)}
-                  onClick={() => setActiveIndex(idx)}
-                  onKeyDown={(e) => handleKeyDown(e, idx)}
-                  className="group relative block w-full cursor-pointer border-b border-ivory/12 py-4 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-                >
-                  {isSelected ? (
-                    <motion.span
-                      layoutId="cuisine-active-hairline"
-                      transition={{ duration: 0.38, ease: LUXURY_EASE }}
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-[-1px] h-[1.5px] bg-gold"
-                    />
-                  ) : null}
-
-                  <div className="flex items-baseline justify-between gap-6">
-                    <div className="flex items-baseline gap-5">
-                      <span
-                        className={`t-num text-xs transition-colors duration-300 ${
-                          isSelected ? "text-gold" : "text-ivory/35 group-hover:text-gold/75"
-                        }`}
-                      >
-                        {cuisine.number}
-                      </span>
-                      <span
-                        className={`font-display text-[clamp(1.65rem,2.35vw,2.35rem)] font-normal not-italic leading-[1.08] tracking-[-0.02em] transition-all duration-300 ${
-                          isSelected
-                            ? "translate-x-1.5 text-ivory"
-                            : "text-ivory/52 group-hover:translate-x-1 group-hover:text-ivory/88"
-                        }`}
-                      >
-                        {cuisine.title}
-                      </span>
-                    </div>
-
-                    <span
-                      aria-hidden="true"
-                      className={`h-px shrink-0 transition-all duration-300 ${
-                        isSelected
-                          ? "w-10 bg-gold"
-                          : "w-3 bg-ivory/18 group-hover:w-6 group-hover:bg-gold/60"
-                      }`}
-                    />
-                  </div>
-
-                  <AnimatePresence initial={false}>
-                    {isSelected ? (
-                      <motion.p
-                        key={`desc-${cuisine.id}`}
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.34, ease: LUXURY_EASE }}
-                        className="overflow-hidden pl-10 pr-6 pt-3 text-[14.5px] leading-[1.68] text-ivory/74"
-                      >
-                        {cuisine.description}
-                      </motion.p>
-                    ) : null}
-                  </AnimatePresence>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* RIGHT 6 COLS: Sticky Monumental Dish Plate + 10-Plate Contact Sheet Filmstrip */}
-          <div className="lg:sticky lg:top-24 lg:col-span-6">
-            <div className="flex items-baseline justify-between border-b border-ivory/15 pb-3 text-[11px] uppercase tracking-[0.16em]">
-              <span className="text-gold">
-                PLATE {indexState.counterLabel} · {activeCuisine.title}
-              </span>
-              <span className="text-ivory/48">LIVE KITCHEN REPERTOIRE</span>
-            </div>
-
-            <div className="relative mt-4 aspect-[5/4] max-h-[54vh] w-full overflow-hidden bg-ink">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={activeCuisine.id}
-                  initial={{ clipPath: "inset(8% 0% 0% 0%)", opacity: 0.45, scale: 1.04 }}
-                  animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.52, ease: LUXURY_EASE }}
-                  className="absolute inset-0"
-                >
-                  <img
-                    {...buildResponsiveImageProps(activeAsset.src, "feature", { eager: true })}
-                    alt={activeAsset.alt}
-                    className={`editorial-photo h-full w-full object-cover ${activeAsset.objectPosition ?? "object-center"}`}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent"
-                  />
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="pointer-events-none absolute inset-x-6 bottom-5 z-10 flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-[10.5px] uppercase tracking-[0.18em] text-gold">
-                    {activeCuisine.number} / CUISINE
-                  </p>
-                  <p className="mt-1 font-display text-2xl not-italic text-ivory">
-                    {activeCuisine.title}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* 10-Plate Archival Contact Sheet Strip */}
-            <div className="mt-3 grid grid-cols-10 gap-1.5">
-              {cuisineCollectionItems.map((cuisine, idx) => {
-                const thumb = menuFoodMedia[cuisine.imageKey];
-                const isSelected = idx === indexState.index;
-                return (
-                  <button
-                    key={`thumb-${cuisine.id}`}
-                    type="button"
-                    aria-label={`View ${cuisine.title}`}
-                    onClick={() => setActiveIndex(idx)}
-                    className={`relative aspect-square cursor-pointer overflow-hidden transition-all duration-300 ${
-                      isSelected
-                        ? "ring-1 ring-gold ring-offset-2 ring-offset-ink opacity-100"
-                        : "opacity-45 hover:opacity-85"
-                    }`}
-                  >
-                    <img
-                      {...buildResponsiveImageProps(thumb.src, "card")}
-                      alt=""
-                      className="editorial-photo h-full w-full object-cover"
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* MOBILE & TABLET (< 1024px): Asymmetric Editorial Tasting Plates */}
-        <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8 lg:hidden">
+        {/* 10 Culinary Direction Editorial Plates */}
+        <LuxuryStagger className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-14">
           {cuisineCollectionItems.map((cuisine, idx) => {
             const asset = menuFoodMedia[cuisine.imageKey];
-            const slot = getEditorialPlateSlot(idx, cuisineCollectionItems.length);
+            const regionalNote = CUISINE_REGIONAL_NOTES[cuisine.id];
             return (
-              <article
-                key={cuisine.id}
-                data-cuisine-id={cuisine.id}
-                className={`md:col-span-6 ${slot.offsetClass}`}
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink">
-                  <img
-                    {...buildResponsiveImageProps(asset.src, "card")}
+              <LuxuryStaggerItem key={cuisine.id}>
+                <button
+                  type="button"
+                  onClick={() => setSelectedId(cuisine.id)}
+                  data-cuisine-id={cuisine.id}
+                  className="group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-antique-gold"
+                >
+                  <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-ink/10 pb-2 text-[10.5px] uppercase tracking-[0.16em]">
+                    <span className="t-num font-medium text-antique-gold">
+                      DIRECTION {cuisine.number}
+                    </span>
+                    <span className="truncate text-ink/50">PURE VEGETARIAN</span>
+                  </div>
+
+                  <CurtainImage
+                    src={asset.src}
                     alt={asset.alt}
-                    className={`editorial-photo h-full w-full object-cover ${asset.objectPosition ?? "object-center"}`}
+                    delay={(idx % 3) * 0.05}
+                    className="aspect-[16/10] w-full"
+                    imgClassName={`transition-transform duration-700 ease-out group-hover:scale-[1.045] ${asset.objectPosition ?? "object-center"}`}
                   />
-                </div>
-                <div className="mt-4 border-t border-ivory/15 pt-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="t-num text-gold">{cuisine.number}</span>
-                    <span className="text-[10px] uppercase tracking-[0.16em] text-ivory/45">
-                      CUISINE
+
+                  <div className="mt-4 flex items-center justify-between gap-4 border-t border-ink/10 pt-3.5">
+                    <div className="min-w-0">
+                      <h3 className="t-h3 truncate text-ink transition-colors duration-300 group-hover:text-antique-gold">
+                        {cuisine.title}
+                      </h3>
+                      {regionalNote ? (
+                        <p className="mt-1 truncate text-[13px] text-ink/60">{regionalNote}</p>
+                      ) : null}
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="flex size-8 shrink-0 items-center justify-center border border-ink/15 text-ink/60 transition-colors duration-300 group-hover:border-antique-gold group-hover:bg-ink group-hover:text-ivory"
+                    >
+                      <Plus className="size-3.5" />
                     </span>
                   </div>
-                  <h3 className="menu-cuisine-title mt-2 not-italic text-ivory">{cuisine.title}</h3>
-                  <p className="mt-2 text-[14.5px] leading-[1.64] text-ivory/74">
-                    {cuisine.description}
-                  </p>
-                </div>
-              </article>
+                </button>
+              </LuxuryStaggerItem>
             );
           })}
-        </div>
+        </LuxuryStagger>
 
-        {/* Symmetric closing culinary note band spanning full grid width */}
+        {/* Closing Culinary Standard Band */}
         <LuxuryReveal
           delay={0.08}
-          className="mt-16 grid items-center gap-6 border-t border-ivory/16 pt-10 lg:mt-20 lg:grid-cols-12 lg:gap-10"
+          className="mt-16 grid items-center gap-6 border-t border-ink/10 pt-10 lg:mt-20 lg:grid-cols-12 lg:gap-10"
         >
           <div className="lg:col-span-5">
-            <p className="eyebrow text-gold">{cuisineSectionCopy.closingLabel}</p>
+            <p className="eyebrow text-antique-gold">{cuisineSectionCopy.closingLabel}</p>
           </div>
           <div className="lg:col-span-7">
-            <p className="text-[15.5px] leading-[1.68] text-ivory/78">
+            <p className="text-[15.5px] leading-[1.68] text-ink/74">
               {cuisineSectionCopy.closingBody}
             </p>
           </div>
         </LuxuryReveal>
       </div>
+
+      {/* Cuisine Detail Popup Modal */}
+      <AnimatePresence>
+        {selectedCuisine && selectedAsset ? (
+          <motion.div
+            key="cuisine-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cuisine-modal-title"
+            data-testid="cuisine-detail-modal"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.24 }}
+            onClick={closeModal}
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/82 p-4 backdrop-blur-sm sm:p-6 md:p-10"
+          >
+            <motion.div
+              key={selectedCuisine.id}
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.98 }}
+              transition={{ duration: 0.34, ease: LUXURY_EASE }}
+              onClick={(event) => event.stopPropagation()}
+              className="relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto border border-ink/15 bg-ivory text-ink shadow-2xl"
+            >
+              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/10 bg-ivory/95 px-6 py-4 backdrop-blur-sm md:px-8">
+                <p className="eyebrow text-antique-gold">
+                  DIRECTION {selectedCuisine.number} · THE CUISINE COLLECTION
+                </p>
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  aria-label="Close cuisine details"
+                  className="inline-flex size-9 cursor-pointer items-center justify-center border border-ink/15 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-ivory"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+
+              <div className="p-6 md:p-8">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink">
+                  <img
+                    {...buildResponsiveImageProps(selectedAsset.src, "feature", { eager: true })}
+                    alt={selectedAsset.alt}
+                    referrerPolicy="no-referrer"
+                    className={`editorial-photo h-full w-full object-cover ${selectedAsset.objectPosition ?? "object-center"}`}
+                  />
+                </div>
+
+                <div className="mt-7 grid gap-6 md:grid-cols-12 md:items-end">
+                  <div className="md:col-span-8">
+                    <h3 id="cuisine-modal-title" className="t-h2 text-ink">
+                      {selectedCuisine.title}
+                    </h3>
+                    {CUISINE_REGIONAL_NOTES[selectedCuisine.id] ? (
+                      <p className="font-display !italic mt-2 text-lg text-antique-gold">
+                        {CUISINE_REGIONAL_NOTES[selectedCuisine.id]}
+                      </p>
+                    ) : null}
+                    <p className="t-body mt-4 text-ink/76">{selectedCuisine.description}</p>
+                  </div>
+
+                  <div className="md:col-span-4">
+                    <Link
+                      to="/contact"
+                      search={{ event: undefined, occasion: selectedCuisine.title }}
+                      onClick={closeModal}
+                      className="t-button inline-flex min-h-[46px] w-full items-center justify-between gap-2.5 bg-ink px-5 py-3 uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-antique-gold hover:text-ink"
+                    >
+                      <span>Plan this menu</span>
+                      <ArrowUpRight className="size-4 shrink-0" />
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="mt-8 flex items-center justify-between border-t border-ink/10 pt-5">
+                  <button
+                    type="button"
+                    onClick={() => stepModal(-1)}
+                    className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-ink/75 transition-colors hover:text-antique-gold"
+                  >
+                    <ArrowLeft className="size-3.5" />
+                    <span>Previous</span>
+                  </button>
+                  <span className="t-num text-xs text-ink/50">
+                    {selectedCuisine.number} / {String(cuisineCollectionItems.length).padStart(2, "0")}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => stepModal(1)}
+                    className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-ink/75 transition-colors hover:text-antique-gold"
+                  >
+                    <span>Next</span>
+                    <ArrowRight className="size-3.5" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </section>
   );
 }

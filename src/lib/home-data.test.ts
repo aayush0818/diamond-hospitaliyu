@@ -46,7 +46,7 @@ test("all curated DRIVE_PHOTOS exist in official Drive archive or local archive 
 });
 
 test("homepage hero and about copy match the approved editorial wording", () => {
-  assert.equal(HOME_HERO_COPY.headlineLines.join(" "), "Catering with a sense of occasion.");
+  assert.equal(HOME_HERO_COPY.headlineLines.join(" "), "Catering Worth Celebrating");
   assert.equal(
     HOME_HERO_COPY.supporting,
     "45+ years of bringing exceptional food and thoughtful service to life's most meaningful celebrations.",
@@ -112,16 +112,17 @@ test("homepage gallery section uses a moving two-row ribbon of 12 unique Diamond
 
 test("homepage events section uses approved Events wording and all 6 attached photographs exist on disk", () => {
   assert.equal(HOME_EVENTS_SECTION.eyebrow, "05 / EVENTS");
-  assert.equal(HOME_EVENTS_SECTION.headline, "No two celebrations ever feel the same.");
+  assert.equal(HOME_EVENTS_SECTION.headline, "Bringing every kind of celebration to life");
   assert.ok(HOME_EVENTS_SECTION.supporting.includes("Weddings, corporate gatherings"));
 
   const attached = [
     "/assets/aistudio/image_3346f9b0.png",
-    "/assets/aistudio/image_3a2fce4c.png",
-    "/assets/aistudio/image_2037001d.png",
-    "/assets/aistudio/image_2356fdc0.png",
-    "/assets/aistudio/image_81b10f2d.png",
-    "/assets/aistudio/image_9083eaa9.png",
+    "/assets/aistudio/image_c36b1034.png",
+    "/assets/aistudio/image_4802a604.png",
+    "/assets/aistudio/image_0ad0ac3d.png",
+    "/assets/aistudio/image_124d1d06.png",
+    "/assets/aistudio/image_f5477ae9.png",
+    "/assets/aistudio/image_147fcc2c.png",
   ];
   for (const asset of attached) {
     assert.ok(indexTsx.includes(asset), `Homepage must reference attached event image ${asset}`);

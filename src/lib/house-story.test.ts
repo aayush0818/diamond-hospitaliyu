@@ -82,15 +82,23 @@ test("Every Legacy milestone photograph is a verified official asset and histori
       `Expected archivalNote or bridgeNote on typographic milestone ${entry.date}`,
     );
   }
-  const gatheringImgPath = path.join(
-    process.cwd(),
-    "public",
-    communityGatheringsGroup.image.src.replace(/^\/+/, ""),
-  );
-  assert.ok(
-    fs.existsSync(gatheringImgPath),
-    `Missing Community gatherings photo: ${gatheringImgPath}`,
-  );
+  const gatheringSrc = communityGatheringsGroup.image.src;
+  if (gatheringSrc.startsWith("https://lh3.googleusercontent.com/d/")) {
+    assert.ok(
+      galleryDataTs.includes(gatheringSrc),
+      `Drive URL missing from gallery-data.ts: ${gatheringSrc}`,
+    );
+  } else {
+    const gatheringImgPath = path.join(
+      process.cwd(),
+      "public",
+      gatheringSrc.replace(/^\/+/, ""),
+    );
+    assert.ok(
+      fs.existsSync(gatheringImgPath),
+      `Missing Community gatherings photo: ${gatheringImgPath}`,
+    );
+  }
 });
 
 test("Approved founder profiles and House facts remain untouched", () => {

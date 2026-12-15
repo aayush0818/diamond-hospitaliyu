@@ -1,8 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 import {
+  CurtainImage,
   LuxuryReveal,
   LuxuryStagger,
   LuxuryStaggerItem,
+  MaskedEditorialLines,
 } from "@/components/framer-motion-primitives";
 import { FIVE_STAR_HOTELS, HOTELS_SECTION } from "@/lib/venues-data";
 import { HOTEL_MEDIA } from "@/lib/venues-media";
@@ -12,35 +14,35 @@ export function VenuesHotelsSection() {
     <section
       data-header-theme="dark"
       aria-labelledby="five-star-hotels-heading"
-      className="border-t border-ivory/10 bg-ink py-20 text-ivory lg:py-28"
+      className="border-t border-ivory/15 bg-ink py-20 text-ivory lg:py-28"
     >
       <div className="editorial-grid">
         {/* Section header */}
-        <LuxuryReveal className="grid grid-cols-1 items-end gap-8 border-b border-ivory/14 pb-12 lg:grid-cols-12 lg:gap-6 lg:pb-16">
+        <LuxuryReveal className="grid grid-cols-1 items-end gap-8 border-b border-ivory/15 pb-12 lg:grid-cols-12 lg:gap-6 lg:pb-16">
           <div className="lg:col-span-6">
             <div className="flex items-center gap-3.5">
-              <span aria-hidden="true" className="h-px w-7 bg-gold/75" />
+              <span aria-hidden="true" className="h-px w-8 bg-gold/75" />
               <p className="eyebrow text-gold">{HOTELS_SECTION.eyebrow}</p>
             </div>
-            <h2
-              id="five-star-hotels-heading"
-              className="mt-4 not-italic leading-[1.08] text-ivory"
-            >
-              {HOTELS_SECTION.headline}
-            </h2>
+            <MaskedEditorialLines
+              as="h2"
+              text={HOTELS_SECTION.headline}
+              maxCharsPerLine={28}
+              className="t-h2 mt-4 text-ivory"
+            />
           </div>
 
           <div className="lg:col-span-5 lg:col-start-8">
-            <p className="text-[16px] leading-[1.66] text-ivory/76">{HOTELS_SECTION.copy}</p>
+            <p className="t-body text-ivory/76">{HOTELS_SECTION.copy}</p>
           </div>
         </LuxuryReveal>
 
-        {/* Three curated editorial columns on desktop */}
+        {/* Three curated 16:10 editorial hotel cards */}
         <LuxuryStagger
           staggerDelay={0.09}
           className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:mt-16 lg:grid-cols-3"
         >
-          {FIVE_STAR_HOTELS.map((hotel) => {
+          {FIVE_STAR_HOTELS.map((hotel, idx) => {
             const media = HOTEL_MEDIA[hotel.mediaKey];
 
             return (
@@ -49,44 +51,48 @@ export function VenuesHotelsSection() {
                   data-testid={`five-star-hotel-${hotel.id}`}
                   className="group flex h-full flex-col"
                 >
+                  <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-ivory/15 pb-2 text-[10.5px] uppercase tracking-[0.16em]">
+                    <span className="t-num font-medium text-gold">FIG. {hotel.number}</span>
+                    <span className="truncate text-ivory/60">{hotel.locationLabel}</span>
+                  </div>
+
                   <a
                     href={hotel.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Visit official website of ${hotel.name}`}
-                    className="relative block aspect-[4/3] w-full overflow-hidden bg-ink"
+                    className="relative block w-full overflow-hidden"
                   >
-                    <img
+                    <CurtainImage
                       src={media.src}
                       alt={media.alt}
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      style={{ objectPosition: media.objectPosition }}
-                      className="editorial-photo h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] group-hover:scale-[1.045]"
+                      objectPosition={media.objectPosition}
+                      delay={idx * 0.08}
+                      className="aspect-[16/10] w-full"
+                      imgClassName="transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] group-hover:scale-[1.045]"
                     />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-4 top-4 border border-ivory/20 bg-ink/75 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-ivory backdrop-blur-sm"
+                    >
+                      {hotel.locationLabel}
+                    </span>
                   </a>
 
                   <div className="mt-6 flex flex-1 flex-col">
-                    <div className="flex items-center gap-3">
-                      <span className="t-num text-gold">{hotel.number}</span>
-                      <span aria-hidden="true" className="h-px w-5 bg-ivory/22" />
-                      <p className="eyebrow text-ivory/65">{hotel.locationLabel}</p>
-                    </div>
-
-                    <h3 className="mt-3 not-italic leading-[1.12] text-ivory">
+                    <h3 className="t-h3 text-ivory">
                       <span className="bg-gradient-to-r from-gold to-gold bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 ease-[cubic-bezier(.19,1,.22,1)] group-hover:bg-[length:100%_1px]">
                         {hotel.name}
                       </span>
                     </h3>
 
                     {hotel.formerNameNote ? (
-                      <p className="mt-2.5 text-[10.5px] font-semibold uppercase tracking-[.1em] text-gold/85">
+                      <p className="mt-2.5 text-[10.5px] font-semibold uppercase tracking-[.12em] text-gold/85">
                         {hotel.formerNameNote}
                       </p>
                     ) : null}
 
-                    <p className="mt-3 font-display text-[19px] not-italic leading-[1.3] text-ivory/88">
+                    <p className="font-display !italic mt-3 text-[19px] leading-[1.35] text-ivory/88">
                       {hotel.headline}
                     </p>
 
@@ -94,9 +100,9 @@ export function VenuesHotelsSection() {
                       {hotel.description}
                     </p>
 
-                    {/* Property info strip */}
+                    {/* Property capacity & highlights strip */}
                     <div className="mt-auto pt-6">
-                      <ul className="space-y-1.5 border-t border-ivory/14 pt-4 text-[13.5px] leading-[1.45] text-ivory/85">
+                      <ul className="space-y-1.5 border-t border-ivory/15 pt-4 text-[13.5px] leading-[1.45] text-ivory/85">
                         {hotel.highlights.map((item) => (
                           <li key={item} className="flex items-start gap-2.5">
                             <span aria-hidden="true" className="mt-2 size-1 shrink-0 bg-gold" />

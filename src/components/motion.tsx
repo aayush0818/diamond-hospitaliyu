@@ -3,7 +3,15 @@ import { createElement, useEffect, useRef, type ElementType, type ReactNode } fr
 
 export function MotionRuntime() {
   const location = useLocation();
-  const lenisRef = useRef<{ scrollTo: (target: number, opts?: { immediate?: boolean }) => void; destroy: () => void; raf: (t: number) => void; on: (ev: string, cb: () => void) => void } | null>(null);
+  const lenisRef = useRef<{
+    scrollTo: (target: number, opts?: { immediate?: boolean; force?: boolean }) => void;
+    resize?: () => void;
+    destroy: () => void;
+    raf: (t: number) => void;
+    on: (ev: string, cb: () => void) => void;
+    start: () => void;
+    stop: () => void;
+  } | null>(null);
 
   // Mount ONE persistent Lenis smooth-scroll engine for desktop pointer devices.
   useEffect(() => {
@@ -25,6 +33,9 @@ export function MotionRuntime() {
           easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         });
         lenisRef.current = lenis;
+        if (window.location.pathname === "/gallery") {
+          lenis.stop();
+        }
         lenis.on("scroll", triggerModule.ScrollTrigger.update);
         const raf = (time: number) => {
           lenis.raf(time);
@@ -34,8 +45,27 @@ export function MotionRuntime() {
       },
     );
 
+    const onProgrammaticScroll = (event: Event) => {
+      const detail = (event as CustomEvent<{ top?: number; immediate?: boolean }>).detail;
+      if (typeof detail?.top !== "number" || !Number.isFinite(detail.top)) return;
+      if (lenisRef.current) {
+        lenisRef.current.resize?.();
+        lenisRef.current.scrollTo(detail.top, {
+          immediate: Boolean(detail.immediate),
+          force: true,
+        });
+      } else {
+        window.scrollTo({
+          top: detail.top,
+          behavior: detail.immediate ? "auto" : "smooth",
+        });
+      }
+    };
+    window.addEventListener("diamond:scroll-to", onProgrammaticScroll);
+
     return () => {
       cancelled = true;
+      window.removeEventListener("diamond:scroll-to", onProgrammaticScroll);
       if (frame) cancelAnimationFrame(frame);
       lenisRef.current?.destroy();
       lenisRef.current = null;
@@ -46,6 +76,20 @@ export function MotionRuntime() {
 
   // Re-bind GSAP ScrollTrigger attributes cleanly on route change without tearing down Lenis.
   useEffect(() => {
+    if (lenisRef.current) {
+      if (location.pathname === "/gallery") {
+        lenisRef.current.stop();
+      } else {
+        lenisRef.current.start();
+      }
+    }
+    if (!location.hash) {
+      if (lenisRef.current && location.pathname !== "/gallery") {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let cleanup = () => {};
     let cancelled = false;
@@ -330,7 +374,10 @@ export function MotionRuntime() {
           });
         });
       });
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+          lenisRef.current?.resize?.();
+        });
         cleanup = () => {
           context.revert();
         };

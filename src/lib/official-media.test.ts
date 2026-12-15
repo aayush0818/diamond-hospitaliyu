@@ -152,7 +152,10 @@ test("every official WebP path referenced in app source exists in the manifest a
   for (const rel of filesToInspect) {
     const content = fs.readFileSync(path.join(rootDir, rel), "utf8");
     const matches = content.match(pathRegex) ?? [];
-    assert.ok(matches.length > 0, `Expected official Diamond WebP paths in ${rel}`);
+    assert.ok(
+      matches.length > 0 || content.includes("DRIVE_PHOTOS"),
+      `Expected official Diamond WebP or Drive media paths in ${rel}`,
+    );
     for (const match of matches) {
       if (!match.startsWith("/images/diamond/official/archive/")) {
         assert.ok(manifestPaths.has(match), `Path in ${rel} missing from manifest: ${match}`);

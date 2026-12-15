@@ -84,20 +84,20 @@ export function EventsLandingView() {
       {/* 01 · FULL-BLEED CINEMA-POSTER HOSPITALITY HERO */}
       <EventsCenteredHero
         eyebrow="DIAMOND EVENTS"
-        headlineLines={["Every occasion, shaped", "around the table."]}
-        standfirst="Four decades of pure vegetarian culinary craft and composed hospitality — from multi-day weddings and executive summits to celebrations at scale."
+        headlineLines={["Making every occasion", "worth remembering"]}
+        standfirst="From intimate gatherings and grand weddings to corporate events, every occasion receives the same care and attention."
         backdrop={EVENTS_LANDING_FOOD_MEDIA.heroBackdrop}
         dishSpotlight={EVENTS_LANDING_FOOD_MEDIA.heroDishSpotlight}
         ctaLabel={eventsLandingCopy.closing.ctaLabel}
         scrollTargetId="explore-occasions"
       />
 
-      {/* 02 · INTERACTIVE STICKY SPLIT EDITORIAL INDEX (REPLACES FLAT 3x2 GRID) */}
+      {/* 02 · INTERACTIVE STICKY SPLIT EDITORIAL INDEX */}
       <section
         id="explore-occasions"
         data-header-theme="light"
         data-testid="events-editorial-index"
-        className="scroll-mt-24 border-t border-ink/10 bg-ivory py-24 text-ink md:py-32 lg:py-36"
+        className="scroll-mt-32 border-t border-ink/10 bg-ivory py-24 text-ink md:py-32 lg:py-36"
       >
         <div className="editorial-grid">
           {/* Editorial Section Opener */}
@@ -105,7 +105,7 @@ export function EventsLandingView() {
             <div className="lg:col-span-6">
               <LuxuryReveal y={14}>
                 <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
-                  <span aria-hidden="true" className="h-px w-8 bg-antique-gold/65" />
+                  <span aria-hidden="true" className="h-px w-8 bg-antique-gold/70" />
                   <span>WHAT WE CATER · SIX CHAPTERS</span>
                 </p>
               </LuxuryReveal>
@@ -125,7 +125,7 @@ export function EventsLandingView() {
           <div className="hidden lg:grid lg:grid-cols-12 lg:items-start lg:gap-12 xl:gap-16">
             {/* Left 6 cols: Monumental Hover/Focus Chapter List */}
             <div className="lg:col-span-6">
-              <div className="border-t border-ink/15">
+              <div className="border-t border-ink/10">
                 {eventCategories.map((category, idx) => {
                   const isActive = idx === indexState.index;
                   const countLabel =
@@ -141,7 +141,7 @@ export function EventsLandingView() {
                       onMouseEnter={() => setActiveIndex(idx)}
                       onFocus={() => setActiveIndex(idx)}
                       data-active={isActive ? "true" : "false"}
-                      className="group relative block border-b border-ink/15 py-7 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                      className="group relative block border-b border-ink/10 py-7 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                     >
                       {/* Animated top gold hairline cue when active */}
                       {isActive ? (
@@ -219,11 +219,18 @@ export function EventsLandingView() {
             </div>
 
             {/* Right 6 cols: Sticky Museum-Scale Live Cinema Preview Frame + 6-Plate Filmstrip */}
-            <div className="lg:sticky lg:top-28 lg:col-span-6">
+            <div className="lg:sticky lg:top-36 lg:col-span-6">
+              <div className="mb-3 flex items-baseline justify-between border-b border-ink/10 pb-2.5 text-[10.5px] uppercase tracking-[0.16em]">
+                <span className="t-num font-medium text-antique-gold">
+                  FIG. {activeCategory.number} · {activeCategory.name}
+                </span>
+                <span className="text-ink/55">{activeCountLabel}</span>
+              </div>
+
               <div
                 data-testid="events-active-preview"
                 data-active-slug={activeCategory.slug}
-                className="relative aspect-[6/5] w-full overflow-hidden bg-ink"
+                className="relative aspect-[16/10] w-full overflow-hidden bg-ink"
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -231,16 +238,17 @@ export function EventsLandingView() {
                     initial={
                       prefersReducedMotion
                         ? { opacity: 0 }
-                        : { opacity: 0, clipPath: "inset(6% 0% 0% 0%)", scale: 1.06 }
+                        : { opacity: 0, clipPath: "inset(100% 0% 0% 0%)", scale: 1.08 }
                     }
                     animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
                     exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
-                    transition={{ duration: 0.56, ease: LUXURY_EASE }}
+                    transition={{ duration: 0.72, ease: LUXURY_EASE }}
                     className="absolute inset-0"
                   >
                     <img
                       src={activeMedia.src}
                       alt={activeMedia.alt}
+                      referrerPolicy="no-referrer"
                       style={{ objectPosition: activeMedia.objectPosition }}
                       className={`editorial-photo h-full w-full object-cover ${activeMedia.scaleClass ?? ""}`}
                     />
@@ -252,13 +260,6 @@ export function EventsLandingView() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-ink/92 via-ink/42 to-transparent"
                 />
-
-                {/* Top corner editorial plate index */}
-                <div className="pointer-events-none absolute left-6 top-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-ivory/85">
-                  <span className="t-num text-gold">{indexState.counterLabel}</span>
-                  <span aria-hidden="true" className="h-px w-6 bg-gold/65" />
-                  <span>{activeCountLabel}</span>
-                </div>
 
                 {/* Bottom obsidian editorial plaque */}
                 <div className="absolute inset-x-0 bottom-0 p-7 xl:p-8">
@@ -272,7 +273,7 @@ export function EventsLandingView() {
                     <Link
                       to="/events/$category"
                       params={{ category: activeCategory.slug }}
-                      className="group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 bg-gold px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors duration-300 hover:bg-ivory"
+                      className="t-button group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 bg-gold px-5 py-2.5 font-semibold text-ink transition-colors duration-300 hover:bg-ivory"
                     >
                       <span>Enter Chapter</span>
                       <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -280,7 +281,7 @@ export function EventsLandingView() {
                   </div>
 
                   {/* Animated progress hairline */}
-                  <div className="mt-5 h-px w-full bg-ivory/18">
+                  <div className="mt-5 h-px w-full bg-ivory/15">
                     <motion.div
                       initial={false}
                       animate={{ width: `${indexState.progressPercent}%` }}
@@ -291,7 +292,7 @@ export function EventsLandingView() {
                 </div>
               </div>
 
-              {/* 6-Frame Curated Filmstrip showing all 6 user-uploaded scenes immediately */}
+              {/* 6-Frame Curated Filmstrip showing all 6 scenes immediately */}
               <div
                 aria-label="Preview all six event categories"
                 className="mt-4 grid grid-cols-6 gap-2.5"
@@ -307,7 +308,7 @@ export function EventsLandingView() {
                       onClick={() => setActiveIndex(idx)}
                       aria-label={`Preview ${category.name}`}
                       aria-pressed={isSelected}
-                      className={`group relative aspect-[4/3] cursor-pointer overflow-hidden bg-ink transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                      className={`group relative aspect-[16/10] cursor-pointer overflow-hidden bg-ink transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
                         isSelected
                           ? "ring-2 ring-antique-gold ring-offset-2 ring-offset-ivory"
                           : "opacity-55 hover:opacity-95"
@@ -316,6 +317,7 @@ export function EventsLandingView() {
                       <img
                         src={media.src}
                         alt={media.alt}
+                        referrerPolicy="no-referrer"
                         style={{ objectPosition: media.objectPosition }}
                         className="editorial-photo h-full w-full object-cover"
                       />
@@ -326,7 +328,7 @@ export function EventsLandingView() {
             </div>
           </div>
 
-          {/* MOBILE & TABLET (< 1024px): Editorial Full-Bleed Story Stack (All 6 Uploaded Photos) */}
+          {/* MOBILE & TABLET (< 1024px): Editorial Full-Bleed Story Stack */}
           <div className="space-y-14 lg:hidden">
             {eventCategories.map((category, idx) => {
               const cardMedia = EVENT_CATEGORY_CARD_MEDIA[category.slug];
@@ -342,9 +344,9 @@ export function EventsLandingView() {
                     params={{ category: category.slug }}
                     className="block"
                   >
-                    <div className="mb-3 flex items-baseline justify-between border-b border-ink/15 pb-2.5">
+                    <div className="mb-3 flex items-baseline justify-between border-b border-ink/10 pb-2.5">
                       <span className="t-num text-[11px] tracking-[0.16em] text-antique-gold">
-                        {category.number}
+                        FIG. {category.number}
                       </span>
                       <span className="text-[10.5px] uppercase tracking-[0.16em] text-ink/55">
                         {countLabel}
@@ -356,7 +358,7 @@ export function EventsLandingView() {
                       alt={cardMedia.alt}
                       objectPosition={cardMedia.objectPosition}
                       delay={(idx % 2) * 0.05}
-                      className="aspect-[4/3] w-full"
+                      className="aspect-[16/10] w-full"
                       imgClassName={cardMedia.scaleClass ?? "group-hover:scale-[1.04]"}
                     />
 
@@ -391,7 +393,7 @@ export function EventsLandingView() {
       {/* 04 · ASYMMETRIC EDITORIAL CULINARY CONTACT SPREAD */}
       <FoodForwardGalleryRibbon
         eyebrow="THE CRAFT ON THE PLATE"
-        headline="Authentic vegetarian kitchens shaped around the mood of the room."
+        headline="The right flavours for every gathering"
         supporting="From slow-simmered heritage Indian classics and live chaat stations to crisp global small plates and handcrafted mithai, every menu is composed fresh for your occasion."
         photos={EVENTS_LANDING_FOOD_MEDIA.foodRibbon}
         surface="paper"

@@ -90,27 +90,35 @@ export const experienceFlowIntro = {
 };
 
 /**
- * Three-row continuous serpentine SVG route geometry (spacious 1360x1500 aspect).
- * Row 1 (y=260):  x 68 -> 1110 (L->R), right semicircular U-turn (r=245) to Row 2 (y=750)
- * Row 2 (y=750):  x 1110 -> 250 (R->L), left semicircular U-turn (r=245) to Row 3 (y=1240)
- * Row 3 (y=1240): x 250 -> 1292 (L->R)
- * Total exact arc length = 1042 + 245*pi + 860 + 245*pi + 1042 = 4483.380 units.
+ * Three-row continuous serpentine SVG route geometry (compact, balanced 1360x1140 aspect).
+ * Row 1 (y=245): x 68 -> 1125 (L->R), right semicircular U-turn (r=167.5) to Row 2 (y=580)
+ * Row 2 (y=580): x 1125 -> 235 (R->L), left semicircular U-turn (r=167.5) to Row 3 (y=915)
+ * Row 3 (y=915): x 235 -> 1292 (L->R)
+ * Total exact arc length = 1057 + 167.5*pi + 890 + 167.5*pi + 1057 = 4056.434 units.
  */
 export const EXPERIENCE_FLOW_SERPENTINE_VIEWBOX = {
   width: 1360,
-  height: 1500,
+  height: 1140,
 } as const;
 
 export const EXPERIENCE_FLOW_SERPENTINE_PATH =
-  "M 68 260 L 1110 260 A 245 245 0 0 1 1110 750 L 250 750 A 245 245 0 0 0 250 1240 L 1292 1240";
+  "M 68 245 L 1125 245 A 167.5 167.5 0 0 1 1125 580 L 235 580 A 167.5 167.5 0 0 0 235 915 L 1292 915";
 
+/**
+ * Vertical curved S-wave serpentine route adapted for phone viewports (< 1024px).
+ * Winds smoothly left-to-right across the six checkpoints as the user scrolls down.
+ */
 export const EXPERIENCE_FLOW_MOBILE_VIEWBOX = {
   width: 360,
-  height: 76,
+  height: 1560,
 } as const;
 
 export const EXPERIENCE_FLOW_MOBILE_PATH =
-  "M 24 38 C 68 10, 108 66, 152 38 C 196 10, 236 66, 280 38 C 304 22, 322 30, 336 38";
+  "M 34 60 C 34 195, 326 195, 326 320 C 326 455, 34 455, 34 580 C 34 715, 326 715, 326 840 C 326 975, 34 975, 34 1100 C 34 1235, 326 1235, 326 1360 C 326 1445, 180 1485, 180 1530";
+
+export const EXPERIENCE_FLOW_MOBILE_FRACTIONS: readonly number[] = [
+  0.04, 0.22, 0.40, 0.58, 0.76, 0.92,
+] as const;
 
 export const experienceFlowStages: readonly ExperienceFlowStage[] = [
   {
@@ -121,9 +129,9 @@ export const experienceFlowStages: readonly ExperienceFlowStage[] = [
     copy: "The people, the place, the scale and the feeling the host wants to create. Every gathering begins with understanding what makes that occasion its own.",
     imageKey: "flow-brief",
     row: 1,
-    nodeX: 350,
-    nodeY: 260,
-    pathFraction: 0.0629,
+    nodeX: 340,
+    nodeY: 245,
+    pathFraction: 0.0671,
     placement: "above",
   },
   {
@@ -134,9 +142,9 @@ export const experienceFlowStages: readonly ExperienceFlowStage[] = [
     copy: "Menus, service formats, teams, timings and venue requirements come together in one considered plan.",
     imageKey: "flow-plan",
     row: 1,
-    nodeX: 970,
-    nodeY: 260,
-    pathFraction: 0.2012,
+    nodeX: 980,
+    nodeY: 245,
+    pathFraction: 0.2248,
     placement: "below",
   },
   {
@@ -147,9 +155,9 @@ export const experienceFlowStages: readonly ExperienceFlowStage[] = [
     copy: "The menu takes shape around the occasion, from cuisine and presentation to the preferences of the people attending.",
     imageKey: "flow-table",
     row: 2,
-    nodeX: 970,
-    nodeY: 750,
-    pathFraction: 0.4353,
+    nodeX: 980,
+    nodeY: 580,
+    pathFraction: 0.4260,
     placement: "below",
   },
   {
@@ -160,9 +168,9 @@ export const experienceFlowStages: readonly ExperienceFlowStage[] = [
     copy: "Ingredients, kitchens, equipment, people and preparation are brought into the right sequence before service begins.",
     imageKey: "flow-preparation",
     row: 2,
-    nodeX: 350,
-    nodeY: 750,
-    pathFraction: 0.5736,
+    nodeX: 340,
+    nodeY: 580,
+    pathFraction: 0.5838,
     placement: "above",
   },
   {
@@ -173,9 +181,9 @@ export const experienceFlowStages: readonly ExperienceFlowStage[] = [
     copy: "The food is served, the team responds to the pace of the gathering and the different parts come together around the guests.",
     imageKey: "flow-occasion",
     row: 3,
-    nodeX: 350,
-    nodeY: 1240,
-    pathFraction: 0.7899,
+    nodeX: 340,
+    nodeY: 915,
+    pathFraction: 0.7653,
     placement: "above",
   },
   {
@@ -186,9 +194,9 @@ export const experienceFlowStages: readonly ExperienceFlowStage[] = [
     copy: "From replenishment to the final guest and the final plate, the details still deserve attention.",
     imageKey: "flow-last-plate",
     row: 3,
-    nodeX: 970,
-    nodeY: 1240,
-    pathFraction: 0.9282,
+    nodeX: 980,
+    nodeY: 915,
+    pathFraction: 0.9231,
     placement: "below",
   },
 ];
@@ -377,6 +385,73 @@ export const experienceSixthSense = {
 export function clampFlowProgress(progress: number): number {
   if (!Number.isFinite(progress)) return 0;
   return Math.min(1, Math.max(0, progress));
+}
+
+/** Smooth quadratic ease-in-out for gliding between checkpoints. */
+function easeInOutQuad(t: number): number {
+  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+}
+
+/**
+ * Maps continuous scroll progress [0..1] onto a stepped travel-and-dwell curve:
+ * the path glides smoothly to each checkpoint fraction, pauses cleanly to dwell
+ * at that milestone, then glides onward to the next stage.
+ */
+export function computeSteppedSerpentineFraction(
+  rawScrollProgress: number,
+  checkpointFractions: readonly number[] = experienceFlowStages.map((s) => s.pathFraction),
+): { pathFraction: number; dwellingIndex: number | null } {
+  const p = clampFlowProgress(rawScrollProgress);
+  const count = checkpointFractions.length;
+  if (count === 0) return { pathFraction: p, dwellingIndex: null };
+  if (p <= 0) return { pathFraction: 0, dwellingIndex: null };
+  if (p >= 1) return { pathFraction: 1, dwellingIndex: null };
+
+  const entrySpan = 0.03;
+  const exitSpan = 0.05;
+  const usable = 1 - entrySpan - exitSpan;
+  const dwellShare = 0.38; // 38% of active scroll spent pausing gently at checkpoints
+  const dwellDur = (usable * dwellShare) / count;
+  const travelDur = count > 1 ? (usable * (1 - dwellShare)) / (count - 1) : 0;
+
+  // 1. Initial glide into Stage 01
+  if (p < entrySpan) {
+    const t = easeInOutQuad(p / entrySpan);
+    return { pathFraction: t * checkpointFractions[0]!, dwellingIndex: null };
+  }
+
+  // 2. Stepped dwell -> glide segments across all checkpoints
+  let cursor = entrySpan;
+  for (let i = 0; i < count; i += 1) {
+    const fCurr = checkpointFractions[i]!;
+    const dwellEnd = cursor + dwellDur;
+    if (p <= dwellEnd) {
+      return { pathFraction: fCurr, dwellingIndex: i };
+    }
+    cursor = dwellEnd;
+
+    if (i < count - 1) {
+      const fNext = checkpointFractions[i + 1]!;
+      const travelEnd = cursor + travelDur;
+      if (p <= travelEnd) {
+        const localT = (p - cursor) / Math.max(1e-6, travelDur);
+        const eased = easeInOutQuad(localT);
+        return {
+          pathFraction: fCurr + (fNext - fCurr) * eased,
+          dwellingIndex: null,
+        };
+      }
+      cursor = travelEnd;
+    }
+  }
+
+  // 3. Final glide from last checkpoint to the end of the route
+  const fLast = checkpointFractions[count - 1]!;
+  const tailT = easeInOutQuad((p - cursor) / Math.max(1e-6, 1 - cursor));
+  return {
+    pathFraction: fLast + (1 - fLast) * tailT,
+    dwellingIndex: null,
+  };
 }
 
 /**

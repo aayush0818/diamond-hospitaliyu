@@ -10,12 +10,13 @@ const steps = [
 ];
 
 /**
- * Original Signature Offerings presentation & scroll choreography:
+ * Signature Offerings presentation & scroll choreography:
  * - Stepped architectural intro bridging the dark Events section into ivory.
- * - Sticky dark "SIGNATURE OFFERINGS" bar with active index & gold progress rail.
- * - Desktop (lg+): six full-width stacked panels that smoothly expand and collapse
- *   as you scroll (and on click), revealing a 68/32 editorial split with offering copy
- *   on the left and its dedicated photograph on the right.
+ * - Sticky dark "SIGNATURE OFFERINGS" bar locked cleanly below the navbar so the
+ *   entire accordion never jumps or jitters vertically while panels swap.
+ * - Desktop (lg+): six full-width panels with constant combined height (every open
+ *   panel occupies an identical fixed height while its sibling collapses along the
+ *   same curve) driven smoothly by scroll and click via Lenis-coordinated scrolling.
  * - Mobile & Tablet (< lg): clean stacked editorial cards with no scroll trapping.
  */
 export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }) {
@@ -23,6 +24,7 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
   const [progress, setProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
+  const clickLockUntilRef = useRef(0);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -44,6 +46,9 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
       const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
       const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
       setProgress(raw);
+
+      if (performance.now() < clickLockUntilRef.current) return;
+
       const idx = Math.min(items.length - 1, Math.floor(raw * items.length * 0.999));
       setActive((prev) => (prev === idx ? prev : idx));
     };
@@ -65,18 +70,29 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
   const handleSelectPanel = useCallback(
     (index: number) => {
       setActive(index);
-      setProgress(items.length > 1 ? (index + 0.5) / items.length : 1);
+      const targetProgress = items.length > 0 ? (index + 0.5) / items.length : 1;
+      setProgress(targetProgress);
+
       const track = trackRef.current;
       if (reducedMotion || !track || window.innerWidth < 1024) return;
+
+      clickLockUntilRef.current = performance.now() + 950;
       const top = track.getBoundingClientRect().top + window.scrollY;
       const scrollable = Math.max(0, track.offsetHeight - window.innerHeight);
-      const targetProgress = (index + 0.35) / items.length;
-      window.scrollTo({
-        top: top + scrollable * Math.min(0.98, targetProgress),
-        behavior: "smooth",
-      });
+      const targetTop = top + scrollable * Math.min(0.98, targetProgress);
+
+      window.dispatchEvent(
+        new CustomEvent("diamond:scroll-to", {
+          detail: { top: targetTop },
+        }),
+      );
     },
     [items.length, reducedMotion],
+  );
+
+  const railScale = Math.max(
+    1 / Math.max(1, items.length),
+    reducedMotion ? (active + 1) / Math.max(1, items.length) : progress || 1 / Math.max(1, items.length),
   );
 
   return (
@@ -104,46 +120,45 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
         </div>
       </div>
 
-      {/* DESKTOP (lg+): Sticky dark bar + 6 full-width scroll-expanding 68/32 panels */}
+      {/* DESKTOP (lg+): Locked top-anchored sticky stage with constant-height smooth panel choreography */}
       <div
         ref={trackRef}
         data-testid="signature-offerings-desktop"
-        className={`hidden lg:block ${reducedMotion ? "py-20" : "min-h-[280svh]"}`}
+        className={`hidden lg:block ${reducedMotion ? "py-20" : "min-h-[320svh]"}`}
       >
         <div
-          className={`${reducedMotion ? "" : "sticky top-0 flex min-h-screen flex-col justify-center pb-8 pt-[84px]"}`}
+          className={
+            reducedMotion
+              ? ""
+              : "sticky top-0 flex h-screen flex-col justify-start overflow-hidden pt-[94px] xl:pt-[104px]"
+          }
         >
           <div className="editorial-grid w-full">
-            {/* Sticky dark SIGNATURE OFFERINGS header bar */}
+            {/* Sticky dark SIGNATURE OFFERINGS header bar — never shifts vertically */}
             <div
               data-testid="signature-offerings-bar"
-              className="flex items-end justify-between gap-8 bg-ink px-7 py-5 text-ivory xl:px-9 xl:py-6"
+              className="flex items-end justify-between gap-8 bg-ink px-7 py-5 text-ivory xl:px-9 xl:py-5"
             >
               <div>
                 <p className="eyebrow text-gold">{HOME_OFFERINGS_SECTION.eyebrow}</p>
-                <h2 className="font-display mt-2 text-[clamp(1.75rem,2.4vw,2.45rem)] leading-[1.08] tracking-[-0.025em] text-ivory">
+                <h2 className="font-display mt-1.5 text-[clamp(1.65rem,2.2vw,2.25rem)] leading-[1.08] tracking-[-0.025em] text-ivory">
                   {HOME_OFFERINGS_SECTION.headline}
                 </h2>
               </div>
               <div className="flex flex-col items-end gap-2.5 pb-0.5">
-                <p className="t-num text-ivory/75" aria-live="polite">
+                <p className="t-num text-ivory/80" aria-live="polite">
                   {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
                 </p>
                 <div aria-hidden="true" className="h-px w-36 overflow-hidden bg-ivory/20">
                   <span
-                    className="block h-full w-full origin-left bg-gold transition-transform duration-300 ease-out"
-                    style={{
-                      transform: `scaleX(${Math.max(
-                        1 / items.length,
-                        reducedMotion ? (active + 1) / items.length : progress || 1 / items.length,
-                      )})`,
-                    }}
+                    className="block h-full w-full origin-left bg-gold transition-transform duration-200 ease-out"
+                    style={{ transform: `scaleX(${railScale})` }}
                   />
                 </div>
               </div>
             </div>
 
-            {/* Six large panels expanding and collapsing in a 68/32 split */}
+            {/* Six constant-height stacked panels: closing row loses the exact height opening row gains */}
             <div className="border-x border-b border-ink/15 bg-ivory">
               {items.map((item, index) => {
                 const isOpen = index === active;
@@ -153,13 +168,13 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
                     key={item.title}
                     data-signature-panel=""
                     data-active={isOpen ? "true" : "false"}
-                    className={`relative border-t border-ink/15 transition-colors duration-500 first:border-t-0 ${
-                      isOpen ? "bg-linen/75" : "bg-ivory hover:bg-linen/35"
+                    className={`relative border-t border-ink/15 transition-colors duration-400 first:border-t-0 ${
+                      isOpen ? "bg-linen/80" : "bg-ivory hover:bg-linen/35"
                     }`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-y-0 left-0 w-[3px] bg-gold transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+                      className={`absolute inset-y-0 left-0 w-[3px] origin-top bg-gold transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
                         isOpen ? "scale-y-100" : "scale-y-0"
                       }`}
                     />
@@ -168,23 +183,19 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => handleSelectPanel(index)}
-                      className={`flex w-full items-center justify-between gap-6 px-7 text-left transition-all duration-400 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold xl:px-9 ${
-                        isOpen ? "pb-3 pt-6" : "py-4"
-                      }`}
+                      className="flex h-[58px] w-full cursor-pointer items-center justify-between gap-6 px-7 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold xl:h-[62px] xl:px-9"
                     >
                       <span className="flex items-baseline gap-6">
                         <span
                           className={`t-num w-8 shrink-0 transition-colors duration-300 ${
-                            isOpen ? "text-gold" : "text-ink/45"
+                            isOpen ? "text-antique-gold" : "text-ink/45"
                           }`}
                         >
                           {item.number}
                         </span>
                         <span
-                          className={`font-display transition-colors duration-300 ${
-                            isOpen
-                              ? "text-[clamp(1.8rem,2.3vw,2.4rem)] leading-[1.08] tracking-[-0.025em] text-ink"
-                              : "text-[1.35rem] leading-tight tracking-[-0.02em] text-ink/65"
+                          className={`font-display text-[clamp(1.42rem,1.75vw,1.85rem)] leading-none tracking-[-0.02em] transition-colors duration-300 ${
+                            isOpen ? "text-ink" : "text-ink/60"
                           }`}
                         >
                           {item.title}
@@ -192,48 +203,49 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
                       </span>
                       <span
                         aria-hidden="true"
-                        className={`eyebrow shrink-0 transition-opacity duration-300 ${
-                          isOpen ? "text-gold opacity-100" : "text-ink/40 opacity-75"
+                        className={`eyebrow shrink-0 transition-colors duration-300 ${
+                          isOpen ? "text-antique-gold" : "text-ink/40"
                         }`}
                       >
                         {isOpen ? "Active" : "View"}
                       </span>
                     </button>
 
-                    {/* Expandable 68 / 32 split body + dedicated right photograph */}
+                    {/* Fixed-height expandable 68 / 32 split body + dedicated right photograph */}
                     <div
-                      className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
-                        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      className={`overflow-hidden transition-[height,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
+                        isOpen
+                          ? "h-[206px] opacity-100 xl:h-[224px]"
+                          : "pointer-events-none h-0 opacity-0"
                       }`}
                     >
-                      <div className="overflow-hidden">
-                        <div className="grid grid-cols-12 items-stretch gap-8 px-7 pb-6 pt-1 xl:gap-10 xl:px-9 xl:pb-7">
-                          {/* Left 68% (~col-span-8): Offering narrative */}
-                          <div className="col-span-8 flex flex-col justify-between pl-14 pt-1">
-                            <p className="t-lead max-w-xl text-ink/82">{item.body}</p>
-                            <div className="mt-6 flex items-center gap-4 border-t border-ink/12 pt-3.5">
-                              <span className="eyebrow text-gold">Diamond Hospitality</span>
-                              <span className="h-px w-10 bg-ink/20" aria-hidden="true" />
-                              <span className="t-caption text-ink/55">
-                                {item.number} — {item.title}
-                              </span>
-                            </div>
+                      <div className="grid h-[206px] grid-cols-12 grid-rows-[minmax(0,1fr)] items-stretch gap-8 px-7 pb-6 pt-1 xl:h-[224px] xl:gap-10 xl:px-9 xl:pb-7">
+                        {/* Left 68% (~col-span-8): Offering narrative */}
+                        <div className="col-span-8 flex h-full min-h-0 flex-col justify-between pl-14 pt-1">
+                          <p className="t-lead max-w-xl text-ink/82">{item.body}</p>
+                          <div className="flex items-center gap-4 border-t border-ink/12 pt-3.5">
+                            <span className="eyebrow text-antique-gold">Diamond Hospitality</span>
+                            <span className="h-px w-10 bg-ink/20" aria-hidden="true" />
+                            <span className="t-caption text-ink/55">
+                              {item.number} — {item.title}
+                            </span>
                           </div>
+                        </div>
 
-                          {/* Right 32% (~col-span-4): Dedicated panel photograph */}
-                          <div className="col-span-4">
-                            <div className="relative aspect-[16/10] w-full overflow-hidden border border-ink/12 bg-ink/8">
-                              <img
-                                src={item.image}
-                                alt={item.alt}
-                                loading={index === 0 ? "eager" : "lazy"}
-                                decoding="async"
-                                style={{ objectPosition: item.objectPosition }}
-                                className={`h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
-                                  isOpen ? "scale-100" : "scale-[1.06]"
-                                }`}
-                              />
-                            </div>
+                        {/* Right 32% (~col-span-4): Dedicated panel photograph (eager so zero flash) */}
+                        <div className="col-span-4 h-full min-h-0">
+                          <div className="relative h-full w-full overflow-hidden border border-ink/12 bg-ink/8">
+                            <img
+                              src={item.image}
+                              alt={item.alt}
+                              loading="eager"
+                              decoding="async"
+                              referrerPolicy="no-referrer"
+                              style={{ objectPosition: item.objectPosition }}
+                              className={`h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
+                                isOpen ? "scale-100" : "scale-[1.06]"
+                              }`}
+                            />
                           </div>
                         </div>
                       </div>
@@ -260,7 +272,7 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
           {items.map((item) => (
             <article key={item.title} data-signature-panel="" className="px-5 py-7 md:px-7 md:py-9">
               <div className="flex items-baseline gap-4">
-                <span className="t-num text-gold">{item.number}</span>
+                <span className="t-num text-antique-gold">{item.number}</span>
                 <h3 className="t-accordion text-ink">{item.title}</h3>
               </div>
               <p className="t-body mt-3.5 text-ink/75">{item.body}</p>
@@ -270,6 +282,7 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
                   alt={item.alt}
                   loading="lazy"
                   decoding="async"
+                  referrerPolicy="no-referrer"
                   style={{ objectPosition: item.objectPosition }}
                   className="absolute inset-0 h-full w-full object-cover"
                 />

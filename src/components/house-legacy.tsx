@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Heading } from "@/components/internal";
+import { MaskedEditorialLines } from "@/components/framer-motion-primitives";
 import { houseTimeline, legacyIntro, type LegacyMilestone } from "@/lib/house-story";
 import { buildResponsiveImageProps } from "@/lib/responsive-image";
 
@@ -73,18 +73,25 @@ export function HouseLegacy() {
     <section
       data-header-theme="light"
       data-house-history=""
-      className="border-t border-[#252A23]/12 bg-[#F4F0E8] py-14 text-[#252A23] md:py-20"
+      className="border-t border-ink/10 bg-linen py-20 text-ink md:py-28"
     >
       <div className="editorial-grid">
         {/* Section Introduction */}
-        <div className="grid gap-6 border-b border-[#252A23]/12 pb-10 lg:grid-cols-12 lg:items-end lg:pb-12">
+        <div className="grid gap-6 border-b border-ink/10 pb-10 lg:grid-cols-12 lg:items-end lg:pb-14">
           <div className="lg:col-span-7">
-            <p className="eyebrow text-[#9E7832]">{legacyIntro.eyebrow}</p>
-            <Heading className="mt-4 text-[#252A23]" lines={[...legacyIntro.headlineLines]} />
+            <div className="flex items-center gap-3.5">
+              <span aria-hidden="true" className="h-px w-8 bg-antique-gold" />
+              <p className="eyebrow text-antique-gold">{legacyIntro.eyebrow}</p>
+            </div>
+            <MaskedEditorialLines
+              as="h2"
+              className="t-h2 mt-4 text-ink"
+              lines={[...legacyIntro.headlineLines]}
+            />
           </div>
           <div className="space-y-3 lg:col-span-5 lg:col-start-8">
             {legacyIntro.paragraphs.map((paragraph) => (
-              <p key={paragraph} data-reveal="" className="t-body text-[#4A5046]">
+              <p key={paragraph} className="t-body text-ink/72">
                 {paragraph}
               </p>
             ))}
@@ -96,11 +103,11 @@ export function HouseLegacy() {
           <div
             aria-hidden="true"
             data-timeline-line=""
-            className="house-legacy-spine absolute bottom-6 top-6 w-px bg-[#252A23]/15"
+            className="house-legacy-spine absolute bottom-6 top-6 w-px bg-ink/12"
           >
             <div
               data-timeline-progress=""
-              className="h-full w-px origin-top bg-[#C1984C]"
+              className="h-full w-px origin-top bg-gold"
               style={{ transform: `scaleY(${progress})` }}
             />
           </div>
@@ -165,7 +172,7 @@ function LegacyRow({
       data-tier={entry.tier}
       data-reached={isReached}
       data-active={isActive}
-      className={`house-legacy-row relative border-b border-[#252A23]/10 last:border-b-0 ${rowSpacing}`}
+      className={`house-legacy-row relative border-b border-ink/10 last:border-b-0 ${rowSpacing}`}
     >
       {/* Circular Milestone Marker on the continuous spine */}
       <span
@@ -173,10 +180,10 @@ function LegacyRow({
         data-timeline-marker=""
         className={`house-legacy-marker absolute rounded-full border transition-all duration-500 ${
           isActive
-            ? "size-[14px] border-[#C1984C] bg-[#C1984C] shadow-[0_0_0_4px_rgba(193,152,76,0.22)]"
+            ? "size-[14px] border-gold bg-gold shadow-[0_0_0_4px_rgba(193,152,76,0.22)]"
             : isReached
-              ? "size-[10px] border-[#9E7832] bg-[#9E7832]"
-              : "size-[10px] border-[#252A23]/30 bg-[#F4F0E8]"
+              ? "size-[10px] border-antique-gold bg-antique-gold"
+              : "size-[10px] border-ink/30 bg-linen"
         }`}
       />
 
@@ -185,17 +192,17 @@ function LegacyRow({
         <p
           className={`font-display leading-[0.98] tracking-[-0.03em] tabular-nums transition-all duration-500 ${yearSizeClass} ${
             isActive
-              ? "text-[#9E7832] lg:scale-[1.06] lg:origin-right"
+              ? "text-antique-gold lg:origin-right lg:scale-[1.06]"
               : isReached
-                ? "text-[#252A23]/85"
-                : "text-[#4A5046]/45"
+                ? "text-ink/85"
+                : "text-ink/40"
           }`}
         >
           {formatMilestoneYear(entry.date)}
         </p>
         <p
           className={`t-caption mt-1.5 uppercase tracking-[0.12em] transition-colors duration-500 ${
-            isActive ? "text-[#9E7832]" : "text-[#4A5046]/65"
+            isActive ? "text-antique-gold" : "text-ink/55"
           }`}
         >
           {entry.index} / {entry.chapter}
@@ -210,7 +217,7 @@ function LegacyRow({
       >
         <div className="overflow-hidden">
           <h3
-            className={`font-display font-normal leading-[1.12] tracking-[-0.024em] text-[#252A23] transition-transform duration-700 ease-out ${headlineSizeClass}`}
+            className={`font-display font-normal leading-[1.12] tracking-[-0.024em] text-ink transition-transform duration-700 ease-out ${headlineSizeClass}`}
             style={{
               transform: motionState ? "translateY(0%)" : "translateY(12%)",
             }}
@@ -224,7 +231,7 @@ function LegacyRow({
           style={{ opacity: motionState ? 1 : 0.65 }}
         >
           {entry.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="t-body text-[#4A5046]">
+            <p key={paragraph} className="t-body text-ink/72">
               {paragraph}
             </p>
           ))}
@@ -232,8 +239,8 @@ function LegacyRow({
 
         {entry.venueLabel ? (
           <div className="mt-4 flex items-center gap-3">
-            <span aria-hidden="true" className="h-px w-5 bg-[#C1984C]" />
-            <p className="eyebrow text-[#9E7832]">{entry.venueLabel}</p>
+            <span aria-hidden="true" className="h-px w-5 bg-gold" />
+            <p className="eyebrow text-antique-gold">{entry.venueLabel}</p>
           </div>
         ) : null}
       </div>
@@ -245,10 +252,10 @@ function LegacyRow({
             <div
               className="relative aspect-[16/10] w-full overflow-hidden bg-ink"
               style={{
-                clipPath: motionState ? "inset(0% 0% 0% 0%)" : "inset(10% 0% 0% 0%)",
+                clipPath: motionState ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)",
                 transition: reducedMotion
                   ? "none"
-                  : "clip-path 820ms cubic-bezier(0.19, 1, 0.22, 1)",
+                  : "clip-path 1200ms cubic-bezier(0.19, 1, 0.22, 1)",
               }}
             >
               <img
@@ -257,29 +264,31 @@ function LegacyRow({
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="editorial-photo h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="editorial-photo h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
                 style={{
                   objectPosition: entry.image.objectPosition,
-                  transform: motionState ? "scale(1)" : "scale(1.06)",
+                  transform: motionState ? "scale(1)" : "scale(1.08)",
                 }}
               />
             </div>
             {entry.image.caption ? (
-              <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-ink/12 pt-2.5 text-[11px] uppercase tracking-[0.13em] text-ink/55">
-                <span className="t-num shrink-0 text-antique-gold">ARCHIVE {entry.index}</span>
+              <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-ink/10 pt-2.5 text-[10.5px] uppercase tracking-[0.14em] text-ink/55">
+                <span className="t-num shrink-0 font-medium text-antique-gold">
+                  FIG. {entry.index}
+                </span>
                 <span className="truncate text-right">{entry.image.caption}</span>
               </figcaption>
             ) : null}
           </figure>
         ) : entry.archivalNote ? (
-          <div className="border-t border-ink/12 pt-4 lg:border-t-0 lg:border-l lg:border-ink/12 lg:pl-7 lg:pt-0.5">
+          <div className="border-t border-ink/10 pt-4 lg:border-l lg:border-t-0 lg:border-ink/10 lg:pl-7 lg:pt-0.5">
             <p className="eyebrow text-antique-gold">{entry.archivalNote.label}</p>
             <p className="mt-2 font-display text-[clamp(1.2rem,1.45vw,1.45rem)] not-italic leading-[1.35] text-ink/82">
               {entry.archivalNote.detail}
             </p>
           </div>
         ) : entry.bridgeNote ? (
-          <div className="border-t border-ink/10 pt-3.5 lg:border-t-0 lg:border-l lg:border-ink/10 lg:pl-7 lg:pt-0.5">
+          <div className="border-t border-ink/10 pt-3.5 lg:border-l lg:border-t-0 lg:border-ink/10 lg:pl-7 lg:pt-0.5">
             <p className="font-display text-[clamp(1.1rem,1.35vw,1.3rem)] not-italic leading-[1.35] text-ink/75">
               {entry.bridgeNote}
             </p>

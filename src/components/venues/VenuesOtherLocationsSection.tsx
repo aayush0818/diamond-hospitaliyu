@@ -1,5 +1,10 @@
-import { useState } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { useState } from "react";
+import {
+  EditorialMediaPlate,
+  LuxuryReveal,
+  MaskedEditorialLines,
+} from "@/components/framer-motion-primitives";
 import { OTHER_LOCATION_GROUPS, OTHER_LOCATIONS_SECTION } from "@/lib/venues-data";
 
 const OTHER_LOCATION_CATEGORY_IMAGES: Record<
@@ -29,38 +34,41 @@ const OTHER_LOCATION_CATEGORY_IMAGES: Record<
 };
 
 export function VenuesOtherLocationsSection() {
-  const [openMobileId, setOpenMobileId] = useState<string>(OTHER_LOCATION_GROUPS[0].id);
+  const [openMobileId, setOpenMobileId] = useState<string>(OTHER_LOCATION_GROUPS[0]!.id);
 
   return (
     <section
       data-header-theme="light"
       aria-labelledby="other-locations-heading"
-      className="bg-ivory py-20 text-ink lg:py-28"
+      className="border-t border-ink/10 bg-linen py-20 text-ink lg:py-28"
     >
       <div className="editorial-grid">
         {/* Section header */}
-        <header className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-6 lg:pb-16">
+        <LuxuryReveal className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-6 lg:pb-16">
           <div className="lg:col-span-6">
             <div className="flex items-center gap-3.5">
-              <span aria-hidden="true" className="h-px w-7 bg-antique-gold" />
+              <span aria-hidden="true" className="h-px w-8 bg-antique-gold" />
               <p className="eyebrow text-antique-gold">{OTHER_LOCATIONS_SECTION.eyebrow}</p>
             </div>
-            <h2 id="other-locations-heading" className="mt-4 leading-[1.08] text-ink">
-              {OTHER_LOCATIONS_SECTION.headline}
-            </h2>
+            <MaskedEditorialLines
+              as="h2"
+              text={OTHER_LOCATIONS_SECTION.headline}
+              maxCharsPerLine={28}
+              className="t-h2 mt-4 text-ink"
+            />
           </div>
 
           <div className="space-y-4 lg:col-span-5 lg:col-start-8">
             {OTHER_LOCATIONS_SECTION.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="text-[16px] leading-[1.64] text-ink/72">
+              <p key={paragraph} className="t-body text-ink/72">
                 {paragraph}
               </p>
             ))}
           </div>
-        </header>
+        </LuxuryReveal>
 
-        {/* Clean 4-row editorial directory with one representative photograph beside each category */}
-        <div className="divide-y divide-ink/14 border-y border-ink/14">
+        {/* Clean 4-row editorial directory with 16:10 clip-path category plates */}
+        <div className="divide-y divide-ink/10 border-y border-ink/10">
           {OTHER_LOCATION_GROUPS.map((group) => {
             const isMobileOpen = openMobileId === group.id;
             const panelId = `other-group-panel-${group.id}`;
@@ -72,16 +80,16 @@ export function VenuesOtherLocationsSection() {
                 data-testid={`other-location-group-${group.id}`}
                 className="grid grid-cols-1 items-start gap-6 py-8 lg:grid-cols-12 lg:gap-8 lg:py-12"
               >
-                {/* Left 3 cols — Representative Category Photograph */}
+                {/* Left 3 cols — Representative 16:10 Category Plate */}
                 {categoryImage ? (
-                  <div className="overflow-hidden bg-ink lg:col-span-3">
-                    <img
+                  <div className="lg:col-span-3">
+                    <EditorialMediaPlate
                       src={categoryImage.src}
                       alt={categoryImage.alt}
-                      loading="lazy"
-                      decoding="async"
-                      style={{ objectPosition: categoryImage.objectPosition ?? "50% 50%" }}
-                      className="editorial-photo aspect-[4/3] w-full object-cover"
+                      objectPosition={categoryImage.objectPosition}
+                      aspectClass="aspect-[16/10]"
+                      figureCode={`FIG. ${group.number}`}
+                      caption={group.title}
                     />
                   </div>
                 ) : null}
@@ -99,7 +107,7 @@ export function VenuesOtherLocationsSection() {
                       <span className="t-num text-[11px] font-medium tracking-[0.16em] text-antique-gold">
                         {group.number}
                       </span>
-                      <h3 className="mt-1.5 leading-[1.14] text-ink">{group.title}</h3>
+                      <h3 className="t-h3 mt-1.5 text-ink">{group.title}</h3>
                       <p className="mt-2.5 text-[14px] leading-[1.6] text-ink/68">
                         {group.description}
                       </p>
@@ -117,9 +125,7 @@ export function VenuesOtherLocationsSection() {
                 {/* Right 6 cols — 2-column editorial venue directory */}
                 <div
                   id={panelId}
-                  className={`${
-                    isMobileOpen ? "block" : "hidden"
-                  } lg:col-span-6 lg:block`}
+                  className={`${isMobileOpen ? "block" : "hidden"} lg:col-span-6 lg:block`}
                 >
                   <ul className="grid grid-cols-1 gap-x-8 gap-y-0 border-t border-ink/10 sm:grid-cols-2 lg:border-t-0">
                     {group.venues.map((venue) => {

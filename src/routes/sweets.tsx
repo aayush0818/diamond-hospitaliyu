@@ -1,79 +1,85 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import {
-  CurtainImage,
+  EditorialMediaPlate,
   LuxuryReveal,
   MagneticControl,
   MaskedEditorialLines,
+  UnifiedInternalHero,
 } from "@/components/framer-motion-primitives";
 import { ClosingPlan } from "@/components/internal";
 import { SiteFooter, SiteHeader } from "@/components/site";
 import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
 
-const SWEET_COLLECTIONS = [
+const SWEET_AFFAIR_PILLARS = [
   {
     number: "01",
-    title: "Diamond Sweet Offerings",
-    subtitle: "Wedding & Milestone Gifting",
+    title: "The Keepsake Box",
+    subtitle: "Collector Festive Edition",
+    note: "Designed to be kept long after the season concludes.",
     description:
-      "Bespoke wedding hampers, silver-stand confections, and embossed celebration boxes composed for family invitations and corporate gifting.",
-    image: "/images/diamond/official/gifting/victorian-rose-mithai-hampers.webp",
-    alt: "Ornate ivory and antique-gold rose sweet gift boxes and silver confection stands by Diamond Hospitality",
+      "Every annual edition of Diamond Sweet Affair arrives in bespoke botanical-embossed boxes paired with a ceremonial festive diya and refined ribbon detailing.",
+    image: DRIVE_PHOTOS.sweetAffair2025Boxes,
+    alt: "Embossed Diamond Sweet Affair collector keepsake gift boxes arranged for the festive edition",
   },
   {
     number: "02",
-    title: "Artisan Sweets",
-    subtitle: "Small-Batch Mithai Kitchen",
+    title: "Small-Batch Nut Mithai",
+    subtitle: "Hand-Finished Confectionery",
+    note: "Roasted nuts, Kashmiri saffron, and balanced sweetness.",
     description:
-      "Hand-finished mithai prepared in measured batches with Kashmiri saffron, slow-reduced milk, roasted nuts, and delicate sweetness.",
+      "Prepared exclusively for the festive window in measured batches — pairing hand-selected pistachios, almonds, dark cocoa, and pure saffron with clean, delicate sweetness.",
     image: DRIVE_PHOTOS.sweetAffairNutMithai,
-    alt: "Handcrafted roasted-nut and dark-cocoa artisan mithai crafted by Diamond Sweets",
+    alt: "Diamond Sweet Affair handcrafted roasted-nut and dark-cocoa festive mithai assortment",
   },
   {
     number: "03",
-    title: "Diamond Sweet Affair",
-    subtitle: "Festive-Only Collector Edition",
+    title: "Festive Gifting Editions",
+    subtitle: "Personal & Corporate Releases",
+    note: "Curated for family tables and thoughtful festive gestures.",
     description:
-      "Released exclusively during the festive calendar, pairing limited-run confections with keepsake collector boxes and ceremonial diyas.",
-    image: "/images/diamond/official/gifting/diamond-sweet-affair-2026-box.webp",
-    alt: "Official Diamond Sweet Affair olive-gold botanical gift box open on champagne silk revealing artisan mithai and a festive diya",
+      "Offered in curated box formats for intimate family visits, milestone Diwali exchanges, and bespoke corporate gifting across Mumbai and beyond.",
+    image: "/images/diamond/official/gifting/victorian-rose-mithai-hampers.webp",
+    alt: "Bespoke festive mithai hampers styled with botanical floral accents for family and corporate gifting",
   },
 ] as const;
 
-const CONFECTION_GALLERY = [
+const SWEET_AFFAIR_HIGHLIGHTS = [
   {
-    src: "/images/diamond/official/food/artisan-mithai-platter.webp",
-    alt: "Handcrafted saffron-pomegranate and chocolate-nut mithai platter by Diamond Hospitality",
-    title: "Saffron & Rose Mithai Platter",
+    number: "01",
+    label: "ANNUAL RELEASE",
+    detail:
+      "Released exclusively once a year during Diwali and the festive calendar — never mass-produced or stocked year-round.",
   },
   {
-    src: "/images/diamond/official/food/delightful-rasmalai.webp",
-    alt: "Chilled saffron and pistachio rasmalai prepared in Diamond kitchens",
-    title: "Kesar Pistachio Rasmalai",
+    number: "02",
+    label: "PURE INGREDIENTS",
+    detail:
+      "100% pure vegetarian confections crafted in Diamond’s Mumbai kitchens using roasted nuts, pure ghee, saffron, and zero shortcuts.",
   },
   {
-    src: "/images/diamond/official/food/artisan-coconut-laddoos.webp",
-    alt: "Hand-rolled coconut and cardamom festive laddoos by Diamond Sweets",
-    title: "Hand-Rolled Coconut Laddoo",
-  },
-  {
-    src: DRIVE_PHOTOS.sweetsArtisanJalebi,
-    alt: "Crisp hand-spun saffron jalebi fried fresh and topped with pistachios",
-    title: "Live Saffron Jalebi",
+    number: "03",
+    label: "BESPOKE EDITIONS",
+    detail:
+      "Custom family monograms, ribbon finishes, and coordinated multi-box allocations for personal and corporate festive lists.",
   },
 ] as const;
 
 export const Route = createFileRoute("/sweets")({
   head: () => ({
     meta: [
-      { title: "Diamond Sweets | Diamond Hospitality" },
+      { title: "Diamond Sweet Affair | Diamond Hospitality" },
       {
         name: "description",
         content:
-          "Diamond Sweet Offerings, Artisan Sweets and Diamond Sweet Affair, a festive-only experience.",
+          "Diamond Sweet Affair — a festive-only keepsake collection pairing small-batch dry-fruit mithai with collector gift boxes and ceremonial diyas.",
       },
-      { property: "og:title", content: "Diamond Sweets | Diamond Hospitality" },
-      { property: "og:description", content: "The sweet side of the occasion." },
+      { property: "og:title", content: "Diamond Sweet Affair | Diamond Hospitality" },
+      {
+        property: "og:description",
+        content:
+          "Released once a year for Diwali and the festive calendar by Diamond Hospitality.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -86,70 +92,100 @@ function SweetsPage() {
     <main className="bg-ivory text-ink">
       <SiteHeader />
 
-      {/* 01 · AIRY NEGATIVE-SPACE LUXURY CONFECTIONERY HERO */}
-      <section
-        data-header-theme="light"
-        data-testid="sweets-hero"
-        className="bg-ivory pb-20 pt-36 text-ink md:pb-28 md:pt-44"
-      >
-        <div className="editorial-grid">
-          <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
-                <span aria-hidden="true" className="h-px w-8 bg-antique-gold/65" />
-                <span>DIAMOND SWEETS</span>
-              </p>
-              <MaskedEditorialLines
-                as="h1"
-                immediate
-                lines={["The sweet side", "of the occasion."]}
-                className="t-h1 mt-5 text-balance text-ink"
-              />
-            </div>
+      {/* 01 · DIAMOND SWEET AFFAIR FULL-BLEED HERO */}
+      <UnifiedInternalHero
+        testId="sweets-hero"
+        eyebrow="DIAMOND SWEET AFFAIR"
+        headlineLines={["A festive-only", "keepsake collection."]}
+        lead="Released once a year for Diwali and the festive calendar — pairing small-batch dry-fruit mithai with heirloom keepsake boxes and ceremonial diyas."
+        imageSrc="/images/diamond/official/gifting/diamond-sweet-affair-collection.webp"
+        imageAlt="Official Diamond Sweet Affair collection of crimson, olive-gold, and indigo keepsake gift boxes arranged on champagne silk"
+        imageObjectPosition="50% 48%"
+        actions={
+          <MagneticControl>
+            <Link
+              to="/contact"
+              search={{ occasion: "Diamond Sweet Affair" }}
+              className="t-button group inline-flex min-h-[48px] items-center gap-3.5 bg-gold px-7 py-3.5 font-semibold text-ink transition-colors duration-300 hover:bg-ivory"
+            >
+              <span>Pre-book your festive edition</span>
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </MagneticControl>
+        }
+      />
 
-            <div className="flex flex-col items-start lg:col-span-4 lg:col-start-9 lg:pb-1">
-              <p className="t-body text-ink/72">
-                Hand-finished mithai, heirloom wedding hampers, and seasonal festive collections
-                crafted in small batches in our Mumbai kitchens.
+      {/* 02 · THE STORY OF DIAMOND SWEET AFFAIR (WARM LINEN EDITORIAL SPREAD) */}
+      <section
+        id="sweet-affair-story"
+        data-header-theme="light"
+        data-testid="sweet-affair-story"
+        className="scroll-mt-24 border-t border-ink/10 bg-linen py-24 text-ink md:py-32"
+      >
+        <div className="editorial-grid grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <LuxuryReveal y={14}>
+              <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
+                <span aria-hidden="true" className="h-px w-8 bg-antique-gold/75" />
+                <span>SEASONAL COLLECTOR EDITION</span>
               </p>
-              <div className="mt-8">
-                <MagneticControl>
-                  <Link
-                    to="/contact"
-                    search={{ occasion: "Diamond Sweets & Gifting" }}
-                    className="group inline-flex min-h-[48px] items-center gap-3.5 bg-ink px-7 py-3.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:bg-antique-gold"
-                  >
-                    <span>Plan your gifting</span>
-                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
-                </MagneticControl>
-              </div>
-            </div>
+            </LuxuryReveal>
+            <MaskedEditorialLines
+              as="h2"
+              text="Crafted for the season of light and gifting."
+              maxCharsPerLine={24}
+              className="t-h2 mt-4 text-balance text-ink"
+            />
+            <LuxuryReveal delay={0.1}>
+              <p className="t-body mt-6 text-ink/74">
+                Diamond Sweet Affair is our annual festive expression — conceived with the same
+                discipline and warmth that guide every Diamond celebration. Each edition is created
+                exclusively for the Diwali calendar in limited allocations.
+              </p>
+              <p className="t-body mt-4 text-ink/74">
+                From the tactile weight of the collector keepsake box to the freshness of every
+                hand-finished confection inside, every detail is shaped to feel personal when handed
+                across a family table or corporate desk.
+              </p>
+            </LuxuryReveal>
           </div>
 
-          <div className="mt-14 md:mt-20">
-            <CurtainImage
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-7">
+            <EditorialMediaPlate
+              src="/images/diamond/official/gifting/diamond-sweet-affair-2026-box.webp"
+              alt="Diamond Sweet Affair botanical olive-gold keepsake box opened on champagne silk revealing mithai and a ceremonial diya"
+              aspectClass="aspect-[4/5]"
+              figureCode="FIG. 01"
+              caption="Collector Boxes"
+              metaRight="FESTIVE RELEASE"
+            />
+            <EditorialMediaPlate
               src="/images/diamond/official/food/artisan-mithai-platter.webp"
-              alt="Handcrafted Diamond Hospitality mithai platter finished with saffron, rose petals and pistachios"
-              className="aspect-[16/9] w-full md:aspect-[21/10]"
+              alt="Saffron-pomegranate barfi and chocolate-nut artisan mithai platter styled beside a Diamond card"
+              aspectClass="aspect-[4/5]"
+              figureCode="FIG. 02"
+              caption="Small-Batch Mithai"
+              metaRight="MUMBAI KITCHENS"
+              delay={0.08}
             />
           </div>
         </div>
       </section>
 
-      {/* 02 · THREE SIGNATURE COLLECTIONS (CLEAN UNIFORM 3-COLUMN SHOWCASE) */}
+      {/* 03 · INSIDE EVERY EDITION (THREE SIGNATURE PLATES ON IVORY) */}
       <section
+        id="sweets-collections"
         data-header-theme="light"
         data-testid="sweets-collections"
-        className="border-t border-ink/10 bg-linen py-24 text-ink md:py-32"
+        className="scroll-mt-24 border-t border-ink/10 bg-ivory py-24 text-ink md:py-32"
       >
         <div className="editorial-grid">
-          <div className="grid items-end gap-8 pb-14 lg:grid-cols-12">
+          <div className="grid items-end gap-8 pb-16 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <LuxuryReveal y={12}>
                 <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
-                  <span aria-hidden="true" className="h-px w-7 bg-antique-gold/65" />
-                  <span>THREE EXPRESSIONS</span>
+                  <span aria-hidden="true" className="h-px w-8 bg-antique-gold/70" />
+                  <span>INSIDE DIAMOND SWEET AFFAIR</span>
                 </p>
               </LuxuryReveal>
               <MaskedEditorialLines
@@ -160,34 +196,32 @@ function SweetsPage() {
               />
             </div>
             <p className="t-body text-ink/70 lg:col-span-5 lg:col-start-8">
-              Long after the garlands fade and the last toast is poured, a celebration is remembered
-              in what guests carry home.
+              Every box brings together heirloom packaging, hand-roasted dry-fruit mithai, and
+              ceremonial touches curated exclusively for the festive season.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-10 md:grid-cols-3 lg:gap-12">
-            {SWEET_COLLECTIONS.map((col, idx) => (
-              <article key={col.number} className="group flex flex-col">
-                <CurtainImage
-                  src={col.image}
-                  alt={col.alt}
+            {SWEET_AFFAIR_PILLARS.map((item, idx) => (
+              <article
+                key={item.number}
+                className="group flex flex-col border border-antique-gold/30 bg-linen/60 p-4 md:p-5"
+              >
+                <EditorialMediaPlate
+                  src={item.image}
+                  alt={item.alt}
+                  aspectClass="aspect-[4/5]"
+                  figureCode={`FIG. ${item.number}`}
+                  caption={item.subtitle}
                   delay={idx * 0.08}
-                  className="aspect-[4/3] w-full"
-                  imgClassName="group-hover:scale-[1.04]"
+                  imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <div className="mt-6 flex flex-1 flex-col">
-                  <div className="flex items-baseline justify-between gap-4 border-b border-ink/12 pb-3">
-                    <span className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-antique-gold">
-                      {col.subtitle}
-                    </span>
-                    <span className="t-num text-xs text-ink/45">{col.number}</span>
-                  </div>
-                  <h3 className="font-display mt-4 text-[1.75rem] font-normal leading-tight text-ink">
-                    {col.title}
-                  </h3>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-ink/72">
-                    {col.description}
+                  <h3 className="t-h3 text-ink">{item.title}</h3>
+                  <p className="font-display !italic mt-2 text-lg leading-snug text-antique-gold">
+                    {item.note}
                   </p>
+                  <p className="t-body mt-3 text-ink/72">{item.description}</p>
                 </div>
               </article>
             ))}
@@ -195,93 +229,65 @@ function SweetsPage() {
         </div>
       </section>
 
-      {/* 03 · FROM THE SWEET KITCHEN (UNIFORM 4-PLATE CONFECTIONERY STRIP) */}
+      {/* 04 · SEASONAL PRE-BOOKING & ALLOCATION DOSSIER (DARK OBSIDIAN) */}
       <section
-        data-header-theme="light"
-        className="border-t border-ink/10 bg-ivory py-24 text-ink md:py-32"
+        data-header-theme="dark"
+        className="border-t border-ivory/15 bg-ink py-24 text-ivory md:py-32"
       >
-        <div className="editorial-grid">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-xl">
-              <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
-                <span aria-hidden="true" className="h-px w-7 bg-antique-gold/65" />
-                <span>FROM THE KITCHEN</span>
-              </p>
-              <h2 className="t-h2 mt-4 text-balance text-ink">
-                Pure ingredients, measured sweetness.
-              </h2>
-            </div>
-            <p className="t-body max-w-md text-ink/70">
-              Prepared fresh for wedding mithai tables, ceremonial welcome platters, and bespoke
-              family gifting.
+        <div className="editorial-grid grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <LuxuryReveal className="lg:col-span-5">
+            <p className="eyebrow inline-flex items-center gap-3 text-gold">
+              <span aria-hidden="true" className="h-px w-8 bg-gold/75" />
+              <span>PRE-BOOKING & ALLOCATIONS</span>
             </p>
-          </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {CONFECTION_GALLERY.map((item, idx) => (
-              <figure key={item.title} className="group">
-                <CurtainImage
-                  src={item.src}
-                  alt={item.alt}
-                  delay={idx * 0.06}
-                  className="aspect-[4/3] w-full"
-                  imgClassName="group-hover:scale-[1.04]"
-                />
-                <figcaption className="font-display mt-4 text-xl font-normal text-ink">
-                  {item.title}
-                </figcaption>
-              </figure>
+            <MaskedEditorialLines
+              as="h2"
+              text="Reserve ahead of the festive calendar."
+              maxCharsPerLine={24}
+              className="t-h2 mt-5 text-balance text-ivory"
+            />
+
+            <p className="t-body mt-6 text-ivory/76">
+              Because every batch of Diamond Sweet Affair is prepared fresh in limited quantities,
+              early conversations allow our team to coordinate bespoke family boxes, corporate
+              gifting volumes, and scheduled Mumbai deliveries smoothly.
+            </p>
+
+            <div className="mt-9">
+              <MagneticControl>
+                <Link
+                  to="/contact"
+                  search={{ occasion: "Diamond Sweet Affair" }}
+                  className="t-button group inline-flex min-h-[48px] items-center gap-3.5 bg-gold px-7 py-3.5 font-semibold text-ink transition-colors duration-300 hover:bg-ivory"
+                >
+                  <span>Enquire for festive editions</span>
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </MagneticControl>
+            </div>
+          </LuxuryReveal>
+
+          <div className="border-t border-ivory/15 lg:col-span-6 lg:col-start-7">
+            {SWEET_AFFAIR_HIGHLIGHTS.map((item) => (
+              <div
+                key={item.number}
+                className="grid gap-3 border-b border-ivory/15 py-7 sm:grid-cols-12 sm:items-baseline"
+              >
+                <div className="flex items-baseline gap-3 sm:col-span-5">
+                  <span className="t-num text-xs text-gold">{item.number}</span>
+                  <span className="eyebrow text-ivory">{item.label}</span>
+                </div>
+                <p className="text-[15px] leading-relaxed text-ivory/72 sm:col-span-7">
+                  {item.detail}
+                </p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 04 · DIAMOND SWEET AFFAIR — FESTIVE-ONLY EDITION (DARK OBSIDIAN FEATURE) */}
-      <section
-        data-header-theme="dark"
-        className="border-t border-ivory/10 bg-ink py-24 text-ivory md:py-32"
-      >
-        <div className="editorial-grid grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <LuxuryReveal className="lg:col-span-5">
-            <p className="eyebrow inline-flex items-center gap-3 text-gold">
-              <span aria-hidden="true" className="h-px w-7 bg-gold/75" />
-              <span>DIAMOND SWEET AFFAIR</span>
-            </p>
-
-            <h2 className="t-h2 mt-5 text-balance text-ivory">
-              A festive-only keepsake collection.
-            </h2>
-
-            <p className="t-body mt-6 text-ivory/74">
-              Released exclusively for Diwali and the festive season, Diamond Sweet Affair brings
-              together limited-run dry-fruit mithai, collector keepsake boxes, and ceremonial diyas
-              crafted for personal and corporate gifting.
-            </p>
-
-            <div className="mt-8 border-t border-ivory/14 pt-6">
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-gold">
-                SEASONAL RELEASE · PRE-BOOKINGS OPEN AHEAD OF FESTIVALS
-              </p>
-            </div>
-          </LuxuryReveal>
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
-            <CurtainImage
-              src="/images/diamond/official/gifting/diamond-sweet-affair-2026-box.webp"
-              alt="Diamond Sweet Affair botanical keepsake gift box open with mithai and festive diya"
-              className="aspect-[4/3] w-full"
-            />
-            <CurtainImage
-              src={DRIVE_PHOTOS.sweetAffair2025Boxes}
-              alt="Embossed Diamond Sweet Affair festive celebration mithai boxes"
-              delay={0.08}
-              className="aspect-[4/3] w-full"
-            />
-          </div>
-        </div>
-      </section>
-
-      <ClosingPlan lines={["Let’s plan", "your gifting."]} />
+      <ClosingPlan lines={["Reserve your", "festive edition."]} />
       <SiteFooter />
     </main>
   );

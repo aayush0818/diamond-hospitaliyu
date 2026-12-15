@@ -29,8 +29,8 @@ function MenuPage() {
     <main className="bg-ivory text-ink">
       <SiteHeader />
       <MenuHero />
-      <ThematicMenusSection />
       <CuisineCollectionSection />
+      <ThematicMenusSection />
       <OnePlateSection />
       <MenuClosingSection />
       <SiteFooter />

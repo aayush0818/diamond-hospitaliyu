@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   clampFlowProgress,
+  computeSteppedSerpentineFraction,
   experienceDifferentiators,
   experienceDifferentiatorsIntro,
   experienceFlowIntro,
@@ -125,4 +126,27 @@ test("uses 20 completely unique media keys with zero duplication across the enti
   const keys = getAllExperienceMediaKeys();
   assert.equal(keys.length, 20);
   assert.equal(new Set(keys).size, 20);
+});
+
+test("computeSteppedSerpentineFraction glides monotonically and pauses cleanly at all 6 checkpoints", () => {
+  assert.equal(computeSteppedSerpentineFraction(0).pathFraction, 0);
+  assert.equal(computeSteppedSerpentineFraction(1).pathFraction, 1);
+
+  const visitedDwells = new Set<number>();
+  let prevFraction = -1;
+
+  for (let step = 0; step <= 200; step += 1) {
+    const raw = step / 200;
+    const result = computeSteppedSerpentineFraction(raw);
+    assert.ok(
+      result.pathFraction >= prevFraction - 1e-9,
+      `Expected monotonic pathFraction at raw=${raw}: got ${result.pathFraction} < ${prevFraction}`,
+    );
+    if (result.dwellingIndex !== null) {
+      visitedDwells.add(result.dwellingIndex);
+    }
+    prevFraction = result.pathFraction;
+  }
+
+  assert.deepEqual([...visitedDwells].sort((a, b) => a - b), [0, 1, 2, 3, 4, 5]);
 });

@@ -59,23 +59,23 @@ export const Route = createFileRoute("/events_/$category_/$sub")({
     };
   },
   notFoundComponent: () => (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-[#161915] px-6 text-center text-[#FAF8F3]">
-      <p className="eyebrow text-[#C1984C]">Events</p>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-ink px-6 text-center text-ivory">
+      <p className="eyebrow text-gold">Events</p>
       <p className="font-display text-4xl">Occasion not found.</p>
       <Link
         to="/events"
-        className="border-b border-[#C1984C] pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#C1984C]"
+        className="border-b border-gold pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold"
       >
         Explore all events
       </Link>
     </main>
   ),
   errorComponent: () => (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-[#161915] px-6 text-center text-[#FAF8F3]">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-ink px-6 text-center text-ivory">
       <p className="font-display text-3xl">Something went wrong.</p>
       <Link
         to="/events"
-        className="border-b border-[#C1984C] pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#C1984C]"
+        className="border-b border-gold pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold"
       >
         Back to events
       </Link>
@@ -90,7 +90,7 @@ function SubEventPage() {
 
   return (
     <main className="overflow-x-clip bg-ivory text-ink">
-      <SiteHeader />
+      <SiteHeader light />
       <EventUnifiedTemplate
         key={`${found.category.slug}/${found.occasion.slug}`}
         categorySlug={found.category.slug}

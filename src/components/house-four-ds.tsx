@@ -394,7 +394,7 @@ export function HouseFourDs() {
       data-four-ds=""
       data-phase={String(phase)}
       data-active-d={typeof phase === "number" ? phase : isResolved ? 4 : -1}
-      className={`relative bg-[#161915] text-[#FAF8F3] ${
+      className={`relative border-t border-ivory/15 bg-ink text-ivory ${
         desktopScrollDriven ? "house-four-ds-scroll" : "py-14 md:py-16"
       }`}
     >
@@ -405,8 +405,8 @@ export function HouseFourDs() {
             <div className="grid grid-cols-12 items-center gap-8">
               {/* LEFT: 3 Columns — Title & Interactive Phase Index */}
               <div className="col-span-3">
-                <p className="eyebrow text-[#C1984C]">{fourDsIntro.eyebrow}</p>
-                <h2 className="mt-4 text-[#FAF8F3]">
+                <p className="eyebrow text-gold">{fourDsIntro.eyebrow}</p>
+                <h2 className="mt-4 text-ivory">
                   {fourDsIntro.headlineLines.map((line) => (
                     <span key={line} className="block">
                       {line}
@@ -417,7 +417,7 @@ export function HouseFourDs() {
                 <div
                   role="tablist"
                   aria-label="The Four Ds of Diamond"
-                  className="mt-7 flex flex-col gap-1.5 border-t border-[#FAF8F3]/12 pt-5"
+                  className="mt-7 flex flex-col gap-1.5 border-t border-ivory/15 pt-5"
                 >
                   {fourDIdeas.map((idea, idx) => {
                     const isCurrent = phase === idx;
@@ -428,8 +428,8 @@ export function HouseFourDs() {
                         role="tab"
                         aria-selected={isCurrent}
                         onClick={() => selectPhase(idx as 0 | 1 | 2 | 3)}
-                        className={`group flex items-center justify-between py-1.5 text-left transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C1984C] ${
-                          isCurrent ? "text-[#C1984C]" : "text-[#FAF8F3]/50 hover:text-[#FAF8F3]/85"
+                        className={`group flex items-center justify-between py-1.5 text-left transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                          isCurrent ? "text-gold" : "text-ivory/50 hover:text-ivory/85"
                         }`}
                       >
                         <span className="flex items-center gap-3">
@@ -441,7 +441,7 @@ export function HouseFourDs() {
                         <span
                           aria-hidden="true"
                           className={`h-px transition-all duration-300 ${
-                            isCurrent ? "w-8 bg-[#C1984C]" : "w-3 bg-[#FAF8F3]/20 group-hover:w-5"
+                            isCurrent ? "w-8 bg-gold" : "w-3 bg-ivory/20 group-hover:w-5"
                           }`}
                         />
                       </button>
@@ -452,8 +452,8 @@ export function HouseFourDs() {
                     role="tab"
                     aria-selected={isResolved}
                     onClick={() => selectPhase("resolved")}
-                    className={`mt-1 flex items-center justify-between border-t border-[#FAF8F3]/10 pt-2.5 text-left transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C1984C] ${
-                      isResolved ? "text-[#C1984C]" : "text-[#FAF8F3]/45 hover:text-[#FAF8F3]/80"
+                    className={`mt-1 flex items-center justify-between border-t border-ivory/15 pt-2.5 text-left transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                      isResolved ? "text-gold" : "text-ivory/45 hover:text-ivory/80"
                     }`}
                   >
                     <span className="font-sans text-[12px] font-medium uppercase tracking-[0.08em]">
@@ -462,7 +462,7 @@ export function HouseFourDs() {
                     <span
                       aria-hidden="true"
                       className={`h-px transition-all duration-300 ${
-                        isResolved ? "w-8 bg-[#C1984C]" : "w-3 bg-[#FAF8F3]/20"
+                        isResolved ? "w-8 bg-gold" : "w-3 bg-ivory/20"
                       }`}
                     />
                   </button>
@@ -486,52 +486,52 @@ export function HouseFourDs() {
 
               {/* RIGHT: 4 Columns — Synced Principle Editorial Copy & 4-Step Progress */}
               <div className="col-span-4">
-                <div aria-live="polite" className="min-h-[290px] border-l border-[#FAF8F3]/12 pl-8">
+                <div aria-live="polite" className="min-h-[290px] border-l border-ivory/15 pl-8">
                   {activeIdea ? (
                     <article key={activeIdea.name} className="house-d-panel-enter">
-                      <p className="t-num tracking-[0.14em] text-[#C1984C]">
+                      <p className="t-num tracking-[0.14em] text-gold">
                         {activeIdea.index} / 04
                       </p>
-                      <h3 className="house-d-heading mt-3 font-display font-normal text-[#FAF8F3]">
+                      <h3 className="house-d-heading mt-3 font-display font-normal text-ivory">
                         {activeIdea.name}
                       </h3>
-                      <p className="t-lead mt-3 text-[#C1984C]">{activeIdea.sub}</p>
-                      <p className="t-body mt-4 text-[#FAF8F3]/80">{activeIdea.body}</p>
+                      <p className="t-lead mt-3 text-gold">{activeIdea.sub}</p>
+                      <p className="t-body mt-4 text-ivory/80">{activeIdea.body}</p>
                     </article>
                   ) : isIntro ? (
                     <article key="intro" className="house-d-panel-enter">
-                      <p className="t-num tracking-[0.14em] text-[#C1984C]">THE MARK · COMPOSED</p>
-                      <h3 className="house-d-heading mt-3 font-display font-normal text-[#FAF8F3]">
+                      <p className="t-num tracking-[0.14em] text-gold">THE MARK · COMPOSED</p>
+                      <h3 className="house-d-heading mt-3 font-display font-normal text-ivory">
                         {fourDsIntro.introTitle}
                       </h3>
-                      <p className="t-body mt-4 text-[#FAF8F3]/80">{fourDsIntro.introBody}</p>
+                      <p className="t-body mt-4 text-ivory/80">{fourDsIntro.introBody}</p>
                     </article>
                   ) : (
                     <article key="resolved" className="house-d-panel-enter">
-                      <p className="t-num tracking-[0.14em] text-[#C1984C]">04 / 04 · COMPLETE</p>
-                      <h3 className="house-d-heading mt-3 font-display font-normal text-[#FAF8F3]">
+                      <p className="t-num tracking-[0.14em] text-gold">04 / 04 · COMPLETE</p>
+                      <h3 className="house-d-heading mt-3 font-display font-normal text-ivory">
                         {fourDsIntro.resolutionTitle}
                       </h3>
-                      <p className="t-body mt-4 text-[#FAF8F3]/80">{fourDsIntro.resolutionBody}</p>
+                      <p className="t-body mt-4 text-ivory/80">{fourDsIntro.resolutionBody}</p>
                     </article>
                   )}
 
-                  <div className="mt-7 border-t border-[#FAF8F3]/12 pt-5">
+                  <div className="mt-7 border-t border-ivory/15 pt-5">
                     <div className="grid grid-cols-4 gap-2" aria-hidden="true">
                       {fourDIdeas.map((idea, idx) => {
                         const filled = isResolved || (typeof phase === "number" && idx <= phase);
                         const current = phase === idx;
                         return (
                           <div key={idea.name} className="space-y-1.5">
-                            <div className="h-[2px] w-full overflow-hidden bg-[#FAF8F3]/15">
+                            <div className="h-[2px] w-full overflow-hidden bg-ivory/15">
                               <div
-                                className="h-full origin-left bg-[#C1984C] transition-transform duration-300"
+                                className="h-full origin-left bg-gold transition-transform duration-300"
                                 style={{ transform: filled ? "scaleX(1)" : "scaleX(0)" }}
                               />
                             </div>
                             <span
                               className={`block font-sans text-[11px] uppercase tracking-[0.06em] transition-colors duration-200 ${
-                                current || isResolved ? "text-[#C1984C]" : "text-[#FAF8F3]/40"
+                                current || isResolved ? "text-gold" : "text-ivory/40"
                               }`}
                             >
                               {idea.name}
@@ -550,21 +550,21 @@ export function HouseFourDs() {
         /* MOBILE & TABLET SEQUENTIAL SCROLL-DRIVEN STAGE (< 1024px) */
         <div className="w-full">
           <div className="editorial-grid pb-6">
-            <p className="eyebrow text-[#C1984C]">{fourDsIntro.eyebrow}</p>
-            <h2 className="mt-3 text-[#FAF8F3]">
+            <p className="eyebrow text-gold">{fourDsIntro.eyebrow}</p>
+            <h2 className="mt-3 text-ivory">
               {fourDsIntro.headlineLines.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
             </h2>
-            <p className="t-body mt-3 text-[#FAF8F3]/75">{fourDsIntro.introBody}</p>
+            <p className="t-body mt-3 text-ivory/75">{fourDsIntro.introBody}</p>
           </div>
 
           {/* Sticky Emblem Stage stays visible while scrolling through Dish -> Detail -> Diversity -> Devotion */}
           <div
             ref={mobileStickyRef}
-            className="sticky top-[56px] z-20 border-y border-[#FAF8F3]/12 bg-[#161915]/95 py-4 backdrop-blur-sm"
+            className="sticky top-[56px] z-20 border-y border-ivory/15 bg-ink/95 py-4 backdrop-blur-sm"
           >
             <div className="editorial-grid flex flex-col items-center">
               <div
@@ -596,8 +596,8 @@ export function HouseFourDs() {
                       onClick={() => selectPhase(idx as 0 | 1 | 2 | 3)}
                       className={`min-h-[40px] border px-2 py-1.5 text-center font-sans text-[11px] font-medium uppercase tracking-[0.06em] transition-colors ${
                         isCurrent
-                          ? "border-[#C1984C] bg-[#C1984C] text-[#161915]"
-                          : "border-[#FAF8F3]/18 text-[#FAF8F3]/70 hover:border-[#C1984C]/60"
+                          ? "border-gold bg-gold text-ink"
+                          : "border-ivory/18 text-ivory/70 hover:border-gold/60"
                       }`}
                     >
                       {idea.name}
@@ -620,27 +620,27 @@ export function HouseFourDs() {
                       mobileCardRefs.current[idx] = el;
                     }}
                     data-mobile-d-card={idx}
-                    className={`border-b border-[#FAF8F3]/12 py-6 transition-opacity duration-300 ${
+                    className={`border-b border-ivory/15 py-6 transition-opacity duration-300 ${
                       isCurrent || isResolved || reducedMotion ? "opacity-100" : "opacity-65"
                     }`}
                   >
-                    <p className="t-num tracking-[0.14em] text-[#C1984C]">
+                    <p className="t-num tracking-[0.14em] text-gold">
                       {idea.index} / 04 · {idea.name}
                     </p>
-                    <h3 className="mt-2 font-display text-[1.7rem] font-normal leading-[1.12] text-[#FAF8F3]">
+                    <h3 className="mt-2 font-display text-[1.7rem] font-normal leading-[1.12] text-ivory">
                       {idea.sub}
                     </h3>
-                    <p className="t-body mt-2.5 text-[#FAF8F3]/80">{idea.body}</p>
+                    <p className="t-body mt-2.5 text-ivory/80">{idea.body}</p>
                   </article>
                 );
               })}
 
-              <div ref={mobileCompleteRef} className="pt-4 pb-2">
-                <p className="t-num tracking-[0.14em] text-[#C1984C]">04 / 04 · COMPLETE</p>
-                <p className="mt-2 font-display text-[1.45rem] leading-[1.2] text-[#FAF8F3]">
+              <div ref={mobileCompleteRef} className="pb-2 pt-4">
+                <p className="t-num tracking-[0.14em] text-gold">04 / 04 · COMPLETE</p>
+                <p className="mt-2 font-display text-[1.45rem] leading-[1.2] text-ivory">
                   {fourDsIntro.resolutionTitle}
                 </p>
-                <p className="t-body mt-2 text-[#FAF8F3]/75">{fourDsIntro.resolutionBody}</p>
+                <p className="t-body mt-2 text-ivory/75">{fourDsIntro.resolutionBody}</p>
               </div>
             </div>
           </div>

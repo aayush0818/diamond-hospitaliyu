@@ -1,3 +1,4 @@
+import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
 import type { HotelMediaKey } from "@/lib/venues-data";
 
 export interface VenueMediaAsset {
@@ -8,8 +9,8 @@ export interface VenueMediaAsset {
 }
 
 export const VENUES_HERO_MEDIA: VenueMediaAsset = {
-  src: "/images/diamond/official/events/grand-twilight-banquet-pavilion-buffet.webp",
-  alt: "Grand twilight banquet pavilion styled by Diamond Hospitality with draped ceiling, seated dining tables and a multi-bay chafing buffet line tended by uniformed staff",
+  src: DRIVE_PHOTOS.whiteWoodenLawnCurve,
+  alt: "Sweeping curved white architectural garden pavilion glowing at twilight on a manicured lawn framed by royal palms and fairy lights by Diamond Hospitality",
   objectPosition: "50% 48%",
   isActualVenuePhoto: true,
 };

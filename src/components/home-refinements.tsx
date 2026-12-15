@@ -24,7 +24,8 @@ export function AboutUsSection({ image }: { image: string }) {
             {...imageProps}
             loading="lazy"
             decoding="async"
-            alt="Candlelit evening celebration table styled by Diamond Hospitality with brass lanterns, silver chargers and warm florals"
+            referrerPolicy="no-referrer"
+            alt="Candlelit golden brass lanterns, marigold florals and warm celebration tables dressed by Diamond Hospitality"
             className="absolute inset-x-0 -top-[5%] h-[110%] w-full object-cover lg:will-change-transform"
           />
         </div>
@@ -142,6 +143,7 @@ export function DiamondLoader({ logo, image }: { logo: string; image: string }) 
           <img
             src={image}
             alt=""
+            referrerPolicy="no-referrer"
             className="loader-frame-img absolute inset-0 h-full w-full object-cover"
           />
         </div>

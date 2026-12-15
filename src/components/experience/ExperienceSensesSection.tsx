@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Heading } from "@/components/internal";
+import { MaskedEditorialLines } from "@/components/framer-motion-primitives";
 import {
   experienceSenseBands,
   experienceSensesIntro,
@@ -11,40 +11,40 @@ function getBandPalette(tone: SensePanelTone) {
   switch (tone) {
     case "ochre":
       return {
-        surface: "bg-[#C1984C] text-[#161915]",
-        eyebrow: "text-[#161915]/85",
-        hindi: "text-[#161915]",
-        headline: "text-[#161915]",
-        copy: "text-[#161915]/92 font-medium",
-        rule: "bg-[#161915]/28",
+        surface: "bg-gold text-ink",
+        eyebrow: "text-ink/80",
+        hindi: "text-ink",
+        headline: "text-ink",
+        copy: "text-ink/85 font-medium",
+        rule: "bg-ink/25",
       };
     case "olive":
       return {
-        surface: "bg-[#65715C] text-[#161915]",
-        eyebrow: "text-[#161915]/88",
-        hindi: "text-[#161915]",
-        headline: "text-[#161915]",
-        copy: "text-[#161915]/95 font-medium",
-        rule: "bg-[#161915]/30",
+        surface: "bg-linen text-ink",
+        eyebrow: "text-antique-gold",
+        hindi: "text-ink",
+        headline: "text-ink",
+        copy: "text-ink/78",
+        rule: "bg-antique-gold/45",
       };
     case "charcoal":
       return {
-        surface: "bg-[#252A23] text-[#FAF8F3]",
-        eyebrow: "text-[#C1984C]",
-        hindi: "text-[#FAF8F3]",
-        headline: "text-[#FAF8F3]",
-        copy: "text-[#FAF8F3]/82",
-        rule: "bg-[#C1984C]/50",
+        surface: "bg-ink text-ivory border-t border-ivory/15 md:border-l md:border-t-0",
+        eyebrow: "text-gold",
+        hindi: "text-ivory",
+        headline: "text-ivory",
+        copy: "text-ivory/80",
+        rule: "bg-gold/50",
       };
     case "deep-charcoal":
     default:
       return {
-        surface: "bg-[#161915] text-[#FAF8F3]",
-        eyebrow: "text-[#C1984C]",
-        hindi: "text-[#FAF8F3]",
-        headline: "text-[#FAF8F3]",
-        copy: "text-[#FAF8F3]/80",
-        rule: "bg-[#C1984C]/50",
+        surface: "bg-ink text-ivory border-t border-ivory/15 md:border-r md:border-t-0",
+        eyebrow: "text-gold",
+        hindi: "text-ivory",
+        headline: "text-ivory",
+        copy: "text-ivory/80",
+        rule: "bg-gold/50",
       };
   }
 }
@@ -52,7 +52,7 @@ function getBandPalette(tone: SensePanelTone) {
 export function ExperienceSensesSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  /** Restrained viewport reveal per sensory band (reduced-motion safe, static once revealed). */
+  /** Calibrated GSAP clip-path curtain unmasking & typography choreography per sensory band. */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let cancelled = false;
@@ -85,16 +85,16 @@ export function ExperienceSensesSection() {
             if (frame) {
               tl.fromTo(
                 frame,
-                { clipPath: "inset(3% 0% 3% 0%)" },
-                { clipPath: "inset(0% 0% 0% 0%)", duration: 0.72, ease: "power3.out" },
+                { clipPath: "inset(100% 0% 0% 0%)" },
+                { clipPath: "inset(0% 0% 0% 0%)", duration: 1.15, ease: "power3.out" },
                 0,
               );
             }
             if (photo) {
               tl.fromTo(
                 photo,
-                { scale: 1.025 },
-                { scale: 1, duration: 0.85, ease: "power3.out" },
+                { scale: 1.08 },
+                { scale: 1, duration: 1.2, ease: "power3.out" },
                 0,
               );
             }
@@ -102,24 +102,24 @@ export function ExperienceSensesSection() {
               tl.fromTo(
                 hindi,
                 { opacity: 0, y: 18 },
-                { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
-                0.08,
+                { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
+                0.15,
               );
             }
             if (headline) {
               tl.fromTo(
                 headline,
                 { opacity: 0, y: 12 },
-                { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
-                0.2,
+                { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+                0.28,
               );
             }
             if (copy) {
               tl.fromTo(
                 copy,
                 { opacity: 0, y: 10 },
-                { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
-                0.32,
+                { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+                0.38,
               );
             }
           });
@@ -145,14 +145,18 @@ export function ExperienceSensesSection() {
     >
       {/* Strong Opening Composition on Deep Obsidian with Thin Champagne Gold Divider */}
       <div className="editorial-grid pb-12 pt-20 md:pb-16 md:pt-24">
-        <div className="grid items-end gap-6 border-b border-gold/30 pb-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-end gap-6 border-b border-ivory/15 pb-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <p className="eyebrow inline-flex items-center gap-3 text-gold">
-              <span aria-hidden="true" className="h-px w-8 bg-gold/70" />
+              <span aria-hidden="true" className="h-px w-8 bg-gold/75" />
               <span>{experienceSensesIntro.eyebrow}</span>
             </p>
-            <div id="senses-heading" className="mt-4 text-ivory">
-              <Heading lines={[...experienceSensesIntro.headlineLines]} />
+            <div id="senses-heading" className="mt-4">
+              <MaskedEditorialLines
+                as="h2"
+                lines={experienceSensesIntro.headlineLines}
+                className="t-h2 text-balance text-ivory"
+              />
             </div>
           </div>
 
@@ -171,9 +175,9 @@ export function ExperienceSensesSection() {
         </div>
       </div>
 
-      {/* Five Full-Viewport-Width Alternating Horizontal Sensory Bands (65% Photo / 35% Type Panel, 415px tall) */}
-      <div className="flex flex-col gap-[8px] bg-[#242821] py-[8px]">
-        {experienceSenseBands.map((band) => {
+      {/* Five Full-Viewport-Width Alternating Horizontal Sensory Bands (65% Photo / 35% Type Panel) */}
+      <div className="flex flex-col divide-y divide-ivory/15 border-t border-ivory/15 bg-ink">
+        {experienceSenseBands.map((band, idx) => {
           const media = experienceMedia[band.imageKey];
           const palette = getBandPalette(band.panelTone);
           const imageLeftOnDesktop = band.imageSide === "left";
@@ -183,14 +187,14 @@ export function ExperienceSensesSection() {
               key={band.id}
               id={`sense-${band.id}`}
               data-sense-band={band.id}
-              className={`grid w-full grid-cols-1 md:min-h-[385px] lg:h-[415px] lg:min-h-[415px] ${
+              className={`grid w-full grid-cols-1 md:min-h-[400px] lg:h-[430px] lg:min-h-[430px] ${
                 imageLeftOnDesktop ? "md:grid-cols-[65%_35%]" : "md:grid-cols-[35%_65%]"
               }`}
             >
               {/* Mobile ALWAYS shows photo first (order-1); desktop alternates 65/35 left & right */}
               <div
                 data-sense-frame=""
-                className={`relative order-1 aspect-[16/10] w-full overflow-hidden bg-[#252A23] md:aspect-auto md:h-full ${
+                className={`relative order-1 aspect-[16/10] w-full overflow-hidden bg-ink md:aspect-auto md:h-full ${
                   imageLeftOnDesktop ? "md:order-1 md:col-start-1" : "md:order-2 md:col-start-2"
                 }`}
               >
@@ -200,8 +204,13 @@ export function ExperienceSensesSection() {
                   alt={media.alt}
                   loading="lazy"
                   decoding="async"
+                  referrerPolicy="no-referrer"
                   className={`editorial-photo h-full w-full object-cover ${media.objectPosition ?? "object-center"}`}
                 />
+                <div className="pointer-events-none absolute bottom-4 left-5 bg-ink/75 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-ivory/85 backdrop-blur-sm">
+                  <span className="t-num text-gold">FIG. {String(idx + 1).padStart(2, "0")}</span>
+                  <span className="ml-2">{band.label}</span>
+                </div>
               </div>
 
               {/* Contrasting Rectangular Typographic Panel with Dominant Rozha One Hindi Display Word */}

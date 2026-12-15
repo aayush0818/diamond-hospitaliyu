@@ -1,10 +1,9 @@
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { LUXURY_EASE } from "@/components/framer-motion-primitives";
-import { Heading } from "@/components/internal";
+import { MaskedEditorialLines } from "@/components/framer-motion-primitives";
 import {
   clampFlowProgress,
+  computeSteppedSerpentineFraction,
+  EXPERIENCE_FLOW_MOBILE_FRACTIONS,
   EXPERIENCE_FLOW_MOBILE_PATH,
   EXPERIENCE_FLOW_MOBILE_VIEWBOX,
   EXPERIENCE_FLOW_SERPENTINE_PATH,
@@ -15,37 +14,40 @@ import {
 } from "@/lib/experience-data";
 import { experienceMedia } from "@/lib/experience-media";
 
-/** Six evenly spaced milestone points along the mobile curved S-wave SVG path. */
-const MOBILE_WAVE_NODES: readonly { x: number; y: number }[] = [
-  { x: 24, y: 38 },
-  { x: 86, y: 35 },
-  { x: 152, y: 38 },
-  { x: 216, y: 35 },
-  { x: 280, y: 38 },
-  { x: 336, y: 38 },
-];
+const DESKTOP_STAGE_FRACTIONS = experienceFlowStages.map((s) => s.pathFraction);
 
 export function ExperienceFlowSection() {
-  const prefersReducedMotion = useReducedMotion();
-  const [flowState, setFlowState] = useState({
+  const [desktopState, setDesktopState] = useState<{
+    reachedCount: number;
+    activeIndex: number;
+    dwellingIndex: number | null;
+    completed: boolean;
+  }>({
     reachedCount: 1,
     activeIndex: 0,
+    dwellingIndex: 0,
     completed: false,
   });
-  const [mobileStageIndex, setMobileStageIndex] = useState(0);
-  const [mobileDirection, setMobileDirection] = useState<1 | -1>(1);
+
+  const [mobileState, setMobileState] = useState<{
+    reachedCount: number;
+    activeIndex: number;
+    dwellingIndex: number | null;
+    completed: boolean;
+  }>({
+    reachedCount: 1,
+    activeIndex: 0,
+    dwellingIndex: 0,
+    completed: false,
+  });
 
   const desktopCanvasRef = useRef<HTMLDivElement>(null);
   const desktopActivePathRef = useRef<SVGPathElement>(null);
   const desktopMarkerRef = useRef<SVGGElement>(null);
-  const touchStartXRef = useRef<number | null>(null);
 
-  const selectMobileStage = (nextIndex: number) => {
-    const bounded = Math.max(0, Math.min(experienceFlowStages.length - 1, nextIndex));
-    if (bounded === mobileStageIndex) return;
-    setMobileDirection(bounded > mobileStageIndex ? 1 : -1);
-    setMobileStageIndex(bounded);
-  };
+  const mobileCanvasRef = useRef<HTMLDivElement>(null);
+  const mobileActivePathRef = useRef<SVGPathElement>(null);
+  const mobileMarkerRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
     const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -55,37 +57,55 @@ export function ExperienceFlowSection() {
     let cleanup = () => {};
     let resizeTimer = 0;
 
+    const placeMarkerAtFraction = (
+      path: SVGPathElement,
+      marker: SVGGElement,
+      totalLen: number,
+      fraction: number,
+    ) => {
+      const clamped = clampFlowProgress(fraction);
+      path.style.strokeDashoffset = `${((1 - clamped) * totalLen).toFixed(2)}`;
+      const pt = path.getPointAtLength(clamped * totalLen);
+      marker.setAttribute("transform", `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
+    };
+
     const setup = async () => {
       if (mqReduced.matches) {
-        const path = desktopActivePathRef.current;
-        if (path) {
-          const len = path.getTotalLength();
-          path.style.strokeDasharray = `${len}`;
-          path.style.strokeDashoffset = "0";
+        for (const [pathEl, markerEl] of [
+          [desktopActivePathRef.current, desktopMarkerRef.current],
+          [mobileActivePathRef.current, mobileMarkerRef.current],
+        ] as const) {
+          if (pathEl && markerEl) {
+            const len = pathEl.getTotalLength();
+            if (len > 0) {
+              pathEl.style.strokeDasharray = `${len}`;
+              placeMarkerAtFraction(pathEl, markerEl, len, 1);
+            }
+          }
         }
-        setFlowState({
+        const doneState = {
           reachedCount: experienceFlowStages.length,
           activeIndex: experienceFlowStages.length - 1,
+          dwellingIndex: null,
           completed: true,
-        });
+        };
+        setDesktopState(doneState);
+        setMobileState(doneState);
         return;
       }
 
-      if (!mqDesktop.matches) return;
-
-      const [gsapMod, triggerMod, motionPathMod] = await Promise.all([
+      const [gsapMod, triggerMod] = await Promise.all([
         import("gsap"),
         import("gsap/ScrollTrigger"),
-        import("gsap/MotionPathPlugin"),
       ]);
       if (cancelled) return;
 
       const { gsap } = gsapMod;
       const { ScrollTrigger } = triggerMod;
-      const MotionPathPlugin = motionPathMod.MotionPathPlugin ?? motionPathMod.default;
-      gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+      gsap.registerPlugin(ScrollTrigger);
 
       const ctx = gsap.context(() => {
+        /* ── DESKTOP COMPACT STEPPED SERPENTINE (>= 1024px) ─────────────── */
         if (
           mqDesktop.matches &&
           desktopCanvasRef.current &&
@@ -99,57 +119,99 @@ export function ExperienceFlowSection() {
 
           if (totalLen > 0) {
             path.style.strokeDasharray = `${totalLen}`;
-            path.style.strokeDashoffset = `${totalLen}`;
+            placeMarkerAtFraction(path, marker, totalLen, 0);
 
-            const strokeProxy = { offset: totalLen };
-            const tl = gsap.timeline({
+            const proxy = { raw: 0 };
+            gsap.to(proxy, {
+              raw: 1,
+              ease: "none",
               scrollTrigger: {
                 trigger: canvas,
                 start: "top 68%",
                 end: "bottom 58%",
-                scrub: 1.15,
+                scrub: 0.9,
                 invalidateOnRefresh: true,
               },
               onUpdate: () => {
-                const progress = clampFlowProgress(tl.progress());
-                canvas.dataset["serpentineProgress"] = progress.toFixed(4);
-                const next = getSerpentineFlowState(progress);
-                setFlowState((prev) =>
+                const stepped = computeSteppedSerpentineFraction(
+                  proxy.raw,
+                  DESKTOP_STAGE_FRACTIONS,
+                );
+                placeMarkerAtFraction(path, marker, totalLen, stepped.pathFraction);
+                canvas.dataset["serpentineProgress"] = stepped.pathFraction.toFixed(4);
+                const next = getSerpentineFlowState(stepped.pathFraction);
+                setDesktopState((prev) =>
                   prev.reachedCount === next.reachedCount &&
                   prev.activeIndex === next.activeIndex &&
+                  prev.dwellingIndex === stepped.dwellingIndex &&
                   prev.completed === next.completed
                     ? prev
-                    : next,
+                    : { ...next, dwellingIndex: stepped.dwellingIndex },
                 );
               },
             });
+          }
+        }
 
-            tl.to(
-              strokeProxy,
-              {
-                offset: 0,
-                duration: 1,
-                ease: "none",
-                onUpdate: () => {
-                  path.style.strokeDashoffset = `${strokeProxy.offset.toFixed(2)}`;
-                },
-              },
-              0,
-            );
+        /* ── MOBILE CURVED VERTICAL S-WAVE SERPENTINE (< 1024px) ────────── */
+        if (
+          !mqDesktop.matches &&
+          mobileCanvasRef.current &&
+          mobileActivePathRef.current &&
+          mobileMarkerRef.current
+        ) {
+          const path = mobileActivePathRef.current;
+          const marker = mobileMarkerRef.current;
+          const canvas = mobileCanvasRef.current;
+          const totalLen = path.getTotalLength();
 
-            tl.to(
-              marker,
-              {
-                duration: 1,
-                ease: "none",
-                motionPath: {
-                  path,
-                  align: path,
-                  alignOrigin: [0.5, 0.5],
-                },
+          if (totalLen > 0) {
+            path.style.strokeDasharray = `${totalLen}`;
+            placeMarkerAtFraction(path, marker, totalLen, EXPERIENCE_FLOW_MOBILE_FRACTIONS[0]!);
+
+            const proxy = { raw: 0 };
+            gsap.to(proxy, {
+              raw: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: canvas,
+                start: "top 72%",
+                end: "bottom 68%",
+                scrub: 0.85,
+                invalidateOnRefresh: true,
               },
-              0,
-            );
+              onUpdate: () => {
+                const stepped = computeSteppedSerpentineFraction(
+                  proxy.raw,
+                  EXPERIENCE_FLOW_MOBILE_FRACTIONS,
+                );
+                placeMarkerAtFraction(path, marker, totalLen, stepped.pathFraction);
+                canvas.dataset["mobileSerpentineProgress"] = stepped.pathFraction.toFixed(4);
+
+                let reached = 1;
+                for (let i = 1; i < EXPERIENCE_FLOW_MOBILE_FRACTIONS.length; i += 1) {
+                  if (stepped.pathFraction + 0.025 >= EXPERIENCE_FLOW_MOBILE_FRACTIONS[i]!) {
+                    reached = i + 1;
+                  }
+                }
+                const completed = stepped.pathFraction >= 0.965;
+                const activeIndex = Math.max(0, reached - 1);
+
+                setMobileState((prev) =>
+                  prev.reachedCount === reached &&
+                  prev.activeIndex === activeIndex &&
+                  prev.dwellingIndex === stepped.dwellingIndex &&
+                  prev.completed === completed
+                    ? prev
+                    : {
+                        reachedCount: reached,
+                        activeIndex,
+                        dwellingIndex: stepped.dwellingIndex,
+                        completed,
+                      },
+                );
+              },
+            });
           }
         }
       });
@@ -192,49 +254,44 @@ export function ExperienceFlowSection() {
     };
   }, []);
 
-  const activeMobileStage = experienceFlowStages[mobileStageIndex] ?? experienceFlowStages[0]!;
-  const activeMobileMedia = experienceMedia[activeMobileStage.imageKey];
-  const activeWavePoint = MOBILE_WAVE_NODES[mobileStageIndex] ?? MOBILE_WAVE_NODES[0]!;
-  const mobileWaveFraction = mobileStageIndex / Math.max(1, experienceFlowStages.length - 1);
-
   return (
     <section
       id="flow-of-the-event"
       aria-labelledby="flow-heading"
       data-header-theme="light"
-      className="scroll-mt-24 border-t border-ink/10 bg-linen py-24 text-ink md:py-32"
+      className="scroll-mt-24 border-t border-ink/10 bg-linen py-20 text-ink md:py-28"
     >
       {/* Introductory Row */}
-      <div className="editorial-grid pb-14 md:pb-20">
+      <div className="editorial-grid pb-12 md:pb-16">
         <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
               <span aria-hidden="true" className="h-px w-8 bg-antique-gold/65" />
               <span>{experienceFlowIntro.eyebrow}</span>
             </p>
-            <div id="flow-heading" className="mt-4 text-ink">
-              <Heading lines={[...experienceFlowIntro.headlineLines]} />
-            </div>
+            <MaskedEditorialLines
+              as="h2"
+              id="flow-heading"
+              lines={experienceFlowIntro.headlineLines}
+              className="t-h2 mt-4 text-balance text-ink"
+            />
           </div>
 
           <div className="lg:col-span-4 lg:col-start-8">
-            <p className="t-body text-ink/72">
-              {experienceFlowIntro.supportingCopy}
-            </p>
+            <p className="t-body text-ink/72">{experienceFlowIntro.supportingCopy}</p>
           </div>
         </div>
       </div>
 
-      {/* DESKTOP THREE-ROW CONTINUOUS SERPENTINE ROUTE (>= 1024px)
-          Spacious 1360x1500 aspect with larger photography, larger headings,
-          and buttery scrub: 1.15 scroll choreography */}
-      <div className="editorial-grid hidden lg:block">
+      {/* DESKTOP COMPACT STEPPED SERPENTINE ROUTE (>= 1024px)
+          1360x1140 balanced proportions with travel-and-dwell pauses at every checkpoint */}
+      <div className="editorial-grid mt-6 hidden lg:block">
         <div
           ref={desktopCanvasRef}
           data-serpentine-flow=""
           data-serpentine-progress="0.0000"
-          data-active-stage={String(flowState.activeIndex + 1).padStart(2, "0")}
-          className="relative mx-auto aspect-[1360/1500] w-full max-w-[1360px]"
+          data-active-stage={String(desktopState.activeIndex + 1).padStart(2, "0")}
+          className="relative mx-auto aspect-[1360/1140] w-full max-w-[1280px]"
         >
           <svg
             aria-hidden="true"
@@ -264,39 +321,40 @@ export function ExperienceFlowSection() {
 
             {/* Subtle Directional Chevrons Along Each Row */}
             <path
-              d="M 656 253 L 666 260 L 656 267"
+              d="M 656 238 L 666 245 L 656 252"
               fill="none"
               stroke="#C1984C"
               strokeWidth="1.8"
               strokeLinecap="round"
               strokeLinejoin="round"
-              opacity={flowState.reachedCount >= 2 ? 0.78 : 0.35}
+              opacity={desktopState.reachedCount >= 2 ? 0.8 : 0.35}
             />
             <path
-              d="M 674 743 L 664 750 L 674 757"
+              d="M 674 573 L 664 580 L 674 587"
               fill="none"
               stroke="#C1984C"
               strokeWidth="1.8"
               strokeLinecap="round"
               strokeLinejoin="round"
-              opacity={flowState.reachedCount >= 4 ? 0.78 : 0.35}
+              opacity={desktopState.reachedCount >= 4 ? 0.8 : 0.35}
             />
             <path
-              d="M 656 1233 L 666 1240 L 656 1247"
+              d="M 656 908 L 666 915 L 656 922"
               fill="none"
               stroke="#C1984C"
               strokeWidth="1.8"
               strokeLinecap="round"
               strokeLinejoin="round"
-              opacity={flowState.reachedCount >= 6 ? 0.78 : 0.35}
+              opacity={desktopState.reachedCount >= 6 ? 0.8 : 0.35}
             />
 
             {/* Six Milestone Nodes & Vertical Stems */}
             {experienceFlowStages.map((stage, idx) => {
-              const isReached = idx < flowState.reachedCount;
-              const isActive = idx === flowState.activeIndex && !flowState.completed;
+              const isReached = idx < desktopState.reachedCount;
+              const isActive = idx === desktopState.activeIndex && !desktopState.completed;
+              const isDwelling = desktopState.dwellingIndex === idx;
               const connectorEndY =
-                stage.placement === "above" ? stage.nodeY - 30 : stage.nodeY + 30;
+                stage.placement === "above" ? stage.nodeY - 22 : stage.nodeY + 22;
 
               return (
                 <g key={stage.id}>
@@ -309,53 +367,70 @@ export function ExperienceFlowSection() {
                     strokeWidth="1.5"
                     opacity={isReached ? 0.85 : 0.55}
                   />
+                  {isDwelling ? (
+                    <circle
+                      cx={stage.nodeX}
+                      cy={stage.nodeY}
+                      r={20}
+                      fill="rgba(193, 152, 76, 0.2)"
+                      className="transition-all duration-300"
+                    />
+                  ) : null}
                   <circle
                     cx={stage.nodeX}
                     cy={stage.nodeY}
-                    r={isActive ? 11 : isReached ? 7.5 : 5.5}
-                    fill={isActive ? "#C1984C" : isReached ? "#9E7832" : "#F4F0E8"}
-                    stroke={isActive ? "#FAF8F3" : isReached ? "#9E7832" : "#B9A789"}
-                    strokeWidth={isActive ? 2.8 : 1.8}
-                    className="transition-all duration-500"
+                    r={isDwelling ? 11.5 : isActive ? 9.5 : isReached ? 7 : 5.5}
+                    fill={isActive || isDwelling ? "#C1984C" : isReached ? "#9E7832" : "#F4F0E8"}
+                    stroke={isActive || isDwelling ? "#FAF8F3" : isReached ? "#9E7832" : "#B9A789"}
+                    strokeWidth={isActive || isDwelling ? 2.6 : 1.8}
+                    className="transition-all duration-300"
                   />
                 </g>
               );
             })}
 
             {/* Glowing Ochre Travelling Marker */}
-            <g ref={desktopMarkerRef} data-serpentine-marker="" transform="translate(68, 260)">
-              <circle r="17" fill="rgba(193, 152, 76, 0.28)" />
+            <g ref={desktopMarkerRef} data-serpentine-marker="" transform="translate(68, 245)">
+              <circle
+                r={desktopState.dwellingIndex !== null ? "21" : "15"}
+                fill={
+                  desktopState.dwellingIndex !== null
+                    ? "rgba(193, 152, 76, 0.34)"
+                    : "rgba(193, 152, 76, 0.24)"
+                }
+              />
               <circle r="7.5" fill="#C1984C" stroke="#FAF8F3" strokeWidth="2.4" />
             </g>
           </svg>
 
-          {/* Six Generously Proportioned Stage Checkpoints */}
+          {/* Six Compact, Crisp Stage Checkpoints */}
           <ol className="pointer-events-none absolute inset-0 m-0 list-none p-0">
             {experienceFlowStages.map((stage, idx) => {
               const media = experienceMedia[stage.imageKey];
-              const isReached = idx < flowState.reachedCount;
-              const isActive = idx === flowState.activeIndex && !flowState.completed;
+              const isReached = idx < desktopState.reachedCount;
+              const isActive = idx === desktopState.activeIndex && !desktopState.completed;
+              const isDwelling = desktopState.dwellingIndex === idx;
               const isLeftColumn = stage.nodeX < 680;
               const topPct = (stage.nodeY / EXPERIENCE_FLOW_SERPENTINE_VIEWBOX.height) * 100;
 
               const positionStyle = isLeftColumn
                 ? stage.placement === "above"
                   ? {
-                      left: "8.5%",
-                      bottom: `calc(${(100 - topPct).toFixed(3)}% + 30px)`,
+                      left: "7.5%",
+                      bottom: `calc(${(100 - topPct).toFixed(3)}% + 24px)`,
                     }
                   : {
-                      left: "8.5%",
-                      top: `calc(${topPct.toFixed(3)}% + 30px)`,
+                      left: "7.5%",
+                      top: `calc(${topPct.toFixed(3)}% + 24px)`,
                     }
                 : stage.placement === "above"
                   ? {
-                      right: "8.5%",
-                      bottom: `calc(${(100 - topPct).toFixed(3)}% + 30px)`,
+                      right: "7.5%",
+                      bottom: `calc(${(100 - topPct).toFixed(3)}% + 24px)`,
                     }
                   : {
-                      right: "8.5%",
-                      top: `calc(${topPct.toFixed(3)}% + 30px)`,
+                      right: "7.5%",
+                      top: `calc(${topPct.toFixed(3)}% + 24px)`,
                     };
 
               return (
@@ -363,28 +438,31 @@ export function ExperienceFlowSection() {
                   key={stage.id}
                   data-flow-checkpoint={stage.number}
                   data-checkpoint-state={
-                    flowState.completed
+                    desktopState.completed
                       ? "completed"
-                      : isActive
-                        ? "active"
-                        : isReached
-                          ? "passed"
-                          : "upcoming"
+                      : isDwelling
+                        ? "dwelling"
+                        : isActive
+                          ? "active"
+                          : isReached
+                            ? "passed"
+                            : "upcoming"
                   }
                   style={positionStyle}
-                  className={`pointer-events-auto absolute w-[41.5%] transition-[opacity,transform] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${
-                    flowState.completed
+                  className={`pointer-events-auto absolute w-[41.5%] transition-[opacity,transform] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+                    desktopState.completed || isActive || isDwelling
                       ? "translate-y-0 opacity-100"
-                      : isActive
-                        ? "translate-y-0 opacity-100"
-                        : isReached
-                          ? "translate-y-0 opacity-85"
-                          : "translate-y-2 opacity-55"
+                      : isReached
+                        ? "translate-y-0 opacity-85"
+                        : "translate-y-2 opacity-50"
                   }`}
                 >
-                  <div className="grid grid-cols-[196px_minmax(0,1fr)] items-center gap-5 xl:grid-cols-[248px_minmax(0,1fr)] xl:gap-6">
-                    {/* Larger 16:10 Checkpoint Photograph */}
-                    <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-ink">
+                  <div className="grid grid-cols-[164px_minmax(0,1fr)] items-center gap-4 xl:grid-cols-[202px_minmax(0,1fr)] xl:gap-5">
+                    <div
+                      className={`relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-ink transition-shadow duration-500 ${
+                        isDwelling ? "ring-1 ring-gold/70 ring-offset-2 ring-offset-linen" : ""
+                      }`}
+                    >
                       <img
                         src={media.src}
                         alt={media.alt}
@@ -399,12 +477,11 @@ export function ExperienceFlowSection() {
                       />
                     </div>
 
-                    {/* Crisp, Larger Editorial Typography */}
                     <div className="min-w-0">
-                      <div className="flex items-baseline gap-3">
+                      <div className="flex items-baseline gap-2.5">
                         <span
-                          className={`font-display text-[32px] leading-none tracking-[-0.02em] tabular-nums transition-colors duration-300 xl:text-[38px] ${
-                            isActive || flowState.completed
+                          className={`font-display text-[28px] leading-none tracking-[-0.02em] tabular-nums transition-colors duration-300 xl:text-[34px] ${
+                            isActive || isDwelling || desktopState.completed
                               ? "text-gold"
                               : isReached
                                 ? "text-antique-gold"
@@ -416,11 +493,11 @@ export function ExperienceFlowSection() {
                         <span className="eyebrow text-ink/60">{stage.label}</span>
                       </div>
 
-                      <h3 className="font-display mt-2 text-[20px] font-medium leading-[1.18] text-ink xl:text-[23px]">
+                      <h3 className="font-display mt-1.5 text-[18px] font-medium leading-[1.18] text-ink xl:text-[21px]">
                         {stage.headline}
                       </h3>
 
-                      <p className="mt-2 text-[14px] leading-[1.58] text-ink/70 xl:text-[14.5px]">
+                      <p className="mt-1.5 text-[13.5px] leading-[1.52] text-ink/70 xl:text-[14px]">
                         {stage.copy}
                       </p>
                     </div>
@@ -432,189 +509,123 @@ export function ExperienceFlowSection() {
         </div>
       </div>
 
-      {/* MOBILE & TABLET NON-LINEAR INTERACTIVE STAGE DECK (< 1024px)
-          Distinct from the House vertical timeline: curved S-wave route progress +
-          tappable 6-stage orbital rail + swipeable Framer Motion photo stage card */}
-      <div className="editorial-grid lg:hidden" data-mobile-flow="">
-        {/* Curved S-Wave Mini-Map with Interactive Stage Nodes */}
-        <div className="mb-6">
-          <div className="relative mx-auto max-w-md">
-            <svg
-              aria-hidden="true"
-              viewBox={`0 0 ${EXPERIENCE_FLOW_MOBILE_VIEWBOX.width} ${EXPERIENCE_FLOW_MOBILE_VIEWBOX.height}`}
-              className="h-14 w-full overflow-visible"
-            >
-              <path
-                d={EXPERIENCE_FLOW_MOBILE_PATH}
-                fill="none"
-                stroke="#D9C8AC"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-              <motion.path
-                d={EXPERIENCE_FLOW_MOBILE_PATH}
-                fill="none"
-                stroke="#C1984C"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-                initial={false}
-                animate={{ pathLength: Math.max(0.06, mobileWaveFraction) }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: LUXURY_EASE }}
-              />
-              {MOBILE_WAVE_NODES.map((pt, idx) => {
-                const isReached = idx <= mobileStageIndex;
-                const isCurrent = idx === mobileStageIndex;
-                return (
-                  <circle
-                    key={experienceFlowStages[idx]!.id}
-                    cx={pt.x}
-                    cy={pt.y}
-                    r={isCurrent ? 6.5 : 4.5}
-                    fill={isReached ? "#C1984C" : "#F4F0E8"}
-                    stroke={isCurrent ? "#161915" : isReached ? "#9E7832" : "#B9A789"}
-                    strokeWidth={isCurrent ? 2 : 1.5}
-                  />
-                );
-              })}
-              <motion.circle
-                cx={activeWavePoint.x}
-                cy={activeWavePoint.y}
-                r={12}
-                fill="rgba(193, 152, 76, 0.24)"
-                initial={false}
-                animate={{ cx: activeWavePoint.x, cy: activeWavePoint.y }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.5, ease: LUXURY_EASE }}
-              />
-            </svg>
-          </div>
+      {/* MOBILE & TABLET VERTICAL CURVED S-WAVE SERPENTINE SCROLL (< 1024px)
+          Winds gracefully left-to-right behind the 6 editorial milestones with
+          scroll-driven gold stroke drawing and stepped dwell stops at every stage */}
+      <div
+        ref={mobileCanvasRef}
+        data-mobile-flow=""
+        data-mobile-serpentine-progress="0.0000"
+        data-active-stage={String(mobileState.activeIndex + 1).padStart(2, "0")}
+        className="editorial-grid relative lg:hidden"
+      >
+        {/* Background Curved Vertical S-Wave SVG Path */}
+        <svg
+          aria-hidden="true"
+          viewBox={`0 0 ${EXPERIENCE_FLOW_MOBILE_VIEWBOX.width} ${EXPERIENCE_FLOW_MOBILE_VIEWBOX.height}`}
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 top-0 h-full w-full overflow-visible"
+        >
+          <path
+            d={EXPERIENCE_FLOW_MOBILE_PATH}
+            fill="none"
+            stroke="#D9C8AC"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            ref={mobileActivePathRef}
+            data-mobile-serpentine-active-path=""
+            d={EXPERIENCE_FLOW_MOBILE_PATH}
+            fill="none"
+            stroke="#C1984C"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
+          <g ref={mobileMarkerRef} data-mobile-serpentine-marker="" transform="translate(34, 60)">
+            <circle
+              r={mobileState.dwellingIndex !== null ? "18" : "13"}
+              fill="rgba(193, 152, 76, 0.3)"
+            />
+            <circle r="6.5" fill="#C1984C" stroke="#FAF8F3" strokeWidth="2.2" />
+          </g>
+        </svg>
 
-          {/* 6-Stage Quick-Select Segmented Strip */}
-          <div
-            role="tablist"
-            aria-label="Six stages of an event"
-            className="mt-2 grid grid-cols-6 gap-1.5 border-b border-[#252A23]/12 pb-3"
-          >
-            {experienceFlowStages.map((stage, idx) => {
-              const isSelected = idx === mobileStageIndex;
-              return (
-                <button
-                  key={stage.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  aria-label={`Stage ${stage.number}: ${stage.label}`}
-                  onClick={() => selectMobileStage(idx)}
-                  className={`relative flex min-h-[44px] cursor-pointer flex-col items-center justify-center rounded-sm px-1 py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C1984C] ${
-                    isSelected ? "text-[#FAF8F3]" : "text-[#4A5046] hover:text-[#161915]"
+        {/* Six Stepped Vertical Serpentine Cards */}
+        <ol className="relative z-10 m-0 list-none space-y-9 py-4 p-0">
+          {experienceFlowStages.map((stage, idx) => {
+            const media = experienceMedia[stage.imageKey];
+            const isReached = idx < mobileState.reachedCount;
+            const isActive = idx === mobileState.activeIndex && !mobileState.completed;
+            const isDwelling = mobileState.dwellingIndex === idx;
+            const alignRight = idx % 2 === 1;
+
+            return (
+              <li
+                key={stage.id}
+                data-mobile-checkpoint={stage.number}
+                className={`transition-all duration-500 ${
+                  alignRight ? "pl-5 pr-1" : "pl-1 pr-5"
+                } ${
+                  mobileState.completed || isActive || isDwelling
+                    ? "opacity-100"
+                    : isReached
+                      ? "opacity-90"
+                      : "opacity-60"
+                }`}
+              >
+                <article
+                  className={`overflow-hidden border bg-ivory/96 shadow-[0_14px_34px_rgba(22,25,21,0.06)] backdrop-blur-[2px] transition-colors duration-400 ${
+                    isDwelling || isActive
+                      ? "border-gold/75"
+                      : "border-ink/10"
                   }`}
                 >
-                  {isSelected ? (
-                    <motion.span
-                      layoutId="mobile-flow-active-stage"
-                      transition={{ duration: 0.36, ease: LUXURY_EASE }}
-                      className="absolute inset-0 rounded-sm bg-[#161915]"
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink">
+                    <img
+                      src={media.src}
+                      alt={media.alt}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      style={{
+                        filter: isReached ? undefined : "saturate(0.48) brightness(0.92)",
+                      }}
+                      className={`editorial-photo h-full w-full object-cover transition-all duration-700 ${media.objectPosition ?? "object-center"}`}
                     />
-                  ) : null}
-                  <span className="t-num relative z-10 font-display text-base leading-none">
-                    {stage.number}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/82 to-transparent"
+                    />
+                    <div className="absolute bottom-3 left-4 right-4 flex items-baseline justify-between text-ivory">
+                      <span className="eyebrow text-gold">{stage.label}</span>
+                      <span className="t-num font-display text-lg leading-none text-ivory">
+                        {stage.number}
+                      </span>
+                    </div>
+                  </div>
 
-        {/* Swipeable Active Stage Showcase Card */}
-        <div
-          onTouchStart={(event) => {
-            touchStartXRef.current = event.touches[0]?.clientX ?? null;
-          }}
-          onTouchEnd={(event) => {
-            const start = touchStartXRef.current;
-            const end = event.changedTouches[0]?.clientX;
-            if (start !== null && end !== undefined && Math.abs(end - start) > 45) {
-              selectMobileStage(mobileStageIndex + (end < start ? 1 : -1));
-            }
-            touchStartXRef.current = null;
-          }}
-          className="overflow-hidden border border-[#252A23]/12 bg-[#FAF8F3]"
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.article
-              key={activeMobileStage.id}
-              initial={
-                prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: mobileDirection * 28 }
-              }
-              animate={{ opacity: 1, x: 0 }}
-              exit={
-                prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: mobileDirection * -28 }
-              }
-              transition={{ duration: 0.36, ease: LUXURY_EASE }}
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#161915]">
-                <img
-                  src={activeMobileMedia.src}
-                  alt={activeMobileMedia.alt}
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className={`h-full w-full object-cover ${activeMobileMedia.objectPosition ?? "object-center"}`}
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#161915]/75 to-transparent"
-                />
-                <div className="absolute bottom-3.5 left-4 right-4 flex items-baseline justify-between text-[#FAF8F3]">
-                  <span className="eyebrow text-[#C1984C]">{activeMobileStage.label}</span>
-                  <span className="t-num text-xs text-[#FAF8F3]/80">
-                    {activeMobileStage.number} / 06
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-8">
-                <h3 className="font-display text-[22px] font-medium leading-[1.2] text-[#161915]">
-                  {activeMobileStage.headline}
-                </h3>
-                <p className="mt-3 text-[15px] leading-[1.64] text-[#4A5046]">
-                  {activeMobileStage.copy}
-                </p>
-              </div>
-            </motion.article>
-          </AnimatePresence>
-
-          {/* Tactile Prev / Next Controls */}
-          <div className="flex items-center justify-between border-t border-[#252A23]/10 px-4 py-3 sm:px-6">
-            <button
-              type="button"
-              onClick={() => selectMobileStage(mobileStageIndex - 1)}
-              disabled={mobileStageIndex === 0}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 px-2 text-xs font-medium uppercase tracking-[0.14em] text-[#252A23] transition-colors hover:text-[#9E7832] disabled:cursor-not-allowed disabled:opacity-35"
-            >
-              <ArrowLeft className="size-4 text-[#9E7832]" />
-              <span>Previous</span>
-            </button>
-
-            <span className="text-[11px] uppercase tracking-[0.16em] text-[#4A5046]">
-              Swipe or tap stage
-            </span>
-
-            <button
-              type="button"
-              onClick={() => selectMobileStage(mobileStageIndex + 1)}
-              disabled={mobileStageIndex === experienceFlowStages.length - 1}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 px-2 text-xs font-medium uppercase tracking-[0.14em] text-[#252A23] transition-colors hover:text-[#9E7832] disabled:cursor-not-allowed disabled:opacity-35"
-            >
-              <span>Next</span>
-              <ArrowRight className="size-4 text-[#9E7832]" />
-            </button>
-          </div>
-        </div>
+                  <div className="p-5 sm:p-6">
+                    <h3 className="font-display text-[21px] font-medium leading-[1.2] text-ink">
+                      {stage.headline}
+                    </h3>
+                    <p className="mt-2.5 text-[14.5px] leading-[1.6] text-ink/72">
+                      {stage.copy}
+                    </p>
+                  </div>
+                </article>
+              </li>
+            );
+          })}
+        </ol>
       </div>
 
       {/* Restrained Closing Line */}
-      <div className="editorial-grid pt-14 md:pt-20">
-        <div className="border-t border-ink/14 pt-6">
-          <p className="font-display text-[24px] font-normal leading-[1.25] tracking-[-0.01em] text-ink md:text-[28px]">
+      <div className="editorial-grid pt-12 md:pt-16">
+        <div className="border-t border-ink/10 pt-6">
+          <p className="font-display !italic text-[24px] font-normal leading-[1.25] tracking-[-0.01em] text-ink md:text-[28px]">
             {experienceFlowIntro.closingLine}
           </p>
         </div>

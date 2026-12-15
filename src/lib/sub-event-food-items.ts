@@ -759,8 +759,8 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
   /* ------------------------------ CORPORATE ------------------------------- */
   "corporate/product-launches": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.tablescapeBallroomBuffet,
-      alt: "Clean architectural hospitality counter styled for a refined product launch",
+      src: DRIVE_PHOTOS.forestGeometricCounter,
+      alt: "Sleek geometric black-and-gold architectural buffet line under chandeliers for a refined product launch",
       label: "Launch Hospitality Floor",
     },
     heroDishSpotlight: {
@@ -799,8 +799,8 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "corporate/brand-activations": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.rusticSetupLights,
-      alt: "Illuminated experiential hospitality pavilion built for brand activations",
+      src: DRIVE_PHOTOS.canePavilionBrigade,
+      alt: "Backlit woven-cane architectural pagoda pavilion staffed by uniformed hosts for brand activations",
       label: "Experiential Pavilion",
     },
     heroDishSpotlight: {
@@ -839,8 +839,8 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "corporate/annual-meets": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.oliveGreenBuffetLine,
-      alt: "Structured multi-bay buffet line prepared for an annual corporate meet",
+      src: DRIVE_PHOTOS.royalGreenFlutedPizzaLine,
+      alt: "Fluted backlit royal-green multi-bay buffet line prepared for an annual corporate meet",
       label: "Annual Meet Dining",
     },
     heroDishSpotlight: {
@@ -919,8 +919,8 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "corporate/conferences": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.tablescapeIndoorBrass,
-      alt: "Precision indoor conference buffet corridor styled by Diamond Hospitality",
+      src: DRIVE_PHOTOS.tablescapeWhiteBrigade,
+      alt: "Clean indoor white conference buffet corridor tended by uniformed Diamond Hospitality chefs",
       label: "Conference Dining Corridor",
     },
     heroDishSpotlight: {
@@ -959,8 +959,8 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "corporate/town-halls": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.rusticWoodenCounterWide,
-      alt: "Expansive multi-bay wooden hospitality counter built for company town halls",
+      src: DRIVE_PHOTOS.rusticTeakPergola,
+      alt: "Expansive multi-bay handcrafted teakwood pergola catering counter built for company town halls",
       label: "Multi-Bay Town Hall Line",
     },
     heroDishSpotlight: {
@@ -999,8 +999,8 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "corporate/boardroom-dinners": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.qawaliCandlelitTable,
-      alt: "Intimate candlelit executive dining table styled for private boardroom dinners",
+      src: DRIVE_PHOTOS.intimateBuffetSteward,
+      alt: "Boutique indoor copper-chafer buffet tended by a suited steward for private boardroom dinners",
       label: "Executive Private Table",
     },
     heroDishSpotlight: {
@@ -1039,8 +1039,8 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "corporate/team-celebrations": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.forestCanopyChandeliers,
-      alt: "Warm canopy-lit evening dining lawn for relaxed corporate team celebrations",
+      src: DRIVE_PHOTOS.oliveGreenVintageTrolley,
+      alt: "Floral-draped vintage emerald buffet trolley and twilight garden setup for relaxed corporate team celebrations",
       label: "Team Celebration Lawn",
     },
     heroDishSpotlight: {
@@ -1079,8 +1079,8 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "corporate/institutional-gatherings": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.goldenBuffetBrass,
-      alt: "Dignified brass chafing buffet arranged for institutional and diplomatic hosting",
+      src: DRIVE_PHOTOS.goldenBuffetPlateCrest,
+      alt: "Architectural brass-and-gold Diamond Hospitality counter prepared for dignified institutional hosting",
       label: "Institutional Banquet Line",
     },
     heroDishSpotlight: {
@@ -1160,8 +1160,8 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "private/anniversaries": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.redRoseTwilightTables,
-      alt: "Romantic candlelit twilight dinner tables styled for an anniversary evening",
+      src: DRIVE_PHOTOS.qawaliCandlelitTable,
+      alt: "Romantic candlelit evening dinner table with brass lanterns styled for an anniversary evening",
       label: "Candlelit Anniversary Table",
     },
     heroDishSpotlight: {
@@ -1240,9 +1240,9 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "private/family-gatherings": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.forestBanquetGathering,
-      alt: "Warm garden family table arranged for multi-generational gatherings",
-      label: "Family Garden Table",
+      src: DRIVE_PHOTOS.intimateTurbanedHosts,
+      alt: "Warm charcoal-and-brass indoor catering buffet tended by turbaned hosts for multi-generational family gatherings",
+      label: "Family Hospitality Table",
     },
     heroDishSpotlight: {
       src: DRIVE_PHOTOS.foodIndianPaneerRich,
@@ -1280,9 +1280,9 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "private/house-parties": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.whiteWoodenTwilightBuffet,
-      alt: "Compact illuminated twilight terrace bar and small-plate setup for house parties",
-      label: "Terrace Evening Setup",
+      src: DRIVE_PHOTOS.intimateCharcoalLanterns,
+      alt: "Candlelit charcoal-linen intimate buffet with glowing lanterns styled for home house parties",
+      label: "Intimate Evening Setup",
     },
     heroDishSpotlight: {
       src: "/images/diamond/official/food/cherry-blossom-sushi-maki.webp",
@@ -1321,8 +1321,8 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
   /* ------------------------------ COMMUNITY ------------------------------- */
   "community/religious-cultural-gatherings": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.tablescapeCopperUrns,
-      alt: "Gleaming traditional copper vessels prepared for pure Satvik and religious gatherings",
+      src: DRIVE_PHOTOS.whiteWoodenLawnCurve,
+      alt: "Sweeping sunlit curved white wooden buffet prepared for pure Satvik and religious gatherings",
       label: "Pure Satvik Hospitality",
     },
     heroDishSpotlight: {
@@ -1361,9 +1361,9 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "community/community-feasts": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.goldenBuffetChefs,
-      alt: "Full Diamond Hospitality culinary brigade prepared for a grand community feast",
-      label: "Community Feast Brigade",
+      src: DRIVE_PHOTOS.tablescapeMarqueeGrand,
+      alt: "Soaring draped marquee banquet pavilion with symmetrical multi-bay brass buffet lines arranged for grand community feasts",
+      label: "Community Feast Line",
     },
     heroDishSpotlight: {
       src: "/images/diamond/official/food/gujarat-ni-rasoi-swati.webp",
@@ -1401,9 +1401,9 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "community/festival-gatherings": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.qawaliGoldenCanopy,
-      alt: "Illuminated golden festive canopy welcoming community families at dusk",
-      label: "Festive Evening Canopy",
+      src: DRIVE_PHOTOS.rusticTimberTwilight,
+      alt: "Warm amber-lit carved timber outdoor festive buffet glowing under evening trees",
+      label: "Festive Evening Buffet",
     },
     heroDishSpotlight: {
       src: DRIVE_PHOTOS.sweetsArtisanJalebi,
@@ -1442,9 +1442,9 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
   /* ----------------------------- LARGE SCALE ------------------------------ */
   "large-scale/exhibitions": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.rusticWoodenCounterWide,
-      alt: "Expansive multi-zone wooden exhibition hospitality counter by Diamond Hospitality",
-      label: "Multi-Zone Exhibition Line",
+      src: DRIVE_PHOTOS.tablescapeAerialGala,
+      alt: "High-angle view of a massive multi-zone exhibition hospitality floor and banquet layout by Diamond Hospitality",
+      label: "Multi-Zone Exhibition Floor",
     },
     heroDishSpotlight: {
       src: DRIVE_PHOTOS.foodOrientalWok,
@@ -1482,8 +1482,8 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "large-scale/sports-events": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.tablescapeBallroomBuffet,
-      alt: "Elevated hospitality lounge buffet styled for live sporting arenas",
+      src: DRIVE_PHOTOS.royalGreenDiagonalSweep,
+      alt: "Illuminated wide fluted royal-green hospitality buffet line styled for live sporting arenas",
       label: "Arena Hospitality Suite",
     },
     heroDishSpotlight: {
@@ -1522,8 +1522,8 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "large-scale/concerts": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.rusticSetupLights,
-      alt: "Illuminated open-air festival and concert hospitality counters at night",
+      src: DRIVE_PHOTOS.rusticTeakHosts,
+      alt: "Illuminated handcrafted teakwood concert grounds food counters tended by uniformed hosts",
       label: "Concert Grounds Service",
     },
     heroDishSpotlight: {
@@ -1562,8 +1562,8 @@ export const SUB_EVENT_DRIVE_MEDIA: Record<string, SubEventDriveMedia> = {
 
   "large-scale/festivals": {
     heroBackdrop: {
-      src: DRIVE_PHOTOS.forestCanopyChandeliers,
-      alt: "Grand illuminated open-air festival dining grounds by Diamond Hospitality",
+      src: DRIVE_PHOTOS.whiteWoodenLawnTables,
+      alt: "Expansive twilight outdoor festival lawn filled with dressed round dining tables by Diamond Hospitality",
       label: "Grand Festival Grounds",
     },
     heroDishSpotlight: {

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { MagneticControl } from "@/components/framer-motion-primitives";
 import { experienceSixthSense } from "@/lib/experience-data";
 import { DIAMOND_APPROVED_MARK_SRC, experienceMedia } from "@/lib/experience-media";
 
@@ -43,8 +44,8 @@ export function ExperienceSixthSenseSection() {
           if (photo) {
             tl.fromTo(
               photo,
-              { scale: 1.035 },
-              { scale: 1, duration: 0.95, ease: "power3.out" },
+              { scale: 1.07 },
+              { scale: 1, duration: 1.15, ease: "power3.out" },
               0,
             );
           }
@@ -114,12 +115,12 @@ export function ExperienceSixthSenseSection() {
       id="sixth-sense"
       aria-labelledby="sixth-sense-heading"
       data-header-theme="dark"
-      className="bg-[#161915] text-[#FAF8F3]"
+      className="border-t border-ivory/15 bg-ink text-ivory"
     >
-      {/* Full-Width 40% / 60% Grand Concluding Composition (~510px desktop) */}
-      <div className="grid w-full grid-cols-1 lg:min-h-[520px] lg:grid-cols-[40%_60%]">
-        {/* LEFT 40%: Prominent Diamond Mark, Large Ochre 06, Rozha One अंतर्बोध & THE DIAMOND INSTINCT */}
-        <div className="flex flex-col justify-between bg-[#161915] px-5 py-12 sm:px-8 md:px-12 lg:px-14 lg:py-12 xl:px-16">
+      {/* Full-Width 40% / 60% Grand Concluding Composition */}
+      <div className="grid w-full grid-cols-1 lg:min-h-[540px] lg:grid-cols-[40%_60%]">
+        {/* LEFT 40%: Prominent Diamond Mark, Large Gold 06, Rozha One अंतर्बोध & THE DIAMOND INSTINCT */}
+        <div className="flex flex-col justify-between border-b border-ivory/15 bg-ink px-5 py-12 sm:px-8 md:px-12 lg:border-b-0 lg:border-r lg:px-14 lg:py-12 xl:px-16">
           <div className="flex items-start justify-between gap-4 sm:gap-6">
             <img
               data-sixth-mark=""
@@ -131,43 +132,43 @@ export function ExperienceSixthSenseSection() {
             <span
               data-sixth-numeral=""
               aria-hidden="true"
-              className="font-display text-[76px] leading-[0.82] tracking-[-0.04em] text-[#C1984C] tabular-nums sm:text-[112px] lg:text-[124px] xl:text-[142px]"
+              className="t-num font-display text-[76px] leading-[0.82] tracking-[-0.04em] text-gold sm:text-[112px] lg:text-[124px] xl:text-[142px]"
             >
               {experienceSixthSense.number}
             </span>
           </div>
 
-          <div className="mt-8 lg:mt-8">
+          <div className="mt-8">
             <div
               lang="hi"
               data-sixth-hindi=""
-              className="font-rozha overflow-visible pb-1 pt-2 text-left text-[clamp(3.1rem,12.5vw,4.5rem)] leading-[1.3] text-[#FAF8F3] lg:text-[clamp(4.5rem,5.8vw,6rem)]"
+              className="font-rozha overflow-visible pb-1 pt-2 text-left text-[clamp(3.1rem,12.5vw,4.5rem)] leading-[1.3] text-ivory lg:text-[clamp(4.5rem,5.8vw,6rem)]"
             >
               {experienceSixthSense.hindi}
             </div>
 
             <div data-sixth-label="" className="mt-3 flex items-center gap-3.5">
-              <span aria-hidden="true" className="block h-px w-8 bg-[#C1984C]/60" />
-              <p className="eyebrow text-[#C1984C]">{experienceSixthSense.englishLabel}</p>
+              <span aria-hidden="true" className="block h-px w-8 bg-gold/65" />
+              <p className="eyebrow text-gold">{experienceSixthSense.englishLabel}</p>
             </div>
           </div>
         </div>
 
         {/* RIGHT 60%: Full-Bleed Attentive Hospitality Photograph + Lower Dark Overlay Narrative */}
-        <div className="relative flex min-h-[440px] flex-col justify-end overflow-hidden bg-[#252A23] lg:min-h-[520px]">
+        <div className="relative flex min-h-[440px] flex-col justify-end overflow-hidden bg-ink lg:min-h-[540px]">
           <img
             data-sixth-photo=""
             src={serviceMedia.src}
             alt={serviceMedia.alt}
             loading="lazy"
             decoding="async"
-            className={`absolute inset-0 h-full w-full object-cover ${serviceMedia.objectPosition ?? "object-center"}`}
+            referrerPolicy="no-referrer"
+            className={`editorial-photo absolute inset-0 h-full w-full object-cover ${serviceMedia.objectPosition ?? "object-center"}`}
           />
 
-          {/* Carefully Graded Lower Dark Scrim Cradling the Final Narrative */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#161915]/96 via-[#161915]/68 via-[48%] to-[#161915]/15"
+            className="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 via-[48%] to-ink/15"
           />
 
           <div className="relative z-10 px-5 pb-9 pt-28 sm:px-8 md:px-12 lg:px-14 lg:pb-11 xl:px-16">
@@ -176,7 +177,7 @@ export function ExperienceSixthSenseSection() {
               role="heading"
               aria-level={2}
               data-sixth-title=""
-              className="font-display text-[30px] font-medium leading-[1.1] tracking-[-0.015em] text-[#FAF8F3] md:text-[36px] lg:text-[40px]"
+              className="font-display text-[30px] font-medium leading-[1.1] tracking-[-0.015em] text-ivory md:text-[36px] lg:text-[40px]"
             >
               {experienceSixthSense.headline}
             </div>
@@ -188,7 +189,7 @@ export function ExperienceSixthSenseSection() {
               {experienceSixthSense.paragraphs.map((paragraph, idx) => (
                 <p
                   key={paragraph}
-                  className={idx === 2 ? "text-[#FAF8F3]/94" : "text-[#FAF8F3]/80"}
+                  className={idx === 2 ? "text-ivory/95" : "text-ivory/80"}
                 >
                   {paragraph}
                 </p>
@@ -198,20 +199,22 @@ export function ExperienceSixthSenseSection() {
         </div>
       </div>
 
-      {/* Integrated Enquiry CTA Directly Beneath Subtle Ochre Separator */}
-      <div className="border-t border-[#C1984C]/35 bg-[#161915]">
-        <div className="editorial-grid flex flex-col items-start justify-between gap-6 py-8 md:flex-row md:items-center md:py-9">
-          <p className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.01em] text-[#FAF8F3] md:text-[30px]">
+      {/* Integrated Enquiry CTA Directly Beneath Subtle Gold Hairline */}
+      <div className="border-t border-gold/30 bg-ink">
+        <div className="editorial-grid flex flex-col items-start justify-between gap-6 py-9 md:flex-row md:items-center md:py-10">
+          <p className="font-display !italic text-[24px] font-normal leading-[1.2] tracking-[-0.01em] text-ivory md:text-[30px]">
             {experienceSixthSense.enquiryHeadline}
           </p>
 
-          <Link
-            to={experienceSixthSense.ctaTo}
-            className="group inline-flex min-h-12 shrink-0 items-center gap-4 bg-[#C1984C] px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#161915] transition-colors duration-200 hover:bg-[#FAF8F3]"
-          >
-            {experienceSixthSense.ctaLabel}
-            <ArrowRight className="ih-arrow size-3.5" />
-          </Link>
+          <MagneticControl>
+            <Link
+              to={experienceSixthSense.ctaTo}
+              className="t-button group inline-flex min-h-12 shrink-0 items-center gap-4 bg-gold px-7 py-3.5 font-semibold text-ink transition-colors duration-300 hover:bg-ivory"
+            >
+              <span>{experienceSixthSense.ctaLabel}</span>
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </MagneticControl>
         </div>
       </div>
     </section>

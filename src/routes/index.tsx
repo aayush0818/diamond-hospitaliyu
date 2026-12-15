@@ -15,7 +15,6 @@ import {
 } from "@/components/home-refinements";
 import { SignatureOfferings } from "@/components/signature-offerings";
 import { HomeFinalCta, HomeVenueSection } from "@/components/home-venues";
-import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
 import {
   HOME_GALLERY_SECTION,
   HOME_GALLERY_SHOTS,
@@ -25,9 +24,9 @@ import {
 } from "@/lib/home-data";
 import diamondLogo from "@/assets/diamond-hospitality-logo.png.asset.json";
 import { SiteFooter, SiteHeader } from "@/components/site";
+import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
 
-const officialLoaderPhoto =
-  "/images/diamond/official/thematic-events/chandelier-pavilion-dining.webp";
+const officialLoaderPhoto = DRIVE_PHOTOS.qawaliCandlelitTable;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -198,7 +197,7 @@ function Home() {
         </div>
       </section>
 
-      <AboutUsSection image={DRIVE_PHOTOS.qawaliLanternDetail} />
+      <AboutUsSection image={DRIVE_PHOTOS.qawaliCandlelitTable} />
 
       <RangeSwitcher items={HOME_RANGE_ITEMS} />
       <StatisticsStrip />

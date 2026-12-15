@@ -10,12 +10,13 @@ import {
   tokenizeManifestoParagraphs,
 } from "./editorial-layouts";
 
-test("split navigation has balanced 3 + 3 distinct links framing the centered logo", () => {
-  assert.equal(SPLIT_NAV_LEFT_LINKS.length, 3);
+test("split navigation has 4 + 3 distinct links including Diamond Sweets framing the centered logo", () => {
+  assert.equal(SPLIT_NAV_LEFT_LINKS.length, 4);
   assert.equal(SPLIT_NAV_RIGHT_LINKS.length, 3);
 
   const allRoutes = [...SPLIT_NAV_LEFT_LINKS, ...SPLIT_NAV_RIGHT_LINKS].map((l) => l.to);
-  assert.equal(new Set(allRoutes).size, 6);
+  assert.equal(new Set(allRoutes).size, 7);
+  assert.equal(allRoutes.includes("/sweets"), true);
   assert.equal(
     SPLIT_NAV_LEFT_LINKS.find((l) => l.to === "/events")?.hasDropdown,
     true,

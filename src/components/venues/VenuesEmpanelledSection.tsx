@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Expand, MapPin } from "lucide-react";
-import { LuxuryReveal } from "@/components/framer-motion-primitives";
+import {
+  LuxuryReveal,
+  MagneticControl,
+  MaskedEditorialLines,
+} from "@/components/framer-motion-primitives";
 import {
   buildVenueEnquirySearch,
   EMPANELLED_SECTION,
@@ -27,23 +31,23 @@ export function VenuesEmpanelledSection() {
     >
       <div className="editorial-grid">
         {/* Section header */}
-        <LuxuryReveal className="grid grid-cols-1 items-end gap-8 border-b border-ink/15 pb-12 lg:grid-cols-12 lg:gap-6 lg:pb-16">
+        <LuxuryReveal className="grid grid-cols-1 items-end gap-8 border-b border-ink/10 pb-12 lg:grid-cols-12 lg:gap-6 lg:pb-16">
           <div className="lg:col-span-6">
             <div className="flex items-center gap-3.5">
-              <span aria-hidden="true" className="h-px w-7 bg-antique-gold" />
+              <span aria-hidden="true" className="h-px w-8 bg-antique-gold" />
               <p className="eyebrow text-antique-gold">{EMPANELLED_SECTION.eyebrow}</p>
             </div>
-            <h2
-              id="empanelled-venues-heading"
-              className="mt-4 not-italic leading-[1.06] text-ink"
-            >
-              {EMPANELLED_SECTION.headline}
-            </h2>
+            <MaskedEditorialLines
+              as="h2"
+              text={EMPANELLED_SECTION.headline}
+              maxCharsPerLine={28}
+              className="t-h2 mt-4 text-ink"
+            />
           </div>
 
           <div className="space-y-4 lg:col-span-5 lg:col-start-8">
             {EMPANELLED_SECTION.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="text-[16px] leading-[1.68] text-ink/72">
+              <p key={paragraph} className="t-body text-ink/72">
                 {paragraph}
               </p>
             ))}
@@ -160,16 +164,20 @@ export function VenuesEmpanelledSection() {
                         alt={leadPhoto.alt}
                         loading="lazy"
                         decoding="async"
+                        referrerPolicy="no-referrer"
                         style={{ objectPosition: leadPhoto.objectPosition }}
                         className="editorial-photo absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] group-hover:scale-[1.035]"
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/82 via-ink/24 to-transparent"
                       />
+                      <div className="pointer-events-none absolute left-5 top-5 border border-ivory/20 bg-ink/72 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-ivory backdrop-blur-sm">
+                        {venue.locationLabel}
+                      </div>
                       <div className="pointer-events-none absolute inset-x-5 bottom-4 flex items-end justify-between gap-4">
                         <span className="text-[10.5px] font-medium uppercase tracking-[0.16em] text-ivory/90">
-                          <span className="mr-2 text-gold">01</span>
+                          <span className="t-num mr-2 text-gold">FIG. {venue.number}</span>
                           {leadPhoto.caption}
                         </span>
                         <span className="inline-flex size-8 shrink-0 items-center justify-center border border-ivory/25 bg-ink/70 text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -254,13 +262,15 @@ export function VenuesEmpanelledSection() {
                 {/* Part D — Actions Row */}
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                    <Link
-                      to="/contact"
-                      search={buildVenueEnquirySearch(venue.name)}
-                      className="inline-flex min-h-[46px] w-full items-center justify-center border border-ink bg-ink px-6 py-3 text-[11px] font-semibold uppercase tracking-[.14em] text-ivory transition-colors duration-300 hover:border-antique-gold hover:bg-antique-gold hover:text-ink sm:w-auto"
-                    >
-                      Enquire about this venue
-                    </Link>
+                    <MagneticControl className="w-full sm:w-auto">
+                      <Link
+                        to="/contact"
+                        search={buildVenueEnquirySearch(venue.name)}
+                        className="t-button inline-flex min-h-[46px] w-full items-center justify-center border border-ink bg-ink px-6 py-3 uppercase tracking-[.14em] text-ivory transition-colors duration-300 hover:border-antique-gold hover:bg-antique-gold hover:text-ink sm:w-auto"
+                      >
+                        Enquire about this venue
+                      </Link>
+                    </MagneticControl>
 
                     <a
                       href={venue.websiteUrl}

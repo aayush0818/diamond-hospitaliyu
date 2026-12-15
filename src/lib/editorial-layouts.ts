@@ -5,20 +5,28 @@
 
 export interface SplitNavLink {
   readonly label: string;
-  readonly to: "/house" | "/menu" | "/events" | "/diamond-experience" | "/venues" | "/gallery";
+  readonly to:
+    | "/house"
+    | "/menu"
+    | "/events"
+    | "/diamond-experience"
+    | "/venues"
+    | "/sweets"
+    | "/gallery";
   readonly hasDropdown?: boolean;
 }
 
-/** Symmetrical 3 + 3 split navigation framing the centered Diamond crest. */
+/** Balanced split navigation framing the centered Diamond crest (4 left | crest | 3 right + Inquire). */
 export const SPLIT_NAV_LEFT_LINKS: readonly SplitNavLink[] = [
   { label: "The House", to: "/house" },
   { label: "Menu", to: "/menu" },
   { label: "Events", to: "/events", hasDropdown: true },
+  { label: "Experience", to: "/diamond-experience" },
 ] as const;
 
 export const SPLIT_NAV_RIGHT_LINKS: readonly SplitNavLink[] = [
-  { label: "Experience", to: "/diamond-experience" },
   { label: "Venues", to: "/venues" },
+  { label: "Diamond Sweets", to: "/sweets" },
   { label: "Gallery", to: "/gallery" },
 ] as const;
 

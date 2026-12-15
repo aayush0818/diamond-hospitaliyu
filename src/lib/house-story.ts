@@ -1,5 +1,7 @@
 /** Approved House story, Legacy timeline, Four Ds, and Community & CSR data. */
 
+import { DRIVE_PHOTOS } from "./drive-highlights";
+
 export const houseAbout = [
   "In 1981, Rajesh Shah began preparing food for ten people out of a modest kitchen in Matunga. Neighbourhood families noticed the care in the cooking, returned for their next gathering, and introduced Diamond to theirs.",
   "Four decades on, the kitchens are larger, the menus span regional Indian and global traditions, and the venues stretch across Mumbai and Thane. What has not changed is how decisions are made: directly by the family whose name stands on the work.",
@@ -185,9 +187,9 @@ export const houseTimeline: readonly LegacyMilestone[] = [
     emphasis: true,
     narrative: false,
     image: {
-      src: "/images/diamond/official/events/crimson-pavilion-chefs-wide.webp",
-      alt: "Uniformed Diamond Hospitality culinary brigade inside a wide illuminated banquet pavilion prepared for evening service",
-      objectPosition: "50% 44%",
+      src: DRIVE_PHOTOS.royalGreenChefBrigade,
+      alt: "Uniformed Diamond Hospitality culinary brigade in crisp white toques standing behind gleaming brass chafers on a royal-green banquet buffet",
+      objectPosition: "50% 42%",
       caption: "Dedicated banquet-hall dining and uniformed kitchen service",
     },
   },
@@ -279,8 +281,8 @@ export const houseTimeline: readonly LegacyMilestone[] = [
     emphasis: true,
     narrative: false,
     image: {
-      src: "/images/diamond/official/events/white-gold-lawn-banquet-chefs.webp",
-      alt: "Twilight outdoor Diamond Hospitality lawn banquet with illuminated dining tables and uniformed chefs",
+      src: DRIVE_PHOTOS.goldenBuffetEveningArch,
+      alt: "Illuminated golden jali-arch catering buffet tended by turbaned Diamond Hospitality stewards with gleaming brass urns",
       objectPosition: "50% 46%",
       caption: "Contemporary hospitality led across generations",
     },
@@ -524,8 +526,8 @@ export const communityGatheringsGroup = {
   summary:
     "High-volume community catering engagements delivered for major religious observances and centenary celebrations.",
   image: {
-    src: "/images/diamond/official/events/daytime-garden-pavilion-buffet.webp",
-    alt: "Daytime open-air garden pavilion with long draped buffet counters and welcoming Diamond Hospitality service setup",
+    src: DRIVE_PHOTOS.whiteWoodenLawnCurve,
+    alt: "Sweeping sunlit curved white wooden buffet stretching across manicured outdoor grounds for large-scale community hospitality by Diamond Hospitality",
     caption: "Large-scale dining coordination by Diamond Hospitality",
   },
 } as const;

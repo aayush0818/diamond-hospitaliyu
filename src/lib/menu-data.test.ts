@@ -23,16 +23,24 @@ const PUBLIC_ROOT = path.resolve(process.cwd(), "public");
 
 test("Menu Hero and section headings match editorial brief specifications", () => {
   assert.equal(menuHeroCopy.eyebrow, "DIAMOND / THE MENU");
-  assert.equal(menuHeroCopy.headline, "Food shaped around the occasion.");
-  assert.equal(thematicSectionCopy.eyebrow, "01 / THEMATIC EXPERIENCES");
-  assert.equal(thematicSectionCopy.headline, "Menus that transform the room.");
-  assert.equal(cuisineSectionCopy.eyebrow, "02 / THE CUISINE COLLECTION");
-  assert.equal(cuisineSectionCopy.headline, "From the Kitchens");
+  assert.equal(menuHeroCopy.headline, "A world of flavours. Countless ways to celebrate.");
+  assert.equal(cuisineSectionCopy.eyebrow, "01 / THE CUISINE COLLECTION");
+  assert.equal(cuisineSectionCopy.headline, "A World of Flavours");
+  assert.equal(thematicSectionCopy.eyebrow, "02 / THEMATIC EXPERIENCES");
+  assert.equal(thematicSectionCopy.headline, "Step into a world of its own.");
   assert.equal(onePlateCopy.eyebrow, "03 / BEHIND EVERY PLATE");
   assert.equal(onePlateCopy.headline, "One plate. Many hands.");
   assert.equal(
     onePlateCopy.closingLine,
     "Every finished plate carries the discipline of the entire kitchen.",
+  );
+
+  const menuRouteSrc = fs.readFileSync(path.resolve(process.cwd(), "src/routes/menu.tsx"), "utf8");
+  const cuisinesPos = menuRouteSrc.indexOf("<CuisineCollectionSection");
+  const thematicPos = menuRouteSrc.indexOf("<ThematicMenusSection");
+  assert.ok(
+    cuisinesPos > 0 && thematicPos > cuisinesPos,
+    "CuisineCollectionSection must render before ThematicMenusSection on /menu",
   );
 });
 

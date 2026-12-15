@@ -151,12 +151,12 @@ export function Navigation13({ light = false }: { light?: boolean }) {
       >
         <div
           onMouseLeave={() => setHoveredNavRoute(null)}
-          className="editorial-grid grid h-[74px] grid-cols-[1fr_auto_1fr] items-center gap-4 lg:h-[94px] lg:gap-8"
+          className="editorial-grid grid h-[74px] grid-cols-[1fr_auto_1fr] items-center gap-3 lg:h-[94px] lg:gap-5 xl:gap-7"
         >
-          {/* ZONE 1 (LEFT): Balanced 3-link split rail on desktop; subtle mobile status spacer */}
+          {/* ZONE 1 (LEFT): Balanced 4-link split rail on desktop; mobile quick Inquire */}
           <nav
             aria-label="Primary navigation left"
-            className="hidden items-center justify-start gap-7 lg:flex xl:gap-9"
+            className="hidden items-center justify-start gap-4 lg:flex xl:gap-7"
           >
             {SPLIT_NAV_LEFT_LINKS.map(renderSplitLink)}
           </nav>
@@ -187,16 +187,16 @@ export function Navigation13({ light = false }: { light?: boolean }) {
             />
           </Link>
 
-          {/* ZONE 3 (RIGHT): Balanced 3-link split rail (ending with Gallery) + Inquire CTA + Menu trigger */}
-          <div className="flex items-center justify-end gap-4 sm:gap-5 xl:gap-7">
+          {/* ZONE 3 (RIGHT): Balanced 3-link split rail (Venues, Diamond Sweets, Gallery) + Inquire CTA on desktop; mobile drawer trigger on < lg */}
+          <div className="flex items-center justify-end gap-4 xl:gap-6">
             <nav
               aria-label="Primary navigation right"
-              className="hidden items-center gap-6 lg:flex xl:gap-8"
+              className="hidden items-center gap-4 lg:flex xl:gap-7"
             >
               {SPLIT_NAV_RIGHT_LINKS.map(renderSplitLink)}
             </nav>
 
-            {/* Mobile/Tablet direct Gallery link on the right side (replacing Index label) */}
+            {/* Mobile/Tablet direct Gallery link on the right side */}
             <Link
               to="/gallery"
               className={`text-[11px] font-medium uppercase tracking-[0.15em] transition-colors duration-200 lg:hidden ${
@@ -208,12 +208,12 @@ export function Navigation13({ light = false }: { light?: boolean }) {
 
             <span
               aria-hidden="true"
-              className={`hidden h-4 w-px xl:block ${isLightTone ? "bg-ink/18" : "bg-ivory/20"}`}
+              className={`hidden h-4 w-px lg:block ${isLightTone ? "bg-ink/18" : "bg-ivory/20"}`}
             />
 
             <Link
               to="/contact"
-              className={`group hidden items-center gap-2 border px-4 py-2 text-[10.5px] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 xl:inline-flex ${
+              className={`group hidden shrink-0 items-center gap-2 border px-3.5 py-2 text-[10.5px] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 lg:inline-flex xl:px-4 ${
                 isLightTone
                   ? "border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-ivory"
                   : "border-gold/55 text-gold hover:border-gold hover:bg-gold hover:text-ink"
@@ -230,7 +230,7 @@ export function Navigation13({ light = false }: { light?: boolean }) {
               aria-expanded={open}
               aria-controls="editorial-nav-overlay"
               onClick={() => setOpen((prev) => !prev)}
-              className="group inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-current transition-colors duration-200 hover:text-gold"
+              className="group inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-current transition-colors duration-200 hover:text-gold lg:hidden"
             >
               {open ? <span className="hidden sm:inline">Close</span> : null}
               <span

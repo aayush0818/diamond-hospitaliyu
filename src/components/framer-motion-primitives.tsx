@@ -186,7 +186,8 @@ export function MaskedEditorialLines({
 }
 
 /**
- * Editorial clip-path image curtain with subtle scale settle and unified film grade.
+ * Editorial clip-path image curtain with 100% -> 0% vertical unmasking over 1.2s,
+ * 1.08 -> 1.0 counter-scale settle, and unified Leica film grade.
  */
 export function CurtainImage({
   src,
@@ -213,16 +214,16 @@ export function CurtainImage({
         prefersReducedMotion
           ? false
           : priority
-            ? { clipPath: "inset(4% 0% 0% 0%)" }
-            : { clipPath: "inset(11% 0% 0% 0%)", opacity: 0.72 }
+            ? { clipPath: "inset(8% 0% 0% 0%)" }
+            : { clipPath: "inset(100% 0% 0% 0%)" }
       }
       {...(priority
-        ? { animate: { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 } }
+        ? { animate: { clipPath: "inset(0% 0% 0% 0%)" } }
         : {
-            whileInView: { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 },
+            whileInView: { clipPath: "inset(0% 0% 0% 0%)" },
             viewport: LUXURY_VIEWPORT,
           })}
-      transition={{ duration: 0.96, delay, ease: LUXURY_EASE }}
+      transition={{ duration: 1.2, delay, ease: LUXURY_EASE }}
       className={`relative overflow-hidden bg-ink ${className}`}
     >
       <motion.img
@@ -232,11 +233,11 @@ export function CurtainImage({
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
         referrerPolicy="no-referrer"
-        initial={prefersReducedMotion ? false : { scale: 1.07 }}
+        initial={prefersReducedMotion ? false : { scale: 1.08 }}
         {...(priority
           ? { animate: { scale: 1 } }
           : { whileInView: { scale: 1 }, viewport: LUXURY_VIEWPORT })}
-        transition={{ duration: 1.15, delay, ease: LUXURY_EASE }}
+        transition={{ duration: 1.25, delay, ease: LUXURY_EASE }}
         style={{ objectPosition }}
         className={`editorial-photo h-full w-full object-cover ${imgClassName}`}
       />
@@ -468,22 +469,26 @@ export function ScrollWrittenManifesto({
           ) : null}
         </div>
       ) : eyebrow ? (
-        <div className={`mb-8 flex items-center gap-3.5 ${centered ? "justify-center" : ""}`}>
-          <span
-            aria-hidden="true"
-            className={`h-px w-7 ${dark ? "bg-gold/70" : "bg-antique-gold/70"}`}
-          />
-          <p className={`eyebrow ${dark ? "text-gold" : "text-antique-gold"}`}>{eyebrow}</p>
-          {centered ? (
+        <div className={`mb-10 flex flex-col gap-4 ${centered ? "items-center" : "items-start"}`}>
+          <div className="flex items-center gap-3.5">
             <span
               aria-hidden="true"
-              className={`h-px w-7 ${dark ? "bg-gold/70" : "bg-antique-gold/70"}`}
+              className={`h-px w-9 ${dark ? "bg-gold/65" : "bg-antique-gold/60"}`}
             />
-          ) : null}
+            <span
+              aria-hidden="true"
+              className={`size-1.5 rotate-45 ${dark ? "bg-gold" : "bg-antique-gold"}`}
+            />
+            <span
+              aria-hidden="true"
+              className={`h-px w-9 ${dark ? "bg-gold/65" : "bg-antique-gold/60"}`}
+            />
+          </div>
+          <p className={`eyebrow ${dark ? "text-gold" : "text-antique-gold"}`}>{eyebrow}</p>
         </div>
       ) : null}
 
-      {/* Main Monumental Written Prose Canvas — zero image clutter */}
+      {/* Main Monumental Written Prose Canvas — refined serif editorial presentation */}
       <div
         className={
           hasHeadline
@@ -524,22 +529,20 @@ export function ScrollWrittenManifesto({
           className={
             hasHeadline
               ? "space-y-6 lg:col-span-8 lg:pl-6"
-              : `mx-auto max-w-4xl space-y-6 ${centered ? "text-center" : ""}`
+              : `mx-auto max-w-[54rem] space-y-7 ${centered ? "text-center" : ""}`
           }
         >
           {tokenizedParagraphs.map((words, pIdx) => (
             <p
               key={`manifesto-p-${pIdx}`}
-              className={`font-display not-italic tracking-[-0.018em] !max-w-none ${
-                bold ? "!font-semibold" : "font-normal"
+              className={`font-display not-italic !max-w-none ${
+                bold ? "font-medium tracking-[-0.014em]" : "font-normal tracking-[-0.012em]"
               } ${
                 centered ? "mx-auto text-center" : ""
               } ${
                 pIdx === 0
-                  ? bold
-                    ? "text-[clamp(1.75rem,3.1vw,2.9rem)] leading-[1.28]"
-                    : "text-[clamp(1.65rem,2.9vw,2.7rem)] leading-[1.24]"
-                  : "text-[clamp(1.38rem,2.15vw,2.05rem)] leading-[1.34]"
+                  ? "text-[clamp(1.65rem,2.75vw,2.6rem)] leading-[1.36]"
+                  : "text-[clamp(1.35rem,2.05vw,1.95rem)] leading-[1.42]"
               }`}
             >
               {words.map((token) => {
@@ -548,7 +551,7 @@ export function ScrollWrittenManifesto({
                   token.globalIndex,
                   totalWords,
                 );
-                const opacity = 0.14 + state.reveal * 0.86;
+                const opacity = 0.16 + state.reveal * 0.84;
                 const translateY = (1 - state.reveal) * 3;
                 return (
                   <span
@@ -570,16 +573,26 @@ export function ScrollWrittenManifesto({
 
           {signature ? (
             <div
-              className={`mt-10 pt-6 transition-opacity duration-500 ${
-                centered ? "mx-auto max-w-xl border-t text-center" : "border-t"
-              } ${dark ? "border-ivory/16" : "border-ink/14"}`}
+              className={`mt-12 pt-7 transition-opacity duration-500 ${
+                centered ? "mx-auto max-w-md text-center" : ""
+              }`}
               style={{
-                opacity: 0.25 + signatureReveal * 0.75,
+                opacity: 0.35 + signatureReveal * 0.65,
                 transform: `translate3d(0, ${((1 - signatureReveal) * 8).toFixed(1)}px, 0)`,
               }}
             >
+              <div
+                className={`mb-5 h-px w-full overflow-hidden ${
+                  dark ? "bg-ivory/15" : "bg-ink/12"
+                }`}
+              >
+                <div
+                  className={`h-full origin-left ${dark ? "bg-gold" : "bg-antique-gold"}`}
+                  style={{ transform: `scaleX(${Math.max(0.05, effectiveProgress)})` }}
+                />
+              </div>
               <p
-                className={`font-sans text-[12px] font-semibold uppercase tracking-[0.16em] ${
+                className={`font-sans text-[11px] font-medium uppercase tracking-[0.22em] ${
                   centered ? "mx-auto text-center" : ""
                 } ${dark ? "text-gold" : "text-antique-gold"}`}
               >
@@ -696,4 +709,213 @@ export function ParallaxEditorialFrame({
     </figure>
   );
 }
+
+/**
+ * Magazine-editorial media plate with strict aspect ratio framing, full 100% -> 0%
+ * clip-path curtain reveal, counter-scale settle, and perimeter micro-typography.
+ */
+export function EditorialMediaPlate({
+  src,
+  alt,
+  aspectClass = "aspect-[4/5]",
+  objectPosition = "50% 50%",
+  figureCode,
+  caption,
+  metaRight,
+  tone = "light",
+  priority = false,
+  delay = 0,
+  className = "",
+  imgClassName = "",
+  frameClassName = "",
+}: {
+  src: string;
+  alt: string;
+  aspectClass?: string;
+  objectPosition?: string;
+  figureCode?: string;
+  caption?: string;
+  metaRight?: string;
+  tone?: "light" | "dark";
+  priority?: boolean;
+  delay?: number;
+  className?: string;
+  imgClassName?: string;
+  frameClassName?: string;
+}) {
+  const dark = tone === "dark";
+  return (
+    <figure className={`group m-0 ${className}`}>
+      <CurtainImage
+        src={src}
+        alt={alt}
+        objectPosition={objectPosition}
+        priority={priority}
+        delay={delay}
+        className={`w-full ${aspectClass} ${frameClassName}`}
+        imgClassName={imgClassName}
+      />
+      {figureCode || caption || metaRight ? (
+        <figcaption
+          className={`mt-3 flex items-baseline justify-between gap-4 border-t pt-2.5 text-[10.5px] uppercase tracking-[0.15em] ${
+            dark ? "border-ivory/15 text-ivory/60" : "border-ink/10 text-ink/55"
+          }`}
+        >
+          <span className="flex min-w-0 items-baseline gap-2.5">
+            {figureCode ? (
+              <span className={`t-num shrink-0 font-medium ${dark ? "text-gold" : "text-antique-gold"}`}>
+                {figureCode}
+              </span>
+            ) : null}
+            {caption ? <span className="truncate">{caption}</span> : null}
+          </span>
+          {metaRight ? (
+            <span className="t-num shrink-0 opacity-75">{metaRight}</span>
+          ) : null}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+/**
+ * Standardized 12-column bottom-aligned architectural hero for all internal pages.
+ * Full-bleed scroll-parallax photography, calibrated obsidian gradients, masked line
+ * typography on lg:col-span-8, and a perimeter metadata ledger on lg:col-span-4.
+ */
+export function UnifiedInternalHero({
+  eyebrow,
+  headlineLines,
+  headlineText,
+  lead,
+  imageSrc,
+  imageAlt,
+  imageObjectPosition = "50% 45%",
+  breadcrumb,
+  actions,
+  bottomBar,
+  ariaLabel,
+  testId,
+}: {
+  eyebrow: string;
+  chapterIndex?: string;
+  headlineLines?: readonly string[];
+  headlineText?: string;
+  lead: string;
+  imageSrc: string;
+  imageAlt: string;
+  imageObjectPosition?: string;
+  coordinates?: string;
+  regionLabel?: string;
+  scrollHref?: string;
+  scrollLabel?: string;
+  breadcrumb?: ReactNode;
+  actions?: ReactNode;
+  bottomBar?: ReactNode;
+  ariaLabel?: string;
+  testId?: string;
+}) {
+  const heroRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+
+  return (
+    <section
+      ref={heroRef}
+      data-header-theme="dark"
+      data-testid={testId}
+      aria-label={ariaLabel ?? eyebrow}
+      className="relative isolate flex min-h-[88svh] w-full flex-col justify-end overflow-hidden bg-ink text-ivory md:min-h-[94svh]"
+    >
+      {/* Full-bleed parallax photography with multi-stop architectural scrim */}
+      <motion.div
+        style={prefersReducedMotion ? undefined : { y: bgY }}
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <motion.img
+          src={imageSrc}
+          alt={imageAlt}
+          fetchPriority="high"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          initial={prefersReducedMotion ? false : { scale: 1.07 }}
+          animate={{ scale: 1.01 }}
+          transition={{ duration: 1.25, ease: LUXURY_EASE }}
+          style={{ objectPosition: imageObjectPosition }}
+          className="editorial-photo h-full w-full object-cover will-change-transform"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-ink via-ink/44 to-ink/26"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-ink/75 to-transparent"
+        />
+      </motion.div>
+
+      <div className="editorial-grid relative z-10 w-full pb-12 pt-36 md:pb-16 lg:pb-20">
+        <div className="max-w-4xl">
+          {breadcrumb ? (
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.04, ease: LUXURY_EASE }}
+              className="mb-4"
+            >
+              {breadcrumb}
+            </motion.div>
+          ) : null}
+
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: LUXURY_EASE }}
+            className="flex items-center gap-4"
+          >
+            <span aria-hidden="true" className="h-px w-8 bg-gold/75" />
+            <p className="eyebrow text-gold">{eyebrow}</p>
+          </motion.div>
+
+          <MaskedEditorialLines
+            as="h1"
+            immediate
+            delay={0.14}
+            lines={headlineLines}
+            text={headlineText}
+            maxCharsPerLine={28}
+            className="t-h1 mt-5 text-balance text-ivory"
+          />
+
+          <motion.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.28, ease: LUXURY_EASE }}
+            className="t-lead mt-6 max-w-[58ch] text-ivory/86"
+          >
+            {lead}
+          </motion.p>
+
+          {actions ? (
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.36, ease: LUXURY_EASE }}
+              className="mt-8 flex flex-wrap items-center gap-6"
+            >
+              {actions}
+            </motion.div>
+          ) : null}
+        </div>
+      </div>
+
+      {bottomBar ? <div className="relative z-10 w-full">{bottomBar}</div> : null}
+    </section>
+  );
+}
+
 
