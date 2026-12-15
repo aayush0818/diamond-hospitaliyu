@@ -170,13 +170,6 @@ export const EMPANELLED_VENUES: readonly EmpanelledVenue[] = [
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Adara+Banquets+The+Thane+Club+Thane",
     gallery: [
       {
-        id: "adara-01",
-        src: "/images/venues/empanelled/adara-01.png",
-        alt: "Adara Banquets main indoor hall at The Thane Club styled with warm lighting and ceremony seating",
-        caption: "Main Adara banquet hall at The Thane Club prepared for a celebration",
-        objectPosition: "50% 42%",
-      },
-      {
         id: "adara-02",
         src: "/images/venues/empanelled/adara-02.png",
         alt: "Traditional marigold and peach drapery wedding mandap staged inside Adara Banquets",
@@ -189,6 +182,13 @@ export const EMPANELLED_VENUES: readonly EmpanelledVenue[] = [
         alt: "Circular floral arch backdrop and formal stage seating at Adara Banquets",
         caption: "Circular floral stage backdrop with ceremonial seating",
         objectPosition: "50% 48%",
+      },
+      {
+        id: "adara-01",
+        src: "/images/venues/empanelled/adara-01.png",
+        alt: "Adara Banquets main indoor hall at The Thane Club styled with warm lighting and ceremony seating",
+        caption: "Main Adara banquet hall at The Thane Club prepared for a celebration",
+        objectPosition: "50% 42%",
       },
       {
         id: "adara-04",

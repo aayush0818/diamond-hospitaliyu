@@ -62,7 +62,7 @@ function CategoryPage() {
   const category = getCategoryBySlug(slug)!;
 
   return (
-    <main className="overflow-x-clip bg-[#FAF8F3] text-[#252A23]">
+    <main className="overflow-x-clip bg-ivory text-ink">
       <SiteHeader />
       <CategoryPageView key={category.slug} category={category} />
       <SiteFooter />

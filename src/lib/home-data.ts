@@ -58,7 +58,7 @@ export const HOME_ABOUT_COPY = {
 
 export const HOME_RANGE_SECTION = {
   eyebrow: "03 / THE RANGE",
-  headlineLines: ["Ten culinary directions.", "One table."] as const,
+  headlineLines: ["A world of flavour.", "One signature craft."] as const,
   supporting:
     "From Indian classics and regional favourites to global influences and contemporary creations, explore ten selected directions from the Diamond menu.",
 } as const;
@@ -256,7 +256,7 @@ export const HOME_GALLERY_SHOTS: readonly HomeGalleryShot[] = [
 
 export const HOME_EVENTS_SECTION = {
   eyebrow: "05 / EVENTS",
-  headline: "Every event has its own rhythm.",
+  headline: "No two celebrations ever feel the same.",
   supporting:
     "Weddings, corporate gatherings, private celebrations, community events and large-scale productions. Each calls for a different approach, pace and attention to detail.",
   ctaLabel: "Plan your event",

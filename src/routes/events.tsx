@@ -25,7 +25,7 @@ export const Route = createFileRoute("/events")({
 
 function EventsPage() {
   return (
-    <main className="overflow-x-clip bg-[#FAF8F3] text-[#252A23]">
+    <main className="overflow-x-clip bg-ivory text-ink">
       <SiteHeader />
       <EventsLandingView />
       <SiteFooter />

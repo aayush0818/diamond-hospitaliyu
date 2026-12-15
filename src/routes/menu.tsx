@@ -16,7 +16,7 @@ export const Route = createFileRoute("/menu")({
           "Explore eleven thematic culinary worlds, ten curated cuisines, and the craft behind every plate at Diamond Hospitality.",
       },
       { property: "og:title", content: "Menu | Diamond Hospitality" },
-      { property: "og:description", content: "Come to the table." },
+      { property: "og:description", content: "Pure vegetarian craft. Unbound by cuisine." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/menu")({
 
 function MenuPage() {
   return (
-    <main className="bg-[#F4F0E8] text-[#252A23]">
+    <main className="bg-ivory text-ink">
       <SiteHeader />
       <MenuHero />
       <ThematicMenusSection />

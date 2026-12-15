@@ -1,66 +1,63 @@
-import { DRIVE_PHOTOS } from "./drive-highlights";
-
-/** Approved House story, Legacy timeline, Four Ds, and Community & Contribution data. */
+/** Approved House story, Legacy timeline, Four Ds, and Community & CSR data. */
 
 export const houseAbout = [
-  "Diamond's story began in 1981, in a small kitchen in Matunga, with food being prepared for just ten people. What started as a modest family venture gradually found its place in the neighbourhood, earning the trust of families and establishing a name for itself through the food it served.",
-  "Over the years, that little beginning grew into something much larger. New kitchens, new cuisines, familiar faces and generations of people became part of the journey. Yet, at its heart, Diamond has remained connected to the same things it started with: good food, family values and the belief that what you serve should always be worth remembering.",
-  "Today, Diamond carries that journey forward through the people, traditions and experience that have shaped it over more than four decades.",
+  "In 1981, Rajesh Shah began preparing food for ten people out of a modest kitchen in Matunga. Neighbourhood families noticed the care in the cooking, returned for their next gathering, and introduced Diamond to theirs.",
+  "Four decades on, the kitchens are larger, the menus span regional Indian and global traditions, and the venues stretch across Mumbai and Thane. What has not changed is how decisions are made: directly by the family whose name stands on the work.",
 ] as const;
 
 export const beginning = {
   date: "1981",
-  title: "Ten people. One small kitchen. The beginning of Diamond.",
-  body: "Diamond began in a small kitchen in Matunga, preparing food for just ten people. It was a modest beginning, built around the food, effort and commitment of a family.",
+  title: "Ten people in Matunga.",
+  body: "Rajesh Shah opened a small kitchen in Matunga, cooking for ten guests at a time. Word travelled from one household to the next through the consistency of the food alone.",
 };
 
 export const matunga = {
   title: "A name takes shape in Matunga.",
-  body: "In the years that followed, Diamond established its name as a caterer in Matunga, growing through the trust of the families and people it served.",
+  body: "Through steady household orders and neighbourhood trust, Diamond earned its standing as a dependable Matunga caterer.",
 };
 
 export const expansion = [
   {
     date: "1992",
-    title: "A growing presence in Mulund.",
+    title: "A foothold in Mulund.",
     venue: "Mahakavi Kalidas Natyamandir",
-    body: "Diamond's association with Mahakavi Kalidas Natyamandir in Mulund marked an important step in its journey beyond Matunga.",
+    body: "Associating with Mahakavi Kalidas Natyamandir brought Diamond beyond Matunga for the first time, opening its work to Mulund's families and civic gatherings.",
   },
   {
     date: "2009",
-    title: "A place of its own.",
+    title: "A banquet house of our own.",
     venue: "Jupiter Banquet",
-    body: "The opening of Jupiter Banquet marked a new chapter for Diamond, extending its journey into its own banquet venue.",
+    body: "Opening Jupiter Banquet gave Diamond its own dedicated venue—bringing kitchen discipline, room design, and guest flow under one roof.",
   },
   {
     date: "From 2010",
-    title: "A new scale of hospitality.",
+    title: "Stepping into five-star settings.",
     venue: null,
-    body: "From 2010 onwards, Diamond began undertaking events at five-star hotels, expanding the settings and scale of its hospitality work.",
+    body: "From 2010 onwards, Diamond began executing events inside Mumbai's five-star hotels, adapting its kitchens to larger rooms and stricter protocols.",
   },
   {
     date: "2012",
-    title: "Another milestone in Mulund.",
+    title: "Deepening roots in Mulund.",
     venue: "Asian Banquet",
-    body: "Diamond's association with Asian Banquet marked another important development in its presence in Mulund.",
+    body: "Partnering with Asian Banquet expanded Diamond's footprint in Mulund, bringing its service into another established ballroom setting.",
   },
   {
     date: "2015",
     title: "Expanding into Thane.",
     venue: "Thane Club",
-    body: "The association with Thane Club marked another step in Diamond's growing presence across the city.",
+    body: "The association with Thane Club extended Diamond's regular work across Thane's banquet and social calendar.",
   },
   {
     date: "2016",
-    title: "A new chapter at Samarambh.",
+    title: "Open-air scale at Samarambh.",
     venue: "Samarambh Lawn and Banquets",
-    body: "The association with Samarambh Lawn and Banquets added another important venue to Diamond's journey.",
+    body: "Partnering with Samarambh Lawn and Banquets added expansive twilight lawns and banquets to the spaces Diamond serves.",
   },
 ] as const;
 
 export const familyNames = ["Rajesh Shah", "Viral Shah", "Jimit Shah"] as const;
 export const familyStory =
-  "What began in a small kitchen in Matunga has grown across cuisines, venues and generations. Today, the family continues to carry the Diamond name forward, building on the experience, relationships and traditions that have shaped its journey.";
+  "Diamond remains directly led by the family that founded it—from Rajesh Shah's first kitchen in Matunga to Viral Shah and Jimit Shah guiding the kitchens, venues, and teams today.";
 
 export type LegacyTier = "major" | "narrative" | "venue";
 
@@ -80,135 +77,127 @@ export interface LegacyMilestone {
     objectPosition: string;
     caption?: string;
   };
+  archivalNote?: {
+    label: string;
+    detail: string;
+  };
   bridgeNote?: string;
 }
 
 export const legacyIntro = {
   eyebrow: "The Legacy / 1981 to Today",
-  headlineLines: ["From a small kitchen.", "A story that kept growing."],
+  headlineLines: ["How the house", "grew across the city."],
   paragraphs: [
-    "Diamond began in 1981 in a small kitchen in Matunga, preparing food for just ten people. Over the years, new venues, wider culinary possibilities and different occasions became part of the journey.",
-    "The settings changed, the tables became larger and the possibilities grew, but the story remained rooted in food, family and the people gathered around the table.",
+    "Each decade added a larger kitchen, a broader culinary repertoire, or a permanent address across Mumbai and Thane. Together, these eleven chapters trace how a neighbourhood kitchen grew into a multi-venue hospitality house.",
   ],
 } as const;
 
 /**
  * Exact 11-milestone chronology for The House Legacy section.
- * Narrative bridge years (1988, 1996, 2005) are intentionally preserved parts
- * of Diamond's storytelling.
+ * Narrative bridge years (1988, 1996, 2005) are preserved parts of the story.
+ * Early archival milestones use restrained editorial typography rather than
+ * anachronistic contemporary imagery; modern milestones (2009 to Today) carry
+ * authentic, wide, high-resolution Diamond venue and event photographs.
  */
 export const houseTimeline: readonly LegacyMilestone[] = [
   {
     index: "01",
     date: "1981",
     chapter: "The Beginning",
-    title: "Where the journey began.",
+    title: "Ten people in Matunga.",
     paragraphs: [
-      "Diamond began with a small kitchen in Matunga, preparing food for just ten people. It was a modest beginning, shaped by the belief that food could bring people together.",
-      "What started at a neighbourhood table became the foundation of a family-led journey through food and hospitality.",
+      "Rajesh Shah opened a small kitchen in Matunga, cooking for ten guests at a time. Word travelled from one household to the next through the consistency of the food alone.",
     ],
     tier: "major",
     emphasis: true,
     narrative: false,
-    image: {
-      src: "/images/diamond/official/events/small-gathering-copper-service.webp",
-      alt: "Intimate Diamond Hospitality copper chafing service table prepared for a neighbourhood family gathering",
-      objectPosition: "50% 42%",
-      caption: "Intimate table service, rooted in hospitality",
+    archivalNote: {
+      label: "Matunga · 1981",
+      detail: "First family kitchen · Ten guests per sitting",
     },
   },
   {
     index: "02",
     date: "1988",
-    chapter: "Growing Beyond the Neighbourhood",
-    title: "Growing beyond the neighbourhood kitchen.",
+    chapter: "Growing Scale",
+    title: "Outgrowing the first kitchen.",
     paragraphs: [
-      "The scale of preparation continued to grow. What started as a small kitchen was becoming the foundation of a larger operation, with food and hospitality at its centre.",
+      "Neighbourhood requests grew larger and more frequent, pushing preparation beyond a single room and laying the groundwork for a full-scale catering house.",
     ],
     tier: "narrative",
     emphasis: false,
     narrative: true,
-    bridgeNote: "From neighbourhood gatherings to a wider city rhythm",
+    bridgeNote: "From household orders to citywide celebrations",
   },
   {
     index: "03",
     date: "1992",
     chapter: "Mulund",
-    title: "A new chapter in Mulund.",
+    title: "A foothold in Mulund.",
     paragraphs: [
-      "Diamond established its presence at Mahakavi Kalidas Natyamandir, marking an important step beyond Matunga and bringing its food to a wider community.",
+      "Associating with Mahakavi Kalidas Natyamandir brought Diamond beyond Matunga for the first time, opening its work to Mulund's families and civic gatherings.",
     ],
     venueLabel: "Mahakavi Kalidas Natyamandir / Mulund",
     tier: "major",
     emphasis: true,
     narrative: false,
-    image: {
-      src: DRIVE_PHOTOS.goldenBuffetChefs,
-      alt: "Diamond Hospitality culinary team serving behind a golden architectural buffet at a large community gathering",
-      objectPosition: "50% 42%",
-      caption: "Bringing the Diamond table to a wider community",
+    archivalNote: {
+      label: "Mulund · 1992",
+      detail: "First landmark venue association beyond Matunga",
     },
   },
   {
     index: "04",
     date: "1996",
-    chapter: "Culinary Growth",
-    title: "More kitchens. More possibilities.",
+    chapter: "Culinary Range",
+    title: "More kitchens, wider repertoires.",
     paragraphs: [
-      "As the journey continued, so did the exploration of different tastes, regional influences and culinary possibilities. The Diamond table was becoming more diverse.",
+      "Menus began drawing from regional traditions across India alongside emerging international preferences, broadening what Diamond's cooks could deliver at scale.",
     ],
     tier: "narrative",
     emphasis: false,
     narrative: true,
-    image: {
-      src: DRIVE_PHOTOS.tablescapeCopperUrns,
-      alt: "Hammered copper urns and gleaming brass chafing vessels styled across a crisp Diamond Hospitality buffet",
-      objectPosition: "50% 50%",
-    },
+    bridgeNote: "Regional craft meeting wider urban tastes",
   },
   {
     index: "05",
     date: "2005",
     chapter: "Culinary Identity",
-    title: "An expanding culinary identity.",
+    title: "Menus shaped around the host.",
     paragraphs: [
-      "From familiar favourites to a wider range of culinary influences, Diamond continued to develop its food offering and bring greater variety to the occasions it served.",
+      "Rather than repeating fixed templates, the kitchen refined bespoke menus tailored to each community, season, and style of celebration.",
     ],
     tier: "narrative",
     emphasis: false,
     narrative: true,
-    image: {
-      src: DRIVE_PHOTOS.oliveGreenGardenSetup,
-      alt: "Bespoke olive-green outdoor buffet architecture and live culinary stations arranged by Diamond Hospitality",
-      objectPosition: "50% 50%",
-    },
+    bridgeNote: "From fixed spreads to bespoke menu composition",
   },
   {
     index: "06",
     date: "2009",
     chapter: "Jupiter Banquet",
-    title: "A place of our own.",
+    title: "A banquet house of our own.",
     paragraphs: [
-      "The beginning of Jupiter Banquet marked a significant milestone. Diamond now had a banquet venue of its own, opening a new chapter in its journey through food and hospitality.",
+      "Opening Jupiter Banquet gave Diamond its own dedicated venue—bringing kitchen discipline, room design, and guest flow under one roof.",
     ],
     venueLabel: "Jupiter Banquet",
     tier: "major",
     emphasis: true,
     narrative: false,
     image: {
-      src: DRIVE_PHOTOS.dubaiBallroomChandeliers,
-      alt: "Grand indoor banquet ballroom draped in crimson and antique gold with chandeliers styled by Diamond Hospitality",
-      objectPosition: "50% 50%",
-      caption: "Extending the craft into a dedicated banquet space",
+      src: "/images/diamond/official/events/crimson-pavilion-chefs-wide.webp",
+      alt: "Uniformed Diamond Hospitality culinary brigade inside a wide illuminated banquet pavilion prepared for evening service",
+      objectPosition: "50% 44%",
+      caption: "Dedicated banquet-hall dining and uniformed kitchen service",
     },
   },
   {
     index: "07",
     date: "2010 onwards",
     chapter: "Five-Star Settings",
-    title: "Taking Diamond to five-star settings.",
+    title: "Stepping into five-star settings.",
     paragraphs: [
-      "Diamond began undertaking events at five-star hotels, expanding its work into new environments and larger hospitality settings.",
+      "Diamond began executing events inside five-star hotels across Mumbai, adapting its kitchens and service teams to larger rooms and exacting hotel standards.",
     ],
     venueLabel: "Five-Star Hotel Events",
     tier: "venue",
@@ -218,15 +207,16 @@ export const houseTimeline: readonly LegacyMilestone[] = [
       src: "/images/venues/five-star/sahara-star-atrium.webp",
       alt: "Hotel Sahara Star Mumbai glass-domed lagoon atrium prepared for a five-star celebration",
       objectPosition: "50% 48%",
+      caption: "Hotel Sahara Star, Mumbai",
     },
   },
   {
     index: "08",
     date: "2012",
     chapter: "Asian Banquets",
-    title: "Another table. Another chapter.",
+    title: "Deepening roots in Mulund.",
     paragraphs: [
-      "Diamond's association with Asian Banquet expanded its presence in Mumbai, bringing its food and service to another established venue.",
+      "Partnering with Asian Banquet expanded Diamond's footprint in Mulund, bringing its kitchens and hosts into another established ballroom setting.",
     ],
     venueLabel: "Asian Banquet",
     tier: "venue",
@@ -236,15 +226,16 @@ export const houseTimeline: readonly LegacyMilestone[] = [
       src: "/images/venues/empanelled/asian-01.webp",
       alt: "Asian Banquets grand chandelier ballroom floor arranged for dining and stage celebrations",
       objectPosition: "50% 48%",
+      caption: "Asian Banquets, Mulund",
     },
   },
   {
     index: "09",
     date: "2015",
     chapter: "Thane Club",
-    title: "A growing presence in Thane.",
+    title: "Expanding into Thane.",
     paragraphs: [
-      "Diamond's association with Thane Club marked another step in its work across Thane, bringing its food and service to another established banquet environment.",
+      "The association with Thane Club extended Diamond's regular work across Thane, pairing its food with one of the city's established social venues.",
     ],
     venueLabel: "Thane Club",
     tier: "venue",
@@ -252,17 +243,18 @@ export const houseTimeline: readonly LegacyMilestone[] = [
     narrative: false,
     image: {
       src: "/images/venues/empanelled/adara-02.png",
-      alt: "Adara Banquets at The Thane Club dressed with a marigold wedding mandap",
+      alt: "Adara Banquets at The Thane Club dressed for a wedding celebration",
       objectPosition: "50% 46%",
+      caption: "Adara Banquets at The Thane Club",
     },
   },
   {
     index: "10",
     date: "2016",
     chapter: "Samarambh",
-    title: "More room for celebrations.",
+    title: "Open-air scale at Samarambh.",
     paragraphs: [
-      "The association with Samarambh Lawn and Banquets added another dimension to Diamond's journey, bringing new spaces and possibilities into the story.",
+      "Partnering with Samarambh Lawn and Banquets added expansive open-air lawns and evening banquets to the spaces Diamond serves.",
     ],
     venueLabel: "Samarambh Lawn and Banquets",
     tier: "venue",
@@ -272,25 +264,25 @@ export const houseTimeline: readonly LegacyMilestone[] = [
       src: "/images/venues/empanelled/samarambh-01.webp",
       alt: "Samarambh Lawn and Banquets illuminated at twilight with arched pavilion and fountain",
       objectPosition: "50% 48%",
+      caption: "Samarambh Lawn and Banquets, Thane",
     },
   },
   {
     index: "11",
     date: "Today",
     chapter: "The Family Continues",
-    title: "A family-led hospitality business.",
+    title: "Carried forward by the family.",
     paragraphs: [
-      "From ten meals in a small Matunga kitchen to a business spanning cuisines, venues and occasions, Diamond continues to build on the foundations laid in 1981.",
-      "Founded by Rajesh Shah and carried forward by Viral Shah and Jimit Shah, the story remains a family one.",
+      "Founded by Rajesh Shah and led today alongside Viral Shah and Jimit Shah, Diamond spans intimate family milestones, five-star weddings, and multi-thousand-guest community gatherings.",
     ],
     tier: "major",
     emphasis: true,
     narrative: false,
     image: {
-      src: DRIVE_PHOTOS.rusticWoodenCounterWide,
-      alt: "Contemporary Diamond Hospitality culinary and hospitality hosts welcoming guests behind a glowing carved timber buffet",
-      objectPosition: "50% 42%",
-      caption: "More than four decades of family-led hospitality",
+      src: "/images/diamond/official/events/white-gold-lawn-banquet-chefs.webp",
+      alt: "Twilight outdoor Diamond Hospitality lawn banquet with illuminated dining tables and uniformed chefs",
+      objectPosition: "50% 46%",
+      caption: "Contemporary hospitality led across generations",
     },
   },
 ];
@@ -330,40 +322,43 @@ export interface FourDIdea {
 }
 
 export const fourDsIntro = {
-  headlineLines: ["What holds", "Diamond together?"],
-  eyebrow: "Four ideas. One way of doing things.",
-  resolutionTitle: "Four ideas. One Diamond.",
+  eyebrow: "The Four Ds",
+  headlineLines: ["Four principles", "inside the mark."],
+  introTitle: "One complete mark.",
+  introBody:
+    "Four interlocking Ds form the centre of the Diamond emblem. Scroll to watch Dish, Detail, Diversity, and Devotion each step forward in turn.",
+  resolutionTitle: "Four principles. One mark.",
   resolutionBody:
-    "Dish, Detail, Diversity and Devotion — four distinct commitments that meet at the centre of the emblem and guide every table Diamond prepares.",
+    "Dish, Detail, Diversity, and Devotion return to the centre together—the shared standard behind every kitchen, venue, and service.",
 } as const;
 
 export const fourDIdeas: readonly FourDIdea[] = [
   {
     index: "01",
     name: "Dish",
-    sub: "What brings people to the table.",
-    body: "Food is at the heart of everything. From familiar favourites to regional specialities and cuisines from around the world, the dish is where every Diamond experience begins.",
+    sub: "Everything begins on the plate.",
+    body: "Whether a regional classic, an heirloom family recipe, or a contemporary global course, the cooking itself carries the entire occasion.",
     direction: "top",
   },
   {
     index: "02",
     name: "Detail",
-    sub: "What makes the difference.",
-    body: "The experience is shaped by the little things: the presentation, the balance of flavours, the timing of service and the attention given to every part of the table.",
+    sub: "Precision guests feel before they notice.",
+    body: "Seasoning, serving temperature, counter placement, and the cadence of service are calibrated quietly so hosts never have to watch the room.",
     direction: "right",
   },
   {
     index: "03",
     name: "Diversity",
-    sub: "Many flavours. One table.",
-    body: "Different regions, traditions and culinary influences bring different tastes to the same table. Diversity is the ability to bring these flavours together while allowing each one to keep its character.",
+    sub: "Many traditions, each kept true.",
+    body: "Multi-generational gatherings bring varied regional palates and dietary customs together. Every cuisine is cooked with its own authentic technique rather than blended into compromise.",
     direction: "bottom",
   },
   {
     index: "04",
     name: "Devotion",
-    sub: "The spirit behind the name.",
-    body: "It is the commitment that carries a family business across generations. The care behind the preparation, the pride in the work and the responsibility of bringing people together.",
+    sub: "The discipline behind a family name.",
+    body: "Four decades of showing up personally—standing behind every preparation, every team member, and every promise made to a host.",
     direction: "left",
   },
 ];
@@ -371,18 +366,67 @@ export const fourDIdeas: readonly FourDIdea[] = [
 /** Clockwise, starting at the top D; never infer targets from arbitrary path centres. */
 export const centralDPaths = { top: 13, joinedSidesAndBottom: 14, stationaryCentre: 15 } as const;
 
+export type FourDPhase = "intro" | 0 | 1 | 2 | 3 | "resolved";
+
+const FOUR_D_WINDOWS: readonly [number, number][] = [
+  [0.1, 0.29], // 0: Dish
+  [0.29, 0.48], // 1: Detail
+  [0.48, 0.67], // 2: Diversity
+  [0.67, 0.86], // 3: Devotion
+];
+
+export const FOUR_D_PHASE_MIDPOINTS: Record<FourDPhase, number> = {
+  intro: 0.03,
+  0: 0.195,
+  1: 0.385,
+  2: 0.575,
+  3: 0.765,
+  resolved: 0.95,
+};
+
+function smoothstep(t: number): number {
+  const x = Math.min(1, Math.max(0, t));
+  return x * x * (3 - 2 * x);
+}
+
 /**
- * Maps 0..1 scroll progress to active D index (0..3) or 4 (final unified resolution).
- * Thresholds: [0..0.22) -> 0 (Dish), [0.22..0.44) -> 1 (Detail),
- * [0.44..0.66) -> 2 (Diversity), [0.66..0.86) -> 3 (Devotion), [0.86..1] -> 4 (One Diamond).
+ * Maps 0..1 scroll progress through the full 6-phase emblem choreography:
+ * composed start ("intro") -> 0 (Dish) -> 1 (Detail) -> 2 (Diversity) -> 3 (Devotion) -> composed end ("resolved").
  */
+export function fourDPhase(progress: number): FourDPhase {
+  const p = Math.min(1, Math.max(0, progress));
+  if (p < 0.1) return "intro";
+  if (p < 0.29) return 0;
+  if (p < 0.48) return 1;
+  if (p < 0.67) return 2;
+  if (p < 0.86) return 3;
+  return "resolved";
+}
+
+/**
+ * Returns continuous smoothstep emergence weights [w0, w1, w2, w3] in [0, 1] for each central D.
+ * At p = 0 (composed start) and p = 1 (composed end), all four weights equal 0 so the emblem
+ * rests whole. Inside each D's scroll window, that D rises smoothly to 1.0, holds on a calm
+ * plateau for reading, and settles back to 0 before the next D emerges.
+ */
+export function fourDContinuousWeights(progress: number): [number, number, number, number] {
+  const p = Math.min(1, Math.max(0, progress));
+  const ramp = 0.042;
+  const weights = FOUR_D_WINDOWS.map(([start, end]) => {
+    if (p <= start || p >= end) return 0;
+    if (p < start + ramp) return smoothstep((p - start) / ramp);
+    if (p > end - ramp) return 1 - smoothstep((p - (end - ramp)) / ramp);
+    return 1;
+  });
+  return [weights[0] ?? 0, weights[1] ?? 0, weights[2] ?? 0, weights[3] ?? 0];
+}
+
+/** Backward-compatible 0..4 stage mapper (maps composed start to 0, resolved end to 4). */
 export function fourDStage(progress: number): 0 | 1 | 2 | 3 | 4 {
-  const clamped = Math.min(1, Math.max(0, progress));
-  if (clamped < 0.22) return 0;
-  if (clamped < 0.44) return 1;
-  if (clamped < 0.66) return 2;
-  if (clamped < 0.86) return 3;
-  return 4;
+  const phase = fourDPhase(progress);
+  if (phase === "intro") return 0;
+  if (phase === "resolved") return 4;
+  return phase;
 }
 
 /** Scroll mapping strictly to 0..3 for the four individual D concepts. */
@@ -394,7 +438,33 @@ export function centralDDepth(index: number, active: number): number {
   return index === active ? 0.16 : 0;
 }
 
-/** Visual emergence parameters for the 4 actual central D vector groups in SVG viewBox units. */
+const D_VECTORS: readonly [number, number][] = [
+  [0, -28], // 0: Top D (Dish) emerges upward
+  [28, 0], // 1: Right D (Detail) emerges rightward
+  [0, 28], // 2: Bottom D (Diversity) emerges downward
+  [-28, 0], // 3: Left D (Devotion) emerges leftward
+];
+
+/** Continuous visual transform for a single central D given its emergence weight w in [0, 1]. */
+export function centralDInterpolatedTransform(
+  index: number,
+  weight: number,
+  maxWeight: number,
+): { scale: number; tx: number; ty: number; opacity: number; highlight: number } {
+  const w = Math.min(1, Math.max(0, weight));
+  const m = Math.min(1, Math.max(0, maxWeight));
+  const [vx, vy] = D_VECTORS[index] ?? [0, 0];
+  const scale = 1 + 0.32 * w;
+  const tx = vx * w || 0;
+  const ty = vy * w || 0;
+  // When emblem is composed (m = 0), all 4 Ds sit at full opacity (1.0).
+  // While another D is emerging (m -> 1 and w -> 0), inactive Ds remain visible but clearly subdued (~0.36).
+  const subduedOpacity = 1 - 0.64 * m;
+  const opacity = subduedOpacity + (1 - subduedOpacity) * w;
+  return { scale, tx, ty, opacity, highlight: w };
+}
+
+/** Discrete transform helper for stage-based consumers & unit tests. */
 export function centralDTransform(
   index: number,
   stage: number,
@@ -406,23 +476,23 @@ export function centralDTransform(
   if (!active) {
     return { scale: 1, tx: 0, ty: 0, highlighted: false, resolved: false };
   }
-  const vectors: readonly [number, number][] = [
-    [0, -24], // 0: Top D (Dish) emerges upward
-    [24, 0], // 1: Right D (Detail) emerges rightward
-    [0, 24], // 2: Bottom D (Diversity) emerges downward
-    [-24, 0], // 3: Left D (Devotion) emerges leftward
-  ];
-  const [tx, ty] = vectors[index] ?? [0, 0];
+  const [tx, ty] = D_VECTORS[index] ?? [0, 0];
   return { scale: 1.32, tx, ty, highlighted: true, resolved: false };
 }
 
+export type CommunityGroup = "relief" | "gathering";
+
 export interface CommunityMoment {
   index: string;
+  group: CommunityGroup;
   date: string;
   dateSecondary?: string;
   category: string;
+  title: string;
   headline: string;
   paragraphs: readonly string[];
+  figure?: string;
+  confirmationNote?: string;
   callout?: string;
   featured?: boolean;
 }
@@ -434,73 +504,99 @@ export interface CommunityOrganisation {
 }
 
 export const communityIntro = {
-  eyebrow: "Community / Contribution",
-  headlineLines: ["Food has a place", "beyond the celebration."],
+  eyebrow: "Community & CSR",
+  headlineLines: ["Where the kitchens", "serve beyond celebrations."],
   paragraphs: [
-    "Over the years, Diamond's work has reached beyond weddings and private celebrations into moments of relief, public service and community life.",
-    "From serving people affected by the Kutch earthquake to catering for public-service personnel and large community gatherings, food has remained a meaningful way to bring people together.",
-    "Different occasions have called for different kinds of service, but the belief remains the same: food has a place wherever people come together.",
+    "Alongside private celebrations, Diamond has stood with communities across Mumbai, Thane, and Gujarat—stepping into moments of public relief as well as large civic and religious gatherings.",
   ],
 } as const;
 
+export const communityReliefGroup = {
+  eyebrow: "01 · Public Service & Relief",
+  headline: "Showing up when the city needed meals.",
+  summary:
+    "Relief support and public-service meal operations carried out in moments of disaster response and civic duty.",
+} as const;
+
+export const communityGatheringsGroup = {
+  eyebrow: "02 · Community & Religious Gatherings",
+  headline: "Large-scale dining for faith and samaj milestones.",
+  summary:
+    "High-volume community catering engagements delivered for major religious observances and centenary celebrations.",
+  image: {
+    src: "/images/diamond/official/events/daytime-garden-pavilion-buffet.webp",
+    alt: "Daytime open-air garden pavilion with long draped buffet counters and welcoming Diamond Hospitality service setup",
+    caption: "Large-scale dining coordination by Diamond Hospitality",
+  },
+} as const;
+
 export const communityMomentsIntro = {
-  eyebrow: "Beyond the Occasion",
+  eyebrow: "Public Service & Community",
   headline: "A record of showing up.",
-  copy: "Some moments call for a different kind of service. From relief efforts to large public and religious gatherings, Diamond has been part of occasions where food brings people together on a much larger scale.",
+  copy: "Two distinct areas of work—public relief and civic support on one hand, and large-scale religious and community catering on the other.",
 } as const;
 
 export const communityMoments: readonly CommunityMoment[] = [
   {
     index: "01",
+    group: "relief",
     date: "26 January",
     dateSecondary: "2001",
-    category: "Relief Support / Kutch",
-    headline: "When food mattered beyond the celebration.",
+    category: "Disaster Relief / Kutch",
+    title: "Kutch Earthquake Relief",
+    headline: "Meals prepared for families affected by the Kutch earthquake.",
     paragraphs: [
-      "Following the Kutch earthquake on 26 January 2001, Diamond was involved in serving meals to people affected by the disaster.",
-      "For a business whose journey began with preparing food for ten people, this was a different kind of moment. Food became a practical way to serve people facing extraordinary circumstances.",
+      "Following the Kutch earthquake on 26 January 2001, Diamond prepared and served meals for people displaced by the disaster—turning its kitchens to practical relief when ordinary celebrations paused.",
     ],
     featured: true,
   },
   {
     index: "02",
+    group: "relief",
     date: "2024",
     category: "Public Service / Mumbai Police",
-    headline: "Food for those serving the city.",
+    title: "Mumbai Police — Ganpati Visarjan",
+    headline: "Meal boxes for officers on Ganpati Visarjan duty.",
     paragraphs: [
-      "During Ganpati Visarjan in 2024, Diamond catered meal boxes for Mumbai Police personnel working through one of the city's major public celebrations.",
-      "The assignment supported those responsible for managing the occasion and serving the public through the gathering.",
+      "During Mumbai's 2024 Ganpati Visarjan, Diamond prepared meal boxes for Mumbai Police personnel managing crowds, routes, and public safety through the immersion days.",
     ],
+    figure: "25,000 meal boxes",
+    confirmationNote: "Reported figure — subject to final confirmation",
     callout: "25,000 Meal Boxes",
   },
   {
     index: "03",
+    group: "gathering",
     date: "2025",
     category: "Community Gathering / Varshitap Parna",
-    headline: "A gathering brought together by faith and community.",
+    title: "Varshitap Parna",
+    headline: "Coordinated dining for a major Varshitap Parna observance.",
     paragraphs: [
-      "In 2025, Diamond catered for a Varshitap Parna gathering attended by approximately 12,000 guests.",
-      "The occasion brought together a large community around food, tradition and shared participation, requiring the preparation and service needed for a gathering of this scale.",
+      "In 2025, Diamond catered a large Varshitap Parna gathering, coordinating continuous preparation and disciplined dining service for approximately 12,000 guests.",
     ],
+    figure: "Approx. 12,000 guests",
     callout: "12,000 Guests",
   },
   {
     index: "04",
+    group: "gathering",
     date: "100 Years",
-    category: "Religious & Community Gathering / Bal Rajeshwar Mandir",
-    headline: "A century of devotion. A gathering to match.",
+    category: "Temple Centenary / Bal Rajeshwar Mandir",
+    title: "Bal Rajeshwar Mandir Centenary",
+    headline: "Community catering for a century of Bal Rajeshwar Mandir.",
     paragraphs: [
-      "Diamond catered for the centenary celebration marking 100 years of Bal Rajeshwar Mandir.",
-      "The occasion brought together a large gathering to mark a significant milestone in the temple's history, with Diamond supporting the event through its food and catering service.",
+      "For the centenary marking 100 years of Bal Rajeshwar Mandir, Diamond delivered large-scale catering across the temple's milestone community celebrations.",
     ],
+    figure: "Approx. 45,000 attendance",
+    confirmationNote: "Reported figure — requires confirmation before publication",
     callout: "100 Years of Bal Rajeshwar Mandir",
   },
 ];
 
 export const communityOrganisationsIntro = {
   eyebrow: "Community Organisations",
-  headline: "Part of the communities around our tables.",
-  copy: "Beyond individual events, Diamond's work has included catering for community gatherings associated with social groups, samaj organisations and local institutions across Mumbai and Thane. These groups represent the many communities and networks that have gathered around food over the years.",
+  headline: "Associations served across Mumbai and Thane.",
+  copy: "Samaj bodies, civic clubs, and local associations whose gatherings Diamond has catered over the years.",
 } as const;
 
 export const communityOrganisations: readonly CommunityOrganisation[] = [

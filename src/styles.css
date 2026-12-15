@@ -1,11 +1,24 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "@fontsource-variable/newsreader/opsz.css";
-@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource/cormorant-garamond/300.css";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
 @import "@fontsource-variable/manrope";
 @import "@fontsource-variable/noto-serif-devanagari";
 @import "@fontsource/rozha-one";
+
+/* Crisp lining numerals for Cormorant Garamond so "1" always reads unmistakably as "1", never "I" */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0030-0039;
+  size-adjust: 84%;
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -24,7 +37,7 @@
  */
 
 @theme inline {
-  --font-display: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Manrope Variable", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-devanagari: "Noto Serif Devanagari Variable", "Noto Serif Devanagari", serif;
   --font-rozha: "Rozha One", "Noto Serif Devanagari Variable", "Noto Serif Devanagari", serif;
@@ -111,12 +124,12 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
-  --ink: oklch(0.27008 0.01006 80.633);
-  --ivory: oklch(0.89875 0.02983 80.651);
-  --linen: oklch(0.86 0.035 78);
-  --gold: oklch(0.69559 0.11393 72.709);
-  --antique-gold: oklch(0.48 0.075 72);
-  --wine: oklch(0.27008 0.01006 80.633);
+  --ink: oklch(0.185 0.009 120);
+  --ivory: oklch(0.962 0.011 82);
+  --linen: oklch(0.928 0.016 80);
+  --gold: oklch(0.715 0.108 75);
+  --antique-gold: oklch(0.545 0.088 73);
+  --wine: oklch(0.185 0.009 120);
 }
 
 .dark {
@@ -164,11 +177,39 @@
     color: var(--ink);
     font-family: var(--font-sans);
     margin: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
-html { scroll-behavior: auto; }
+html { scroll-behavior: auto; overflow-x: clip; }
+
+/* Subtle organic cotton-rag / editorial film grain materiality */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+@media (prefers-reduced-motion: reduce), print {
+  body::after { display: none; }
+}
+
+/* Unified editorial film grade for mixed-source event & culinary photography */
+.editorial-photo {
+  filter: contrast(1.03) saturate(0.92) sepia(0.055);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+}
+@media (hover: hover) {
+  .group:hover .editorial-photo,
+  .editorial-photo:hover {
+    filter: contrast(1.04) saturate(0.98) sepia(0.025);
+  }
+}
 
 .editorial-grid { margin-inline: auto; width: min(calc(100% - 2.5rem), 90vw, 1440px); }
 @media (max-width: 767px) { .editorial-grid { width: calc(100% - 2.5rem); } }
@@ -186,7 +227,7 @@ html { scroll-behavior: auto; }
 .venue-marquee-left { animation: venue-marquee-left 32s linear infinite; }
 .venue-marquee-right { animation: venue-marquee-right 36s linear infinite; }
 [data-char] { will-change: opacity; }
-[data-parallax] { will-change: transform; }
+@media (min-width: 1024px) { [data-parallax] { will-change: transform; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
   [data-char], [data-reveal], [data-stagger] > * { opacity: 1 !important; transform: none !important; }
@@ -201,6 +242,11 @@ html { scroll-behavior: auto; }
 .loader-frame-img { animation: loader-image .7s cubic-bezier(.22,1,.36,1) .25s forwards; }
 .loader-mark { animation: loader-brand .5s cubic-bezier(.22,1,.36,1) .15s both; }
 [data-loader] { animation: loader-exit .55s cubic-bezier(.65,0,.35,1) 1.6s forwards; }
+@media (max-width: 767px) {
+  .loader-frame-img { animation-duration: .45s; animation-delay: .12s; }
+  .loader-mark { animation-duration: .35s; animation-delay: .05s; }
+  [data-loader] { animation: loader-exit .4s cubic-bezier(.65,0,.35,1) .75s forwards; }
+}
 @media (prefers-reduced-motion: reduce) {
   .loader-frame-img, .loader-mark { animation-duration: .01ms !important; animation-delay: 0s !important; }
   [data-loader] { animation: loader-exit .25s ease .45s forwards !important; }
@@ -257,36 +303,39 @@ html { scroll-behavior: auto; }
   .venue-hero-reveal, .venue-photo-reveal { animation: none !important; clip-path: none !important; opacity: 1 !important; transform: none !important; }
 }
 
-/* ===== Global typography system (Newsreader Display/Text + Manrope) =====
+/* ===== Global typography system (Cormorant Garamond Display + Manrope) =====
  * Unlayered on purpose: these beat Tailwind utility sizes so no page can drift. */
 :root {
-  --t-h1: clamp(2.875rem, 1.85rem + 4.05vw, 5.75rem);      /* 46px mobile -> 92px desktop (84-100px / 44-54px) */
-  --t-h2: clamp(2.25rem, 1.5rem + 2.65vw, 3.875rem);        /* 36px mobile -> 62px desktop (56-68px / 34-43px) */
-  --t-h3: clamp(1.6875rem, 1.42rem + 0.8vw, 2.25rem);       /* 27px mobile -> 36px desktop (32-38px / 26-32px) */
-  --t-accordion: clamp(1.5rem, 1.25rem + 0.78vw, 2.125rem); /* 24px mobile -> 34px desktop (29-36px / 24-28px) */
+  --t-h1: clamp(2.85rem, 1.9rem + 3.6vw, 5.25rem);          /* 46px mobile -> 84px desktop */
+  --t-h2: clamp(2.15rem, 1.45rem + 2.4vw, 3.65rem);         /* 34px mobile -> 58px desktop */
+  --t-h3: clamp(1.6rem, 1.32rem + 0.8vw, 2.25rem);          /* 26px mobile -> 36px desktop */
+  --t-accordion: clamp(1.45rem, 1.2rem + 0.75vw, 2.05rem);  /* 23px mobile -> 33px desktop */
   --t-h4: clamp(0.9375rem, 0.9rem + 0.14vw, 1.0625rem);     /* 15px mobile -> 17px desktop */
-  --t-lead: clamp(1rem, 0.94rem + 0.22vw, 1.1875rem);       /* 16px mobile -> 19px desktop (18-19px / 16-17px) */
-  --t-body: clamp(0.9375rem, 0.9rem + 0.18vw, 1.0625rem);   /* 15px mobile -> 17px desktop (16-18px / 15-16px) */
+  --t-lead: clamp(1rem, 0.94rem + 0.22vw, 1.1875rem);       /* 16px mobile -> 19px desktop */
+  --t-body: clamp(0.9375rem, 0.9rem + 0.16vw, 1.03125rem);  /* 15px mobile -> 16.5px desktop */
   --t-support: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);    /* 15px mobile -> 16px desktop */
-  --t-eyebrow: clamp(0.6875rem, 0.66rem + 0.08vw, 0.75rem); /* 11px mobile -> 12px desktop (11-12px / 10-11px) */
-  --t-nav: clamp(0.75rem, 0.73rem + 0.08vw, 0.8125rem);     /* 12px mobile -> 13px desktop (12-13px) */
-  --t-caption: clamp(0.6875rem, 0.67rem + 0.1vw, 0.8125rem);/* 11px mobile -> 13px desktop (12-13px / 11-12px) */
-  --t-button: clamp(0.75rem, 0.73rem + 0.08vw, 0.8125rem);  /* 12px mobile -> 13px desktop (12-13px / 12px) */
-  --t-tag: clamp(0.75rem, 0.73rem + 0.08vw, 0.8125rem);     /* 12px -> 13px */
-  --t-num: clamp(0.75rem, 0.73rem + 0.08vw, 0.8125rem);     /* 12px -> 13px */
+  --t-eyebrow: clamp(0.6875rem, 0.66rem + 0.06vw, 0.72rem); /* 11px mobile -> 11.5px desktop */
+  --t-nav: clamp(0.72rem, 0.7rem + 0.06vw, 0.78rem);        /* 11.5px mobile -> 12.5px desktop */
+  --t-caption: clamp(0.6875rem, 0.67rem + 0.08vw, 0.78rem); /* 11px mobile -> 12.5px desktop */
+  --t-button: clamp(0.72rem, 0.7rem + 0.06vw, 0.78rem);     /* 11.5px mobile -> 12.5px desktop */
+  --t-tag: clamp(0.72rem, 0.7rem + 0.06vw, 0.78rem);        /* 11.5px -> 12.5px */
+  --t-num: clamp(0.72rem, 0.7rem + 0.06vw, 0.78rem);        /* 11.5px -> 12.5px */
 }
 body {
   font-family: var(--font-sans);
   font-size: var(--t-body);
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.62;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 .font-display {
   font-family: var(--font-display);
   font-weight: 400;
-  font-optical-sizing: auto;
+  font-style: normal;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "kern" 1, "liga" 1, "lnum" 1;
 }
 .font-devanagari { font-family: var(--font-devanagari); font-weight: 500; }
 .font-rozha { font-family: var(--font-rozha); font-weight: 400; }
@@ -294,11 +343,9 @@ body {
 h3, .t-h3 {
   font-family: var(--font-display);
   font-size: var(--t-h3);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 32;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.016em;
   font-style: normal;
   text-transform: none;
   text-wrap: balance;
@@ -306,11 +353,9 @@ h3, .t-h3 {
 .t-accordion {
   font-family: var(--font-display);
   font-size: var(--t-accordion);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 28;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.016em;
   font-style: normal;
   text-transform: none;
 }
@@ -329,10 +374,8 @@ h1, .display-xl, .t-h1 {
   font-family: var(--font-display);
   font-size: var(--t-h1);
   font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 72;
+  line-height: 0.98;
+  letter-spacing: -0.024em;
   font-style: normal;
   text-transform: none;
   text-wrap: balance;
@@ -341,71 +384,69 @@ h2, .display-lg, .t-h2 {
   font-family: var(--font-display);
   font-size: var(--t-h2);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.028em;
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 60;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   font-style: normal;
   text-transform: none;
   text-wrap: balance;
 }
 h1 em, h2 em, h3 em, .display-xl em, .display-lg em, .t-h1 em, .t-h2 em, .t-h3 em {
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
 }
 p {
   font-family: var(--font-sans);
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.62;
   text-wrap: pretty;
 }
 .t-lead {
   font-family: var(--font-sans);
   font-size: var(--t-lead);
   font-weight: 400;
-  line-height: 1.58;
-  max-width: 62ch;
+  line-height: 1.6;
+  max-width: 58ch;
 }
 .t-body {
   font-family: var(--font-sans);
   font-size: var(--t-body);
   font-weight: 400;
-  line-height: 1.6;
-  max-width: 62ch;
+  line-height: 1.62;
+  max-width: 58ch;
 }
 .t-support {
   font-family: var(--font-sans);
   font-size: var(--t-support);
   font-weight: 400;
-  line-height: 1.58;
-  max-width: 56ch;
+  line-height: 1.6;
+  max-width: 54ch;
 }
 .eyebrow, .t-eyebrow {
   font-family: var(--font-sans);
   font-size: var(--t-eyebrow);
   font-weight: 500;
   line-height: 1.35;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 .nav-link, .t-nav {
   font-family: var(--font-sans);
   font-size: var(--t-nav);
   font-weight: 500;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.08em;
 }
 .t-caption {
   font-family: var(--font-sans);
   font-size: var(--t-caption);
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 button, .t-button {
   font-family: var(--font-sans);
   font-size: var(--t-button);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
 }
 .t-tag, .t-price {
   font-family: var(--font-sans);
@@ -420,89 +461,87 @@ button, .t-button {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
-em { font-style: italic; }
+em { font-style: normal; }
 blockquote p, blockquote .t-h4 {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 1.15rem + 0.55vw, 1.65rem);
-  font-style: italic;
+  font-size: clamp(1.35rem, 1.18rem + 0.55vw, 1.75rem);
+  font-style: normal;
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.32;
   letter-spacing: -0.015em;
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 24;
   text-transform: none;
 }
-main p:not([class*="eyebrow"]) { max-width: 65ch; }
+main p:not([class*="eyebrow"]) { max-width: 64ch; }
 main p.text-center, main .text-center p { margin-inline: auto; }
 
-/* House Legacy: 3-area editorial vertical timeline (year + continuous spine + story + visual). */
+/* House Legacy: compact 3-area editorial vertical timeline (year + continuous spine + story + prominent visual). */
 .house-legacy-spine { left: 8px; }
-.house-legacy-marker { left: 8px; top: 3.15rem; transform: translateX(-50%); }
-.house-legacy-row[data-tier="narrative"] .house-legacy-marker { top: 2.55rem; }
-.house-legacy-row[data-tier="venue"] .house-legacy-marker { top: 2.9rem; }
+.house-legacy-marker { left: 8px; top: 2.05rem; transform: translateX(-50%); }
+.house-legacy-row[data-tier="narrative"] .house-legacy-marker { top: 1.65rem; }
+.house-legacy-row[data-tier="venue"] .house-legacy-marker { top: 2rem; }
 .house-legacy-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: 1.5rem;
-  padding-left: 2.25rem;
+  row-gap: 1.15rem;
+  padding-left: 2rem;
 }
 .house-legacy-year-col { text-align: left; }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  .house-legacy-spine { left: calc(9.5rem + 1.5rem); }
-  .house-legacy-marker { left: calc(9.5rem + 1.5rem); top: 4.35rem; }
-  .house-legacy-row[data-tier="narrative"] .house-legacy-marker { top: 3.2rem; }
-  .house-legacy-row[data-tier="venue"] .house-legacy-marker { top: 3.9rem; }
+  .house-legacy-spine { left: calc(8.25rem + 1.25rem); }
+  .house-legacy-marker { left: calc(8.25rem + 1.25rem); top: 2.55rem; }
+  .house-legacy-row[data-tier="narrative"] .house-legacy-marker { top: 1.95rem; }
+  .house-legacy-row[data-tier="venue"] .house-legacy-marker { top: 2.35rem; }
   .house-legacy-row {
-    grid-template-columns: 9.5rem minmax(0, 1fr);
-    column-gap: 3rem;
-    row-gap: 1.75rem;
+    grid-template-columns: 8.25rem minmax(0, 1fr);
+    column-gap: 2.5rem;
+    row-gap: 1.25rem;
     padding-left: 0;
   }
-  .house-legacy-year-col { text-align: right; grid-row: 1 / span 2; padding-top: 0.15rem; }
+  .house-legacy-year-col { text-align: right; grid-row: 1 / span 2; padding-top: 0.1rem; }
   .house-legacy-story-col { grid-column: 2; }
   .house-legacy-visual-col { grid-column: 2; }
 }
 
 @media (min-width: 1024px) {
-  .house-legacy-spine { left: calc(11.5rem + 1.75rem); }
-  .house-legacy-marker { left: calc(11.5rem + 1.75rem); top: 5.5rem; }
-  .house-legacy-row[data-tier="narrative"] .house-legacy-marker { top: 3.7rem; }
-  .house-legacy-row[data-tier="venue"] .house-legacy-marker { top: 4.45rem; }
+  .house-legacy-spine { left: calc(9.5rem + 1.35rem); }
+  .house-legacy-marker { left: calc(9.5rem + 1.35rem); top: 2.65rem; }
+  .house-legacy-row[data-tier="narrative"] .house-legacy-marker { top: 1.95rem; }
+  .house-legacy-row[data-tier="venue"] .house-legacy-marker { top: 2.5rem; }
   .house-legacy-row {
-    grid-template-columns: 11.5rem minmax(0, 5.2fr) minmax(0, 4.3fr);
-    column-gap: 3.5rem;
+    grid-template-columns: 9.5rem minmax(0, 4.4fr) minmax(0, 5.4fr);
+    column-gap: 2.7rem;
     align-items: start;
     padding-left: 0;
   }
-  .house-legacy-year-col { text-align: right; padding-top: 0.15rem; }
+  .house-legacy-year-col { text-align: right; padding-top: 0.1rem; }
 }
 
 @media (min-width: 1280px) {
-  .house-legacy-spine { left: calc(13.5rem + 2.25rem); }
-  .house-legacy-marker { left: calc(13.5rem + 2.25rem); top: 5.65rem; }
-  .house-legacy-row[data-tier="narrative"] .house-legacy-marker { top: 3.85rem; }
-  .house-legacy-row[data-tier="venue"] .house-legacy-marker { top: 4.6rem; }
+  .house-legacy-spine { left: calc(10.5rem + 1.5rem); }
+  .house-legacy-marker { left: calc(10.5rem + 1.5rem); top: 2.75rem; }
+  .house-legacy-row[data-tier="narrative"] .house-legacy-marker { top: 2.05rem; }
+  .house-legacy-row[data-tier="venue"] .house-legacy-marker { top: 2.6rem; }
   .house-legacy-row {
-    grid-template-columns: 13.5rem minmax(0, 5.1fr) minmax(0, 4.4fr);
-    column-gap: 4.5rem;
+    grid-template-columns: 10.5rem minmax(0, 4.3fr) minmax(0, 5.5fr);
+    column-gap: 3rem;
   }
 }
 
-/* House Four Ds: natural sticky scroll stage on desktop; stacked controls on tablet/mobile. */
-.house-four-ds-scroll { height: 340svh; }
-.house-four-ds-stage { min-height: 100svh; padding-block: 88px 40px; }
+/* House Four Ds: compact sticky scroll stage on desktop; sequential sticky scroll on mobile/tablet. */
+.house-four-ds-scroll { height: 255svh; }
+.house-four-ds-stage { min-height: 100svh; padding-block: 76px 32px; }
 h3.house-d-heading {
   font-size: clamp(2.125rem, 1.55rem + 1.5vw, 3rem);
   line-height: 1.05;
   letter-spacing: -0.028em;
 }
 @keyframes house-d-panel-enter {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .house-d-panel-enter {
-  animation: house-d-panel-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: house-d-panel-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @media (prefers-reduced-motion: reduce) {
   .house-d-panel-enter { animation: none !important; opacity: 1 !important; transform: none !important; }

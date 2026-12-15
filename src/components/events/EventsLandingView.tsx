@@ -1,578 +1,375 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { Heading, HeroLines } from "@/components/internal";
-import { EventEnquiryBand } from "@/components/events/EventEnquiryBand";
-import { EventGalleryMosaic } from "@/components/events/EventGalleryMosaic";
-import { FullWidthVisualStatement } from "@/components/events/EventVisualBlocks";
-import { eventMedia } from "@/lib/event-images";
-import { eventCategories, eventsLandingCopy, type EventImageKey } from "@/lib/events-data";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { useState } from "react";
+import {
+  EditorialFoodIntroSection,
+  EventEditorialClosingBand,
+  EventFaqWithProofSection,
+  EventsCenteredHero,
+  FoodForwardGalleryRibbon,
+} from "@/components/events/EventEditorialComponents";
+import {
+  CurtainImage,
+  LUXURY_EASE,
+  LuxuryReveal,
+  MaskedEditorialLines,
+} from "@/components/framer-motion-primitives";
+import { getEditorialIndexState } from "@/lib/editorial-layouts";
+import { eventCategories, eventsLandingCopy, type EventCategorySlug } from "@/lib/events-data";
+import { EVENTS_LANDING_FOOD_MEDIA } from "@/lib/events-editorial-media";
 
-/**
- * Exact Section 04 Part 3 12-column desktop mosaic geometry:
- * Row 1: Weddings (7 cols, 600px), Corporate (5 cols, 430px)
- * Row 2: Private (5 cols, 440px), Community (7 cols, 440px)
- * Row 3: Large Scale (7 cols, 480px), Destinations (5 cols, 480px)
- */
-const categoryMosaicLayout: readonly {
-  spanClass: string;
-  heightClass: string;
-  alignClass: string;
-  rowGroup: number;
-}[] = [
-  {
-    spanClass: "lg:col-span-7",
-    heightClass: "min-h-[340px] sm:min-h-[380px] lg:min-h-0 lg:h-[600px]",
-    alignClass: "",
-    rowGroup: 1,
+const EVENT_CATEGORY_CARD_MEDIA: Record<
+  EventCategorySlug,
+  { src: string; alt: string; objectPosition: string; scaleClass?: string }
+> = {
+  weddings: {
+    src: "/assets/aistudio/image_c36b1034.png",
+    alt: "Couple embracing beneath a sunlit white floral wedding mandap",
+    objectPosition: "50% 44%",
+    scaleClass: "scale-[1.06]",
   },
-  {
-    spanClass: "lg:col-span-5",
-    heightClass: "min-h-[340px] sm:min-h-[380px] lg:min-h-0 lg:h-[430px]",
-    alignClass: "lg:self-end",
-    rowGroup: 1,
+  corporate: {
+    src: "/assets/aistudio/image_4802a604.png",
+    alt: "Grand corporate gala ballroom with draped ceiling, stage and dressed round banquet tables",
+    objectPosition: "50% 52%",
   },
-  {
-    spanClass: "lg:col-span-5",
-    heightClass: "min-h-[340px] sm:min-h-[380px] lg:min-h-0 lg:h-[440px]",
-    alignClass: "",
-    rowGroup: 2,
+  private: {
+    src: "/assets/aistudio/image_0ad0ac3d.png",
+    alt: "Private evening courtyard celebration with long velvet dining table and live catering counters",
+    objectPosition: "50% 62%",
   },
-  {
-    spanClass: "lg:col-span-7",
-    heightClass: "min-h-[340px] sm:min-h-[380px] lg:min-h-0 lg:h-[440px]",
-    alignClass: "",
-    rowGroup: 2,
+  community: {
+    src: "/assets/aistudio/image_124d1d06.png",
+    alt: "Joyful community cultural celebration dancing on a lawn beneath warm evening string lights",
+    objectPosition: "50% 46%",
   },
-  {
-    spanClass: "lg:col-span-7",
-    heightClass: "min-h-[340px] sm:min-h-[380px] lg:min-h-0 lg:h-[480px]",
-    alignClass: "",
-    rowGroup: 3,
+  "large-scale": {
+    src: "/assets/aistudio/image_f5477ae9.png",
+    alt: "Large-scale evening festival and concert crowd beneath stage lights and confetti",
+    objectPosition: "50% 56%",
   },
-  {
-    spanClass: "lg:col-span-5",
-    heightClass: "min-h-[340px] sm:min-h-[380px] lg:min-h-0 lg:h-[480px]",
-    alignClass: "",
-    rowGroup: 3,
+  destinations: {
+    src: "/assets/aistudio/image_147fcc2c.png",
+    alt: "Destination lakeside amphitheatre mandap overlooking mountains and water",
+    objectPosition: "50% 38%",
   },
-];
-
-const storyImageBySlug: Record<string, EventImageKey> = {
-  weddings: "editorial-sangeet-evening",
-  corporate: "editorial-corporate-gala",
-  private: "editorial-private-courtyard",
-  community: "editorial-community-diwali",
-  "large-scale": "editorial-concert-night",
-  destinations: "editorial-destination-udaipur",
 };
 
-const landingGalleryKeys: readonly EventImageKey[] = [
-  "editorial-wedding-ritual",
-  "detail-menu",
-  "editorial-product-launch",
-  "wedding-chaat",
-  "editorial-private-courtyard",
-  "editorial-community-diwali",
-  "editorial-sports-terrace",
-  "wedding-dessert",
-];
-
+/**
+ * Main /events landing page — Awwwards editorial luxury architecture:
+ * 01. Cinema-Poster Full-Bleed Atmospheric Hero (Dark Obsidian)
+ * 02. Interactive Sticky Split Editorial Index (Warm Limestone) — giant numbered
+ *     typographic chapter rows on left paired with a sticky museum-scale Live Cinema
+ *     Frame & 6-plate filmstrip showcasing all 6 user-uploaded event photographs
+ * 03. Moody Dark Obsidian Culinary Philosophy Diptych (Parallax Dual-Speed Frames)
+ * 04. Asymmetric 7/5 & 5/7 Editorial Culinary Contact Spread (Warm Stone)
+ * 05. Obsidian Milestone Proof Bar + Clean Sticky 4/8 Split FAQ
+ * 06. Signature Dark Obsidian Typewriter Closing Band
+ */
 export function EventsLandingView() {
-  const mosaicRef = useRef<HTMLElement>(null);
-  const [selectedStoryIndex, setSelectedStoryIndex] = useState(0);
-  const heroMedia = eventMedia[eventsLandingCopy.hero.imageKey];
-  const experienceHero = eventMedia[eventsLandingCopy.experience.primaryImageKey];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    const el = mosaicRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let cancelled = false;
-    let revert: (() => void) | undefined;
-
-    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([gsapMod, stMod]) => {
-      if (cancelled) return;
-      const gsap = gsapMod.gsap;
-      const ScrollTrigger = stMod.ScrollTrigger;
-      gsap.registerPlugin(ScrollTrigger);
-
-      const ctx = gsap.context(() => {
-        [1, 2, 3].forEach((row) => {
-          const tiles = el.querySelectorAll<HTMLElement>(
-            `[data-event-mosaic-tile][data-row-group="${row}"]`,
-          );
-          if (!tiles.length) return;
-          gsap.fromTo(
-            tiles,
-            { clipPath: "inset(10% 0% 0% 0%)", opacity: 0, y: 20 },
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
-              opacity: 1,
-              y: 0,
-              duration: 0.7,
-              stagger: 0.09,
-              ease: "power3.out",
-              clearProps: "clipPath,transform",
-              scrollTrigger: {
-                trigger: tiles[0],
-                start: "top 86%",
-                once: true,
-              },
-            },
-          );
-        });
-      }, el);
-
-      revert = () => ctx.revert();
-    });
-
-    return () => {
-      cancelled = true;
-      revert?.();
-    };
-  }, []);
-
-  const scrollToOccasions = () => {
-    const target = document.getElementById("explore-occasions");
-    if (!target) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-  };
+  const indexState = getEditorialIndexState(activeIndex, eventCategories.length);
+  const activeCategory = eventCategories[indexState.index] ?? eventCategories[0]!;
+  const activeMedia = EVENT_CATEGORY_CARD_MEDIA[activeCategory.slug];
+  const activeCountLabel =
+    activeCategory.occasions.length > 0
+      ? `${String(activeCategory.occasions.length).padStart(2, "0")} Curated Formats`
+      : "Multi-Day Travel";
 
   return (
     <>
-      {/* SECTION 01: CINEMATIC FULL-SCREEN HERO */}
-      <section
-        data-header-theme="dark"
-        className="relative flex min-h-[75svh] flex-col justify-end overflow-hidden bg-[#161915] pb-12 pt-32 text-[#FAF8F3] md:min-h-[85svh] md:pb-16 md:pt-40"
-      >
-        <img
-          src={heroMedia.src}
-          alt={heroMedia.alt}
-          decoding="async"
-          referrerPolicy="no-referrer"
-          className={`menu-hero-scale absolute inset-0 h-full w-full object-cover ${heroMedia.objectPosition ?? "object-center"}`}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161915]/92 via-[#161915]/42 to-[#161915]/52"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#161915]/56 via-transparent to-[#161915]/48"
-        />
-
-        <div className="editorial-grid relative z-10 w-full">
-          <div className="grid items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="eyebrow ih-fade text-[#C1984C]" style={{ animationDelay: "120ms" }}>
-                {eventsLandingCopy.hero.eyebrow}
-              </p>
-              <h1 className="display-xl mt-4 text-[#FAF8F3]">
-                <HeroLines
-                  lines={[...eventsLandingCopy.hero.headlineLines]}
-                  mobile={[...eventsLandingCopy.hero.mobileHeadlineLines]}
-                  start={200}
-                />
-              </h1>
-            </div>
-
-            <div
-              className="ih-fade space-y-4 lg:col-span-4 lg:col-start-9"
-              style={{ animationDelay: "460ms" }}
-            >
-              <p className="t-body text-[#F4F0E8]/88">
-                {eventsLandingCopy.hero.supportingParagraphs[0]}
-              </p>
-              <p className="t-support text-[#D9C8AC]/85">
-                {eventsLandingCopy.hero.supportingParagraphs[1]}
-              </p>
-            </div>
-          </div>
-
-          <div
-            className="ih-fade mt-10 flex items-center justify-between border-t border-[#F4F0E8]/18 pt-5"
-            style={{ animationDelay: "620ms" }}
-          >
-            <button
-              type="button"
-              onClick={scrollToOccasions}
-              className="group inline-flex min-h-[44px] cursor-pointer items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D9C8AC] transition-colors hover:text-[#FAF8F3]"
-            >
-              <span>EXPLORE THE OCCASIONS</span>
-              <ArrowDown className="size-3.5 text-[#C1984C] transition-transform duration-300 group-hover:translate-y-0.5" />
-            </button>
-            <span className="t-num hidden text-xs tracking-[0.14em] text-[#F4F0E8]/60 sm:inline">
-              01 — 06
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 02: THE INTRODUCTION + CATEGORY RIBBON */}
-      <section data-header-theme="light" className="bg-[#F4F0E8] py-20 text-[#252A23] md:py-28">
-        <div className="editorial-grid">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-6">
-              <p className="eyebrow text-[#7A382B]">{eventsLandingCopy.intro.eyebrow}</p>
-              <Heading
-                className="mt-4 text-[#252A23]"
-                lines={["Different occasions.", "Different ways of coming together."]}
-                mobile={["Different occasions.", "Different ways", "of coming together."]}
-              />
-            </div>
-
-            <div data-reveal="" className="space-y-5 text-[#4A5046] lg:col-span-5 lg:col-start-8">
-              <p className="t-body">{eventsLandingCopy.intro.paragraphs[0]}</p>
-              <p className="t-body">{eventsLandingCopy.intro.paragraphs[2]}</p>
-            </div>
-          </div>
-
-          {/* Thin horizontal rule + compact category index label */}
-          <div className="mt-14 border-t border-[#252A23]/15 pt-6">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4A5046]">
-              {eventCategories.map((cat, idx) => (
-                <span key={cat.slug} className="inline-flex items-center gap-3">
-                  {idx > 0 ? (
-                    <span aria-hidden="true" className="text-[#252A23]/30">
-                      /
-                    </span>
-                  ) : null}
-                  <Link
-                    to="/events/$category"
-                    params={{ category: cat.slug }}
-                    className="transition-colors hover:text-[#7A382B]"
-                  >
-                    {cat.name}
-                  </Link>
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 03: SIX-CATEGORY IMAGE COMPOSITION (Exact 600/430, 440/440, 480/480 mosaic) */}
-      <section
-        ref={mosaicRef}
-        id="explore-occasions"
-        data-header-theme="light"
-        className="bg-[#FAF8F3] py-20 text-[#252A23] md:py-28 lg:py-32"
-      >
-        <div className="editorial-grid">
-          <div className="grid items-end gap-8 border-b border-[#252A23]/14 pb-10 md:pb-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="eyebrow text-[#7A382B]">{eventsLandingCopy.mosaic.eyebrow}</p>
-              <Heading
-                className="mt-4 text-[#252A23]"
-                lines={["Six settings.", "Countless ways to gather."]}
-                mobile={["Six settings.", "Countless ways", "to gather."]}
-              />
-            </div>
-            <div data-reveal="" className="lg:col-span-4 lg:col-start-9">
-              <p className="t-body text-[#4A5046]">{eventsLandingCopy.mosaic.supporting}</p>
-            </div>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 lg:mt-14 lg:grid-cols-12 lg:gap-6">
-            {eventCategories.map((category, index) => {
-              const layout = categoryMosaicLayout[index]!;
-              const media = eventMedia[category.heroImageKey];
-
-              return (
-                <Link
-                  key={category.slug}
-                  to="/events/$category"
-                  params={{ category: category.slug }}
-                  data-event-mosaic-tile=""
-                  data-row-group={layout.rowGroup}
-                  className={`group relative flex flex-col overflow-hidden bg-[#161915] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C1984C] ${layout.spanClass} ${layout.heightClass} ${layout.alignClass}`}
-                >
-                  <img
-                    src={media.src}
-                    alt={media.alt}
-                    loading={index < 2 ? "eager" : "lazy"}
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.035] ${media.objectPosition ?? "object-center"}`}
-                  />
-
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-[30%] bg-gradient-to-b from-[#161915]/78 via-[#161915]/30 to-transparent"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[76%] bg-gradient-to-t from-[#161915]/96 via-[#161915]/76 to-transparent"
-                  />
-
-                  <div className="relative z-10 flex flex-1 flex-col justify-between p-6 md:p-8">
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="t-num text-[#C1984C]">
-                        {category.number}
-                        {media.illustrative ? (
-                          <span className="ml-2 text-[10px] uppercase tracking-[0.12em] text-[#D9C8AC]/80">
-                            · Illustrative
-                          </span>
-                        ) : null}
-                      </span>
-                      <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9C8AC] transition-colors duration-300 group-hover:text-[#C1984C]">
-                        <span>Explore</span>
-                        <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                      </span>
-                    </div>
-
-                    <div className="transition-transform duration-[450ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-1">
-                      <h3 className="display-lg text-[#FAF8F3]">{category.name}</h3>
-                      <span
-                        aria-hidden="true"
-                        className="mt-3 block h-[1.5px] w-full origin-left scale-x-[0.16] bg-[#C1984C] transition-transform duration-[500ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100"
-                      />
-                      <p className="mt-3.5 max-w-[46ch] text-sm leading-relaxed text-[#F4F0E8]/88 transition-colors duration-300 group-hover:text-[#FAF8F3]">
-                        {category.tileDescription}
-                      </p>
-                      <p className="mt-3 text-[11px] uppercase tracking-[0.12em] text-[#D9C8AC]/75">
-                        {category.occasions.length > 0
-                          ? `${category.occasions.length} occasions`
-                          : "Dedicated destination brief"}
-                      </p>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 04: CHARCOAL VISUAL BREAK (Component F) */}
-      <FullWidthVisualStatement
-        eyebrow="BEYOND THE INVITATION"
-        headlineLines={["There is more to an occasion", "than the occasion itself."]}
-        mobileHeadlineLines={["There is more to", "an occasion than", "the occasion itself."]}
-        imageKey="detail-menu"
-        caption="A finished spread prepared to meet the pace and character of the gathering."
-        surface="charcoal"
-        fragments={[
-          {
-            label: "THE MENU",
-            text: "Food shaped around the people, traditions and dietary preferences around the table.",
-          },
-          {
-            label: "THE SETTING",
-            text: "Every room, lawn or venue layout changes how hospitality should be composed.",
-          },
-          {
-            label: "THE PEOPLE",
-            text: "Service paced around real conversations, rituals and moments rather than interrupting them.",
-          },
-        ]}
+      {/* 01 · FULL-BLEED CINEMA-POSTER HOSPITALITY HERO */}
+      <EventsCenteredHero
+        eyebrow="DIAMOND EVENTS"
+        headlineLines={["Every occasion, shaped", "around the table."]}
+        standfirst="Four decades of pure vegetarian culinary craft and composed hospitality — from multi-day weddings and executive summits to celebrations at scale."
+        backdrop={EVENTS_LANDING_FOOD_MEDIA.heroBackdrop}
+        dishSpotlight={EVENTS_LANDING_FOOD_MEDIA.heroDishSpotlight}
+        ctaLabel={eventsLandingCopy.closing.ctaLabel}
+        scrollTargetId="explore-occasions"
       />
 
-      {/* SECTION 05: INTERACTIVE HORIZONTAL EVENT STORIES (No autoplay; selected frame enlarges) */}
+      {/* 02 · INTERACTIVE STICKY SPLIT EDITORIAL INDEX (REPLACES FLAT 3x2 GRID) */}
       <section
+        id="explore-occasions"
         data-header-theme="light"
-        className="bg-[#F4F0E8] py-20 text-[#252A23] md:py-28 lg:py-32"
+        data-testid="events-editorial-index"
+        className="scroll-mt-24 border-t border-ink/10 bg-ivory py-24 text-ink md:py-32 lg:py-36"
       >
         <div className="editorial-grid">
-          <div className="grid items-end gap-6 border-b border-[#252A23]/14 pb-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="eyebrow text-[#7A382B]">EVENT STORIES</p>
-              <Heading
-                className="mt-4 text-[#252A23]"
-                lines={["Every gathering has", "its own rhythm."]}
-                mobile={["Every gathering", "has its own", "rhythm."]}
+          {/* Editorial Section Opener */}
+          <div className="grid items-end gap-8 pb-14 lg:grid-cols-12 lg:pb-20">
+            <div className="lg:col-span-6">
+              <LuxuryReveal y={14}>
+                <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
+                  <span aria-hidden="true" className="h-px w-8 bg-antique-gold/65" />
+                  <span>WHAT WE CATER · SIX CHAPTERS</span>
+                </p>
+              </LuxuryReveal>
+              <MaskedEditorialLines
+                as="h2"
+                text={eventsLandingCopy.mosaic.headline}
+                maxCharsPerLine={26}
+                className="t-h2 mt-4 text-balance text-ink"
               />
             </div>
-            <p className="t-body text-[#4A5046] lg:col-span-4 lg:col-start-9">
-              Select a setting below to focus its visual story, or step straight into its dedicated
-              chapter.
-            </p>
+            <LuxuryReveal delay={0.08} className="lg:col-span-5 lg:col-start-8">
+              <p className="t-body text-ink/70">{eventsLandingCopy.mosaic.supporting}</p>
+            </LuxuryReveal>
           </div>
 
-          {/* Desktop interactive expanding horizontal strip; Mobile smooth horizontal scroll */}
-          <div
-            data-testid="event-stories-strip"
-            className="mt-10 flex gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:overflow-visible lg:pb-0"
-          >
-            {eventCategories.map((cat, idx) => {
-              const isSelected = idx === selectedStoryIndex;
-              const imgKey = storyImageBySlug[cat.slug] ?? cat.heroImageKey;
-              const media = eventMedia[imgKey];
+          {/* DESKTOP: Interactive Split Monumental Chapter Index + Sticky Live Cinema Frame */}
+          <div className="hidden lg:grid lg:grid-cols-12 lg:items-start lg:gap-12 xl:gap-16">
+            {/* Left 6 cols: Monumental Hover/Focus Chapter List */}
+            <div className="lg:col-span-6">
+              <div className="border-t border-ink/15">
+                {eventCategories.map((category, idx) => {
+                  const isActive = idx === indexState.index;
+                  const countLabel =
+                    category.occasions.length > 0
+                      ? `${String(category.occasions.length).padStart(2, "0")} Formats`
+                      : "Multi-Day Travel";
 
-              return (
-                <div
-                  key={cat.slug}
-                  className={`relative shrink-0 overflow-hidden bg-[#161915] transition-[flex-grow,width] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
-                    isSelected
-                      ? "w-[310px] sm:w-[400px] lg:w-auto lg:flex-[2.4]"
-                      : "w-[230px] sm:w-[270px] lg:w-auto lg:flex-1"
-                  }`}
-                >
-                  <div className="relative h-[400px] w-full lg:h-[480px]">
-                    <img
-                      src={media.src}
-                      alt={media.alt}
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ${
-                        isSelected ? "scale-[1.03]" : "scale-100 opacity-82"
-                      }`}
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161915]/95 via-[#161915]/40 to-[#161915]/30"
-                    />
+                  return (
+                    <Link
+                      key={category.slug}
+                      to="/events/$category"
+                      params={{ category: category.slug }}
+                      onMouseEnter={() => setActiveIndex(idx)}
+                      onFocus={() => setActiveIndex(idx)}
+                      data-active={isActive ? "true" : "false"}
+                      className="group relative block border-b border-ink/15 py-7 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                    >
+                      {/* Animated top gold hairline cue when active */}
+                      {isActive ? (
+                        <motion.span
+                          layoutId="events-index-active-line"
+                          transition={{ duration: 0.42, ease: LUXURY_EASE }}
+                          className="pointer-events-none absolute inset-x-0 top-[-1px] h-[2px] bg-antique-gold"
+                        />
+                      ) : null}
 
-                    <div className="relative z-10 flex h-full flex-col justify-between p-5 text-[#FAF8F3] md:p-6">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="t-num text-[#C1984C]">{cat.number}</span>
-                        {!isSelected ? (
-                          <button
-                            type="button"
-                            onClick={() => setSelectedStoryIndex(idx)}
-                            aria-label={`Focus ${cat.name} story`}
-                            className="min-h-[36px] cursor-pointer text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D9C8AC] transition-colors hover:text-[#FAF8F3]"
+                      <div className="flex items-baseline justify-between gap-6">
+                        <div className="flex items-baseline gap-6">
+                          <span
+                            className={`t-num text-xs tracking-[0.16em] transition-colors duration-300 ${
+                              isActive ? "text-antique-gold" : "text-ink/45 group-hover:text-antique-gold"
+                            }`}
                           >
-                            Focus
-                          </button>
-                        ) : (
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C1984C]">
-                            Selected
+                            {category.number}
                           </span>
-                        )}
+                          <h3
+                            className={`font-display text-[clamp(2.35rem,3.6vw,3.45rem)] font-normal leading-[1.04] tracking-[-0.02em] transition-all duration-400 ${
+                              isActive
+                                ? "translate-x-2 text-ink"
+                                : "text-ink/55 group-hover:translate-x-2 group-hover:text-ink"
+                            }`}
+                          >
+                            {category.name}
+                          </h3>
+                        </div>
+
+                        <div className="flex shrink-0 items-center gap-4">
+                          <span
+                            className={`text-[10.5px] uppercase tracking-[0.16em] transition-colors duration-300 ${
+                              isActive ? "text-antique-gold" : "text-ink/45"
+                            }`}
+                          >
+                            {countLabel}
+                          </span>
+                          <ArrowRight
+                            className={`size-4 transition-all duration-300 ${
+                              isActive
+                                ? "translate-x-0.5 text-antique-gold opacity-100"
+                                : "-translate-x-1 text-ink/40 opacity-50 group-hover:translate-x-0.5 group-hover:text-antique-gold group-hover:opacity-100"
+                            }`}
+                          />
+                        </div>
                       </div>
 
-                      <div>
-                        <button
-                          type="button"
-                          onClick={() => setSelectedStoryIndex(idx)}
-                          className="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C1984C]"
-                        >
-                          <h3 className="font-display text-2xl text-[#FAF8F3] md:text-3xl">
-                            {cat.name}
-                          </h3>
-                        </button>
-                        {isSelected ? (
-                          <div className="menu-text-enter mt-3">
-                            <p className="text-sm leading-relaxed text-[#F4F0E8]/85">
-                              {cat.heroSupporting}
+                      <AnimatePresence initial={false}>
+                        {isActive ? (
+                          <motion.div
+                            key={`${category.slug}-excerpt`}
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.36, ease: LUXURY_EASE }}
+                            className="overflow-hidden"
+                          >
+                            <p className="mt-4 max-w-lg pl-11 text-[15px] leading-relaxed text-ink/72">
+                              {category.tileDescription}
                             </p>
-                            <Link
-                              to="/events/$category"
-                              params={{ category: cat.slug }}
-                              className="group mt-4 inline-flex min-h-[40px] items-center gap-2 border-b border-[#C1984C] pb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C1984C] transition-colors hover:border-[#FAF8F3] hover:text-[#FAF8F3]"
-                            >
-                              <span>View {cat.name}</span>
-                              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-                            </Link>
-                          </div>
+                          </motion.div>
                         ) : null}
-                      </div>
+                      </AnimatePresence>
+                    </Link>
+                  );
+                })}
+              </div>
+
+              {/* Subtle architectural reading footer under the index */}
+              <div className="mt-8 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-ink/55">
+                <span>Hover or select a chapter to preview</span>
+                <span className="t-num text-antique-gold">{indexState.counterLabel}</span>
+              </div>
+            </div>
+
+            {/* Right 6 cols: Sticky Museum-Scale Live Cinema Preview Frame + 6-Plate Filmstrip */}
+            <div className="lg:sticky lg:top-28 lg:col-span-6">
+              <div
+                data-testid="events-active-preview"
+                data-active-slug={activeCategory.slug}
+                className="relative aspect-[6/5] w-full overflow-hidden bg-ink"
+              >
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeCategory.slug}
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, clipPath: "inset(6% 0% 0% 0%)", scale: 1.06 }
+                    }
+                    animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+                    transition={{ duration: 0.56, ease: LUXURY_EASE }}
+                    className="absolute inset-0"
+                  >
+                    <img
+                      src={activeMedia.src}
+                      alt={activeMedia.alt}
+                      style={{ objectPosition: activeMedia.objectPosition }}
+                      className={`editorial-photo h-full w-full object-cover ${activeMedia.scaleClass ?? ""}`}
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Atmospheric vignette for crisp caption legibility */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-ink/92 via-ink/42 to-transparent"
+                />
+
+                {/* Top corner editorial plate index */}
+                <div className="pointer-events-none absolute left-6 top-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-ivory/85">
+                  <span className="t-num text-gold">{indexState.counterLabel}</span>
+                  <span aria-hidden="true" className="h-px w-6 bg-gold/65" />
+                  <span>{activeCountLabel}</span>
+                </div>
+
+                {/* Bottom obsidian editorial plaque */}
+                <div className="absolute inset-x-0 bottom-0 p-7 xl:p-8">
+                  <div className="flex items-end justify-between gap-6">
+                    <div>
+                      <p className="eyebrow text-gold">CHAPTER {activeCategory.number}</p>
+                      <p className="font-display mt-1.5 text-3xl font-normal leading-tight text-ivory xl:text-[2.25rem]">
+                        {activeCategory.name}
+                      </p>
                     </div>
+                    <Link
+                      to="/events/$category"
+                      params={{ category: activeCategory.slug }}
+                      className="group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 bg-gold px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors duration-300 hover:bg-ivory"
+                    >
+                      <span>Enter Chapter</span>
+                      <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
+                  </div>
+
+                  {/* Animated progress hairline */}
+                  <div className="mt-5 h-px w-full bg-ivory/18">
+                    <motion.div
+                      initial={false}
+                      animate={{ width: `${indexState.progressPercent}%` }}
+                      transition={{ duration: 0.45, ease: LUXURY_EASE }}
+                      className="h-full bg-gold"
+                    />
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+              </div>
 
-      {/* SECTION 06: THE DIAMOND EXPERIENCE (Full-width opening photo + 3 substantial visual chapters) */}
-      <section
-        data-header-theme="light"
-        className="bg-[#FAF8F3] py-20 text-[#252A23] md:py-28 lg:py-32"
-      >
-        <div className="editorial-grid">
-          <div className="grid items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="eyebrow text-[#7A382B]">{eventsLandingCopy.experience.eyebrow}</p>
-              <Heading
-                className="mt-4 text-[#252A23]"
-                lines={["A little more thought goes", "into every table."]}
-                mobile={["A little more", "thought goes into", "every table."]}
-              />
-            </div>
-            <div className="lg:col-span-4 lg:col-start-9">
-              <p className="t-body text-[#4A5046]">{eventsLandingCopy.experience.body}</p>
-              <Link
-                to="/diamond-experience"
-                className="group mt-6 inline-flex min-h-[46px] items-center gap-3 border border-[#252A23] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#252A23] transition-colors duration-250 hover:border-[#9E7832] hover:bg-[#9E7832] hover:text-[#FAF8F3]"
+              {/* 6-Frame Curated Filmstrip showing all 6 user-uploaded scenes immediately */}
+              <div
+                aria-label="Preview all six event categories"
+                className="mt-4 grid grid-cols-6 gap-2.5"
               >
-                <span>{eventsLandingCopy.experience.ctaLabel}</span>
-                <ArrowRight className="size-3.5 transition-transform duration-250 group-hover:translate-x-1" />
-              </Link>
+                {eventCategories.map((category, idx) => {
+                  const media = EVENT_CATEGORY_CARD_MEDIA[category.slug];
+                  const isSelected = idx === indexState.index;
+                  return (
+                    <button
+                      key={category.slug}
+                      type="button"
+                      onMouseEnter={() => setActiveIndex(idx)}
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={`Preview ${category.name}`}
+                      aria-pressed={isSelected}
+                      className={`group relative aspect-[4/3] cursor-pointer overflow-hidden bg-ink transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                        isSelected
+                          ? "ring-2 ring-antique-gold ring-offset-2 ring-offset-ivory"
+                          : "opacity-55 hover:opacity-95"
+                      }`}
+                    >
+                      <img
+                        src={media.src}
+                        alt={media.alt}
+                        style={{ objectPosition: media.objectPosition }}
+                        className="editorial-photo h-full w-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          {/* Full-width anchor photograph */}
-          <div
-            data-clip=""
-            className="relative mt-10 aspect-[16/9] w-full overflow-hidden bg-[#161915] lg:mt-12 lg:aspect-[21/9]"
-          >
-            <img
-              src={experienceHero.src}
-              alt={experienceHero.alt}
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover"
-            />
-          </div>
-
-          {/* Three substantial visual chapters: 01 The menu, 02 The rhythm, 03 The setting */}
-          <div className="mt-14 space-y-16 md:mt-20 md:space-y-20">
-            {eventsLandingCopy.pillars.items.map((item, idx) => {
-              const primary = eventMedia[item.primaryImageKey];
-              const secondary = eventMedia[item.secondaryImageKey];
-              const reverse = idx === 1;
+          {/* MOBILE & TABLET (< 1024px): Editorial Full-Bleed Story Stack (All 6 Uploaded Photos) */}
+          <div className="space-y-14 lg:hidden">
+            {eventCategories.map((category, idx) => {
+              const cardMedia = EVENT_CATEGORY_CARD_MEDIA[category.slug];
+              const countLabel =
+                category.occasions.length > 0
+                  ? `${category.occasions.length} Formats`
+                  : "Multi-Day Travel";
 
               return (
-                <article
-                  key={item.number}
-                  className="grid items-center gap-8 border-t border-[#252A23]/14 pt-12 lg:grid-cols-12 lg:gap-12 lg:pt-16"
-                >
-                  <div className={`lg:col-span-7 ${reverse ? "lg:order-2 lg:col-start-6" : ""}`}>
-                    <div className="grid grid-cols-12 items-end gap-4">
-                      <div className="relative col-span-8 aspect-[4/3] overflow-hidden bg-[#161915]">
-                        <img
-                          src={primary.src}
-                          alt={primary.alt}
-                          loading="lazy"
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                      <div className="relative col-span-4 aspect-[3/4] overflow-hidden bg-[#161915]">
-                        <img
-                          src={secondary.src}
-                          alt={secondary.alt}
-                          loading="lazy"
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    data-reveal=""
-                    className={`lg:col-span-5 ${reverse ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}
+                <article key={category.slug} className="group">
+                  <Link
+                    to="/events/$category"
+                    params={{ category: category.slug }}
+                    className="block"
                   >
-                    <div className="flex items-baseline gap-3.5">
-                      <span className="font-display text-3xl font-medium tabular-nums text-[#9E7832] md:text-4xl">
-                        {item.number}
+                    <div className="mb-3 flex items-baseline justify-between border-b border-ink/15 pb-2.5">
+                      <span className="t-num text-[11px] tracking-[0.16em] text-antique-gold">
+                        {category.number}
                       </span>
-                      <span className="eyebrow text-[#7A382B]">{item.label}</span>
+                      <span className="text-[10.5px] uppercase tracking-[0.16em] text-ink/55">
+                        {countLabel}
+                      </span>
                     </div>
-                    <h3 className="display-lg mt-3 text-[#252A23]">{item.headline}</h3>
-                    <p className="t-body mt-4 text-[#4A5046]">{item.body}</p>
-                  </div>
+
+                    <CurtainImage
+                      src={cardMedia.src}
+                      alt={cardMedia.alt}
+                      objectPosition={cardMedia.objectPosition}
+                      delay={(idx % 2) * 0.05}
+                      className="aspect-[4/3] w-full"
+                      imgClassName={cardMedia.scaleClass ?? "group-hover:scale-[1.04]"}
+                    />
+
+                    <div className="mt-4 flex items-baseline justify-between gap-4">
+                      <h3 className="font-display text-[2rem] font-normal leading-tight tracking-[-0.015em] text-ink">
+                        {category.name}
+                      </h3>
+                      <ArrowRight className="size-4 shrink-0 text-antique-gold" />
+                    </div>
+                    <p className="mt-2 text-[14.5px] leading-relaxed text-ink/70">
+                      {category.tileDescription}
+                    </p>
+                  </Link>
                 </article>
               );
             })}
@@ -580,26 +377,54 @@ export function EventsLandingView() {
         </div>
       </section>
 
-      {/* SECTION 07: GALLERY (6-8 varied proportions + Lightbox) */}
-      <EventGalleryMosaic
-        eyebrow="A LOOK AT DIAMOND EVENTS"
-        headline="The moments around the table."
-        body={eventsLandingCopy.gallery.body}
-        imageKeys={landingGalleryKeys}
-        ctaLabel="EXPLORE THE GALLERY"
-        surface="paper"
-        variant="mosaic"
+      {/* 03 · CLEAN SINGLE-IMAGE + TEXT EDITORIAL INTRO */}
+      <EditorialFoodIntroSection
+        id="events-intro"
+        eyebrow={eventsLandingCopy.intro.eyebrow}
+        headline={eventsLandingCopy.intro.headline}
+        paragraphs={[eventsLandingCopy.intro.paragraphs[0], eventsLandingCopy.intro.paragraphs[2]]}
+        photo={EVENTS_LANDING_FOOD_MEDIA.introPortrait}
+        plaqueText={EVENTS_LANDING_FOOD_MEDIA.introPlaque}
+        theme="dark"
       />
 
-      {/* SECTION 08: FINAL FULL-WIDTH DARK CTA */}
-      <EventEnquiryBand
+      {/* 04 · ASYMMETRIC EDITORIAL CULINARY CONTACT SPREAD */}
+      <FoodForwardGalleryRibbon
+        eyebrow="THE CRAFT ON THE PLATE"
+        headline="Authentic vegetarian kitchens shaped around the mood of the room."
+        supporting="From slow-simmered heritage Indian classics and live chaat stations to crisp global small plates and handcrafted mithai, every menu is composed fresh for your occasion."
+        photos={EVENTS_LANDING_FOOD_MEDIA.foodRibbon}
+        surface="paper"
+      />
+
+      {/* 05 · ARCHITECTURAL MILESTONE PROOF BAR + CLEAN SPLIT FAQ */}
+      <EventFaqWithProofSection
+        eyebrow={eventsLandingCopy.faq.eyebrow}
+        headline={eventsLandingCopy.faq.headline}
+        items={eventsLandingCopy.faq.items}
+        metrics={[
+          {
+            value: 45,
+            suffix: "+",
+            label: "Years",
+            note: "Four decades of family-led hospitality",
+          },
+          {
+            value: 5000,
+            suffix: "+",
+            label: "Events",
+            note: "Served across Mumbai and destination venues",
+          },
+        ]}
+      />
+
+      {/* 06 · SIGNATURE DARK OBSIDIAN TYPEWRITER CLOSING BAND */}
+      <EventEditorialClosingBand
         eyebrow={eventsLandingCopy.closing.eyebrow}
-        headline={eventsLandingCopy.closing.headline}
+        prefix="Hospitality with care, crafted for every"
+        words={["wedding.", "conference.", "private dinner.", "destination.", "occasion."]}
         body={eventsLandingCopy.closing.body}
-        ctaLabel="PLAN YOUR EVENT"
-        backdropKey="wedding-hall"
-        fullBleed
-        secondaryLink={{ label: "Explore the Diamond Menu", to: "/menu" }}
+        ctaLabel={eventsLandingCopy.closing.ctaLabel}
       />
     </>
   );

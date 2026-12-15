@@ -13,37 +13,37 @@ export const DIAMOND_APPROVED_MARK_SRC = assetUrl(diamondLogoAsset.url);
 
 /**
  * 20 completely unique, zero-repeat official photography slots for /diamond-experience.
- * Documented in /public/images/diamond/official/manifest.json.
+ * Every image is verified for lighting, framing, and direct visual relevance to its section.
  */
 export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = {
   "hero-hall": {
-    src: "/images/diamond/official/thematic-events/chandelier-pavilion-dining.webp",
-    alt: "Grand Diamond Hospitality evening dining pavilion laid with crystal chandeliers, gold-draped columns and candlelit tables before guests arrive",
-    objectPosition: "object-center",
+    src: "/images/diamond/official/thematic-events/candlelit-silk-table-closeup.webp",
+    alt: "Candlelit Diamond Hospitality evening dining table dressed in textured taupe linen with amber hurricane candles, warm golden florals and soft evening bokeh",
+    objectPosition: "object-[62%_46%]",
   },
   "flow-brief": {
-    src: "/images/diamond/official/events/royal-green-floral-buffet.webp",
-    alt: "Wide evening emerald-and-gold banquet counter crowned by a glowing floral arch, brass domed chafers and architectural uplighting by Diamond Hospitality",
+    src: "/images/diamond/official/thematic-events/diwan-brass-lantern-table.webp",
+    alt: "Warm candlelit brass-lantern host lounge table arranged for an intimate gathering conversation",
     objectPosition: "object-center",
   },
   "flow-plan": {
-    src: DRIVE_PHOTOS.oliveGreenTrolley,
-    alt: "Architectural olive-green outdoor buffet trolley and spatial counter plan arranged beneath twilight palms by Diamond Hospitality",
+    src: "/images/diamond/official/thematic-events/crimson-long-banquet-table.webp",
+    alt: "Architecturally aligned long banquet table with precise place settings, glassware and floral sightlines planned down to the inch",
     objectPosition: "object-center",
   },
   "flow-table": {
-    src: "/images/diamond/official/thematic-events/candlelit-silk-table-closeup.webp",
-    alt: "Formal candlelit dining table by Diamond Hospitality dressed in textured taupe linen with silver chargers, slate-blue napkins, amber hurricane candles and golden florals",
+    src: "/images/diamond/official/food/indian-classics-paneer-feast.webp",
+    alt: "Curated Indian vegetarian table spread with rich paneer gravies, warm breads and traditional accompaniments",
     objectPosition: "object-center",
   },
   "flow-preparation": {
-    src: "/images/diamond/official/events/rustic-wood-soup-station.webp",
-    alt: "Illuminated rustic timber-and-cane outdoor Soup Station live counter glowing beneath lush palms with vintage lanterns and copper urns by Diamond Hospitality",
+    src: "/images/diamond/official/events/crimson-pavilion-chefs-wide.webp",
+    alt: "Uniformed Diamond Hospitality culinary brigade aligning vessels, garnishes and hot lines in sequence before guests arrive",
     objectPosition: "object-center",
   },
   "flow-occasion": {
-    src: DRIVE_PHOTOS.redRoseCandelabraBanquet,
-    alt: "Warmly lit crimson evening banquet pavilion dressed with rose candelabras as hospitality unfolds around the room",
+    src: "/images/diamond/official/events/grand-twilight-banquet-pavilion-buffet.webp",
+    alt: "Evening banquet pavilion alive with hospitality service, dressed dining tables and attentive staff moving across the room",
     objectPosition: "object-center",
   },
   "flow-last-plate": {
@@ -52,13 +52,13 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
     objectPosition: "object-center",
   },
   "diff-food-range": {
-    src: "/images/diamond/official/food/golden-garden-salad-buffet.webp",
-    alt: "Abundant golden-draped twilight garden buffet spread by Diamond Hospitality with fresh salads, cold starters on brass risers and stacked porcelain plates",
+    src: "/images/diamond/official/food/asian-dimsum-sushi-lawn-counter.webp",
+    alt: "Expansive multi-cuisine culinary counter showcasing vegetarian sushi, steamed dim sum and international grazing plates",
     objectPosition: "object-center",
   },
   "diff-live-culinary": {
-    src: DRIVE_PHOTOS.canePavilionCounter,
-    alt: "Woven-cane and teak live culinary station illuminated beneath evening fairy lights by Diamond Hospitality",
+    src: "/images/diamond/official/food/oriental-wok-noodles.webp",
+    alt: "High-flame live oriental wok noodles tossed fresh to order right in front of guests",
     objectPosition: "object-center",
   },
   "diff-scale": {
@@ -73,47 +73,47 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
   },
   "diff-menus": {
     src: "/images/diamond/official/food/jain-satvik-indian-spread.webp",
-    alt: "Clean multi-bowl vegetarian Indian spread of palak, seasonal sabzi, golden kadhi and spiced lentil curry by Diamond Hospitality",
+    alt: "Clean multi-bowl vegetarian Indian spread of palak, seasonal sabzi, golden kadhi and spiced lentil curry crafted for Jain and regional diets",
     objectPosition: "object-center",
   },
   "diff-infra": {
-    src: "/images/diamond/official/events/outdoor-soup-service-counter.webp",
-    alt: "Outdoor Diamond Hospitality catering infrastructure with stacked gold-rimmed porcelain soup bowls, kettles, patio heaters and draped twilight dining pavilion",
+    src: "/images/diamond/official/events/small-gathering-copper-service.webp",
+    alt: "Gleaming row of copper and brass service vessels, chafers and disciplined catering infrastructure arranged for seamless service",
     objectPosition: "object-center",
   },
   "diff-heritage": {
-    src: "/images/diamond/official/events/small-gathering-chef-team.webp",
-    alt: "Three uniformed Diamond Hospitality chefs in white coats and toques standing ready behind an intimate black-and-gold draped buffet counter",
-    objectPosition: "object-[50%_25%]",
+    src: "/images/diamond/official/thematic-events/royal-india-banquet-buffet.webp",
+    alt: "Traditional royal Indian brass banquet service reflecting over four decades of Diamond Hospitality heritage since 1981",
+    objectPosition: "object-center",
   },
   "sense-sight": {
-    src: "/images/diamond/official/thematic-events/silk-route-evening-tablescape.webp",
-    alt: "Candlelit evening banquet table by Diamond Hospitality glowing with a pierced brass lantern, cobalt napkins, silver chargers and warm florals",
+    src: DRIVE_PHOTOS.dubaiBallroomChandeliers,
+    alt: "Sweeping chandelier-lit Diamond Hospitality banquet hall arranged with luminous table settings and architectural floral splendour before guests arrive",
     objectPosition: "object-center",
   },
   "sense-sound": {
-    src: "/images/diamond/official/food/khaugalli-mysore-pudla.webp",
-    alt: "Crisp golden Mumbai Khaugalli Mysore Pudla prepared fresh and plated beneath the Diamond Hospitality menu card",
-    objectPosition: "object-[50%_82%]",
+    src: "/images/diamond/official/thematic-events/sangeet-outdoor-stage-lounge.webp",
+    alt: "Evening celebration stage beneath a radial gold satin canopy dressed with acoustic tabla, harmonium, microphones and glowing hospitality lounges",
+    objectPosition: "object-center",
   },
   "sense-smell": {
-    src: DRIVE_PHOTOS.foodBangkokBlueRice,
-    alt: "Aromatic butterfly-pea blue jasmine rice paired with fragrant golden Thai yellow curry by Diamond Hospitality",
+    src: "/images/diamond/official/food/palak-paneer.webp",
+    alt: "Simmering spiced Indian palak paneer in a hammered brass kadhai beside blistered warm tandoori garlic naan and fresh green herbs",
     objectPosition: "object-center",
   },
   "sense-taste": {
-    src: DRIVE_PHOTOS.foodChaatCrystalCoupes,
-    alt: "Jewel-like layered Indian chaat presented in crystal coupes on a hammered brass tray by Diamond Hospitality",
+    src: "/images/diamond/official/food/paneer-satay.webp",
+    alt: "Char-grilled spiced paneer satay skewers plated on dark slate with cool green mint chutney and crisp tangy slaw by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "sense-touch": {
-    src: "/images/diamond/official/food/live-chaat-platter.webp",
-    alt: "Crisp papdi and dahi chaat garnished with ruby pomegranate seeds, golden sev, whipped curd and fresh chutneys by Diamond Hospitality",
-    objectPosition: "object-[50%_62%]",
+    src: "/images/diamond/official/food/dal-makhani.webp",
+    alt: "Warm hand-turned wooden bowl of velvety slow-simmered dal makhani resting on folded woven ochre linen with fresh cream swirl",
+    objectPosition: "object-center",
   },
   "sixth-sense-service": {
-    src: "/images/diamond/official/events/small-gathering-copper-service.webp",
-    alt: "Attentive suited Diamond Hospitality banquet captain standing behind gleaming copper-domed chafing dishes in a warm wood-paneled dining room",
-    objectPosition: "object-[50%_20%]",
+    src: "/images/diamond/official/thematic-events/haveli-brass-arch-buffet.webp",
+    alt: "Poised uniformed Diamond Hospitality stewards and turbaned hosts standing ready behind a carved gold jali-arch counter with gleaming brass chafing domes",
+    objectPosition: "object-[50%_26%]",
   },
 };

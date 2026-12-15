@@ -547,20 +547,24 @@ export default function OnePlateCanvas({ progress }: { progress: number }) {
     if (!container) return;
 
     const isSoftwareGl = detectSoftwareWebGL();
+    const isCompactGpu = window.matchMedia("(max-width: 1023px), (pointer: coarse)").matches;
+    const enableShadows = !isSoftwareGl && !isCompactGpu;
     const width = Math.max(container.clientWidth, 320);
     const height = Math.max(container.clientHeight, 320);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: !isSoftwareGl,
-      powerPreference: "high-performance",
+      powerPreference: isCompactGpu ? "default" : "high-performance",
       alpha: false,
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(
+      isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, isCompactGpu ? 1.25 : 2),
+    );
     renderer.setSize(width, height, false);
-    renderer.shadowMap.enabled = !isSoftwareGl;
+    renderer.shadowMap.enabled = enableShadows;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
@@ -587,7 +591,7 @@ export default function OnePlateCanvas({ progress }: { progress: number }) {
 
     const keyLight = new THREE.DirectionalLight(0xfff1dc, 2.15);
     keyLight.position.set(2.4, 4.8, 2.2);
-    keyLight.castShadow = !isSoftwareGl;
+    keyLight.castShadow = enableShadows;
     if (keyLight.castShadow) {
       keyLight.shadow.mapSize.set(1024, 1024);
       keyLight.shadow.camera.near = 1;

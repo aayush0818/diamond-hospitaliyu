@@ -7,11 +7,16 @@ export interface MenuMediaAsset {
   objectPosition?: string;
 }
 
-/** Event-setting and hospitality atmosphere photography (never food close-ups). */
+/** Real overhead thali plating video for the One Plate, Many Hands section. */
+export const ONE_PLATE_VIDEO_SRC =
+  "/assets/aistudio/From_Klickpin.com-_Explore_Unique_packing_list_ideas_that_feel_fresh_practical_and_surprisingly_easy_to_try_for_ideas_worth_saving_right_now-pin-i_e911483d.mp4";
+export const ONE_PLATE_POSTER_SRC = "/images/diamond/menu-one-plate-poster.jpg";
+
+/** Thematic artwork & hospitality atmosphere photography for /menu. */
 export const menuEventMedia: Record<MenuEventImageKey, MenuMediaAsset> = {
   hero: {
-    src: DRIVE_PHOTOS.royalGreenFloralArch,
-    alt: "Twilight emerald-and-gold Diamond Hospitality outdoor banquet counter framed by a glowing floral arch and gleaming brass chafing vessels",
+    src: "/images/diamond/official/food/dal-makhani.webp",
+    alt: "Slow-simmered signature Dal Makhani presented in a hand-turned timber bowl on warm gold linen by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "closing-detail": {
@@ -19,34 +24,64 @@ export const menuEventMedia: Record<MenuEventImageKey, MenuMediaAsset> = {
     alt: "Deep-crimson evening dining pavilion by Diamond Hospitality laid with silver rose candelabras and candlelit round tables",
     objectPosition: "object-center",
   },
+  "theme-temples": {
+    src: "/assets/aistudio/image_39a7164b.png",
+    alt: "Temples of India editorial illustration depicting a Satvik banana-leaf thali with brass ladle pouring dal, marigold garlands, brass diya, temple bell and warm hospitality",
+    objectPosition: "object-center",
+  },
   "theme-victorian": {
-    src: "/images/diamond/official/thematic-events/victorian-crimson-dining-tables.webp",
-    alt: "Victorian evening banquet pavilion by Diamond Hospitality dressed in deep crimson velvet drapes, burgundy round tables laid with silver chargers, crisp white napkins, crystal stemware and tall silver candelabra overflowing with crimson roses",
+    src: "/assets/aistudio/image_e3cd7e1a.png",
+    alt: "Victorian editorial illustration depicting a tiered floral porcelain afternoon tea stand, silver teapot pouring tea, warm scones, finger sandwiches and candlelit crimson linen",
+    objectPosition: "object-center",
+  },
+  "theme-global-street": {
+    src: "/assets/aistudio/image_73be6c30.png",
+    alt: "Global Street Fusion editorial illustration depicting tacos, steamed bao buns in bamboo baskets, dumplings, loaded fries, elote corn, churros and boba tea shared around a vibrant table",
+    objectPosition: "object-center",
+  },
+  "theme-indian-street": {
+    src: "/assets/aistudio/image_cb296e61.png",
+    alt: "Indian Street Carnival editorial illustration depicting pani puri trays, buttered pav bhaji, crisp jalebi, samosas, chaat, kulhad chai, roasted corn and festive bunting",
     objectPosition: "object-center",
   },
   "theme-silk-route": {
-    src: DRIVE_PHOTOS.qawaliCandlelitTable,
-    alt: "Silk Route evening dining tablescape by Diamond Hospitality with pierced antique brass lantern, cobalt-blue napkins, silver chargers and warm candlelit bokeh",
+    src: "/assets/aistudio/image_9c9b1fbf.png",
+    alt: "Silk Route editorial illustration depicting saffron plov with apricots, steamed dumplings, tandoor flatbread, copper teapot pouring tea, skewers and woven ikat textiles",
     objectPosition: "object-center",
   },
   "theme-havelis": {
-    src: "/images/diamond/official/thematic-events/haveli-brass-arch-buffet.webp",
-    alt: "Architectural carved jali-arch ivory-and-gold banquet counter by Diamond Hospitality topped with hammered brass domed chafing vessels and warm heritage lanterns",
+    src: "/assets/aistudio/image_7d349dd1.png",
+    alt: "Havelis of Rajasthan editorial illustration depicting brass thalis with dal baati churma, ghewar, bajra rotis, brass lassi tumblers, earthen diyas and bandhani textiles",
     objectPosition: "object-center",
   },
   "theme-royal-india": {
-    src: DRIVE_PHOTOS.goldenBuffetChefs,
-    alt: "Royal India heritage banquet buffet by Diamond Hospitality with golden architectural lattice, uniformed chefs and gleaming copper chafing vessels",
+    src: "/assets/aistudio/image_f9b2face.png",
+    alt: "Royal India editorial illustration depicting ornate silver handis with saffron biryani, shahi tukda, kebabs, rasmalai, silver surahi and rose petals on emerald and crimson silk",
     objectPosition: "object-center",
   },
   "theme-around-world": {
-    src: DRIVE_PHOTOS.canePavilionCounter,
-    alt: "Woven-cane and teak international live-cooking pavilion illuminated beneath evening fairy lights by Diamond Hospitality",
+    src: "/assets/aistudio/image_451f84ab.png",
+    alt: "Around the World editorial illustration depicting wood-fired pizza, vegetable paella, falafel and hummus, bamboo dim sum, sushi rolls, tacos, Ethiopian injera and churros shared together",
+    objectPosition: "object-center",
+  },
+  "theme-gujarat": {
+    src: "/assets/aistudio/image_5949a7e0.png",
+    alt: "Gujarat ni Rasoi editorial illustration depicting brass thalis with khaman dhokla, khandvi, patra, undhiyu, fafda, jalebi, warm theplas, shrikhand and buttermilk on festive bandhani textiles",
+    objectPosition: "object-center",
+  },
+  "theme-seoul": {
+    src: "/assets/aistudio/image_005143c9.png",
+    alt: "Seoul to Soul editorial illustration depicting cast-iron kimchi mac and cheese, cheesy tteokbokki, gochujang cauliflower, cornbread, biscuits and sliders on gingham and Korean patchwork",
+    objectPosition: "object-center",
+  },
+  "theme-cherry-blossom": {
+    src: "/assets/aistudio/image_b0b4d75d.png",
+    alt: "Cherry Blossom editorial illustration depicting lacquer sakura bento boxes, chirashi sushi with lotus root, tricolor dango, sakura mochi, soba, onigiri and sakura tea pouring amid blossoms",
     objectPosition: "object-center",
   },
 };
 
-/** Culinary photography for cuisine categories and drawer culinary notes. */
+/** Culinary photography for cuisine categories and thematic culinary notes. */
 export const menuFoodMedia: Record<MenuFoodImageKey, MenuMediaAsset> = {
   "note-temples": {
     src: "/images/diamond/official/food/benne-dosa-station.webp",
@@ -94,13 +129,13 @@ export const menuFoodMedia: Record<MenuFoodImageKey, MenuMediaAsset> = {
     objectPosition: "object-center",
   },
   "cuisine-american": {
-    src: "/images/diamond/official/food/mexican-burrito-wraps.webp",
-    alt: "Char-grilled Mexican burrito wraps overflowing with black beans, roasted sweet corn, bell peppers and fresh herbs on a timber board by Diamond Hospitality",
+    src: "/images/diamond/official/food/international-curry-martini.webp",
+    alt: "Contemporary American and Tex-Mex loaded bowls topped with crisp tortilla chips, melted cheese and fresh tomato salsa by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-mediterranean": {
-    src: "/images/diamond/official/food/exotic-greek-salad.webp",
-    alt: "Exotic Greek salad of crisp romaine, feta cubes, kalamata olives and ripe tomatoes drizzled with golden olive oil by Diamond Hospitality",
+    src: "/images/diamond/official/food/mediterranean-fusion-bowl.webp",
+    alt: "Vibrant plated Mediterranean sharing bowl with pomegranate, fresh herbs and accompanying dipping bowls by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-molecular": {

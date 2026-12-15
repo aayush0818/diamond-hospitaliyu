@@ -89,10 +89,13 @@ function SubEventPage() {
   const found = getOccasionBySlug(categorySlug, occasionSlug)!;
 
   return (
-    <main className="overflow-x-clip bg-[#FAF8F3] text-[#252A23]">
-      <SiteHeader light />
+    <main className="overflow-x-clip bg-ivory text-ink">
+      <SiteHeader />
       <EventUnifiedTemplate
         key={`${found.category.slug}/${found.occasion.slug}`}
+        categorySlug={found.category.slug}
+        occasionSlug={found.occasion.slug}
+        occasionTitle={found.occasion.title}
         data={buildOccasionTemplateProps(found.category, found.occasion)}
       />
       <SiteFooter />

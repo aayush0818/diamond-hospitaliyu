@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Minus, Plus } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { LUXURY_EASE, LuxuryReveal } from "@/components/framer-motion-primitives";
 import { Heading } from "@/components/internal";
 import {
   experienceDifferentiators,
@@ -8,6 +10,7 @@ import {
   getNextAccordionIndex,
 } from "@/lib/experience-data";
 import { experienceMedia } from "@/lib/experience-media";
+import { buildResponsiveImageProps } from "@/lib/responsive-image";
 
 export function ExperienceDifferentiatorsSection() {
   const [expandedIndex, setExpandedIndex] = useState(0);
@@ -18,8 +21,9 @@ export function ExperienceDifferentiatorsSection() {
   const displayIndexRef = useRef(0);
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  /** Preload all 7 differentiator images so stage switches happen without delay or flicker. */
+  // Only preload on desktop hover-capable viewports so mobile doesn't waste data on collapsed items.
   useEffect(() => {
+    if (!window.matchMedia("(min-width: 1024px) and (hover: hover)").matches) return;
     experienceDifferentiators.forEach((item) => {
       const img = new Image();
       img.src = experienceMedia[item.imageKey].src;
@@ -57,29 +61,29 @@ export function ExperienceDifferentiatorsSection() {
       id="what-makes-diamond-different"
       aria-labelledby="differentiators-heading"
       data-header-theme="light"
-      className="border-t border-[#252A23]/12 bg-[#F4F0E8] py-14 text-[#252A23] md:py-16 lg:py-20"
+      className="border-t border-ink/10 bg-ivory py-24 text-ink md:py-32"
     >
       <div className="editorial-grid">
         {/* Compact Section Introduction */}
-        <div className="grid items-end gap-6 pb-10 lg:grid-cols-12 lg:gap-10 lg:pb-12">
+        <LuxuryReveal className="grid items-end gap-6 pb-14 lg:grid-cols-12 lg:gap-10 lg:pb-16">
           <div className="lg:col-span-6">
-            <p className="eyebrow text-[#9E7832]">{experienceDifferentiatorsIntro.eyebrow}</p>
-            <div id="differentiators-heading" className="mt-3.5 text-[#252A23]">
-              <Heading lines={[...experienceDifferentiatorsIntro.headlineLines]} />
+            <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
+              <span aria-hidden="true" className="h-px w-8 bg-antique-gold/65" />
+              <span>{experienceDifferentiatorsIntro.eyebrow}</span>
+            </p>
+            <div id="differentiators-heading" className="mt-4 text-ink">
+              <Heading lines={[...experienceDifferentiatorsIntro.headlineLines]} animate={false} />
             </div>
           </div>
 
           <div className="space-y-3 lg:col-span-5 lg:col-start-8">
             {experienceDifferentiatorsIntro.paragraphs.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="text-[15.5px] leading-[1.64] text-[#4A5046] md:text-[16px]"
-              >
+              <p key={paragraph} className="t-body text-ink/72">
                 {paragraph}
               </p>
             ))}
           </div>
-        </div>
+        </LuxuryReveal>
 
         {/* Two-Column Interactive Image Accordion (Left 5 cols / Right 7 cols fixed 650px stage) */}
         <div
@@ -88,10 +92,7 @@ export function ExperienceDifferentiatorsSection() {
           className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12"
         >
           {/* LEFT 5 COLUMNS: Seven-Item Editorial Accordion */}
-          <div
-            className="lg:col-span-5"
-            onMouseLeave={() => setHoveredIndex(null)}
-          >
+          <div className="lg:col-span-5" onMouseLeave={() => setHoveredIndex(null)}>
             <div className="border-t border-[#252A23]/16">
               {experienceDifferentiators.map((item, idx) => {
                 const isExpanded = idx === expandedIndex;
@@ -165,7 +166,7 @@ export function ExperienceDifferentiatorsSection() {
                           {/* Mobile & Tablet Inline Image inside the expanded item */}
                           <div className="mb-4 aspect-[16/10] w-full overflow-hidden bg-[#252A23] lg:hidden">
                             <img
-                              src={itemMedia.src}
+                              {...buildResponsiveImageProps(itemMedia.src, "card")}
                               alt={itemMedia.alt}
                               loading="lazy"
                               decoding="async"
@@ -208,69 +209,81 @@ export function ExperienceDifferentiatorsSection() {
             </div>
           </div>
 
-          {/* RIGHT 7 COLUMNS: Fixed-Height (650px) Coordinated Editorial Image Stage */}
-          <div className="hidden lg:col-span-7 lg:block">
+          {/* RIGHT 7 COLUMNS: Sticky Coordinated Editorial Image Stage */}
+          <div className="hidden lg:sticky lg:top-28 lg:col-span-7 lg:block">
             <div
               data-diff-stage=""
               data-stage-image={activeItem.id}
-              className="relative h-[650px] w-full overflow-hidden bg-[#161915]"
+              className="relative h-[660px] w-full overflow-hidden bg-ink"
             >
-              {/* Outgoing photograph dims smoothly beneath the incoming clip reveal */}
+              {/* Outgoing photograph remains softly beneath the incoming crossfade */}
               {previousItem.id !== activeItem.id ? (
                 <img
                   src={previousMedia.src}
                   alt=""
                   aria-hidden="true"
-                  className={`absolute inset-0 h-full w-full object-cover opacity-20 transition-opacity duration-500 ${previousMedia.objectPosition ?? "object-center"}`}
+                  className={`editorial-photo absolute inset-0 h-full w-full object-cover opacity-20 transition-opacity duration-500 ${previousMedia.objectPosition ?? "object-center"}`}
                 />
               ) : null}
 
-              {/* Incoming photograph reveals through directional clip mask + restrained 1.025 -> 1 settle */}
-              <img
-                key={activeItem.id}
-                src={activeMedia.src}
-                alt={activeMedia.alt}
-                decoding="async"
-                className={`exp-stage-reveal absolute inset-0 h-full w-full object-cover ${activeMedia.objectPosition ?? "object-center"}`}
-              />
+              {/* Smooth Framer Motion crossfade + calm settle */}
+              <AnimatePresence initial={false}>
+                <motion.img
+                  key={activeItem.id}
+                  src={activeMedia.src}
+                  alt={activeMedia.alt}
+                  decoding="async"
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.45, ease: LUXURY_EASE }}
+                  className={`editorial-photo absolute inset-0 h-full w-full object-cover ${activeMedia.objectPosition ?? "object-center"}`}
+                />
+              </AnimatePresence>
 
               {/* Subtle Bottom Gradient Scrim */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161915]/86 via-[#161915]/18 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent"
               />
 
               {/* Active Number + Caption Overlay */}
-              <div
-                key={`caption-${activeItem.id}`}
-                className="exp-copy-enter absolute inset-x-0 bottom-0 flex items-end justify-between gap-8 p-8 xl:p-10"
-              >
-                <div className="max-w-[520px]">
-                  <p className="eyebrow text-[#C1984C]">
-                    {activeItem.number} / {activeItem.label}
-                  </p>
-                  <div className="font-display mt-2 text-[26px] font-medium leading-[1.18] text-[#FAF8F3]">
-                    {activeItem.headline}
-                  </div>
-                  <p className="mt-1.5 text-[14px] leading-[1.55] text-[#FAF8F3]/78">
-                    {activeItem.imageCaption}
-                  </p>
-                </div>
-
-                <span
-                  aria-hidden="true"
-                  className="font-display shrink-0 text-[76px] leading-[0.82] tracking-[-0.04em] text-[#C1984C]/92 tabular-nums"
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={`caption-${activeItem.id}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.28, ease: LUXURY_EASE }}
+                  className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-8 p-8 xl:p-10"
                 >
-                  {activeItem.number}
-                </span>
-              </div>
+                  <div className="max-w-[520px]">
+                    <p className="eyebrow text-gold">
+                      {activeItem.number} / {activeItem.label}
+                    </p>
+                    <div className="font-display mt-2 text-[28px] font-normal leading-[1.15] text-ivory">
+                      {activeItem.headline}
+                    </div>
+                    <p className="mt-2 text-[14px] leading-[1.58] text-ivory/78">
+                      {activeItem.imageCaption}
+                    </p>
+                  </div>
+
+                  <span
+                    aria-hidden="true"
+                    className="font-display shrink-0 text-[78px] leading-[0.82] tracking-[-0.04em] text-gold/90 tabular-nums"
+                  >
+                    {activeItem.number}
+                  </span>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </div>
 
         {/* Section Closing Line */}
-        <div className="mt-10 border-t border-[#252A23]/14 pt-6">
-          <p className="font-display text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-[#252A23] md:text-[26px]">
+        <div className="mt-14 border-t border-ink/14 pt-6">
+          <p className="font-display text-[24px] font-normal leading-[1.25] tracking-[-0.01em] text-ink md:text-[28px]">
             {experienceDifferentiatorsIntro.closingLine}
           </p>
         </div>

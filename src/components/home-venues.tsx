@@ -2,15 +2,19 @@ import { useCallback, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
+import { LuxuryReveal } from "@/components/framer-motion-primitives";
 import { HOME_FINAL_CTA, HOME_VENUES_SECTION, HOME_VENUE_LOGOS } from "@/lib/home-data";
+import { useIsInView } from "@/lib/use-in-view-observer";
 
 /**
  * Refined Venue Logo Carousel on the homepage (Part 07).
  * - Compact, single-band horizontal strip of official venue logos on clean ivory.
- * - Calm automatic advance that pauses on hover/focus, supports desktop drag and
+ * - Calm automatic advance that pauses on hover/focus/off-screen, supports desktop drag and
  *   mobile touch swipe, offers accessible prev/next controls, and respects reduced motion.
  */
 export function HomeVenueSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useIsInView(sectionRef, { rootMargin: "120px 0px", initialValue: false });
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "start",
@@ -23,7 +27,7 @@ export function HomeVenueSection() {
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   useEffect(() => {
-    if (!emblaApi) return;
+    if (!emblaApi || !inView) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
@@ -33,22 +37,24 @@ export function HomeVenueSection() {
     }, 3400);
 
     return () => window.clearInterval(timer);
-  }, [emblaApi]);
+  }, [emblaApi, inView]);
 
   return (
     <section
+      ref={sectionRef}
       data-header-theme="light"
       data-venue-carousel=""
       aria-label="Venues Diamond has worked with"
-      className="border-t border-ink/15 bg-ivory py-20 text-ink md:py-24"
+      className="border-t border-ink/15 bg-ivory py-16 text-ink md:py-24"
     >
       <div className="editorial-grid">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <LuxuryReveal
+          y={16}
+          className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
+        >
           <div>
             <p className="eyebrow text-gold">{HOME_VENUES_SECTION.eyebrow}</p>
-            <h2 data-mask-heading="" className="display-lg mt-4">
-              {HOME_VENUES_SECTION.headline}
-            </h2>
+            <h2 className="display-lg mt-4">{HOME_VENUES_SECTION.headline}</h2>
             <p className="t-body mt-4 text-ink/70">{HOME_VENUES_SECTION.copy}</p>
           </div>
 
@@ -57,7 +63,7 @@ export function HomeVenueSection() {
               type="button"
               onClick={scrollPrev}
               aria-label="Previous venues"
-              className="flex size-10 items-center justify-center border border-ink/20 text-ink/75 transition-colors duration-200 hover:border-gold hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="flex size-11 items-center justify-center border border-ink/20 text-ink/75 transition-colors duration-200 hover:border-gold hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
             </button>
@@ -65,12 +71,12 @@ export function HomeVenueSection() {
               type="button"
               onClick={scrollNext}
               aria-label="Next venues"
-              className="flex size-10 items-center justify-center border border-ink/20 text-ink/75 transition-colors duration-200 hover:border-gold hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="flex size-11 items-center justify-center border border-ink/20 text-ink/75 transition-colors duration-200 hover:border-gold hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           </div>
-        </div>
+        </LuxuryReveal>
 
         {/* Horizontal logo carousel */}
         <div
@@ -141,7 +147,7 @@ export function HomeVenueSection() {
           </div>
         </div>
 
-        <div className="mt-10 flex justify-start">
+        <LuxuryReveal delay={0.1} y={14} className="mt-10 flex justify-start">
           <Link
             to="/venues"
             className="t-button group inline-flex w-full items-center justify-center gap-3 border border-ink bg-ink px-7 py-4 uppercase text-ivory transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-[#161915] sm:w-auto"
@@ -149,7 +155,7 @@ export function HomeVenueSection() {
             <span>{HOME_VENUES_SECTION.ctaLabel}</span>
             <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
-        </div>
+        </LuxuryReveal>
       </div>
     </section>
   );

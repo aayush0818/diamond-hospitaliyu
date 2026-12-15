@@ -3,76 +3,122 @@ import { createElement, useEffect, useRef, type ElementType, type ReactNode } fr
 
 export function MotionRuntime() {
   const location = useLocation();
+  const lenisRef = useRef<{ scrollTo: (target: number, opts?: { immediate?: boolean }) => void; destroy: () => void; raf: (t: number) => void; on: (ev: string, cb: () => void) => void } | null>(null);
 
+  // Mount ONE persistent Lenis smooth-scroll engine for desktop pointer devices.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const isCompactOrTouch = window.matchMedia("(hover: none), (max-width: 1023px)").matches;
+    if (isCompactOrTouch) return;
+
+    let cancelled = false;
+    let frame = 0;
+
+    void Promise.all([import("lenis"), import("gsap/ScrollTrigger")]).then(
+      ([lenisModule, triggerModule]) => {
+        if (cancelled) return;
+        const lenis = new lenisModule.default({
+          duration: 1.15,
+          smoothWheel: true,
+          wheelMultiplier: 0.95,
+          touchMultiplier: 1.8,
+          easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        });
+        lenisRef.current = lenis;
+        lenis.on("scroll", triggerModule.ScrollTrigger.update);
+        const raf = (time: number) => {
+          lenis.raf(time);
+          frame = requestAnimationFrame(raf);
+        };
+        frame = requestAnimationFrame(raf);
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      if (frame) cancelAnimationFrame(frame);
+      lenisRef.current?.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  const hasHydratedRef = useRef(false);
+
+  // Re-bind GSAP ScrollTrigger attributes cleanly on route change without tearing down Lenis.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let cleanup = () => {};
     let cancelled = false;
 
-    // Wait until the router has hydrated the lazy route subtree before GSAP
-    // touches any DOM node, otherwise React reports a hydration mismatch.
-    const afterHydration = new Promise<void>((resolve) => {
-      const start = () => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 400)));
+    const afterPaint = new Promise<void>((resolve) => {
+      if (hasHydratedRef.current) {
+        requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 60)));
+        return;
+      }
+      const start = () =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() =>
+            setTimeout(() => {
+              hasHydratedRef.current = true;
+              resolve();
+            }, 340),
+          ),
+        );
       if (document.readyState === "complete") start();
       else window.addEventListener("load", start, { once: true });
     });
 
+    const isCompactOrTouch = window.matchMedia("(hover: none), (max-width: 1023px)").matches;
 
-    void Promise.all([import("gsap"), import("gsap/ScrollTrigger"), import("lenis"), afterHydration]).then(([gsapModule, triggerModule, lenisModule]) => {
-      if (cancelled) return;
-      const gsap = gsapModule.gsap;
-      const ScrollTrigger = triggerModule.ScrollTrigger;
-      const Lenis = lenisModule.default;
-      gsap.registerPlugin(ScrollTrigger);
+    void Promise.all([import("gsap"), import("gsap/ScrollTrigger"), afterPaint]).then(
+      ([gsapModule, triggerModule]) => {
+        if (cancelled) return;
+        const gsap = gsapModule.gsap;
+        const ScrollTrigger = triggerModule.ScrollTrigger;
+        gsap.registerPlugin(ScrollTrigger);
 
-
-      const touch = window.matchMedia("(hover: none)").matches;
-      const lenis = touch ? null : new Lenis({ duration: 1.2, smoothWheel: true, touchMultiplier: 2, easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
-      let frame = 0;
-      if (lenis) {
-        lenis.on("scroll", ScrollTrigger.update);
-        const raf = (time: number) => { lenis.raf(time); frame = requestAnimationFrame(raf); };
-        frame = requestAnimationFrame(raf);
-      }
-
-      const context = gsap.context(() => {
+        const context = gsap.context(() => {
         document.querySelectorAll<HTMLElement>("[data-split]").forEach((element) => {
           const chars = element.querySelectorAll("[data-char]");
           gsap.fromTo(chars, { opacity: 0, yPercent: 22 }, { opacity: 1, yPercent: 0, duration: 0.65, ease: "power3.out", stagger: { amount: 0.55 }, scrollTrigger: { trigger: element, start: "top 82%", once: true } });
         });
         document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((element) => {
-          gsap.fromTo(element, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 88%", once: true } });
+          gsap.fromTo(element, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: isCompactOrTouch ? 0.65 : 1.1, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 90%", once: true } });
         });
-        document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((element) => {
-          gsap.fromTo(element, { yPercent: -5, scale: 1.08 }, { yPercent: 5, scale: 1, ease: "none", scrollTrigger: { trigger: element.parentElement, start: "top bottom", end: "bottom top", scrub: 1.1 } });
-        });
-        document.querySelectorAll<HTMLElement>("[data-scale-scene]").forEach((element) => {
-          gsap.fromTo(element, { scale: 0.94 }, { scale: 1, ease: "none", scrollTrigger: { trigger: element, start: "top bottom", end: "top top", scrub: 1 } });
-        });
+        if (!isCompactOrTouch) {
+          document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((element) => {
+            gsap.fromTo(element, { yPercent: -5, scale: 1.08 }, { yPercent: 5, scale: 1, ease: "none", scrollTrigger: { trigger: element.parentElement, start: "top bottom", end: "bottom top", scrub: 1.1 } });
+          });
+          document.querySelectorAll<HTMLElement>("[data-scale-scene]").forEach((element) => {
+            gsap.fromTo(element, { scale: 0.94 }, { scale: 1, ease: "none", scrollTrigger: { trigger: element, start: "top bottom", end: "top top", scrub: 1 } });
+          });
+        }
         document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((element) => {
-          gsap.fromTo(Array.from(element.children), { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 85%", once: true } });
+          gsap.fromTo(Array.from(element.children), { opacity: 0, y: isCompactOrTouch ? 18 : 34 }, { opacity: 1, y: 0, duration: isCompactOrTouch ? 0.55 : 0.8, stagger: isCompactOrTouch ? 0.06 : 0.1, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 88%", once: true } });
         });
         document.querySelectorAll<HTMLElement>("[data-clip]").forEach((element) => {
-          gsap.fromTo(element, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 88%", once: true } });
+          gsap.fromTo(element, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: isCompactOrTouch ? 0.75 : 1.2, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 90%", once: true } });
         });
 
         document.querySelectorAll<HTMLElement>("[data-hero-handoff]").forEach((section) => {
           const image = section.querySelector<HTMLElement>("[data-hero-image]");
           const content = section.querySelector<HTMLElement>("[data-hero-content]");
           const reveal = "expo.out";
-          if (image) gsap.fromTo(image, { scale: 1.08 }, { scale: 1, duration: 1.8, ease: reveal });
+          if (image && !isCompactOrTouch) gsap.fromTo(image, { scale: 1.08 }, { scale: 1, duration: 1.8, ease: reveal });
           const lines = Array.from(section.querySelectorAll<HTMLElement>("[data-hero-line] > span"));
           const ctas = section.querySelector<HTMLElement>("[data-hero-ctas]");
           const banner = section.querySelector<HTMLElement>("[data-hero-banner]");
-          if (lines.length) gsap.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: 0.12, delay: 0.35, ease: reveal });
-          if (ctas) gsap.fromTo(ctas.children, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, delay: 0.85, ease: reveal });
-          if (banner) gsap.fromTo(banner, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, delay: 1.05, ease: reveal });
-          gsap.to(content, { yPercent: 8, opacity: 0.65, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: 0.9 } });
-          if (image) gsap.to(image, { scale: 1.055, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: 0.9 } });
+          if (lines.length) gsap.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: isCompactOrTouch ? 0.7 : 1, stagger: 0.1, delay: isCompactOrTouch ? 0.12 : 0.35, ease: reveal });
+          if (ctas) gsap.fromTo(ctas.children, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, delay: isCompactOrTouch ? 0.35 : 0.85, ease: reveal });
+          if (banner) gsap.fromTo(banner, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, delay: isCompactOrTouch ? 0.45 : 1.05, ease: reveal });
+          if (!isCompactOrTouch) {
+            gsap.to(content, { yPercent: 8, opacity: 0.65, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: 0.9 } });
+            if (image) gsap.to(image, { scale: 1.055, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: 0.9 } });
+          }
         });
 
         document.querySelectorAll<HTMLElement>("[data-mask-heading]").forEach((heading) => {
-          gsap.fromTo(heading, { clipPath: "inset(0 0 110% 0)", yPercent: 24 }, { clipPath: "inset(0 0 0% 0)", yPercent: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: heading, start: "top 84%", once: true } });
+          gsap.fromTo(heading, { clipPath: "inset(0 0 110% 0)", yPercent: 24 }, { clipPath: "inset(0 0 0% 0)", yPercent: 0, duration: isCompactOrTouch ? 0.7 : 1, ease: "power3.out", scrollTrigger: { trigger: heading, start: "top 86%", once: true } });
         });
 
         document.querySelectorAll<HTMLElement>("[data-about-us]").forEach((section) => {
@@ -81,13 +127,13 @@ export function MotionRuntime() {
           const label = section.querySelector<HTMLElement>("[data-about-label]");
           const lines = Array.from(section.querySelectorAll<HTMLElement>("[data-about-line] > span"));
           const paras = Array.from(section.querySelectorAll<HTMLElement>("[data-about-p]"));
-          const timeline = gsap.timeline({ scrollTrigger: { trigger: section, start: "top 78%", once: true } });
-          if (frame) timeline.fromTo(frame, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.out" }, 0);
-          if (photo) timeline.fromTo(photo, { scale: 1.07 }, { scale: 1, duration: 1.2, ease: "expo.out" }, 0);
-          if (label) timeline.fromTo(label, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0.25);
-          timeline.fromTo(lines, { yPercent: 112 }, { yPercent: 0, duration: 0.8, ease: "power3.out", stagger: 0.1 }, 0.4);
-          timeline.fromTo(paras, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "power3.out", stagger: 0.14 }, 0.8);
-          if (photo && !window.matchMedia("(max-width: 1023px)").matches) {
+          const timeline = gsap.timeline({ scrollTrigger: { trigger: section, start: "top 82%", once: true } });
+          if (frame) timeline.fromTo(frame, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: isCompactOrTouch ? 0.65 : 0.9, ease: "expo.out" }, 0);
+          if (photo) timeline.fromTo(photo, { scale: 1.05 }, { scale: 1, duration: isCompactOrTouch ? 0.8 : 1.2, ease: "expo.out" }, 0);
+          if (label) timeline.fromTo(label, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.15);
+          timeline.fromTo(lines, { yPercent: 112 }, { yPercent: 0, duration: isCompactOrTouch ? 0.65 : 0.8, ease: "power3.out", stagger: 0.08 }, 0.25);
+          timeline.fromTo(paras, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out", stagger: 0.1 }, 0.5);
+          if (photo && !isCompactOrTouch) {
             gsap.fromTo(photo, { y: "-3%" }, { y: "3%", ease: "none", scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 0.6 } });
           }
         });
@@ -95,52 +141,45 @@ export function MotionRuntime() {
         document.querySelectorAll<HTMLElement>("[data-stats-strip]").forEach((strip) => {
           const values = Array.from(strip.querySelectorAll<HTMLElement>("[data-stat-value]"));
           const labels = Array.from(strip.querySelectorAll<HTMLElement>("[data-stat-label]"));
-          const timeline = gsap.timeline({ scrollTrigger: { trigger: strip, start: "top 85%", once: true } });
-          timeline.fromTo(values, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", stagger: 0.1 }, 0);
-          timeline.fromTo(labels, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out", stagger: 0.1 }, 0.25);
+          const timeline = gsap.timeline({ scrollTrigger: { trigger: strip, start: "top 86%", once: true } });
+          timeline.fromTo(values, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out", stagger: 0.08 }, 0);
+          timeline.fromTo(labels, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out", stagger: 0.08 }, 0.2);
           values.forEach((element, index) => {
             const target = Number(element.dataset["statValue"] ?? 0);
             const counter = { n: 0 };
-            timeline.to(counter, { n: target, duration: 1.4, ease: "power2.out", onUpdate: () => { element.textContent = Math.round(counter.n).toLocaleString("en-IN"); } }, 0.1 * index);
+            timeline.to(counter, { n: target, duration: isCompactOrTouch ? 1.0 : 1.4, ease: "power2.out", onUpdate: () => { element.textContent = Math.round(counter.n).toLocaleString("en-IN"); } }, 0.08 * index);
           });
         });
 
         document.querySelectorAll<HTMLElement>("[data-offerings]").forEach((section) => {
           const items = Array.from(section.querySelectorAll<HTMLElement>("[data-offerings-item]")).filter((item) => item.offsetParent !== null);
           const image = section.querySelector<HTMLElement>("[data-offerings-image]");
-          gsap.fromTo(items, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", stagger: 0.07, scrollTrigger: { trigger: section, start: "top 80%", once: true } });
-          if (image) gsap.fromTo(image, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 80%", once: true } });
+          if (items.length) gsap.fromTo(items, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "power3.out", stagger: 0.06, scrollTrigger: { trigger: section, start: "top 84%", once: true } });
+          if (image && image.offsetParent !== null) gsap.fromTo(image, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 84%", once: true } });
         });
 
         document.querySelectorAll<HTMLElement>("[data-steps]").forEach((row) => {
-          gsap.fromTo(Array.from(row.children), { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.65, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: row, start: "top 90%", once: true } });
-        });
-
-        const horizontal = (selector: string, trackSelector: string, start = "top top") => document.querySelectorAll<HTMLElement>(selector).forEach((section) => {
-          const track = section.querySelector<HTMLElement>(trackSelector);
-          if (!track || window.matchMedia("(max-width: 1023px)").matches) return;
-          const distance = () => Math.max(0, track.scrollWidth - window.innerWidth + 48);
-          gsap.to(track, { x: () => -distance(), ease: "none", scrollTrigger: { trigger: section, start, end: () => `+=${distance()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 } });
+          gsap.fromTo(Array.from(row.children), { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.6, ease: "expo.out", stagger: 0.05, scrollTrigger: { trigger: row, start: "top 90%", once: true } });
         });
 
         document.querySelectorAll<HTMLElement>("[data-experience-item]").forEach((item, index) => {
           const path = item.querySelector<SVGPathElement>("[data-icon-path]");
-          if (path) { const length = path.getTotalLength(); gsap.fromTo(path, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 1, ease: "power2.out", scrollTrigger: { trigger: item, start: "top 86%", once: true } }); }
-          gsap.fromTo(item.children, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.09, delay: index * 0.06, scrollTrigger: { trigger: item, start: "top 86%", once: true } });
+          if (path) { const length = path.getTotalLength(); gsap.fromTo(path, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 0.85, ease: "power2.out", scrollTrigger: { trigger: item, start: "top 86%", once: true } }); }
+          gsap.fromTo(item.children, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, delay: index * 0.05, scrollTrigger: { trigger: item, start: "top 86%", once: true } });
         });
 
         document.querySelectorAll<HTMLElement>("[data-about]").forEach((section) => {
           const image = section.querySelector<HTMLElement>("[data-about-image]");
           const copy = section.querySelector<HTMLElement>("[data-about-copy]");
-          if (image) gsap.fromTo(image, { clipPath: "inset(10% 18% 10% 18% round 48% 0 48% 0)", scale: 1.08 }, { clipPath: "inset(0% 0% 0% 0% round 48% 0 48% 0)", scale: 1, duration: 1.4, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 75%", once: true } });
-          if (copy) gsap.fromTo(copy, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 78%", once: true } });
+          if (image) gsap.fromTo(image, { clipPath: "inset(10% 18% 10% 18% round 48% 0 48% 0)", scale: 1.06 }, { clipPath: "inset(0% 0% 0% 0% round 48% 0 48% 0)", scale: 1, duration: isCompactOrTouch ? 0.8 : 1.4, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 80%", once: true } });
+          if (copy) gsap.fromTo(copy, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 82%", once: true } });
         });
 
         document.querySelectorAll<HTMLElement>("[data-venue]").forEach((section) => {
           const image = section.querySelector<HTMLElement>("[data-venue-image]");
           const logos = section.querySelectorAll<HTMLElement>("[data-venue-logos] > *");
-          if (image) gsap.fromTo(image, { clipPath: "inset(0 0 0 32% round 42% 0 0 42%)", scale: 1.05 }, { clipPath: "inset(0 0 0 0 round 42% 0 0 42%)", scale: 1, duration: 1.25, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 72%", once: true } });
-          gsap.fromTo(logos, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.07, scrollTrigger: { trigger: section, start: "top 62%", once: true } });
+          if (image) gsap.fromTo(image, { clipPath: "inset(0 0 0 32% round 42% 0 0 42%)", scale: 1.05 }, { clipPath: "inset(0 0 0 0 round 42% 0 0 42%)", scale: 1, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 75%", once: true } });
+          gsap.fromTo(logos, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.06, scrollTrigger: { trigger: section, start: "top 68%", once: true } });
         });
 
         document.querySelectorAll<HTMLElement>("[data-venue-showcase]").forEach((section) => {
@@ -151,21 +190,21 @@ export function MotionRuntime() {
             gsap.fromTo(
               clips,
               { clipPath: "inset(100% 0% 0% 0%)" },
-              { clipPath: "inset(0% 0% 0% 0%)", duration: 0.95, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 78%", once: true } }
+              { clipPath: "inset(0% 0% 0% 0%)", duration: isCompactOrTouch ? 0.65 : 0.95, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 82%", once: true } }
             );
           }
           if (headers.length) {
             gsap.fromTo(
               headers,
               { opacity: 0, y: 14 },
-              { opacity: 1, y: 0, duration: 0.7, stagger: 0.12, delay: 0.15, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 78%", once: true } }
+              { opacity: 1, y: 0, duration: 0.65, stagger: 0.1, delay: 0.12, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 82%", once: true } }
             );
           }
           if (line) {
             gsap.fromTo(
               line,
               { scaleX: 0 },
-              { scaleX: 1, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: line, start: "top 90%", once: true } }
+              { scaleX: 1, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: line, start: "top 90%", once: true } }
             );
           }
         });
@@ -174,125 +213,134 @@ export function MotionRuntime() {
           const lines = Array.from(section.querySelectorAll<HTMLElement>("[data-cta-line] > span"));
           const copy = section.querySelector<HTMLElement>("[data-cta-copy]");
           const btn = section.querySelector<HTMLElement>("[data-cta-btn]");
-          const timeline = gsap.timeline({ scrollTrigger: { trigger: section, start: "top 82%", once: true } });
-          if (lines.length) timeline.fromTo(lines, { yPercent: 108 }, { yPercent: 0, duration: 0.85, stagger: 0.12, ease: "power3.out" }, 0);
-          if (copy) timeline.fromTo(copy, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.35);
-          if (btn) timeline.fromTo(btn, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.55);
+          const timeline = gsap.timeline({ scrollTrigger: { trigger: section, start: "top 85%", once: true } });
+          if (lines.length) timeline.fromTo(lines, { yPercent: 108 }, { yPercent: 0, duration: 0.75, stagger: 0.1, ease: "power3.out" }, 0);
+          if (copy) timeline.fromTo(copy, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.3);
+          if (btn) timeline.fromTo(btn, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.45);
         });
 
         document.querySelectorAll<HTMLElement>("[data-community-entry]").forEach((entry) => {
           const date = entry.querySelector<HTMLElement>("[data-community-date]");
-          const tl = gsap.timeline({ scrollTrigger: { trigger: entry, start: "top 84%", once: true } });
+          const tl = gsap.timeline({ scrollTrigger: { trigger: entry, start: "top 86%", once: true } });
           if (date) {
-            tl.fromTo(date, { yPercent: 75, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.72, ease: "power3.out" }, 0);
+            tl.fromTo(date, { yPercent: 75, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 0);
           }
-          tl.fromTo(entry, { opacity: 0.35, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0);
+          tl.fromTo(entry, { opacity: 0.35, y: 14 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0);
         });
 
         document.querySelectorAll<HTMLElement>("[data-community-org-grid]").forEach((grid) => {
           gsap.fromTo(
             Array.from(grid.children),
             { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.65, stagger: 0.06, ease: "power3.out", scrollTrigger: { trigger: grid, start: "top 84%", once: true } }
+            { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: "power3.out", scrollTrigger: { trigger: grid, start: "top 86%", once: true } }
           );
         });
 
-        document.querySelectorAll<HTMLElement>("[data-scale-build]").forEach((section) => {
-          const number = section.querySelector<HTMLElement>("[data-scale-number]");
-          const label = section.querySelector<HTMLElement>("[data-scale-label]");
-          const script = section.querySelector<HTMLScriptElement>("[data-scale-stages]");
-          if (!number || !label || !script) return;
-          const stages = JSON.parse(script.textContent ?? "[]") as [string, string][];
-          let current = -1;
-          ScrollTrigger.create({ trigger: section, start: "top top", end: "bottom bottom", onUpdate: (self) => {
-            const index = Math.min(stages.length - 1, Math.floor(self.progress * stages.length));
-            const stage = stages[index];
-            if (index === current || !stage) return;
-            current = index;
-            number.textContent = stage[0]; label.textContent = stage[1];
-            gsap.fromTo([number, label], { y: 24, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.55 });
-          }});
-        });
-
-        document.querySelectorAll<HTMLElement>("[data-occasion]").forEach((section) => {
-          const cards = Array.from(section.querySelectorAll<HTMLElement>("[data-occasion-card]"));
-          const setStack = (active: number) => cards.forEach((card, index) => {
-            const distance = active - index;
-            const isPast = distance > 0;
-            gsap.to(card, { y: isPast ? -Math.min(distance, 4) * 44 : 0, scale: isPast ? 1 - Math.min(distance, 4) * 0.008 : 1, zIndex: index + 1, duration: 0.9, ease: "power3.out", overwrite: true });
+        // Desktop-only scrubbed/pinned scenes (mobile uses tailored native layouts).
+        if (!isCompactOrTouch) {
+          document.querySelectorAll<HTMLElement>("[data-scale-build]").forEach((section) => {
+            const number = section.querySelector<HTMLElement>("[data-scale-number]");
+            const label = section.querySelector<HTMLElement>("[data-scale-label]");
+            const script = section.querySelector<HTMLScriptElement>("[data-scale-stages]");
+            if (!number || !label || !script) return;
+            const stages = JSON.parse(script.textContent ?? "[]") as [string, string][];
+            let current = -1;
+            ScrollTrigger.create({ trigger: section, start: "top top", end: "bottom bottom", onUpdate: (self) => {
+              const index = Math.min(stages.length - 1, Math.floor(self.progress * stages.length));
+              const stage = stages[index];
+              if (index === current || !stage) return;
+              current = index;
+              number.textContent = stage[0]; label.textContent = stage[1];
+              gsap.fromTo([number, label], { y: 24, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.55 });
+            }});
           });
-          cards.forEach((card, index) => {
-            ScrollTrigger.create({ trigger: card, start: "top 48%", end: "bottom 35%", onEnter: () => setStack(index), onEnterBack: () => setStack(index) });
+
+          document.querySelectorAll<HTMLElement>("[data-occasion]").forEach((section) => {
+            const cards = Array.from(section.querySelectorAll<HTMLElement>("[data-occasion-card]"));
+            const setStack = (active: number) => cards.forEach((card, index) => {
+              const distance = active - index;
+              const isPast = distance > 0;
+              gsap.to(card, { y: isPast ? -Math.min(distance, 4) * 44 : 0, scale: isPast ? 1 - Math.min(distance, 4) * 0.008 : 1, zIndex: index + 1, duration: 0.9, ease: "power3.out", overwrite: true });
+            });
+            cards.forEach((card, index) => {
+              ScrollTrigger.create({ trigger: card, start: "top 48%", end: "bottom 35%", onEnter: () => setStack(index), onEnterBack: () => setStack(index) });
+            });
           });
-        });
 
-        // Small image expands into a full-bleed image, scrubbed by scroll.
-        document.querySelectorAll<HTMLElement>("[data-flip-scene]").forEach((scene) => {
-          const target = scene.querySelector<HTMLElement>("[data-flip-target]");
-          const caption = scene.querySelector<HTMLElement>("[data-flip-caption]");
-          if (!target) return;
-          const timeline = gsap.timeline({ scrollTrigger: { trigger: scene, start: "top top", end: "bottom bottom", scrub: 0.6 } });
-          timeline.fromTo(target, { clipPath: "inset(26% 33% 26% 33%)", scale: 1.16 }, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, ease: "none" }, 0);
-          if (caption) timeline.fromTo(caption, { opacity: 1, y: 0 }, { opacity: 0, y: -30, ease: "none" }, 0);
-        });
-
-        // Pinned scene: content advances while the section holds.
-        document.querySelectorAll<HTMLElement>("[data-pin]").forEach((section) => {
-          const layers = section.querySelectorAll<HTMLElement>("[data-pin-layer]");
-          const timeline = gsap.timeline({ scrollTrigger: { trigger: section, start: "top top", end: "+=110%", pin: true, scrub: 0.5, anticipatePin: 1 } });
-          layers.forEach((layer, index) => {
-            timeline.fromTo(layer, { opacity: 0, y: 60 }, { opacity: 1, y: 0, ease: "power2.out" }, index * 0.9);
-            if (index < layers.length - 1) timeline.to(layer, { opacity: 0, y: -60, ease: "power2.in" }, index * 0.9 + 0.7);
+          // Small image expands into a full-bleed image, scrubbed by scroll.
+          document.querySelectorAll<HTMLElement>("[data-flip-scene]").forEach((scene) => {
+            const target = scene.querySelector<HTMLElement>("[data-flip-target]");
+            const caption = scene.querySelector<HTMLElement>("[data-flip-caption]");
+            if (!target) return;
+            const timeline = gsap.timeline({ scrollTrigger: { trigger: scene, start: "top top", end: "bottom bottom", scrub: 0.6 } });
+            timeline.fromTo(target, { clipPath: "inset(26% 33% 26% 33%)", scale: 1.16 }, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, ease: "none" }, 0);
+            if (caption) timeline.fromTo(caption, { opacity: 1, y: 0 }, { opacity: 0, y: -30, ease: "none" }, 0);
           });
-        });
 
-        // Sticky stacked cards: each card recedes as the next one arrives.
-        document.querySelectorAll<HTMLElement>("[data-sticky-stack]").forEach((stack) => {
-          const cards = Array.from(stack.children) as HTMLElement[];
-          cards.forEach((card, index) => {
-            const next = cards[index + 1];
-            if (!next) return;
-            gsap.to(card, { scale: 0.93, opacity: 0.45, ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top center", scrub: true } });
+          // Pinned scene: content advances while the section holds.
+          document.querySelectorAll<HTMLElement>("[data-pin]").forEach((section) => {
+            const layers = section.querySelectorAll<HTMLElement>("[data-pin-layer]");
+            const timeline = gsap.timeline({ scrollTrigger: { trigger: section, start: "top top", end: "+=110%", pin: true, scrub: 0.5, anticipatePin: 1 } });
+            layers.forEach((layer, index) => {
+              timeline.fromTo(layer, { opacity: 0, y: 60 }, { opacity: 1, y: 0, ease: "power2.out" }, index * 0.9);
+              if (index < layers.length - 1) timeline.to(layer, { opacity: 0, y: -60, ease: "power2.in" }, index * 0.9 + 0.7);
+            });
           });
-        });
 
-        // Horizontal strip travelling sideways while the page scrolls down.
-        document.querySelectorAll<HTMLElement>("[data-hstrip]").forEach((section) => {
-          const track = section.querySelector<HTMLElement>("[data-hstrip-track]");
-          if (!track) return;
-          const distance = () => Math.max(0, track.scrollWidth - window.innerWidth + 48);
-          gsap.to(track, { x: () => -distance(), ease: "none", scrollTrigger: { trigger: section, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } });
-        });
+          // Sticky stacked cards: each card recedes as the next one arrives.
+          document.querySelectorAll<HTMLElement>("[data-sticky-stack]").forEach((stack) => {
+            const cards = Array.from(stack.children) as HTMLElement[];
+            cards.forEach((card, index) => {
+              const next = cards[index + 1];
+              if (!next) return;
+              gsap.to(card, { scale: 0.93, opacity: 0.45, ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top center", scrub: true } });
+            });
+          });
+
+          // Horizontal strip travelling sideways while the page scrolls down.
+          document.querySelectorAll<HTMLElement>("[data-hstrip]").forEach((section) => {
+            const track = section.querySelector<HTMLElement>("[data-hstrip-track]");
+            if (!track) return;
+            const distance = () => Math.max(0, track.scrollWidth - window.innerWidth + 48);
+            gsap.to(track, { x: () => -distance(), ease: "none", scrollTrigger: { trigger: section, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } });
+          });
+
+          // Marquees driven by scroll speed and direction.
+          document.querySelectorAll<HTMLElement>("[data-marquee]").forEach((track) => {
+            const tween = gsap.to(track, { xPercent: -50, repeat: -1, duration: 22, ease: "none" });
+            ScrollTrigger.create({
+              trigger: track, start: "top bottom", end: "bottom top",
+              onUpdate: (self) => {
+                const velocity = gsap.utils.clamp(-6, 6, self.getVelocity() / 260);
+                tween.timeScale(velocity === 0 ? 1 : (velocity < 0 ? -1 : 1) * Math.max(1, Math.abs(velocity)));
+                gsap.to(tween, { timeScale: 1, duration: 0.9, overwrite: true });
+              },
+            });
+          });
+        }
 
         // Numbers ticking up when they enter view.
         document.querySelectorAll<HTMLElement>("[data-count]").forEach((element) => {
           const value = Number(element.dataset["count"] ?? 0);
           const counter = { n: 0 };
           gsap.to(counter, {
-            n: value, duration: 1.8, ease: "power2.out",
-            scrollTrigger: { trigger: element, start: "top 85%", once: true },
+            n: value, duration: isCompactOrTouch ? 1.1 : 1.8, ease: "power2.out",
+            scrollTrigger: { trigger: element, start: "top 88%", once: true },
             onUpdate: () => { element.textContent = Math.round(counter.n).toLocaleString(); },
           });
         });
-
-        // Marquees driven by scroll speed and direction.
-        document.querySelectorAll<HTMLElement>("[data-marquee]").forEach((track) => {
-          const tween = gsap.to(track, { xPercent: -50, repeat: -1, duration: 22, ease: "none" });
-          ScrollTrigger.create({
-            trigger: track, start: "top bottom", end: "bottom top",
-            onUpdate: (self) => {
-              const velocity = gsap.utils.clamp(-6, 6, self.getVelocity() / 260);
-              tween.timeScale(velocity === 0 ? 1 : (velocity < 0 ? -1 : 1) * Math.max(1, Math.abs(velocity)));
-              gsap.to(tween, { timeScale: 1, duration: 0.9, overwrite: true });
-            },
-          });
-        });
       });
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-      cleanup = () => { if (frame) cancelAnimationFrame(frame); lenis?.destroy(); context.revert(); };
-    });
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+        cleanup = () => {
+          context.revert();
+        };
+      },
+    );
 
-    return () => { cancelled = true; cleanup(); };
+    return () => {
+      cancelled = true;
+      cleanup();
+    };
   }, [location.pathname]);
 
   return null;

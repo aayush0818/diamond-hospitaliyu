@@ -90,26 +90,27 @@ export const experienceFlowIntro = {
 };
 
 /**
- * Three-row continuous serpentine SVG route geometry.
- * Row 1 (y=170): x 68 -> 1158 (L->R), right semicircular U-turn (r=155) to Row 2 (y=480)
- * Row 2 (y=480): x 1158 -> 202 (R->L), left semicircular U-turn (r=155) to Row 3 (y=790)
- * Row 3 (y=790): x 202 -> 1292 (L->R)
- * Total exact arc length = 1090 + 155*pi + 956 + 155*pi + 1090 = 4109.894 units.
+ * Three-row continuous serpentine SVG route geometry (spacious 1360x1500 aspect).
+ * Row 1 (y=260):  x 68 -> 1110 (L->R), right semicircular U-turn (r=245) to Row 2 (y=750)
+ * Row 2 (y=750):  x 1110 -> 250 (R->L), left semicircular U-turn (r=245) to Row 3 (y=1240)
+ * Row 3 (y=1240): x 250 -> 1292 (L->R)
+ * Total exact arc length = 1042 + 245*pi + 860 + 245*pi + 1042 = 4483.380 units.
  */
 export const EXPERIENCE_FLOW_SERPENTINE_VIEWBOX = {
   width: 1360,
-  height: 960,
+  height: 1500,
 } as const;
 
 export const EXPERIENCE_FLOW_SERPENTINE_PATH =
-  "M 68 170 L 1158 170 A 155 155 0 0 1 1158 480 L 202 480 A 155 155 0 0 0 202 790 L 1292 790";
+  "M 68 260 L 1110 260 A 245 245 0 0 1 1110 750 L 250 750 A 245 245 0 0 0 250 1240 L 1292 1240";
 
 export const EXPERIENCE_FLOW_MOBILE_VIEWBOX = {
-  width: 36,
-  height: 1000,
+  width: 360,
+  height: 76,
 } as const;
 
-export const EXPERIENCE_FLOW_MOBILE_PATH = "M 18 16 L 18 984";
+export const EXPERIENCE_FLOW_MOBILE_PATH =
+  "M 24 38 C 68 10, 108 66, 152 38 C 196 10, 236 66, 280 38 C 304 22, 322 30, 336 38";
 
 export const experienceFlowStages: readonly ExperienceFlowStage[] = [
   {
@@ -120,9 +121,9 @@ export const experienceFlowStages: readonly ExperienceFlowStage[] = [
     copy: "The people, the place, the scale and the feeling the host wants to create. Every gathering begins with understanding what makes that occasion its own.",
     imageKey: "flow-brief",
     row: 1,
-    nodeX: 340,
-    nodeY: 170,
-    pathFraction: 0.0662,
+    nodeX: 350,
+    nodeY: 260,
+    pathFraction: 0.0629,
     placement: "above",
   },
   {
@@ -133,9 +134,9 @@ export const experienceFlowStages: readonly ExperienceFlowStage[] = [
     copy: "Menus, service formats, teams, timings and venue requirements come together in one considered plan.",
     imageKey: "flow-plan",
     row: 1,
-    nodeX: 1020,
-    nodeY: 170,
-    pathFraction: 0.2316,
+    nodeX: 970,
+    nodeY: 260,
+    pathFraction: 0.2012,
     placement: "below",
   },
   {
@@ -146,9 +147,9 @@ export const experienceFlowStages: readonly ExperienceFlowStage[] = [
     copy: "The menu takes shape around the occasion, from cuisine and presentation to the preferences of the people attending.",
     imageKey: "flow-table",
     row: 2,
-    nodeX: 1020,
-    nodeY: 480,
-    pathFraction: 0.4173,
+    nodeX: 970,
+    nodeY: 750,
+    pathFraction: 0.4353,
     placement: "below",
   },
   {
@@ -159,9 +160,9 @@ export const experienceFlowStages: readonly ExperienceFlowStage[] = [
     copy: "Ingredients, kitchens, equipment, people and preparation are brought into the right sequence before service begins.",
     imageKey: "flow-preparation",
     row: 2,
-    nodeX: 340,
-    nodeY: 480,
-    pathFraction: 0.5827,
+    nodeX: 350,
+    nodeY: 750,
+    pathFraction: 0.5736,
     placement: "above",
   },
   {
@@ -172,9 +173,9 @@ export const experienceFlowStages: readonly ExperienceFlowStage[] = [
     copy: "The food is served, the team responds to the pace of the gathering and the different parts come together around the guests.",
     imageKey: "flow-occasion",
     row: 3,
-    nodeX: 340,
-    nodeY: 790,
-    pathFraction: 0.7684,
+    nodeX: 350,
+    nodeY: 1240,
+    pathFraction: 0.7899,
     placement: "above",
   },
   {
@@ -185,9 +186,9 @@ export const experienceFlowStages: readonly ExperienceFlowStage[] = [
     copy: "From replenishment to the final guest and the final plate, the details still deserve attention.",
     imageKey: "flow-last-plate",
     row: 3,
-    nodeX: 1020,
-    nodeY: 790,
-    pathFraction: 0.9338,
+    nodeX: 970,
+    nodeY: 1240,
+    pathFraction: 0.9282,
     placement: "below",
   },
 ];
@@ -213,7 +214,8 @@ export const experienceDifferentiators: readonly ExperienceDifferentiatorItem[] 
       "A wider range means more room to consider the people, preferences and expectations around each table.",
     ],
     imageKey: "diff-food-range",
-    imageCaption: "Indian classics, regional traditions, international tables and specialised formats",
+    imageCaption:
+      "Indian classics, regional traditions, international tables and specialised formats",
     linkLabel: "Explore the menu",
     linkTo: "/menu",
   },
@@ -281,7 +283,8 @@ export const experienceDifferentiators: readonly ExperienceDifferentiatorItem[] 
       "Diamond's journey began in 1981. Over the decades, different kitchens, cuisines, venues and occasions have shaped a practical understanding of hospitality and the details that make an event work.",
     ],
     imageKey: "diff-heritage",
-    imageCaption: "Decades of practical hospitality craft passed from kitchen to kitchen since 1981",
+    imageCaption:
+      "Decades of practical hospitality craft passed from kitchen to kitchen since 1981",
   },
 ];
 

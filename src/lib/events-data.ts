@@ -444,10 +444,10 @@ export const eventCategories: readonly EventCategoryData[] = [
     tileDescription:
       "From the first celebration to the reception, every moment has its own atmosphere, traditions and place at the table.",
     eyebrow: "EVENTS / WEDDINGS",
-    heroLines: ["A wedding unfolds", "one celebration at a time."],
-    heroMobileLines: ["A wedding unfolds", "one celebration", "at a time."],
+    heroLines: ["Every ritual,", "remembered at the table."],
+    heroMobileLines: ["Every ritual,", "remembered at", "the table."],
     heroSupporting:
-      "Six gatherings, each with its own rituals, energy and place at the table — planned individually while feeling part of one shared celebration.",
+      "From sunlit haldi mornings to chandelier receptions, each celebration carries its own table, cadence and craft.",
     heroImageKey: "wedding-main",
     introEyebrow: "THE WEDDING JOURNEY",
     introHeadline: "Different rituals ask for different tables.",
@@ -794,15 +794,10 @@ export const eventCategories: readonly EventCategoryData[] = [
     tileDescription:
       "Product launches, conferences, annual meets and business gatherings where hospitality has to work with the rhythm of the programme.",
     eyebrow: "EVENTS / CORPORATE",
-    heroLines: ["Business brings people into a room.", "Hospitality makes it a gathering."],
-    heroMobileLines: [
-      "Business brings",
-      "people into a room.",
-      "Hospitality makes",
-      "it a gathering.",
-    ],
+    heroLines: ["Sharp rooms.", "Seamless hospitality."],
+    heroMobileLines: ["Sharp rooms.", "Seamless", "hospitality."],
     heroSupporting:
-      "Programme-led corporate catering designed around schedules, guest profiles and the purpose of the room.",
+      "Composed vegetarian menus timed cleanly to the rhythm of launches, summits, and executive rooms.",
     heroImageKey: "corporate-main",
     introEyebrow: "CORPORATE HOSPITALITY",
     introHeadline: "Designed around what the room is there to achieve.",
@@ -1288,10 +1283,10 @@ export const eventCategories: readonly EventCategoryData[] = [
     tileDescription:
       "Birthdays, anniversaries and familiar gatherings made more personal through food that feels right for the people coming together.",
     eyebrow: "EVENTS / PRIVATE",
-    heroLines: ["The best gatherings feel", "like they belong to you."],
-    heroMobileLines: ["The best gatherings", "feel like they", "belong to you."],
+    heroLines: ["Intimate rooms.", "Unforgettable tables."],
+    heroMobileLines: ["Intimate rooms.", "Unforgettable", "tables."],
     heroSupporting:
-      "Intimate milestones, family tables and at-home celebrations shaped around the people you know best.",
+      "Personal milestones, family tables and at-home celebrations shaped quietly around the people you love.",
     heroImageKey: "private-main",
     introEyebrow: "PERSONAL HOSTING",
     introHeadline: "Shaped around your guests, not a rigid script.",
@@ -1581,15 +1576,10 @@ export const eventCategories: readonly EventCategoryData[] = [
     tileDescription:
       "Religious, cultural and festival gatherings where food has always been part of how people connect.",
     eyebrow: "EVENTS / COMMUNITY",
-    heroLines: ["A gathering becomes meaningful", "when everyone has a place at the table."],
-    heroMobileLines: [
-      "A gathering becomes",
-      "meaningful when",
-      "everyone has a",
-      "place at the table.",
-    ],
+    heroLines: ["Shared traditions.", "Honest kitchens."],
+    heroMobileLines: ["Shared traditions.", "Honest kitchens."],
     heroSupporting:
-      "Grounded, respectful catering for religious occasions, community feasts and festival celebrations.",
+      "Pure vegetarian, Jain and Satvik catering built with quiet discipline for religious, cultural and festive gatherings.",
     heroImageKey: "community-main",
     introEyebrow: "SHARED TRADITIONS",
     introHeadline: "Rooted in listening, care and culinary respect.",
@@ -1779,10 +1769,10 @@ export const eventCategories: readonly EventCategoryData[] = [
     tileDescription:
       "Exhibitions, sporting occasions, concerts and festivals where the guest experience and the demands of scale meet.",
     eyebrow: "EVENTS / LARGE SCALE",
-    heroLines: ["When the gathering grows,", "every detail matters more."],
-    heroMobileLines: ["When the gathering", "grows, every detail", "matters more."],
+    heroLines: ["Built for crowds.", "Served like a feast."],
+    heroMobileLines: ["Built for crowds.", "Served like", "a feast."],
     heroSupporting:
-      "Operational clarity and consistent food hospitality built for busy venues, moving crowds and high-volume windows.",
+      "High-volume live stations and multi-zone clarity engineered to stay fresh from first guest to last.",
     heroImageKey: "largescale-main",
     introEyebrow: "SCALE WITH STRUCTURE",
     introHeadline: "Site-led planning before the doors ever open.",
@@ -2030,10 +2020,10 @@ export const eventCategories: readonly EventCategoryData[] = [
     tileDescription:
       "Taking the Diamond approach to a different setting, with food and service considered around the character of the destination.",
     eyebrow: "EVENTS / DESTINATIONS",
-    heroLines: ["A different setting.", "The same thought at the table."],
-    heroMobileLines: ["A different setting.", "The same thought", "at the table."],
+    heroLines: ["Any destination.", "One signature table."],
+    heroMobileLines: ["Any destination.", "One signature", "table."],
     heroSupporting:
-      "Destination catering approached from the realities of the location, the venue and the gathering you have in mind.",
+      "Self-contained travelling brigades bringing Diamond's craft to palaces, beach resorts and hillside estates.",
     heroImageKey: "destination-main",
     introEyebrow: "BEYOND THE FAMILIAR VENUE",
     introHeadline: "Location shapes every practical decision.",

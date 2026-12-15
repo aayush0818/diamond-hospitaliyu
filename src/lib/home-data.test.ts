@@ -63,7 +63,7 @@ test("homepage hero and about copy match the approved editorial wording", () => 
 
 test("homepage range section contains all 10 culinary directions in order with verified official food media", () => {
   assert.equal(HOME_RANGE_SECTION.eyebrow, "03 / THE RANGE");
-  assert.equal(HOME_RANGE_SECTION.headlineLines.join(" "), "Ten culinary directions. One table.");
+  assert.equal(HOME_RANGE_SECTION.headlineLines.join(" "), "A world of flavour. One signature craft.");
   assert.equal(homeScenesTsx.includes("Nine kitchens"), false);
 
   assert.deepEqual(
@@ -112,7 +112,7 @@ test("homepage gallery section uses a moving two-row ribbon of 12 unique Diamond
 
 test("homepage events section uses approved Events wording and all 6 attached photographs exist on disk", () => {
   assert.equal(HOME_EVENTS_SECTION.eyebrow, "05 / EVENTS");
-  assert.equal(HOME_EVENTS_SECTION.headline, "Every event has its own rhythm.");
+  assert.equal(HOME_EVENTS_SECTION.headline, "No two celebrations ever feel the same.");
   assert.ok(HOME_EVENTS_SECTION.supporting.includes("Weddings, corporate gatherings"));
 
   const attached = [

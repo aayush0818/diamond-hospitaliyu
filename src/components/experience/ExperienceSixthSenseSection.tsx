@@ -120,28 +120,28 @@ export function ExperienceSixthSenseSection() {
       <div className="grid w-full grid-cols-1 lg:min-h-[520px] lg:grid-cols-[40%_60%]">
         {/* LEFT 40%: Prominent Diamond Mark, Large Ochre 06, Rozha One अंतर्बोध & THE DIAMOND INSTINCT */}
         <div className="flex flex-col justify-between bg-[#161915] px-5 py-12 sm:px-8 md:px-12 lg:px-14 lg:py-12 xl:px-16">
-          <div className="flex items-start justify-between gap-6">
+          <div className="flex items-start justify-between gap-4 sm:gap-6">
             <img
               data-sixth-mark=""
               src={DIAMOND_APPROVED_MARK_SRC}
               alt="Diamond Hospitality emblem"
-              className="h-[136px] w-auto object-contain sm:h-[154px] lg:h-[168px]"
+              className="h-[108px] w-auto object-contain sm:h-[154px] lg:h-[168px]"
             />
 
             <span
               data-sixth-numeral=""
               aria-hidden="true"
-              className="font-display text-[92px] leading-[0.82] tracking-[-0.04em] text-[#C1984C] tabular-nums sm:text-[112px] lg:text-[124px] xl:text-[142px]"
+              className="font-display text-[76px] leading-[0.82] tracking-[-0.04em] text-[#C1984C] tabular-nums sm:text-[112px] lg:text-[124px] xl:text-[142px]"
             >
               {experienceSixthSense.number}
             </span>
           </div>
 
-          <div className="mt-10 lg:mt-8">
+          <div className="mt-8 lg:mt-8">
             <div
               lang="hi"
               data-sixth-hindi=""
-              className="font-rozha overflow-visible pb-1 pt-2 text-left text-[clamp(4rem,16vw,4.85rem)] leading-[1.32] text-[#FAF8F3] lg:text-[clamp(4.5rem,5.8vw,6rem)]"
+              className="font-rozha overflow-visible pb-1 pt-2 text-left text-[clamp(3.1rem,12.5vw,4.5rem)] leading-[1.3] text-[#FAF8F3] lg:text-[clamp(4.5rem,5.8vw,6rem)]"
             >
               {experienceSixthSense.hindi}
             </div>

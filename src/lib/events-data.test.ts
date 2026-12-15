@@ -27,6 +27,8 @@ import {
   weddingJourneyDescriptors,
 } from "./events-visuals";
 import { getAllOccasionTemplateModels } from "./events-template-model";
+import { CATEGORY_EDITORIAL_CONFIG } from "./events-editorial-media";
+import { SUB_EVENT_DRIVE_MEDIA } from "./sub-event-food-items";
 
 test("all 6 categories exist in exact prescribed order with plural destinations slug", () => {
   assert.deepEqual(
@@ -289,5 +291,69 @@ test("all local editorial event photographs referenced by eventMedia exist on di
     const fullPath = path.resolve(process.cwd(), "public", asset.src.replace(/^\//, ""));
     assert.ok(fs.existsSync(fullPath), `Missing file on disk for ${key}: ${fullPath}`);
     assert.ok(fs.statSync(fullPath).size > 10_000, `Editorial photo too small for ${key}`);
+  }
+});
+
+test("all 27 sub-events have curated Drive backdrops, 6 distinct signature food items, and category occasion photos", () => {
+  for (const category of eventCategories) {
+    const editorialCfg = CATEGORY_EDITORIAL_CONFIG[category.slug];
+    assert.ok(
+      editorialCfg.heroBackdropPhoto.src.length > 0,
+      `Missing heroBackdropPhoto for ${category.slug}`,
+    );
+
+    for (const occasion of category.occasions) {
+      const key = `${category.slug}/${occasion.slug}`;
+      assert.ok(
+        editorialCfg.occasionPhotos[occasion.slug]?.src,
+        `Missing category occasion photo for ${key}`,
+      );
+      assert.ok(
+        editorialCfg.occasionBadges[occasion.slug],
+        `Missing category occasion badge for ${key}`,
+      );
+
+      const driveEntry = SUB_EVENT_DRIVE_MEDIA[key];
+      assert.ok(driveEntry, `Missing SUB_EVENT_DRIVE_MEDIA entry for ${key}`);
+      const backdropSrc = driveEntry.heroBackdrop.src;
+      const isDriveBackdrop = backdropSrc.startsWith("https://lh3.googleusercontent.com/");
+      const isUploadedBackdrop = backdropSrc.startsWith("/assets/aistudio/");
+      assert.ok(
+        isDriveBackdrop || isUploadedBackdrop,
+        `${key} hero backdrop should use verified Google Drive or uploaded asset`,
+      );
+      if (isUploadedBackdrop) {
+        const fullBackdropPath = path.resolve(
+          process.cwd(),
+          "public",
+          backdropSrc.replace(/^\//, ""),
+        );
+        assert.ok(
+          fs.existsSync(fullBackdropPath),
+          `Missing local hero backdrop on disk for ${key}: ${backdropSrc}`,
+        );
+      }
+      assert.equal(driveEntry.signatureDishes.length, 6, `${key} must have 6 signature food items`);
+      assert.equal(
+        new Set(driveEntry.signatureDishes.map((d) => d.id)).size,
+        6,
+        `${key} signature food items must be 6 distinct dishes`,
+      );
+      assert.equal(
+        new Set(driveEntry.driveAtmosphere.map((f) => f.src)).size,
+        3,
+        `${key} must have 3 distinct Drive atmosphere frames`,
+      );
+
+      for (const dish of driveEntry.signatureDishes) {
+        if (dish.src.startsWith("/")) {
+          const fullPath = path.resolve(process.cwd(), "public", dish.src.replace(/^\//, ""));
+          assert.ok(
+            fs.existsSync(fullPath),
+            `Missing local food image on disk for ${key}: ${dish.src}`,
+          );
+        }
+      }
+    }
   }
 });

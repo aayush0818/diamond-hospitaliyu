@@ -1,48 +1,54 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { HOME_ABOUT_COPY, HOME_GALLERY_SECTION, type HomeGalleryShot } from "@/lib/home-data";
+import { buildResponsiveImageProps } from "@/lib/responsive-image";
+import { useIsInView } from "@/lib/use-in-view-observer";
 
 /** About Us — refined family story ("More than four decades of food and family."). */
 export function AboutUsSection({ image }: { image: string }) {
+  const imageProps = buildResponsiveImageProps(image, "feature");
+
   return (
     <section
       data-header-theme="light"
       data-about-us=""
-      className="bg-ivory py-24 text-ink md:py-32"
+      className="bg-ivory py-16 text-ink md:py-32"
     >
-      <div className="editorial-grid grid gap-12 lg:grid-cols-[54fr_46fr] lg:gap-16">
+      <div className="editorial-grid grid gap-10 lg:grid-cols-[54fr_46fr] lg:gap-16">
         <div
           data-about-frame=""
           className="relative aspect-[4/5] overflow-hidden lg:aspect-auto lg:min-h-[38rem]"
         >
           <img
             data-about-photo=""
-            src={image}
+            {...imageProps}
+            loading="lazy"
+            decoding="async"
             alt="Candlelit evening celebration table styled by Diamond Hospitality with brass lanterns, silver chargers and warm florals"
-            className="absolute inset-x-0 -top-[5%] h-[110%] w-full object-cover will-change-transform"
+            className="absolute inset-x-0 -top-[5%] h-[110%] w-full object-cover lg:will-change-transform"
           />
         </div>
         <div className="flex flex-col justify-center lg:w-[90%]">
           <p data-about-label="" className="eyebrow text-gold">
             {HOME_ABOUT_COPY.eyebrow}
           </p>
-          <h2 className="display-lg mt-6">
+          <h2 className="display-lg mt-5 md:mt-6">
             {HOME_ABOUT_COPY.headlineLines.map((line) => (
               <span key={line} data-about-line="" className="block overflow-hidden">
-                <span className="block will-change-transform">{line}</span>
+                <span className="block">{line}</span>
               </span>
             ))}
           </h2>
-          <p data-about-p="" className="t-lead mt-8 text-ink/84">
+          <p data-about-p="" className="t-lead mt-6 text-ink/84 md:mt-8">
             {HOME_ABOUT_COPY.paragraphs[0]}
           </p>
-          <p data-about-p="" className="t-body mt-5 text-ink/70">
+          <p data-about-p="" className="t-body mt-4 text-ink/70 md:mt-5">
             {HOME_ABOUT_COPY.paragraphs[1]}
           </p>
-          <p data-about-p="" className="t-body mt-5 text-ink/70">
+          <p data-about-p="" className="t-body mt-4 text-ink/70 md:mt-5">
             {HOME_ABOUT_COPY.paragraphs[2]}
           </p>
-          <blockquote data-about-p="" className="mt-9 border-t border-gold/45 pt-6">
+          <blockquote data-about-p="" className="mt-8 border-t border-gold/45 pt-5 md:mt-9 md:pt-6">
             <p className="text-ink">{HOME_ABOUT_COPY.closingLine}</p>
           </blockquote>
         </div>
@@ -67,25 +73,25 @@ export function StatisticsStrip() {
       data-header-theme="light"
       data-stats-strip=""
       aria-label="Diamond Hospitality at a glance"
-      className="border-y border-ink/15 bg-ivory py-16 text-ink md:py-24"
+      className="border-y border-ink/15 bg-ivory py-14 text-ink md:py-24"
     >
-      <div className="editorial-grid mb-12 grid gap-6 md:mb-16 md:grid-cols-12">
+      <div className="editorial-grid mb-10 grid gap-5 md:mb-16 md:grid-cols-12 md:gap-6">
         <p className="eyebrow text-gold md:col-span-4">The scale behind the table</p>
         <h2 className="display-lg md:col-span-8">
           45 years. Countless occasions. One continuing story.
         </h2>
       </div>
-      <div className="editorial-grid grid grid-cols-2 border-t border-ink/15 pt-8 md:grid-cols-3 lg:grid-cols-6">
+      <div className="editorial-grid grid grid-cols-2 border-t border-ink/15 pt-6 md:grid-cols-3 md:pt-8 lg:grid-cols-6">
         {stats.map((stat, index) => (
           <article
             key={stat.label}
-            className={`px-5 py-5 md:px-6 md:py-3 ${index % 2 ? "border-l border-ink/15" : ""} ${index >= 2 ? "max-md:border-t max-md:border-ink/15" : ""} ${index > 0 ? "lg:border-l lg:border-ink/15" : ""} ${index % 3 ? "md:border-l md:border-ink/15" : "md:border-l-0"} ${index >= 3 ? "md:max-lg:border-t md:max-lg:border-ink/15" : ""}`}
+            className={`px-4 py-4 md:px-6 md:py-3 ${index % 2 ? "border-l border-ink/15" : ""} ${index >= 2 ? "max-md:border-t max-md:border-ink/15" : ""} ${index > 0 ? "lg:border-l lg:border-ink/15" : ""} ${index % 3 ? "md:border-l md:border-ink/15" : "md:border-l-0"} ${index >= 3 ? "md:max-lg:border-t md:max-lg:border-ink/15" : ""}`}
           >
-            <p className="font-display text-[clamp(2.35rem,3.3vw,3.35rem)] leading-none tracking-[-0.025em]">
+            <p className="font-display text-[clamp(2.15rem,3.3vw,3.35rem)] leading-none tracking-[-0.025em]">
               <span data-stat-value={String(stat.value)}>0</span>
               <span className="ml-1 align-[0.16em] text-[0.52em] text-gold">{stat.suffix}</span>
             </p>
-            <p data-stat-label="" className="t-caption mt-3 uppercase text-ink/60">
+            <p data-stat-label="" className="t-caption mt-2.5 uppercase text-ink/60 md:mt-3">
               {stat.label}
             </p>
           </article>
@@ -117,7 +123,9 @@ export function DiamondLoader({ logo, image }: { logo: string; image: string }) 
       /* private mode */
     }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(() => setDone(true), reduced ? 800 : 2600);
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    const duration = reduced ? 700 : isMobile ? 1200 : 2600;
+    const timer = window.setTimeout(() => setDone(true), duration);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -126,17 +134,18 @@ export function DiamondLoader({ logo, image }: { logo: string; image: string }) 
     <div
       data-loader=""
       aria-hidden="true"
+      onClick={() => setDone(true)}
       className="fixed inset-0 z-[90] flex items-center justify-center overflow-hidden bg-ivory text-ink"
     >
       <div className="relative flex flex-col items-center px-6">
-        <div className="relative aspect-[3/4] w-[min(56vw,19rem)] overflow-hidden rounded-[50%]">
+        <div className="relative aspect-[3/4] w-[min(52vw,19rem)] overflow-hidden rounded-[50%]">
           <img
             src={image}
             alt=""
             className="loader-frame-img absolute inset-0 h-full w-full object-cover"
           />
         </div>
-        <img src={logo} alt="" className="loader-mark mt-9 h-12 w-auto md:h-14" />
+        <img src={logo} alt="" className="loader-mark mt-8 h-11 w-auto md:mt-9 md:h-14" />
       </div>
     </div>
   );
@@ -150,6 +159,8 @@ export function GalleryPreview({
   shots: readonly HomeGalleryShot[];
   cta: ReactNode;
 }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useIsInView(sectionRef, { rootMargin: "140px 0px", initialValue: true });
   const splitAt = Math.ceil(shots.length / 2);
   const rowOne = shots.slice(0, splitAt);
   const rowTwo = shots.slice(splitAt);
@@ -165,47 +176,50 @@ export function GalleryPreview({
       className="home-gallery-row overflow-hidden"
     >
       <div
-        className={`home-gallery-track flex w-max gap-5 md:gap-6 ${
+        className={`home-gallery-track flex w-max gap-4 sm:gap-5 md:gap-6 ${
           direction === "left" ? "home-gallery-track-left" : "home-gallery-track-right"
-        }`}
+        } ${inView ? "" : "home-gallery-paused"}`}
       >
         {[0, 1].map((pass) => (
           <div
             key={pass}
             aria-hidden={pass === 1 || undefined}
-            className="flex shrink-0 gap-5 md:gap-6"
+            className="flex shrink-0 gap-4 sm:gap-5 md:gap-6"
           >
-            {items.map((shot) => (
-              <figure
-                key={`${pass}-${shot.index}`}
-                data-testid={pass === 0 ? "home-gallery-tile" : undefined}
-                className="group flex w-[76vw] shrink-0 flex-col sm:w-[46vw] md:w-[36vw] lg:w-[29vw] xl:w-[25vw]"
-              >
-                <Link
-                  to="/gallery"
-                  tabIndex={pass === 1 ? -1 : undefined}
-                  aria-label={`${shot.category} — explore in gallery`}
-                  className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            {items.map((shot) => {
+              const imgProps = buildResponsiveImageProps(shot.image, "ribbon");
+              return (
+                <figure
+                  key={`${pass}-${shot.index}`}
+                  data-testid={pass === 0 ? "home-gallery-tile" : undefined}
+                  className="group flex w-[70vw] shrink-0 flex-col sm:w-[46vw] md:w-[36vw] lg:w-[29vw] xl:w-[25vw]"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink/8">
-                    <img
-                      src={shot.image}
-                      alt={pass === 0 ? shot.alt : ""}
-                      loading="lazy"
-                      decoding="async"
-                      style={{ objectPosition: shot.objectPosition }}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
-                    />
-                  </div>
-                  <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-ink/12 pt-2.5">
-                    <span className="t-caption text-ink/85 transition-colors duration-300 group-hover:text-ink">
-                      {shot.category}
-                    </span>
-                    <span className="t-num shrink-0 text-gold">{shot.index}</span>
-                  </figcaption>
-                </Link>
-              </figure>
-            ))}
+                  <Link
+                    to="/gallery"
+                    tabIndex={pass === 1 ? -1 : undefined}
+                    aria-label={`${shot.category} — explore in gallery`}
+                    className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink/8">
+                      <img
+                        {...imgProps}
+                        alt={pass === 0 ? shot.alt : ""}
+                        loading="lazy"
+                        decoding="async"
+                        style={{ objectPosition: shot.objectPosition }}
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
+                      />
+                    </div>
+                    <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-ink/12 pt-2.5">
+                      <span className="t-caption text-ink/85 transition-colors duration-300 group-hover:text-ink">
+                        {shot.category}
+                      </span>
+                      <span className="t-num shrink-0 text-gold">{shot.index}</span>
+                    </figcaption>
+                  </Link>
+                </figure>
+              );
+            })}
           </div>
         ))}
       </div>
@@ -214,9 +228,10 @@ export function GalleryPreview({
 
   return (
     <section
+      ref={sectionRef}
       data-header-theme="light"
       data-gallery-preview=""
-      className="bg-ivory py-20 text-ink md:py-28"
+      className="bg-ivory py-16 text-ink md:py-28"
     >
       <div className="editorial-grid">
         <div className="border-t border-ink/15 pt-8">
@@ -232,12 +247,12 @@ export function GalleryPreview({
         </div>
       </div>
 
-      <div data-testid="home-gallery-grid" className="mt-12 space-y-6 lg:mt-14 lg:space-y-7">
+      <div data-testid="home-gallery-grid" className="mt-10 space-y-5 md:mt-12 lg:mt-14 lg:space-y-7">
         {renderRibbon(rowOne, "left", 0)}
         {rowTwo.length > 0 ? renderRibbon(rowTwo, "right", 1) : null}
       </div>
 
-      <div className="editorial-grid mt-12 md:mt-14">
+      <div className="editorial-grid mt-10 md:mt-14">
         <div className="flex justify-start border-t border-ink/15 pt-8">{cta}</div>
       </div>
     </section>

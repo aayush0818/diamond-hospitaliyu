@@ -31,7 +31,7 @@ export const Route = createFileRoute("/venues")({
 
 function VenuesPage() {
   return (
-    <main className="bg-[#F4F0E8] text-[#252A23]">
+    <main className="bg-ivory text-ink">
       <SiteHeader />
       <VenuesHero />
       <VenuesEmpanelledSection />

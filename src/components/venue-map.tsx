@@ -268,7 +268,7 @@ export default function VenueMap({
               essential: true,
             });
           }}
-          className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 border border-[#252A23]/20 bg-[#FAF8F3]/95 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[.1em] text-[#252A23] backdrop-blur-sm transition-colors hover:border-[#9E7832] hover:text-[#9E7832]"
+          className="absolute left-3 top-3 z-10 inline-flex min-h-[44px] items-center gap-2 border border-[#252A23]/20 bg-[#FAF8F3]/95 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[.1em] text-[#252A23] backdrop-blur-sm transition-colors hover:border-[#9E7832] hover:text-[#9E7832] sm:left-4 sm:top-4"
         >
           <RotateCcw className="size-3.5" aria-hidden="true" />
           All seven cities
@@ -280,17 +280,19 @@ export default function VenueMap({
         <div
           aria-live="polite"
           data-testid="venue-map-city-info"
-          className="pointer-events-none absolute bottom-4 left-4 z-10 max-w-[320px] border border-[#252A23]/18 bg-[#FAF8F3]/95 px-4 py-3.5 text-[#252A23] shadow-sm backdrop-blur-sm"
+          className="pointer-events-none absolute bottom-3 left-3 right-3 z-10 border border-[#252A23]/18 bg-[#FAF8F3]/95 px-3.5 py-3 text-[#252A23] shadow-sm backdrop-blur-sm sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-[320px] sm:px-4 sm:py-3.5"
         >
           <div className="flex items-center gap-2.5">
             <span className="t-num text-[#9E7832]">{highlightedCity.number}</span>
             <span aria-hidden="true" className="h-px w-4 bg-[#252A23]/22" />
             <span className="eyebrow text-[#4A5046]">{highlightedCity.state}</span>
           </div>
-          <p className="mt-1.5 font-display text-[21px] leading-tight text-[#161915]">
+          <p className="mt-1 font-display text-[19px] leading-tight text-[#161915] sm:mt-1.5 sm:text-[21px]">
             {highlightedCity.displayLabel}
           </p>
-          <p className="mt-1.5 text-[13px] leading-[1.5] text-[#4A5046]">{highlightedCity.note}</p>
+          <p className="mt-1 text-[12.5px] leading-[1.48] text-[#4A5046] sm:mt-1.5 sm:text-[13px] sm:leading-[1.5]">
+            {highlightedCity.note}
+          </p>
         </div>
       ) : null}
     </div>

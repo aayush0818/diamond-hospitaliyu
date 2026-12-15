@@ -1,13 +1,14 @@
-import { Minus, Plus } from "lucide-react";
-import { useId, useState } from "react";
-import { Heading } from "@/components/internal";
+import { AnimatePresence, motion } from "framer-motion";
+import { Plus } from "lucide-react";
+import { useState } from "react";
+import { LUXURY_EASE, LuxuryReveal } from "@/components/framer-motion-primitives";
 import type { EventFaqItem } from "@/lib/events-data";
 
 export function EventFaqSection({
-  eyebrow = "QUESTIONS",
-  headline = "A few things worth knowing.",
+  eyebrow = "FREQUENTLY ASKED",
+  headline = "Questions guests often ask first.",
   items,
-  surface = "softwhite",
+  surface = "paper",
 }: {
   eyebrow?: string;
   headline?: string;
@@ -15,63 +16,52 @@ export function EventFaqSection({
   surface?: "paper" | "softwhite";
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const baseId = useId();
-  const bgClass = surface === "paper" ? "bg-[#F4F0E8]" : "bg-[#FAF8F3]";
+  const bgClass = surface === "softwhite" ? "bg-[#FAF8F3]" : "bg-[#F4F0E8]";
 
   return (
     <section data-header-theme="light" className={`${bgClass} py-20 text-[#252A23] md:py-28`}>
       <div className="editorial-grid grid gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-4">
-          <p className="eyebrow text-[#7A382B]">{eyebrow}</p>
-          <Heading className="mt-4 text-[#252A23]" lines={[headline]} />
-        </div>
+        <LuxuryReveal className="lg:col-span-4">
+          <p className="eyebrow text-[#9E7832]">{eyebrow}</p>
+          <h2 className="t-h2 mt-3 text-balance text-[#252A23]">{headline}</h2>
+        </LuxuryReveal>
 
-        <div className="border-t border-[#252A23]/15 lg:col-span-7 lg:col-start-6">
-          {items.map((item, index) => {
-            const isOpen = openIndex === index;
-            const panelId = `${baseId}-faq-panel-${index}`;
-            const buttonId = `${baseId}-faq-btn-${index}`;
-
+        <div className="border-t border-[#252A23]/14 lg:col-span-8">
+          {items.map((item, idx) => {
+            const isOpen = openIndex === idx;
             return (
-              <div key={item.question} className="border-b border-[#252A23]/15">
+              <div key={item.question} className="border-b border-[#252A23]/14">
                 <button
-                  id={buttonId}
                   type="button"
                   aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="group flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-6 py-5 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7832]"
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className="flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-6 py-5 text-left transition-colors duration-200 hover:text-[#7A382B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C1984C]"
                 >
-                  <span className="flex items-baseline gap-4 pr-2">
-                    <span className="t-num shrink-0 text-[#9E7832]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-display text-xl leading-snug text-[#252A23] transition-colors group-hover:text-[#7A382B] md:text-2xl">
-                      {item.question}
-                    </span>
+                  <span className="font-display text-lg font-medium leading-snug text-[#252A23] md:text-xl">
+                    {item.question}
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className={`flex size-9 shrink-0 items-center justify-center border transition-colors duration-200 ${
-                      isOpen
-                        ? "border-[#9E7832] bg-[#9E7832] text-[#FAF8F3]"
-                        : "border-[#252A23]/20 text-[#4A5046] group-hover:border-[#9E7832] group-hover:text-[#9E7832]"
-                    }`}
+                  <motion.span
+                    animate={{ rotate: isOpen ? 45 : 0 }}
+                    transition={{ duration: 0.28, ease: LUXURY_EASE }}
+                    className="flex size-8 shrink-0 items-center justify-center text-[#9E7832]"
                   >
-                    {isOpen ? <Minus className="size-3.5" /> : <Plus className="size-3.5" />}
-                  </span>
+                    <Plus className="size-4" />
+                  </motion.span>
                 </button>
-
-                {isOpen ? (
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className="menu-text-enter pb-6 pl-8 pr-4 md:pl-10"
-                  >
-                    <p className="t-body text-[#4A5046]">{item.answer}</p>
-                  </div>
-                ) : null}
+                <AnimatePresence initial={false}>
+                  {isOpen ? (
+                    <motion.div
+                      key={`${item.question}-answer`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.34, ease: LUXURY_EASE }}
+                      className="overflow-hidden"
+                    >
+                      <p className="t-body max-w-2xl pb-6 pr-8 text-[#4A5046]">{item.answer}</p>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
               </div>
             );
           })}

@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { Heading } from "@/components/internal";
+import { LuxuryReveal, MagneticControl } from "@/components/framer-motion-primitives";
 import { menuClosingCopy } from "@/lib/menu-data";
 import { menuMedia } from "@/lib/menu-media";
+import { buildResponsiveImageProps } from "@/lib/responsive-image";
 
 export function MenuClosingSection() {
   const detailMedia = menuMedia["closing-detail"];
@@ -10,62 +11,63 @@ export function MenuClosingSection() {
   return (
     <section
       data-header-theme="dark"
-      className="relative flex min-h-[52svh] items-center overflow-hidden bg-[#252A23] py-20 text-[#F4F0E8] md:min-h-[58svh] md:py-28"
+      className="relative flex min-h-[54svh] items-center overflow-hidden bg-ink py-20 text-ivory md:min-h-[60svh] md:py-28"
     >
-      {/* Subtle cropped hospitality table photograph along right edge */}
+      {/* Subtle cropped hospitality photograph along right edge */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] overflow-hidden lg:block"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[48%] overflow-hidden lg:block"
       >
         <img
-          src={detailMedia.src}
+          {...buildResponsiveImageProps(detailMedia.src, "feature")}
           alt=""
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          className="h-full w-full object-cover opacity-22"
+          className="editorial-photo h-full w-full object-cover opacity-30"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#252A23] via-[#252A23]/75 to-[#252A23]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/35" />
       </div>
 
       <div className="editorial-grid relative z-10 w-full">
-        <div className="grid items-center gap-10 border-y border-[#F4F0E8]/18 py-14 md:py-20 lg:grid-cols-12 lg:gap-6">
-          {/* Left: eyebrow + headline spanning 7 columns */}
-          <div className="lg:col-span-7">
-            <p className="eyebrow text-[#C1984C]">{menuClosingCopy.eyebrow}</p>
-            <Heading
-              className="mt-4 text-[#FAF8F3]"
-              lines={["Let's make room", <>at <em>the table.</em></>]}
-              mobile={["Let's make room", <>at <em>the table.</em></>]}
-            />
-          </div>
+        <div className="grid items-center gap-10 border-y border-ivory/18 py-14 md:py-20 lg:grid-cols-12 lg:gap-6">
+          {/* Left: upright headline spanning 7 columns */}
+          <LuxuryReveal className="lg:col-span-7">
+            <div className="flex items-center gap-3.5">
+              <span aria-hidden="true" className="h-px w-7 bg-gold/75" />
+              <p className="eyebrow text-gold">{menuClosingCopy.eyebrow}</p>
+            </div>
+            <h2 className="mt-4 not-italic text-ivory">
+              <span className="block">Let us compose</span>
+              <span className="block">your menu.</span>
+            </h2>
+          </LuxuryReveal>
 
-          {/* Right: supporting copy + primary CTA + secondary link spanning 4 columns with connecting divider */}
-          <div
-            data-reveal=""
-            className="border-t border-[#F4F0E8]/18 pt-8 lg:col-span-4 lg:col-start-9 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
+          {/* Right: supporting copy + primary CTA + secondary link spanning 4 columns */}
+          <LuxuryReveal
+            delay={0.12}
+            className="border-t border-ivory/18 pt-8 lg:col-span-4 lg:col-start-9 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
           >
-            <p className="t-body text-[#F4F0E8]/82">{menuClosingCopy.supporting}</p>
+            <p className="t-body text-ivory/82">{menuClosingCopy.supporting}</p>
 
             <div className="mt-8 flex flex-col items-start gap-5">
-              <Link
-                to={menuClosingCopy.primaryCta.to}
-                search={{ event: undefined, occasion: undefined }}
-                className="t-button group inline-flex min-h-[48px] items-center gap-3.5 border border-[#C1984C] bg-transparent px-7 py-3.5 uppercase tracking-[0.14em] text-[#FAF8F3] transition-colors duration-[250ms] ease-out hover:bg-[#C1984C] hover:text-[#161915] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C1984C]"
-              >
-                <span className="whitespace-nowrap">{menuClosingCopy.primaryCta.label}</span>
-                <ArrowRight className="size-3.5 text-[#C1984C] transition-[transform,color] duration-[250ms] ease-out group-hover:translate-x-1 group-hover:text-[#161915]" />
-              </Link>
+              <MagneticControl>
+                <Link
+                  to={menuClosingCopy.primaryCta.to}
+                  search={{ event: undefined, occasion: undefined }}
+                  className="t-button group inline-flex min-h-[48px] items-center gap-3.5 border border-gold bg-transparent px-7 py-3.5 uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:bg-gold hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                >
+                  <span className="whitespace-nowrap">{menuClosingCopy.primaryCta.label}</span>
+                  <ArrowRight className="size-3.5 text-gold transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-ink" />
+                </Link>
+              </MagneticControl>
 
               <Link
                 to={menuClosingCopy.secondaryCta.to}
-                className="group inline-flex items-center gap-2 border-b border-[#F4F0E8]/30 pb-1 text-sm text-[#D9C8AC] transition-colors duration-200 hover:border-[#C1984C] hover:text-[#FAF8F3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C1984C]"
+                className="group inline-flex items-center gap-2 border-b border-ivory/30 pb-1 text-sm text-ivory/75 transition-colors duration-200 hover:border-gold hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
                 <span>{menuClosingCopy.secondaryCta.label}</span>
                 <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
-          </div>
+          </LuxuryReveal>
         </div>
       </div>
     </section>

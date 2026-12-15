@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Heading } from "@/components/internal";
 import { houseTimeline, legacyIntro, type LegacyMilestone } from "@/lib/house-story";
+import { buildResponsiveImageProps } from "@/lib/responsive-image";
 
 function formatMilestoneYear(date: string) {
   if (date.toLowerCase() === "2010 onwards") {
@@ -72,16 +73,16 @@ export function HouseLegacy() {
     <section
       data-header-theme="light"
       data-house-history=""
-      className="border-t border-[#252A23]/12 bg-[#F4F0E8] py-20 text-[#252A23] md:py-28 lg:py-32"
+      className="border-t border-[#252A23]/12 bg-[#F4F0E8] py-14 text-[#252A23] md:py-20"
     >
       <div className="editorial-grid">
         {/* Section Introduction */}
-        <div className="grid gap-8 border-b border-[#252A23]/12 pb-14 lg:grid-cols-12 lg:items-end lg:pb-20">
+        <div className="grid gap-6 border-b border-[#252A23]/12 pb-10 lg:grid-cols-12 lg:items-end lg:pb-12">
           <div className="lg:col-span-7">
             <p className="eyebrow text-[#9E7832]">{legacyIntro.eyebrow}</p>
-            <Heading className="mt-5 text-[#252A23]" lines={[...legacyIntro.headlineLines]} />
+            <Heading className="mt-4 text-[#252A23]" lines={[...legacyIntro.headlineLines]} />
           </div>
-          <div className="space-y-4 lg:col-span-4 lg:col-start-9">
+          <div className="space-y-3 lg:col-span-5 lg:col-start-8">
             {legacyIntro.paragraphs.map((paragraph) => (
               <p key={paragraph} data-reveal="" className="t-body text-[#4A5046]">
                 {paragraph}
@@ -91,11 +92,11 @@ export function HouseLegacy() {
         </div>
 
         {/* Continuous Vertical Scroll-Driven Timeline (1981 to Today) */}
-        <div className="house-legacy-track relative mt-8 md:mt-12">
+        <div className="house-legacy-track relative mt-4 md:mt-6">
           <div
             aria-hidden="true"
             data-timeline-line=""
-            className="house-legacy-spine absolute bottom-8 top-8 w-px bg-[#252A23]/15"
+            className="house-legacy-spine absolute bottom-6 top-6 w-px bg-[#252A23]/15"
           >
             <div
               data-timeline-progress=""
@@ -134,24 +135,27 @@ function LegacyRow({
 }) {
   const isMajor = entry.tier === "major";
   const isNarrative = entry.tier === "narrative";
+  const hasPhoto = Boolean(entry.image);
 
-  const rowSpacing = isMajor
-    ? "py-12 md:py-16 lg:py-20"
+  const rowSpacing = hasPhoto
+    ? isMajor
+      ? "py-8 md:py-10"
+      : "py-7 md:py-9"
     : isNarrative
-      ? "py-9 md:py-11 lg:py-13"
-      : "py-11 md:py-14 lg:py-16";
+      ? "py-5 md:py-6"
+      : "py-6 md:py-7";
 
   const yearSizeClass = isMajor
-    ? "text-[clamp(2.15rem,2.9vw,3.25rem)]"
+    ? "text-[clamp(2rem,2.6vw,2.9rem)]"
     : isNarrative
-      ? "text-[clamp(1.65rem,2.1vw,2.25rem)]"
-      : "text-[clamp(1.85rem,2.35vw,2.55rem)]";
+      ? "text-[clamp(1.55rem,1.9vw,2.05rem)]"
+      : "text-[clamp(1.8rem,2.2vw,2.4rem)]";
 
   const headlineSizeClass = isMajor
-    ? "text-[clamp(1.75rem,2.35vw,2.375rem)]"
+    ? "text-[clamp(1.6rem,2.1vw,2.15rem)]"
     : isNarrative
-      ? "text-[clamp(1.5rem,1.9vw,1.95rem)]"
-      : "text-[clamp(1.65rem,2.15vw,2.15rem)]";
+      ? "text-[clamp(1.35rem,1.65vw,1.7rem)]"
+      : "text-[clamp(1.5rem,1.9vw,1.95rem)]";
 
   const motionState = reducedMotion ? true : isReached;
 
@@ -169,28 +173,28 @@ function LegacyRow({
         data-timeline-marker=""
         className={`house-legacy-marker absolute rounded-full border transition-all duration-500 ${
           isActive
-            ? "size-[15px] border-[#C1984C] bg-[#C1984C] shadow-[0_0_0_5px_rgba(193,152,76,0.22)]"
+            ? "size-[14px] border-[#C1984C] bg-[#C1984C] shadow-[0_0_0_4px_rgba(193,152,76,0.22)]"
             : isReached
-              ? "size-[11px] border-[#9E7832] bg-[#9E7832]"
-              : "size-[11px] border-[#252A23]/30 bg-[#F4F0E8]"
+              ? "size-[10px] border-[#9E7832] bg-[#9E7832]"
+              : "size-[10px] border-[#252A23]/30 bg-[#F4F0E8]"
         }`}
       />
 
-      {/* LEFT AREA: Prominent Year Typography */}
+      {/* LEFT AREA: Year & Chapter */}
       <div className="house-legacy-year-col">
         <p
           className={`font-display leading-[0.98] tracking-[-0.03em] tabular-nums transition-all duration-500 ${yearSizeClass} ${
             isActive
-              ? "text-[#9E7832] lg:scale-[1.1] lg:origin-right"
+              ? "text-[#9E7832] lg:scale-[1.06] lg:origin-right"
               : isReached
-                ? "text-[#252A23]/80"
+                ? "text-[#252A23]/85"
                 : "text-[#4A5046]/45"
           }`}
         >
           {formatMilestoneYear(entry.date)}
         </p>
         <p
-          className={`t-caption mt-2 uppercase tracking-[0.12em] transition-colors duration-500 ${
+          className={`t-caption mt-1.5 uppercase tracking-[0.12em] transition-colors duration-500 ${
             isActive ? "text-[#9E7832]" : "text-[#4A5046]/65"
           }`}
         >
@@ -198,17 +202,17 @@ function LegacyRow({
         </p>
       </div>
 
-      {/* CENTRE AREA: Editorial Story */}
+      {/* CENTRE AREA: Concise Editorial Story */}
       <div
         className={`house-legacy-story-col min-w-0 transition-opacity duration-500 ${
-          motionState ? "opacity-100" : "opacity-55"
+          motionState ? "opacity-100" : "opacity-60"
         }`}
       >
         <div className="overflow-hidden">
           <h3
             className={`font-display font-normal leading-[1.12] tracking-[-0.024em] text-[#252A23] transition-transform duration-700 ease-out ${headlineSizeClass}`}
             style={{
-              transform: motionState ? "translateY(0%)" : "translateY(14%)",
+              transform: motionState ? "translateY(0%)" : "translateY(12%)",
             }}
           >
             {entry.title}
@@ -216,8 +220,8 @@ function LegacyRow({
         </div>
 
         <div
-          className="mt-4 space-y-3.5 transition-opacity duration-700"
-          style={{ opacity: motionState ? 1 : 0.6 }}
+          className="mt-3 space-y-2.5 transition-opacity duration-700"
+          style={{ opacity: motionState ? 1 : 0.65 }}
         >
           {entry.paragraphs.map((paragraph) => (
             <p key={paragraph} className="t-body text-[#4A5046]">
@@ -227,35 +231,33 @@ function LegacyRow({
         </div>
 
         {entry.venueLabel ? (
-          <div className="mt-5 flex items-center gap-3 pt-1">
-            <span aria-hidden="true" className="h-px w-6 bg-[#C1984C]" />
+          <div className="mt-4 flex items-center gap-3">
+            <span aria-hidden="true" className="h-px w-5 bg-[#C1984C]" />
             <p className="eyebrow text-[#9E7832]">{entry.venueLabel}</p>
           </div>
         ) : null}
       </div>
 
-      {/* RIGHT AREA: Substantial Photograph or Editorial Bridge Composition */}
+      {/* RIGHT AREA: Prominent Wide Authentic Photograph OR Restrained Archival Typography */}
       <div className="house-legacy-visual-col min-w-0">
         {entry.image ? (
-          <figure className="m-0">
+          <figure className="group m-0">
             <div
-              className={`relative overflow-hidden bg-[#D9C8AC]/45 ${
-                isMajor ? "aspect-[4/3]" : isNarrative ? "aspect-[16/10]" : "aspect-[4/3]"
-              }`}
+              className="relative aspect-[16/10] w-full overflow-hidden bg-ink"
               style={{
-                clipPath: motionState ? "inset(0% 0% 0% 0%)" : "inset(14% 0% 0% 0%)",
+                clipPath: motionState ? "inset(0% 0% 0% 0%)" : "inset(10% 0% 0% 0%)",
                 transition: reducedMotion
                   ? "none"
-                  : "clip-path 820ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  : "clip-path 820ms cubic-bezier(0.19, 1, 0.22, 1)",
               }}
             >
               <img
-                src={entry.image.src}
+                {...buildResponsiveImageProps(entry.image.src, "card")}
                 alt={entry.image.alt}
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out"
+                className="editorial-photo h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 style={{
                   objectPosition: entry.image.objectPosition,
                   transform: motionState ? "scale(1)" : "scale(1.06)",
@@ -263,15 +265,22 @@ function LegacyRow({
               />
             </div>
             {entry.image.caption ? (
-              <figcaption className="t-caption mt-3 text-[#4A5046]/80">
-                {entry.image.caption}
+              <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-ink/12 pt-2.5 text-[11px] uppercase tracking-[0.13em] text-ink/55">
+                <span className="t-num shrink-0 text-antique-gold">ARCHIVE {entry.index}</span>
+                <span className="truncate text-right">{entry.image.caption}</span>
               </figcaption>
             ) : null}
           </figure>
+        ) : entry.archivalNote ? (
+          <div className="border-t border-ink/12 pt-4 lg:border-t-0 lg:border-l lg:border-ink/12 lg:pl-7 lg:pt-0.5">
+            <p className="eyebrow text-antique-gold">{entry.archivalNote.label}</p>
+            <p className="mt-2 font-display text-[clamp(1.2rem,1.45vw,1.45rem)] not-italic leading-[1.35] text-ink/82">
+              {entry.archivalNote.detail}
+            </p>
+          </div>
         ) : entry.bridgeNote ? (
-          <div className="flex h-full flex-col justify-center border-t border-[#252A23]/12 pt-5 lg:border-t-0 lg:border-l lg:border-[#252A23]/12 lg:pl-7 lg:pt-0">
-            <p className="eyebrow text-[#9E7832]">Chapter transition</p>
-            <p className="mt-3 font-display text-[clamp(1.25rem,1.45vw,1.5rem)] italic leading-[1.35] text-[#252A23]/80">
+          <div className="border-t border-ink/10 pt-3.5 lg:border-t-0 lg:border-l lg:border-ink/10 lg:pl-7 lg:pt-0.5">
+            <p className="font-display text-[clamp(1.1rem,1.35vw,1.3rem)] not-italic leading-[1.35] text-ink/75">
               {entry.bridgeNote}
             </p>
           </div>

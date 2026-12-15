@@ -9,7 +9,9 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
+import { MotionConfig } from "framer-motion";
 import { useEffect, type ReactNode } from "react";
+import { LuxuryPageShell } from "@/components/framer-motion-primitives";
 import { MotionRuntime } from "@/components/motion";
 
 import appCss from "../styles.css?url";
@@ -17,7 +19,11 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function PageTransition() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  return <div key={pathname} className="page-enter"><Outlet /></div>;
+  return (
+    <LuxuryPageShell routeKey={pathname}>
+      <Outlet />
+    </LuxuryPageShell>
+  );
 }
 
 function NotFoundComponent() {
@@ -46,7 +52,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error instanceof Error ? error : new Error(String(error)), { boundary: "tanstack_root_error_component" });
+    reportLovableError(error instanceof Error ? error : new Error(String(error)), {
+      boundary: "tanstack_root_error_component",
+    });
   }, [error]);
 
   return (
@@ -84,9 +92,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Diamond Hospitality" },
-      { name: "description", content: "Diamond Hospitality creates memorable catered celebrations." },
+      {
+        name: "description",
+        content: "Diamond Hospitality creates memorable catered celebrations.",
+      },
       { name: "author", content: "Diamond Hospitality" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -96,12 +107,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: appCss,
-      },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Rozha+One&display=swap",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
@@ -131,9 +136,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <MotionRuntime />
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <PageTransition />
+      <MotionConfig reducedMotion="user">
+        <MotionRuntime />
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <PageTransition />
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

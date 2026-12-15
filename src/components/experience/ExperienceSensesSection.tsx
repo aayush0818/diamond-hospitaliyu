@@ -141,14 +141,17 @@ export function ExperienceSensesSection() {
       id="five-senses"
       aria-labelledby="senses-heading"
       data-header-theme="dark"
-      className="bg-[#161915] text-[#FAF8F3]"
+      className="bg-ink text-ivory"
     >
-      {/* Strong Opening Composition on Deep Charcoal (~240px desktop) with Thin Ochre Divider */}
-      <div className="editorial-grid pb-10 pt-14 md:pb-12 md:pt-16">
-        <div className="grid items-end gap-6 border-b border-[#C1984C]/35 pb-10 lg:grid-cols-12 lg:gap-10">
+      {/* Strong Opening Composition on Deep Obsidian with Thin Champagne Gold Divider */}
+      <div className="editorial-grid pb-12 pt-20 md:pb-16 md:pt-24">
+        <div className="grid items-end gap-6 border-b border-gold/30 pb-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <p className="eyebrow text-[#C1984C]">{experienceSensesIntro.eyebrow}</p>
-            <div id="senses-heading" className="mt-3.5 text-[#FAF8F3]">
+            <p className="eyebrow inline-flex items-center gap-3 text-gold">
+              <span aria-hidden="true" className="h-px w-8 bg-gold/70" />
+              <span>{experienceSensesIntro.eyebrow}</span>
+            </p>
+            <div id="senses-heading" className="mt-4 text-ivory">
               <Heading lines={[...experienceSensesIntro.headlineLines]} />
             </div>
           </div>
@@ -158,7 +161,7 @@ export function ExperienceSensesSection() {
               <p
                 key={paragraph}
                 className={`text-[15px] leading-[1.64] md:text-[15.5px] ${
-                  idx === 2 ? "text-[#FAF8F3]/95" : "text-[#FAF8F3]/78"
+                  idx === 2 ? "text-ivory/95" : "text-ivory/76"
                 }`}
               >
                 {paragraph}
@@ -197,7 +200,7 @@ export function ExperienceSensesSection() {
                   alt={media.alt}
                   loading="lazy"
                   decoding="async"
-                  className={`h-full w-full object-cover ${media.objectPosition ?? "object-center"}`}
+                  className={`editorial-photo h-full w-full object-cover ${media.objectPosition ?? "object-center"}`}
                 />
               </div>
 
@@ -212,7 +215,7 @@ export function ExperienceSensesSection() {
                 <div
                   lang="hi"
                   data-sense-hindi=""
-                  className={`font-rozha mt-2.5 overflow-visible pb-1 pt-2 text-left text-[clamp(4.5rem,17vw,5rem)] leading-[1.35] md:text-[clamp(5.4rem,7.2vw,7.4rem)] xl:text-[7.5rem] ${palette.hindi}`}
+                  className={`font-rozha mt-2.5 overflow-visible pb-1 pt-2 text-left text-[clamp(3.25rem,13vw,4.6rem)] leading-[1.32] md:text-[clamp(5.4rem,7.2vw,7.4rem)] xl:text-[7.5rem] ${palette.hindi}`}
                 >
                   {band.hindi}
                 </div>

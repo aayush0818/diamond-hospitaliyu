@@ -6,11 +6,17 @@
 export type MenuEventImageKey =
   | "hero"
   | "closing-detail"
+  | "theme-temples"
   | "theme-victorian"
+  | "theme-global-street"
+  | "theme-indian-street"
   | "theme-silk-route"
   | "theme-havelis"
   | "theme-royal-india"
-  | "theme-around-world";
+  | "theme-around-world"
+  | "theme-gujarat"
+  | "theme-seoul"
+  | "theme-cherry-blossom";
 
 export type MenuFoodImageKey =
   | "note-temples"
@@ -51,9 +57,9 @@ export interface ThematicMenu {
   title: string;
   descriptor: string;
   description: string;
-  /** Verified official event-environment photograph key (ONLY when a genuine themed event photo exists). */
+  /** Primary bespoke illustration or official event-environment artwork key. */
   eventImageKey: MenuEventImageKey | null;
-  /** Optional official dish photograph shown ONLY inside the Theme Detail Drawer as culinary context. */
+  /** Optional official dish photograph used as culinary context. */
   culinaryNoteImageKey?: MenuFoodImageKey;
   /** Deliberate typographic plate styling used when official event photography is not yet supplied. */
   editorialPlate?: EditorialThemePlate;
@@ -72,16 +78,16 @@ export interface CuisineCategory {
 
 export const menuHeroCopy = {
   eyebrow: "DIAMOND / THE MENU",
-  headline: "Come to the table.",
+  headline: "Food shaped around the occasion.",
   supporting:
-    "A menu sets the tone long before the first plate is served. From familiar favourites and regional traditions to global cuisines, live culinary experiences and thoughtfully imagined themes, every menu has its own way of bringing people together.",
+    "From heirloom Indian kitchens and pure Satvik traditions to contemporary global plates and live stations, every menu is composed for the guests you are welcoming and the mood of the celebration.",
 } as const;
 
 export const thematicSectionCopy = {
   eyebrow: "01 / THEMATIC EXPERIENCES",
-  headline: "A menu can change the room.",
+  headline: "Menus that transform the room.",
   supporting:
-    "Some occasions call for tradition. Others ask for theatre, nostalgia, colour or something unexpected. Diamond's thematic experiences bring the setting and the menu together, turning food into part of the atmosphere.",
+    "When food and setting belong to the same story, hospitality becomes theatre. Explore eleven thematic worlds where regional craft, bespoke serveware, and live cooking set the tone.",
   exploreLabel: "VIEW THEME NOTES",
 } as const;
 
@@ -93,7 +99,7 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     descriptor: "DEVOTION, SIMPLICITY & SACRED HOSPITALITY",
     description:
       "A considered Satvik experience inspired by India's temple kitchens, traditional hospitality and food rooted in devotion and simplicity.",
-    eventImageKey: null,
+    eventImageKey: "theme-temples",
     culinaryNoteImageKey: "note-temples",
     editorialPlate: {
       surface: "#221E19",
@@ -116,16 +122,16 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     title: "Victorian",
     descriptor: "AN EVENING WITH OLD-WORLD CHARACTER",
     description:
-      "Inspired by the formality and atmosphere of the Victorian era, bringing period character, table styling and evening elegance together.",
+      "Inspired by the formality and atmosphere of the Victorian era, bringing period character, silver service and refined afternoon-to-evening elegance together.",
     eventImageKey: "theme-victorian",
     tableNotes: [
-      "Candlelit long-table styling with cut crystal and antique metal accents",
+      "Tiered porcelain stands, cut crystal and antique silver service accents",
       "Coursed European and heritage Anglo-Indian vegetarian plates",
-      "Formal service cadence from aperitif hors d'oeuvres to plated desserts",
+      "Formal service cadence from savoury tarts and finger sandwiches to plated desserts",
     ],
     atmosphere:
-      "Tall silver candelabra, deep crimson drapery and the quiet theatre of a stately evening supper.",
-    idealFor: "Formal receptions, anniversary dinners, black-tie evenings and private galas",
+      "Candlelit linen, floral china and the quiet theatre of a stately European gathering.",
+    idealFor: "Formal receptions, high teas, anniversary dinners and private galas",
   },
   {
     id: "global-street-fusion",
@@ -134,7 +140,7 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     descriptor: "STREET CULTURES WITHOUT BORDERS",
     description:
       "Street food cultures from different parts of the world reimagined in one lively, high-energy dining experience.",
-    eventImageKey: null,
+    eventImageKey: "theme-global-street",
     culinaryNoteImageKey: "note-global-street",
     editorialPlate: {
       surface: "#1E221F",
@@ -144,7 +150,7 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
       motif: "crossroads",
     },
     tableNotes: [
-      "Live high-flame woks, griddles and handheld tasting formats",
+      "Live high-flame woks, bamboo steamers, tacos and handheld tasting formats",
       "Cross-cultural pairings uniting Asian aromatics, Latin brightness and Indian spice",
       "Built for standing, mingling and returning for a second plate",
     ],
@@ -155,10 +161,10 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     id: "indian-street-carnival",
     number: "04",
     title: "Indian Street Carnival",
-    descriptor: "THE STREETS COME TO THE TABLE",
+    descriptor: "THE STREETS COME ALIVE",
     description:
       "The colour, sound, warmth and unmistakable energy of India's street-food bazaars brought into a celebratory setting.",
-    eventImageKey: null,
+    eventImageKey: "theme-indian-street",
     culinaryNoteImageKey: "note-indian-street",
     editorialPlate: {
       surface: "#2C1D1B",
@@ -168,8 +174,8 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
       motif: "bazaar",
     },
     tableNotes: [
-      "Hand-assembled pani puri, crispy katori chaat and regional tawa favourites",
-      "Earthenware kulhads, hammered brass bowls and freshly ground spice blends",
+      "Hand-assembled pani puri, crispy chaat, pav bhaji and crisp jalebi stations",
+      "Earthenware kulhads, brass platters and freshly ground spice blends",
       "Live preparation with chefs finishing every plate to each guest's palate",
     ],
     atmosphere:
@@ -185,12 +191,12 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
       "A richly atmospheric theme inspired by the flavours, spices and dining traditions along historic trade routes.",
     eventImageKey: "theme-silk-route",
     tableNotes: [
-      "Saffron-scented rice dishes, pomegranate glazes and slow-braised gravies",
-      "Char-grilled skewers, flatbreads and spiced nut-and-herb accompaniments",
-      "Warm lantern-lit styling with pierced brass and deep indigo accents",
+      "Saffron-scented rice dishes, pomegranate glazes and steamed dumplings",
+      "Char-grilled skewers, warm tandoor flatbreads and spiced nut accompaniments",
+      "Copper teapots, carved woodwork and woven ikat textiles",
     ],
     atmosphere:
-      "Pierced brass lanterns, candlelit warmth and culinary storytelling across historic borders.",
+      "Warm lantern glow, woven textiles and culinary storytelling across historic borders.",
     idealFor: "Evening receptions, destination dinners and intimate gourmet gatherings",
   },
   {
@@ -202,12 +208,11 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
       "Rooted in the architecture, hospitality and regional warmth of Rajasthan's heritage havelis.",
     eventImageKey: "theme-havelis",
     tableNotes: [
-      "Dal baati churma, ker sangri, gatte ki sabzi and warm millet breads",
-      "Sandstone-toned presentation, hammered brass thalis and draped cabanas",
-      "Generous hospitality paced around conversation and traditional sweets",
+      "Dal baati churma, ker sangri, gatte ki sabzi and warm bajra breads",
+      "Hammered brass thalis, earthenware diyas and bandhani-draped settings",
+      "Generous hospitality paced around conversation and traditional ghewar",
     ],
-    atmosphere:
-      "Golden courtyard light, carved heritage detail and warm desert-spice generosity.",
+    atmosphere: "Golden courtyard light, carved heritage detail and warm desert-spice generosity.",
     idealFor: "Destination weddings, heritage venues, welcome lunches and family feasts",
   },
   {
@@ -220,26 +225,27 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     eventImageKey: "theme-royal-india",
     tableNotes: [
       "Slow-simmered shahi gravies, saffron pulaos and delicate tandoor breads",
-      "Regal brass and silver-toned serviceware across grand banquet tables",
+      "Regal brass and silver-toned serviceware across grand banquet counters",
       "Ceremonial desserts finished with silver leaf, pistachio and rose",
     ],
-    atmosphere: "Chandelier-lit pavilions, gold drapery and composed, gracious table service.",
+    atmosphere: "Chandelier-lit pavilions, gold drapery and composed, gracious service.",
     idealFor: "Grand wedding banquets, milestone receptions and formal celebratory dinners",
   },
   {
     id: "around-the-world",
     number: "08",
     title: "Around the World",
-    descriptor: "MANY DESTINATIONS. ONE TABLE.",
+    descriptor: "MANY DESTINATIONS. ONE CELEBRATION.",
     description:
       "A multi-cuisine event experience that brings international flavours, stations and dining styles into one cohesive occasion.",
     eventImageKey: "theme-around-world",
     tableNotes: [
       "Curated tasting stations spanning European, Mediterranean, Asian and American plates",
-      "Bite-sized passed hors d'oeuvres alongside abundant grazing tables",
+      "Bite-sized passed hors d'oeuvres alongside abundant grazing counters",
       "Balanced menu pacing so every guest finds both comfort and surprise",
     ],
-    atmosphere: "Cosmopolitan open-air pavilions with seamless movement from one kitchen to the next.",
+    atmosphere:
+      "Cosmopolitan open-air pavilions with seamless movement from one kitchen to the next.",
     idealFor: "Multi-generational receptions, corporate galas and international guest lists",
   },
   {
@@ -249,7 +255,7 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     descriptor: "THE WARMTH OF A GUJARATI KITCHEN",
     description:
       "A celebration of Gujarati hospitality, regional cooking and the unmistakable warmth of traditional home-style abundance.",
-    eventImageKey: null,
+    eventImageKey: "theme-gujarat",
     culinaryNoteImageKey: "note-gujarat",
     editorialPlate: {
       surface: "#29221A",
@@ -271,10 +277,10 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     id: "seoul-to-soul",
     number: "10",
     title: "Seoul to Soul",
-    descriptor: "FROM KOREAN KITCHENS TO THE TABLE",
+    descriptor: "CONTEMPORARY KOREAN KITCHENS",
     description:
       "A contemporary theme inspired by Korean dining culture, bold flavours and the vibrant energy of Seoul's food scene.",
-    eventImageKey: null,
+    eventImageKey: "theme-seoul",
     culinaryNoteImageKey: "note-seoul",
     editorialPlate: {
       surface: "#1C2022",
@@ -298,7 +304,7 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
     descriptor: "A LITTLE SEASON OF BEAUTY",
     description:
       "An understated spring-inspired experience shaped by Japanese aesthetics, delicate detail and calm visual elegance.",
-    eventImageKey: null,
+    eventImageKey: "theme-cherry-blossom",
     culinaryNoteImageKey: "note-cherry-blossom",
     editorialPlate: {
       surface: "#272323",
@@ -319,12 +325,12 @@ export const thematicMenuItems: readonly ThematicMenu[] = [
 
 export const cuisineSectionCopy = {
   eyebrow: "02 / THE CUISINE COLLECTION",
-  headline: "From the Menu",
+  headline: "From the Kitchens",
   supporting:
-    "Ten selected culinary directions, each with its own traditions, ingredients and character. From familiar Indian favourites to global cuisines and contemporary interpretations, this is a selection of the food Diamond brings to the table.",
-  closingLabel: "TEN SELECTIONS. SHAPED AROUND YOUR OCCASION.",
+    "Ten distinct culinary directions spanning regional Indian heritage, global kitchens, live street bazaars, and artisan desserts — each prepared across dedicated vegetarian, Jain, and Satvik kitchens.",
+  closingLabel: "TEN DIRECTIONS. SHAPED AROUND YOUR OCCASION.",
   closingBody:
-    "Every menu is tailored around the guest list, setting and dietary traditions of the gathering — with dedicated vegetarian, Jain and Satvik kitchens running to the same standard.",
+    "Every menu is tailored around your guest list, venue, and dietary traditions — with dedicated vegetarian, Jain, and Satvik kitchens running to the same standard.",
 } as const;
 
 export const cuisineCollectionItems: readonly CuisineCategory[] = [
@@ -365,7 +371,7 @@ export const cuisineCollectionItems: readonly CuisineCategory[] = [
     number: "05",
     title: "Mediterranean",
     description:
-      "Crisp herb falafel, warm flatbreads, bright olive oil, fresh herbs and generous mezze tables built around shared abundance.",
+      "Crisp herb falafel, warm flatbreads, bright olive oil, fresh herbs and generous mezze spreads built around shared abundance.",
     imageKey: "cuisine-mediterranean",
   },
   {
@@ -411,19 +417,18 @@ export const cuisineCollectionItems: readonly CuisineCategory[] = [
 ];
 
 export const onePlateCopy = {
-  eyebrow: "03 / THE MAKING OF A PLATE",
-  headline: "A dish does not arrive at the table by itself.",
+  eyebrow: "03 / BEHIND EVERY PLATE",
+  headline: "One plate. Many hands.",
   supporting:
-    "Every finished plate carries the work of many hands. Preparation, cooking, finishing and presentation come together through a sequence of people and decisions, long before the dish reaches the guest.",
-  closingLine:
-    "Every finished plate is the result of many people, decisions and movements.",
+    "Long before a dish reaches a guest, it moves through preparation, fire, seasoning, and finishing — each step guided by specialists working in quiet coordination.",
+  closingLine: "Every finished plate carries the discipline of the entire kitchen.",
 } as const;
 
 export const menuClosingCopy = {
   eyebrow: "YOUR OCCASION, YOUR MENU",
-  headline: "Let's make room at the table.",
+  headline: "Let us compose your menu.",
   supporting:
-    "Tell us what you're bringing people together for. We'll help shape a menu around the occasion, the people and the experience you have in mind.",
+    "Tell us the occasion, the guests you are hosting, and the atmosphere you envision. Our culinary team will design a menu tailored from first course to final sweet.",
   primaryCta: {
     label: "PLAN YOUR EVENT",
     to: "/contact" as const,
@@ -434,7 +439,7 @@ export const menuClosingCopy = {
   },
 } as const;
 
-/** Returns adjacent theme IDs (wrapping circularly) for keyboard & drawer navigation. */
+/** Returns adjacent theme IDs (wrapping circularly) for keyboard & stage navigation. */
 export function getAdjacentThemeIds(
   currentId: string,
   items: readonly ThematicMenu[] = thematicMenuItems,

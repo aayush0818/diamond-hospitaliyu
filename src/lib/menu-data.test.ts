@@ -23,16 +23,16 @@ const PUBLIC_ROOT = path.resolve(process.cwd(), "public");
 
 test("Menu Hero and section headings match editorial brief specifications", () => {
   assert.equal(menuHeroCopy.eyebrow, "DIAMOND / THE MENU");
-  assert.equal(menuHeroCopy.headline, "Come to the table.");
+  assert.equal(menuHeroCopy.headline, "Food shaped around the occasion.");
   assert.equal(thematicSectionCopy.eyebrow, "01 / THEMATIC EXPERIENCES");
-  assert.equal(thematicSectionCopy.headline, "A menu can change the room.");
+  assert.equal(thematicSectionCopy.headline, "Menus that transform the room.");
   assert.equal(cuisineSectionCopy.eyebrow, "02 / THE CUISINE COLLECTION");
-  assert.equal(cuisineSectionCopy.headline, "From the Menu");
-  assert.equal(onePlateCopy.eyebrow, "03 / THE MAKING OF A PLATE");
-  assert.equal(onePlateCopy.headline, "A dish does not arrive at the table by itself.");
+  assert.equal(cuisineSectionCopy.headline, "From the Kitchens");
+  assert.equal(onePlateCopy.eyebrow, "03 / BEHIND EVERY PLATE");
+  assert.equal(onePlateCopy.headline, "One plate. Many hands.");
   assert.equal(
     onePlateCopy.closingLine,
-    "Every finished plate is the result of many people, decisions and movements.",
+    "Every finished plate carries the discipline of the entire kitchen.",
   );
 });
 

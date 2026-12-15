@@ -1,25 +1,39 @@
 import { Link } from "@tanstack/react-router";
+import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
+  ChevronRight,
   Clock,
   Compass,
   Expand,
-  Minus,
   Plus,
   Sparkles,
   Utensils,
 } from "lucide-react";
-import { useCallback, useId, useState } from "react";
+import { useCallback, useId, useMemo, useState } from "react";
+import {
+  EditorialTypewriterText,
+  RollingMetricCounter,
+} from "@/components/events/EventEditorialComponents";
 import { EventLightbox } from "@/components/events/EventLightbox";
-import { eventMedia, type EventMediaAsset } from "@/lib/event-images";
+import {
+  CurtainImage,
+  LUXURY_EASE,
+  LuxuryReveal,
+  MagneticControl,
+  MaskedEditorialLines,
+} from "@/components/framer-motion-primitives";
+import type { EventMediaAsset } from "@/lib/event-images";
 import type {
   EventUnifiedTemplateData,
   TemplateHighlightPillar,
 } from "@/lib/events-template-model";
+import { getSubEventDriveMedia, type DishCourseGroup } from "@/lib/sub-event-food-items";
 
 function PillarIcon({ icon }: { icon: TemplateHighlightPillar["icon"] }) {
-  const cls = "size-7 stroke-[1.35] text-[#65715C]";
+  const cls = "size-6 stroke-[1.35] text-antique-gold";
   switch (icon) {
     case "utensils":
       return <Utensils className={cls} aria-hidden="true" />;
@@ -32,690 +46,697 @@ function PillarIcon({ icon }: { icon: TemplateHighlightPillar["icon"] }) {
   }
 }
 
+const DISH_COURSE_TABS: readonly { id: "all" | DishCourseGroup; label: string }[] = [
+  { id: "all", label: "All Signature Dishes" },
+  { id: "starters", label: "Starters & Live Counters" },
+  { id: "mains", label: "Mains & Sharing Tables" },
+  { id: "sweets", label: "Sweets & Pours" },
+];
+
 /**
- * Sub-event editorial template reserved exclusively for Diamond Hospitality's
- * 27 individual occasion pages (/events/:category/:sub).
- *
- * Main /events and the 6 main category pages use their own bespoke layouts.
- *
- * Band Cadence:
- *   1. Overlapping Two-Photo Split Hero (#FAF8F3)
- *   2. The Occasion in Context — Interactive 01 Gathering / 02 Menu / 03 Rhythm with synced photography (#FAF8F3)
- *   3. Consolidated Food & Culinary Craft — "From the Diamond Kitchen" + 3 Diamond cuisine cards (#F4F0E8)
- *   4. Moments from the Occasion — Curated Event Atmosphere Photography Gallery + Lightbox (#FAF8F3)
- *   5. Centered Warm Paper Enquiry Band (#F4F0E8)
- *   6. Editorial Photo Left + Overlapping Deep Charcoal Statement Box + Narrative Right (#FAF8F3)
- *   7. Left Display Heading + Two Architectural Highlight Pillars Right (#FAF8F3)
- *   8. FAQ Accordion Left + Editorial Photo with Two Overlapping Olive & Charcoal Fact Blocks (#FAF8F3)
- *   9. Asymmetric Closing CTA Split Left + Full-Bleed Photo Right (#F4F0E8)
+ * Awwwards-tier food-forward sub-event editorial architecture for all 27
+ * individual occasion pages (/events/:category/:sub).
  */
-export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData }) {
-  const [activeOverviewIndex, setActiveOverviewIndex] = useState<number>(0);
+export function EventUnifiedTemplate({
+  data,
+  categorySlug = "weddings",
+  occasionSlug = "sangeet",
+  occasionTitle,
+}: {
+  data: EventUnifiedTemplateData;
+  categorySlug?: string;
+  occasionSlug?: string;
+  occasionTitle?: string;
+}) {
+  const [activeDishFilter, setActiveDishFilter] = useState<"all" | DishCourseGroup>("all");
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    source: "dishes" | "atmosphere";
+    index: number;
+  } | null>(null);
+
   const faqBaseId = useId();
 
-  const heroBack = eventMedia[data.hero.backImageKey];
-  const heroFront = eventMedia[data.hero.frontImageKey];
-  const activeOverviewItem = data.overview.items[activeOverviewIndex] ?? data.overview.items[0];
-  const activeOverviewMedia = eventMedia[activeOverviewItem.imageKey];
-  const eventGalleryMedia: EventMediaAsset[] = data.eventGallery.images.map(
-    (key) => eventMedia[key],
+  const driveMedia = useMemo(
+    () => getSubEventDriveMedia(categorySlug, occasionSlug),
+    [categorySlug, occasionSlug],
   );
-  const approachMedia = eventMedia[data.approach.imageKey];
-  const faqMedia = eventMedia[data.faq.imageKey];
-  const closingMedia = eventMedia[data.closing.imageKey];
 
-  const handleCloseLightbox = useCallback(() => setLightboxIndex(null), []);
+  const resolvedTitle =
+    occasionTitle ?? data.breadcrumbs[data.breadcrumbs.length - 1]?.label ?? "Occasion";
+
+  const visibleDishes = useMemo(() => {
+    if (activeDishFilter === "all") return driveMedia.signatureDishes;
+    return driveMedia.signatureDishes.filter((dish) => dish.courseGroup === activeDishFilter);
+  }, [activeDishFilter, driveMedia.signatureDishes]);
+
+  const dishLightboxItems: EventMediaAsset[] = useMemo(
+    () =>
+      visibleDishes.map((dish) => ({
+        src: dish.src,
+        alt: dish.alt,
+        caption: `${dish.name} — ${dish.note}`,
+        categoryLabel: dish.courseLabel,
+      })),
+    [visibleDishes],
+  );
+
+  const atmosphereLightboxItems: EventMediaAsset[] = useMemo(
+    () =>
+      driveMedia.driveAtmosphere.map((frame) => ({
+        src: frame.src,
+        alt: frame.alt,
+        caption: frame.caption,
+        categoryLabel: resolvedTitle,
+      })),
+    [driveMedia.driveAtmosphere, resolvedTitle],
+  );
+
+  const activeLightboxItems =
+    lightboxState?.source === "dishes" ? dishLightboxItems : atmosphereLightboxItems;
+
+  const handleCloseLightbox = useCallback(() => setLightboxState(null), []);
   const handleStepLightbox = useCallback(
     (delta: number) => {
-      setLightboxIndex((curr) =>
-        curr === null ? null : (curr + delta + eventGalleryMedia.length) % eventGalleryMedia.length,
-      );
+      setLightboxState((curr) => {
+        if (!curr) return null;
+        const len =
+          curr.source === "dishes" ? dishLightboxItems.length : atmosphereLightboxItems.length;
+        if (len === 0) return null;
+        return {
+          ...curr,
+          index: (curr.index + delta + len) % len,
+        };
+      });
     },
-    [eventGalleryMedia.length],
+    [atmosphereLightboxItems.length, dishLightboxItems.length],
   );
 
+  const closingFeaturePhoto = driveMedia.driveAtmosphere[0] ?? driveMedia.heroBackdrop;
+
   return (
-    <div className="bg-[#FAF8F3] text-[#252A23]">
+    <div className="bg-ivory text-ink">
       {/* =====================================================================
-       * BAND 1: OVERLAPPING TWO-PHOTO SPLIT HERO (#FAF8F3 Softwhite)
+       * BAND 1: AIRY NEGATIVE-SPACE EDITORIAL HERO (LIGHT WARM IVORY)
        * ===================================================================== */}
       <section
         data-header-theme="light"
-        className="bg-[#FAF8F3] pb-16 pt-24 text-[#252A23] md:pb-24 md:pt-30 lg:pt-32"
+        data-testid="sub-event-hero"
+        className="bg-ivory pb-20 pt-36 text-ink md:pb-28 md:pt-44"
       >
         <div className="editorial-grid">
-          <nav
+          <motion.nav
             aria-label="Breadcrumb"
-            className="mb-7 flex flex-wrap items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4A5046] md:mb-9"
+            initial={{ opacity: 1, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.48, ease: LUXURY_EASE }}
+            className="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-ink/55"
           >
             {data.breadcrumbs.map((item, idx) => {
               const isLast = idx === data.breadcrumbs.length - 1;
               return (
-                <span key={item.label} className="inline-flex items-center gap-2.5">
+                <span key={item.label} className="inline-flex items-center gap-2">
                   {idx > 0 ? (
-                    <span aria-hidden="true" className="text-[#252A23]/30">
-                      /
-                    </span>
+                    <ChevronRight className="size-3.5 text-antique-gold" aria-hidden="true" />
                   ) : null}
                   {item.to && !isLast ? (
                     <Link
                       to={item.to}
                       params={item.params as never}
-                      className="transition-colors hover:text-[#7A382B]"
+                      className="transition-colors hover:text-antique-gold"
                     >
                       {item.label}
                     </Link>
                   ) : (
-                    <span className="text-[#7A382B]">{item.label}</span>
+                    <span className="text-antique-gold">{item.label}</span>
                   )}
                 </span>
               );
             })}
-          </nav>
+          </motion.nav>
 
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            {/* Left 6 cols: Signature stepped overlapping two-photo composition */}
-            <div className="relative lg:col-span-6">
-              <div className="relative pb-12 pr-6 sm:pb-16 sm:pr-10">
-                <div className="aspect-[3/4] w-[72%] overflow-hidden bg-[#161915]">
-                  <img
-                    src={heroBack.src}
-                    alt={heroBack.alt}
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className={`h-full w-full object-cover ${heroBack.objectPosition ?? "object-center"}`}
-                  />
-                </div>
-                <div className="relative z-10 -mt-[46%] ml-auto aspect-[4/4.3] w-[58%] overflow-hidden bg-[#161915] shadow-[0_24px_60px_rgba(22,25,21,0.14)]">
-                  <img
-                    src={heroFront.src}
-                    alt={heroFront.alt}
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className={`h-full w-full object-cover ${heroFront.objectPosition ?? "object-center"}`}
-                  />
-                </div>
-              </div>
+          <div className="mt-8 grid items-end gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <MaskedEditorialLines
+                as="h1"
+                immediate
+                text={data.hero.headline}
+                maxCharsPerLine={26}
+                className="t-h1 text-balance text-ink"
+              />
             </div>
 
-            {/* Right 6 cols: Eyebrow, Display H1, 2 Paragraphs, Olive Rectangular CTA */}
-            <div className="lg:col-span-6 lg:pl-6">
-              <p className="eyebrow text-[#65715C]">{data.hero.eyebrow}</p>
-              <h1 className="display-xl mt-5 text-balance text-[#252A23]">{data.hero.headline}</h1>
-              <div className="mt-7 max-w-[540px] space-y-5 text-[#4A5046]">
-                <p className="t-body leading-[1.8]">{data.hero.paragraphs[0]}</p>
-                <p className="t-body leading-[1.8]">{data.hero.paragraphs[1]}</p>
-              </div>
-              <div className="mt-9">
-                <Link
-                  to={data.hero.cta.to}
-                  search={data.hero.cta.search}
-                  className="inline-flex min-h-[48px] items-center gap-3 bg-[#65715C] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F3] transition-colors duration-200 hover:bg-[#252A23] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65715C]"
+            <div className="flex flex-col items-start lg:col-span-4 lg:col-start-9 lg:pb-1">
+              <motion.p
+                initial={{ opacity: 1, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.12, ease: LUXURY_EASE }}
+                className="t-body text-ink/72"
+              >
+                {data.hero.paragraphs[0]}
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 1, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2, ease: LUXURY_EASE }}
+                className="mt-8 flex flex-wrap items-center gap-6"
+              >
+                <MagneticControl>
+                  <Link
+                    to={data.hero.cta.to}
+                    search={data.hero.cta.search}
+                    className="group inline-flex min-h-[48px] items-center gap-3.5 bg-ink px-7 py-3.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:bg-antique-gold"
+                  >
+                    <span>{data.hero.cta.label}</span>
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
+                </MagneticControl>
+
+                <a
+                  href="#occasion-signature-dishes"
+                  className="group inline-flex py-2 text-[11.5px] uppercase tracking-[0.15em] text-ink/75 transition-colors hover:text-antique-gold"
                 >
-                  <span>{data.hero.cta.label}</span>
-                  <ArrowRight className="size-3.5" />
-                </Link>
-              </div>
+                  <span className="inline-flex items-center gap-2 border-b border-ink/25 pb-1 transition-colors group-hover:border-antique-gold">
+                    <span>Signature dishes</span>
+                    <ArrowDown className="size-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+                  </span>
+                </a>
+              </motion.div>
             </div>
+          </div>
+
+          {/* Uncluttered wide architectural focal photograph framed with generous negative space */}
+          <div className="mt-14 md:mt-20">
+            <CurtainImage
+              src={driveMedia.heroBackdrop.src}
+              alt={driveMedia.heroBackdrop.alt}
+              objectPosition={driveMedia.heroBackdrop.objectPosition ?? "50% 45%"}
+              className="aspect-[16/9] w-full md:aspect-[21/10]"
+            />
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-       * BAND 2: THE OCCASION IN CONTEXT (01 GATHERING / 02 MENU / 03 RHYTHM)
-       * Dedicated photography for all three pillars synced with interactive rows
+       * BAND 2A: STAGGERED ALTERNATING-HEIGHT BORDERLESS FOOD SHOWCASE
        * ===================================================================== */}
       <section
-        data-header-theme="light"
-        data-testid="occasion-context-section"
-        className="border-t border-[#252A23]/10 bg-[#FAF8F3] py-18 text-[#252A23] md:py-28"
-      >
-        <div className="editorial-grid">
-          <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-5">
-              <p className="eyebrow text-[#65715C]">{data.overview.eyebrow}</p>
-              <h2 className="display-lg mt-4 text-balance text-[#252A23]">
-                {data.overview.headline}
-              </h2>
-            </div>
-
-            <div className="space-y-4 text-[#4A5046] lg:col-span-6 lg:col-start-7">
-              <p className="t-body leading-[1.8]">{data.overview.paragraphs[0]}</p>
-              <p className="t-body leading-[1.8]">{data.overview.paragraphs[1]}</p>
-            </div>
-          </div>
-
-          <div className="mt-12 grid items-start gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-14">
-            {/* Left 6 cols: Synchronized active photograph + 3-point photo selector strip */}
-            <div className="lg:col-span-6">
-              <figure>
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#161915]">
-                  <img
-                    key={activeOverviewItem.imageKey}
-                    src={activeOverviewMedia.src}
-                    alt={activeOverviewMedia.alt}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className={`h-full w-full object-cover transition-opacity duration-500 ${
-                      activeOverviewMedia.objectPosition ?? "object-center"
-                    }`}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#161915]/78 via-[#161915]/25 to-transparent"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-3 px-5 py-4 text-[#FAF8F3]">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C1984C]">
-                      {activeOverviewItem.number} · {activeOverviewItem.title}
-                    </span>
-                  </div>
-                </div>
-                <figcaption className="mt-3 text-xs leading-relaxed tracking-[0.02em] text-[#4A5046]">
-                  {activeOverviewMedia.caption ??
-                    activeOverviewItem.caption ??
-                    activeOverviewMedia.alt}
-                </figcaption>
-              </figure>
-
-              {/* All 3 points visible simultaneously as interactive photographic thumbnails */}
-              <div className="mt-5 grid grid-cols-3 gap-3 sm:gap-4">
-                {data.overview.items.map((item, idx) => {
-                  const thumb = eventMedia[item.imageKey];
-                  const isSelected = activeOverviewIndex === idx;
-                  return (
-                    <button
-                      key={item.number}
-                      type="button"
-                      onClick={() => setActiveOverviewIndex(idx)}
-                      aria-pressed={isSelected}
-                      className={`group cursor-pointer text-left transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65715C] ${
-                        isSelected ? "opacity-100" : "opacity-68 hover:opacity-100"
-                      }`}
-                    >
-                      <div
-                        className={`relative aspect-[4/3] w-full overflow-hidden bg-[#161915] border-b-2 transition-colors ${
-                          isSelected ? "border-[#65715C]" : "border-transparent"
-                        }`}
-                      >
-                        <img
-                          src={thumb.src}
-                          alt={thumb.alt}
-                          loading="lazy"
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
-                            thumb.objectPosition ?? "object-center"
-                          }`}
-                        />
-                      </div>
-                      <p className="mt-2 flex items-baseline gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em]">
-                        <span className={isSelected ? "text-[#7A382B]" : "text-[#65715C]"}>
-                          {item.number}
-                        </span>
-                        <span className="truncate text-[#252A23]">{item.title}</span>
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Right 6 cols: Interactive 01. / 02. / 03. editorial accordion rows */}
-            <div className="lg:col-span-6 lg:pl-4">
-              <ol className="divide-y divide-[#252A23]/14 border-y border-[#252A23]/14">
-                {data.overview.items.map((item, idx) => {
-                  const isSelected = activeOverviewIndex === idx;
-                  return (
-                    <li key={item.number}>
-                      <button
-                        type="button"
-                        onClick={() => setActiveOverviewIndex(idx)}
-                        aria-expanded={isSelected}
-                        className="group flex w-full cursor-pointer items-baseline gap-5 py-6 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65715C]"
-                      >
-                        <span
-                          className={`font-display text-xl tabular-nums transition-colors ${
-                            isSelected ? "text-[#7A382B]" : "text-[#65715C]"
-                          }`}
-                        >
-                          {item.number}.
-                        </span>
-                        <span className="flex-1">
-                          <span
-                            className={`block font-display text-xl uppercase tracking-[0.06em] transition-colors md:text-2xl ${
-                              isSelected
-                                ? "text-[#252A23]"
-                                : "text-[#252A23]/72 group-hover:text-[#252A23]"
-                            }`}
-                          >
-                            {item.title}
-                          </span>
-                          <span
-                            className={`mt-3 block text-sm leading-[1.78] transition-colors md:text-[15px] ${
-                              isSelected ? "text-[#4A5046]" : "line-clamp-2 text-[#4A5046]/72"
-                            }`}
-                          >
-                            {item.body}
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-       * BAND 3: CONSOLIDATED FOOD SECTION — FROM THE DIAMOND KITCHEN (#F4F0E8)
-       * Combines culinary narrative, Menu CTA, and Diamond's own food photography
-       * ===================================================================== */}
-      <section
+        id="occasion-signature-dishes"
         data-header-theme="light"
         data-testid="occasion-food-section"
-        className="bg-[#F4F0E8] py-20 text-[#252A23] md:py-28"
+        className="scroll-mt-24 border-t border-ink/10 bg-linen py-24 text-ink md:py-32"
       >
         <div className="editorial-grid">
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-5">
-              <p className="eyebrow text-[#65715C]">{data.foodSection.eyebrow}</p>
-              <h2 className="display-lg mt-4 text-balance text-[#252A23]">
-                {data.foodSection.headline}
-              </h2>
+          <div className="grid items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <LuxuryReveal y={14}>
+                <p className="eyebrow text-antique-gold">ON THE TABLE</p>
+              </LuxuryReveal>
+              <MaskedEditorialLines
+                as="h2"
+                text={`Signature food crafted for ${resolvedTitle.toLowerCase()}.`}
+                maxCharsPerLine={28}
+                className="t-h2 mt-3.5 text-balance text-ink"
+              />
             </div>
-
-            <div className="lg:col-span-6 lg:col-start-7">
-              <div className="space-y-5 text-[#4A5046]">
-                <p className="t-body leading-[1.8]">{data.foodSection.paragraphs[0]}</p>
-                <p className="t-body leading-[1.8]">{data.foodSection.paragraphs[1]}</p>
-              </div>
-              <div className="mt-8">
-                <Link
-                  to={data.foodSection.linkTo}
-                  className="group inline-flex min-h-[44px] items-center gap-2.5 border-b-2 border-[#252A23] pb-1 font-display text-base font-medium text-[#252A23] transition-colors hover:border-[#7A382B] hover:text-[#7A382B]"
-                >
-                  <span>{data.foodSection.linkLabel}</span>
-                  <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </div>
+            {data.hero.paragraphs[1] ? (
+              <LuxuryReveal delay={0.08} className="lg:col-span-5 lg:col-start-8">
+                <p className="t-body text-ink/70">{data.hero.paragraphs[1]}</p>
+              </LuxuryReveal>
+            ) : null}
           </div>
 
-          {/* 3 Diamond Cuisine Directions showcasing Diamond's own food photography */}
-          <div className="mt-14 grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-            {data.foodSection.tiles.map((tile) => {
-              const tileMedia = eventMedia[tile.imageKey];
-              const cardBody = (
-                <>
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#161915]">
-                    <img
-                      src={tileMedia.src}
-                      alt={tileMedia.alt}
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      className={`h-full w-full object-cover transition-transform duration-600 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04] ${
-                        tileMedia.objectPosition ?? "object-center"
-                      }`}
-                    />
-                  </div>
-                  <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-[#252A23]/14 pt-4">
-                    <div className="flex items-baseline gap-2.5">
-                      <span className="font-display text-sm tabular-nums text-[#65715C]">
-                        {tile.number}
-                      </span>
-                      <h3 className="font-display text-xl text-[#252A23] transition-colors group-hover:text-[#7A382B]">
-                        {tile.title}
-                      </h3>
-                    </div>
-                    {tile.to ? (
-                      <ArrowRight className="size-3.5 shrink-0 text-[#65715C] transition-transform duration-200 group-hover:translate-x-1" />
-                    ) : null}
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4A5046]">{tile.subtitle}</p>
-                </>
-              );
+          <div
+            role="tablist"
+            aria-label={`Filter signature food items for ${resolvedTitle}`}
+            className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-2 border-b border-ink/14"
+          >
+            {DISH_COURSE_TABS.map((tab) => {
+              const isSelected = activeDishFilter === tab.id;
+              const count =
+                tab.id === "all"
+                  ? driveMedia.signatureDishes.length
+                  : driveMedia.signatureDishes.filter((d) => d.courseGroup === tab.id).length;
 
-              if (tile.to) {
-                return (
-                  <Link
-                    key={tile.id}
-                    to={tile.to}
-                    params={tile.params as never}
-                    hash={tile.hash}
-                    className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65715C]"
-                  >
-                    {cardBody}
-                  </Link>
-                );
-              }
+              if (count === 0) return null;
 
               return (
-                <div key={tile.id} className="group block">
-                  {cardBody}
-                </div>
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveDishFilter(tab.id)}
+                  className={`relative cursor-pointer pb-3.5 text-[11.5px] uppercase tracking-[0.15em] transition-colors duration-200 ${
+                    isSelected ? "font-semibold text-ink" : "text-ink/60 hover:text-ink"
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span className="t-num ml-2 text-[11px] text-antique-gold">
+                    {String(count).padStart(2, "0")}
+                  </span>
+                  {isSelected ? (
+                    <motion.span
+                      layoutId={`sub-dish-filter-${categorySlug}-${occasionSlug}`}
+                      transition={{ duration: 0.34, ease: LUXURY_EASE }}
+                      className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-antique-gold"
+                    />
+                  ) : null}
+                </button>
               );
             })}
           </div>
+
+          <motion.div
+            key={activeDishFilter}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.44, ease: LUXURY_EASE }}
+            className="mt-14 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {visibleDishes.map((dish, idx) => (
+              <figure key={dish.id} className="group flex flex-col">
+                <button
+                  type="button"
+                  onClick={() => setLightboxState({ source: "dishes", index: idx })}
+                  aria-label={`View ${dish.name} closer`}
+                  className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden bg-ink text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                >
+                  <img
+                    src={dish.src}
+                    alt={dish.alt}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="editorial-photo h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-4 top-4 flex size-9 items-center justify-center bg-ink/75 text-ivory opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                  >
+                    <Expand className="size-3.5" />
+                  </span>
+                </button>
+
+                <figcaption className="mt-4 pt-1">
+                  <p className="text-[10.5px] uppercase tracking-[0.18em] text-antique-gold">
+                    {dish.courseLabel}
+                  </p>
+                  <h3 className="font-display mt-1.5 text-[1.55rem] font-normal leading-snug text-ink transition-colors duration-300 group-hover:text-antique-gold">
+                    {dish.name}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-ink/70">{dish.note}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </motion.div>
         </div>
       </section>
 
       {/* =====================================================================
-       * BAND 4: DEDICATED EVENT PHOTOGRAPHY SHOWCASE (#FAF8F3 Softwhite)
-       * Curated editorial event atmosphere images with interactive Lightbox
+       * BAND 2B: MOODY OBSIDIAN SIGNATURE MENUS CHAPTER
+       * ===================================================================== */}
+      <section
+        data-header-theme="dark"
+        className="border-t border-ivory/10 bg-ink py-28 text-ivory md:py-36"
+      >
+        <div className="editorial-grid grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <LuxuryReveal y={14}>
+              <p className="eyebrow inline-flex items-center gap-3 text-gold">
+                <span aria-hidden="true" className="h-px w-8 bg-gold/70" />
+                <span>SIGNATURE MENUS</span>
+              </p>
+            </LuxuryReveal>
+            <MaskedEditorialLines
+              as="h2"
+              text={data.foodSection.headline}
+              maxCharsPerLine={26}
+              className="t-h2 mt-4 text-balance text-ivory"
+            />
+            <LuxuryReveal delay={0.1} className="mt-9">
+              <Link
+                to={data.foodSection.linkTo}
+                className="group inline-flex items-center gap-2.5 border-b border-gold/55 pb-1 text-[11.5px] font-medium uppercase tracking-[0.16em] text-gold transition-colors hover:border-ivory hover:text-ivory"
+              >
+                <span>{data.foodSection.linkLabel}</span>
+                <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </LuxuryReveal>
+          </div>
+
+          <LuxuryReveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
+            <div className="space-y-4 text-ivory/76">
+              <p className="t-body">{data.foodSection.paragraphs[0]}</p>
+              {data.foodSection.paragraphs[1] ? (
+                <p className="t-body">{data.foodSection.paragraphs[1]}</p>
+              ) : null}
+            </div>
+
+            <div className="mt-12 border-t border-ivory/14">
+              {data.foodSection.tiles.map((tile) => (
+                <Link
+                  key={tile.id}
+                  to={tile.to ?? "/menu"}
+                  params={tile.params as never}
+                  hash={tile.hash}
+                  className="group flex items-baseline justify-between gap-6 border-b border-ivory/14 py-6 transition-colors"
+                >
+                  <div className="flex items-baseline gap-5">
+                    <span className="t-num text-xs text-gold">{tile.number}</span>
+                    <div>
+                      <h3 className="font-display text-2xl font-normal text-ivory transition-all duration-300 group-hover:translate-x-1.5 group-hover:text-gold md:text-[1.75rem]">
+                        {tile.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ivory/65">
+                        {tile.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight className="size-4 shrink-0 text-gold transition-transform duration-300 group-hover:translate-x-1.5" />
+                </Link>
+              ))}
+            </div>
+          </LuxuryReveal>
+        </div>
+      </section>
+
+      {/* =====================================================================
+       * BAND 3: CENTERED EDITORIAL TYPEWRITER INTERLUDE
+       * ===================================================================== */}
+      <section
+        data-header-theme="light"
+        className="border-t border-ink/10 bg-linen py-28 text-center text-ink md:py-36"
+      >
+        <div className="editorial-grid mx-auto max-w-4xl">
+          <LuxuryReveal>
+            <div className="flex items-center justify-center gap-4">
+              <span aria-hidden="true" className="h-px w-10 bg-antique-gold/45" />
+              <span aria-hidden="true" className="size-1.5 rotate-45 bg-antique-gold" />
+              <span aria-hidden="true" className="h-px w-10 bg-antique-gold/45" />
+            </div>
+
+            <p className="eyebrow mt-6 text-antique-gold">A WORLD OF FLAVOURS</p>
+
+            <h2 className="t-h2 mt-5 text-balance text-ink">
+              <span className="block">Explore menus shaped around your</span>
+              <span className="mt-1 block min-h-[1.18em]">
+                <EditorialTypewriterText
+                  words={driveMedia.closingWords}
+                  className="text-antique-gold"
+                  cursorClassName="bg-ink"
+                />
+              </span>
+            </h2>
+
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
+              <MagneticControl>
+                <Link
+                  to="/menu"
+                  className="group inline-flex min-h-[48px] items-center gap-3 bg-ink px-8 py-3.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:bg-antique-gold"
+                >
+                  <span>Explore Full Menu</span>
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </MagneticControl>
+            </div>
+          </LuxuryReveal>
+        </div>
+      </section>
+
+      {/* =====================================================================
+       * BAND 4: EDITORIAL PACING + BORDERLESS PILLARS + DRIVE ATMOSPHERE
        * ===================================================================== */}
       <section
         data-header-theme="light"
         data-testid="occasion-event-gallery"
-        className="bg-[#FAF8F3] py-20 text-[#252A23] md:py-28"
+        className="border-t border-ink/10 bg-ivory py-24 text-ink md:py-32"
       >
         <div className="editorial-grid">
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <p className="eyebrow text-[#65715C]">{data.eventGallery.eyebrow}</p>
-              <h2 className="display-lg mt-4 text-balance text-[#252A23]">
-                {data.eventGallery.headline}
-              </h2>
+              <LuxuryReveal y={14}>
+                <p className="eyebrow text-antique-gold">{data.approach.eyebrow}</p>
+              </LuxuryReveal>
+              <MaskedEditorialLines
+                as="h2"
+                text={data.approach.headline}
+                maxCharsPerLine={26}
+                className="t-h2 mt-3.5 text-balance text-ink"
+              />
+              <LuxuryReveal delay={0.08}>
+                <p className="t-body mt-5 text-ink/70">{data.approach.paragraphs[1]}</p>
+              </LuxuryReveal>
             </div>
 
-            <div className="lg:col-span-6 lg:col-start-7">
-              <div className="space-y-4 text-[#4A5046]">
-                <p className="t-body leading-[1.8]">{data.eventGallery.paragraphs[0]}</p>
-                <p className="t-body leading-[1.8]">{data.eventGallery.paragraphs[1]}</p>
-              </div>
-              <div className="mt-7">
-                <Link
-                  to={data.eventGallery.linkTo}
-                  className="group inline-flex min-h-[44px] items-center gap-2.5 border-b-2 border-[#252A23] pb-1 font-display text-base font-medium text-[#252A23] transition-colors hover:border-[#7A382B] hover:text-[#7A382B]"
-                >
-                  <span>{data.eventGallery.linkLabel}</span>
-                  <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-              </div>
+            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:col-span-7 lg:gap-12">
+              {data.highlights.pillars.map((pillar) => (
+                <LuxuryReveal key={pillar.title} className="border-t border-ink/14 pt-6">
+                  <PillarIcon icon={pillar.icon} />
+                  <h3 className="font-display mt-5 text-2xl font-medium leading-snug text-ink">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-ink/70">{pillar.body}</p>
+                </LuxuryReveal>
+              ))}
             </div>
           </div>
 
-          {/* Staggered 3-photo event atmosphere strip: Left 4:5 portrait, Center 4:3 wide, Right 4:5 portrait */}
-          <div className="mt-14 grid grid-cols-1 items-center gap-6 md:mt-18 md:grid-cols-12 md:gap-8">
-            {eventGalleryMedia.map((media, idx) => {
-              const isCenter = idx === 1;
-              return (
-                <figure key={`${media.src}-${idx}`} className="md:col-span-4">
+          <div
+            data-testid="occasion-context-section"
+            className="mt-16 grid grid-cols-1 gap-8 border-y border-ink/12 py-12 md:grid-cols-3 lg:gap-12"
+          >
+            {data.overview.items.map((item) => (
+              <div key={item.number}>
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-antique-gold">
+                  {item.number} · {item.title}
+                </p>
+                <p className="mt-3 text-[14.5px] leading-relaxed text-ink/70">{item.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-16 md:mt-20">
+            <LuxuryReveal className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="eyebrow text-antique-gold">{data.eventGallery.eyebrow}</p>
+                <h2 className="t-h3 mt-2 text-balance text-ink">{data.eventGallery.headline}</h2>
+              </div>
+              <Link
+                to={data.eventGallery.linkTo}
+                className="group inline-flex items-center gap-2.5 border-b border-ink/30 pb-1 text-[11.5px] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
+              >
+                <span>{data.eventGallery.linkLabel}</span>
+                <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </LuxuryReveal>
+
+            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+              {driveMedia.driveAtmosphere.map((frame, idx) => (
+                <figure key={frame.src} className="group flex flex-col">
                   <button
                     type="button"
-                    onClick={() => setLightboxIndex(idx)}
-                    aria-label={`View ${media.caption ?? media.alt} larger`}
-                    className={`group relative block w-full cursor-pointer overflow-hidden bg-[#161915] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65715C] ${
-                      isCenter ? "aspect-[4/3]" : "aspect-[4/5]"
-                    }`}
+                    onClick={() => setLightboxState({ source: "atmosphere", index: idx })}
+                    aria-label={`View ${frame.caption} larger`}
+                    className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden bg-ink text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                   >
                     <img
-                      src={media.src}
-                      alt={media.alt}
+                      src={frame.src}
+                      alt={frame.alt}
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
-                      className={`h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.035] ${
-                        media.objectPosition ?? "object-center"
-                      }`}
+                      className="editorial-photo h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute right-3.5 top-3.5 flex size-8 items-center justify-center bg-[#161915]/65 text-[#FAF8F3] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                      className="absolute right-4 top-4 flex size-9 items-center justify-center bg-ink/75 text-ivory opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                     >
                       <Expand className="size-3.5" />
                     </span>
                   </button>
-                  {media.caption ? (
-                    <figcaption className="mt-3 text-xs tracking-[0.02em] text-[#4A5046]">
-                      {media.caption}
-                    </figcaption>
-                  ) : null}
+                  <figcaption className="mt-4 text-[14px] leading-relaxed text-ink/72">
+                    {frame.caption}
+                  </figcaption>
                 </figure>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </div>
 
         <EventLightbox
-          items={eventGalleryMedia}
-          activeIndex={lightboxIndex}
+          items={activeLightboxItems}
+          activeIndex={lightboxState ? lightboxState.index : null}
           onClose={handleCloseLightbox}
           onStep={handleStepLightbox}
         />
       </section>
 
       {/* =====================================================================
-       * BAND 5: CENTERED WARM PAPER ENQUIRY STATEMENT BAND (#F4F0E8)
+       * BAND 5A: OBSIDIAN PROOF STRIP
        * ===================================================================== */}
-      <section data-header-theme="light" className="bg-[#F4F0E8] py-20 text-[#252A23] md:py-28">
-        <div className="editorial-grid flex flex-col items-center text-center">
-          <p className="eyebrow text-[#65715C]">{data.midCta.eyebrow}</p>
-          <h2 className="display-lg mt-5 max-w-3xl text-balance text-[#252A23]">
-            {data.midCta.headline}
-          </h2>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-6">
-            <Link
-              to={data.midCta.cta.to}
-              search={data.midCta.cta.search}
-              className="inline-flex min-h-[48px] items-center gap-3 bg-[#65715C] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF8F3] transition-colors duration-200 hover:bg-[#252A23] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65715C]"
-            >
-              <span>{data.midCta.cta.label}</span>
-              <ArrowRight className="size-3.5" />
-            </Link>
-            {data.midCta.secondaryLink ? (
+      <section data-header-theme="dark" className="border-y border-ivory/10 bg-ink text-ivory">
+        <div className="editorial-grid grid divide-y divide-ivory/12 md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="py-12 md:px-10 md:py-16 md:first:pl-0">
+            <p className="eyebrow text-gold">{data.faq.factLeft.label}</p>
+            <p className="font-display mt-4 text-5xl leading-none tracking-[-0.02em] text-ivory md:text-6xl">
+              <RollingMetricCounter value={45} suffix="+" />
+            </p>
+            <p className="mt-3.5 max-w-xs text-sm leading-relaxed text-ivory/68">
+              {data.faq.factLeft.caption}
+            </p>
+          </div>
+
+          <div className="py-12 md:px-10 md:py-16">
+            <p className="eyebrow text-gold">{data.faq.factRight.label}</p>
+            <p className="font-display mt-4 text-5xl leading-none tracking-[-0.02em] text-ivory md:text-6xl">
+              <RollingMetricCounter value={100} suffix="%" />
+            </p>
+            <p className="mt-3.5 max-w-xs text-sm leading-relaxed text-ivory/68">
+              {data.faq.factRight.caption}
+            </p>
+          </div>
+
+          <div className="flex flex-col justify-between py-12 md:py-16 md:pl-10">
+            <div>
+              <p className="eyebrow text-gold">The Kitchen Standard</p>
+              <p className="font-display mt-4 text-2xl leading-snug text-ivory md:text-[1.75rem]">
+                Pure vegetarian craft, composed fresh on site.
+              </p>
+            </div>
+            <p className="mt-4 text-sm text-ivory/68">
+              Jain, Satvik, heritage Indian & global live stations tailored around your brief.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+       * BAND 5B: CLEAN 4/8 SPLIT FAQ
+       * ===================================================================== */}
+      <section data-header-theme="light" className="bg-ivory py-24 text-ink md:py-32">
+        <div className="editorial-grid grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <LuxuryReveal className="lg:sticky lg:top-28 lg:col-span-4">
+            <p className="eyebrow text-antique-gold">{data.faq.eyebrow}</p>
+            <h2 className="t-h2 mt-3.5 text-balance text-ink">{data.faq.headline}</h2>
+            <p className="t-body mt-5 text-ink/70">
+              Share your venue, timing, and dietary preferences — our team can walk you through
+              sample menus for {resolvedTitle.toLowerCase()}.
+            </p>
+            <div className="mt-7">
               <Link
-                to={data.midCta.secondaryLink.to}
-                className="inline-flex min-h-[44px] items-center gap-2 border-b border-[#252A23]/40 pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#252A23] transition-colors hover:border-[#7A382B] hover:text-[#7A382B]"
+                to={data.hero.cta.to}
+                search={data.hero.cta.search}
+                className="group inline-flex items-center gap-2.5 border-b border-ink/30 pb-1 text-[11.5px] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
               >
-                <span>{data.midCta.secondaryLink.label}</span>
-                <ArrowRight className="size-3.5" />
+                <span>Speak with our team</span>
+                <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
-            ) : null}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-       * BAND 6: PHOTO LEFT WITH OVERLAPPING DEEP CHARCOAL STATEMENT BOX
-       * ===================================================================== */}
-      <section data-header-theme="light" className="bg-[#FAF8F3] py-20 text-[#252A23] md:py-28">
-        <div className="editorial-grid grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
-            <div className="relative">
-              <div className="aspect-[4/4.6] w-full overflow-hidden bg-[#161915] sm:w-[86%]">
-                <img
-                  src={approachMedia.src}
-                  alt={approachMedia.alt}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className={`h-full w-full object-cover ${approachMedia.objectPosition ?? "object-center"}`}
-                />
-              </div>
-              <div className="relative z-10 -mt-12 ml-auto w-[86%] bg-[#161915] p-7 text-[#FAF8F3] shadow-[0_24px_54px_rgba(22,25,21,0.18)] sm:-mt-28 sm:w-[58%] sm:p-9">
-                <p className="font-display text-2xl leading-[1.22] text-[#FAF8F3] md:text-[1.7rem]">
-                  {data.approach.overlayStatement}
-                </p>
-              </div>
             </div>
-          </div>
+          </LuxuryReveal>
 
-          <div className="lg:col-span-6 lg:pl-6">
-            <p className="eyebrow text-[#65715C]">{data.approach.eyebrow}</p>
-            <h2 className="display-lg mt-4 text-balance text-[#252A23]">
-              {data.approach.headline}
-            </h2>
-            <div className="mt-7 max-w-[540px] space-y-5 text-[#4A5046]">
-              <p className="t-body leading-[1.8]">{data.approach.paragraphs[0]}</p>
-              <p className="t-body leading-[1.8]">{data.approach.paragraphs[1]}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-       * BAND 7: LEFT DISPLAY HEADING + TWO ARCHITECTURAL HIGHLIGHT PILLARS
-       * ===================================================================== */}
-      <section
-        data-header-theme="light"
-        className="border-t border-[#252A23]/10 bg-[#FAF8F3] py-18 text-[#252A23] md:py-24"
-      >
-        <div className="editorial-grid grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
-            <p className="eyebrow text-[#65715C]">{data.highlights.eyebrow}</p>
-            <h2 className="display-lg mt-4 text-balance text-[#252A23]">
-              {data.highlights.headline}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:col-span-7 lg:pt-4">
-            {data.highlights.pillars.map((pillar) => (
-              <div key={pillar.title} className="space-y-4">
-                <PillarIcon icon={pillar.icon} />
-                <h3 className="font-display text-lg uppercase tracking-[0.06em] text-[#252A23]">
-                  {pillar.title}
-                </h3>
-                <p className="text-sm leading-[1.75] text-[#4A5046] md:text-[15px]">
-                  {pillar.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-       * BAND 8: FAQ ACCORDION LEFT + PHOTO WITH TWO OVERLAPPING FACT BLOCKS
-       * ===================================================================== */}
-      <section data-header-theme="light" className="bg-[#FAF8F3] py-20 text-[#252A23] md:py-28">
-        <div className="editorial-grid grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
-            <p className="eyebrow text-[#65715C]">{data.faq.eyebrow}</p>
-            <h2 className="display-lg mt-4 text-balance text-[#252A23]">{data.faq.headline}</h2>
-
-            <div className="mt-9 divide-y divide-[#252A23]/14 border-y border-[#252A23]/14">
-              {data.faq.items.map((item, idx) => {
-                const isOpen = openFaqIndex === idx;
-                const buttonId = `${faqBaseId}-btn-${idx}`;
-                const panelId = `${faqBaseId}-panel-${idx}`;
-                return (
-                  <div key={item.question}>
-                    <button
-                      id={buttonId}
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className="flex min-h-[56px] w-full cursor-pointer items-center gap-4 py-5 text-left transition-colors hover:text-[#7A382B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65715C]"
+          <div className="border-t border-ink/14 lg:col-span-8">
+            {data.faq.items.map((item, idx) => {
+              const isOpen = openFaqIndex === idx;
+              const buttonId = `${faqBaseId}-btn-${idx}`;
+              const panelId = `${faqBaseId}-panel-${idx}`;
+              return (
+                <div key={item.question} className="border-b border-ink/14">
+                  <button
+                    id={buttonId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    className="flex min-h-[68px] w-full cursor-pointer items-center justify-between gap-6 py-5 text-left transition-colors duration-200 hover:text-antique-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  >
+                    <span className="font-display text-xl font-medium leading-snug text-ink md:text-[1.4rem]">
+                      {item.question}
+                    </span>
+                    <motion.span
+                      animate={{ rotate: isOpen ? 45 : 0 }}
+                      transition={{ duration: 0.28, ease: LUXURY_EASE }}
+                      className="flex size-8 shrink-0 items-center justify-center text-antique-gold"
                     >
-                      <span className="shrink-0 text-[#65715C]">
-                        {isOpen ? (
-                          <Minus className="size-4" aria-hidden="true" />
-                        ) : (
-                          <Plus className="size-4" aria-hidden="true" />
-                        )}
-                      </span>
-                      <span className="font-display text-lg text-[#252A23] md:text-xl">
-                        {item.question}
-                      </span>
-                    </button>
+                      <Plus className="size-4" aria-hidden="true" />
+                    </motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
                     {isOpen ? (
-                      <div
+                      <motion.div
                         id={panelId}
                         role="region"
                         aria-labelledby={buttonId}
-                        className="pb-6 pl-8 pr-2"
+                        key={`${item.question}-answer`}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.34, ease: LUXURY_EASE }}
+                        className="overflow-hidden"
                       >
-                        <p className="text-sm leading-[1.8] text-[#4A5046] md:text-[15px]">
-                          {item.answer}
-                        </p>
-                      </div>
+                        <p className="t-body pb-6 pr-8 text-ink/72">{item.answer}</p>
+                      </motion.div>
                     ) : null}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="relative">
-              <div className="ml-auto aspect-[4/4.5] w-full overflow-hidden bg-[#161915] sm:w-[82%]">
-                <img
-                  src={faqMedia.src}
-                  alt={faqMedia.alt}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className={`h-full w-full object-cover ${faqMedia.objectPosition ?? "object-center"}`}
-                />
-              </div>
-
-              <div className="relative z-10 -mt-12 grid grid-cols-2 gap-4 sm:-mt-28 sm:mr-8 sm:max-w-[460px]">
-                <div className="bg-[#65715C] p-6 text-[#FAF8F3] shadow-[0_20px_48px_rgba(22,25,21,0.16)] md:p-7">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F4F0E8]/85">
-                    {data.faq.factLeft.label}
-                  </p>
-                  <p className="mt-3 font-display text-4xl font-normal tabular-nums leading-none md:text-5xl">
-                    {data.faq.factLeft.value}
-                  </p>
-                  <p className="mt-3 text-xs leading-relaxed text-[#F4F0E8]/85">
-                    {data.faq.factLeft.caption}
-                  </p>
+                  </AnimatePresence>
                 </div>
-
-                <div className="bg-[#161915] p-6 text-[#FAF8F3] shadow-[0_20px_48px_rgba(22,25,21,0.2)] md:p-7">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C1984C]">
-                    {data.faq.factRight.label}
-                  </p>
-                  <p className="mt-3 font-display text-4xl font-normal tabular-nums leading-none md:text-5xl">
-                    {data.faq.factRight.value}
-                  </p>
-                  <p className="mt-3 text-xs leading-relaxed text-[#F4F0E8]/80">
-                    {data.faq.factRight.caption}
-                  </p>
-                </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-       * BAND 9: ASYMMETRIC CLOSING CTA SPLIT LEFT + FULL-BLEED PHOTO RIGHT
+       * BAND 5C: LUMINOUS SPLIT CLOSING BAND
        * ===================================================================== */}
-      <section data-header-theme="light" className="bg-[#F4F0E8] text-[#252A23]">
-        <div className="grid items-stretch lg:grid-cols-12">
-          <div className="flex flex-col justify-center px-6 py-18 sm:px-10 md:px-14 lg:col-span-6 lg:py-24 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-16">
-            <h2 className="display-lg text-balance text-[#252A23]">{data.closing.headline}</h2>
-            <p className="t-body mt-5 max-w-[490px] leading-[1.8] text-[#4A5046]">
-              {data.closing.body}
-            </p>
-            <div className="mt-9">
-              <Link
-                to={data.closing.cta.to}
-                search={data.closing.cta.search}
-                className="inline-flex min-h-[48px] items-center gap-3 bg-[#65715C] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F3] transition-colors duration-200 hover:bg-[#252A23] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65715C]"
-              >
-                <span>{data.closing.cta.label}</span>
-                <ArrowRight className="size-3.5" />
-              </Link>
-            </div>
+      <section
+        data-header-theme="light"
+        className="border-t border-ink/10 bg-linen py-24 text-ink md:py-32"
+      >
+        <div className="editorial-grid grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <LuxuryReveal y={14}>
+              <p className="eyebrow text-antique-gold">PLAN YOUR {resolvedTitle.toUpperCase()}</p>
+            </LuxuryReveal>
+
+            <MaskedEditorialLines
+              as="h2"
+              text={`Hospitality composed with care for your ${resolvedTitle.toLowerCase()}.`}
+              maxCharsPerLine={28}
+              className="t-h2 mt-4 text-balance text-ink"
+            />
+
+            <LuxuryReveal delay={0.08}>
+              <p className="t-body mt-5 max-w-xl text-ink/70">{data.closing.body}</p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-6">
+                <MagneticControl>
+                  <Link
+                    to={data.closing.cta.to}
+                    search={data.closing.cta.search}
+                    className="group inline-flex min-h-[50px] items-center gap-3.5 bg-ink px-8 py-3.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:bg-antique-gold"
+                  >
+                    <span>{data.closing.cta.label}</span>
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
+                </MagneticControl>
+
+                <Link
+                  to="/menu"
+                  className="group inline-flex min-h-[46px] items-center gap-2 border-b border-ink/30 pb-1 text-[11.5px] uppercase tracking-[0.16em] text-ink/85 transition-colors hover:border-antique-gold hover:text-antique-gold"
+                >
+                  <span>Browse full Menu</span>
+                  <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </LuxuryReveal>
           </div>
 
-          <div className="relative min-h-[300px] overflow-hidden bg-[#161915] sm:min-h-[380px] lg:col-span-6 lg:min-h-[460px]">
-            <img
-              src={closingMedia.src}
-              alt={closingMedia.alt}
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer"
-              className={`h-full w-full object-cover ${closingMedia.objectPosition ?? "object-center"}`}
+          <div className="lg:col-span-5 lg:col-start-8">
+            <CurtainImage
+              src={closingFeaturePhoto.src}
+              alt={closingFeaturePhoto.alt}
+              className="aspect-[4/3] w-full"
             />
           </div>
         </div>
@@ -726,7 +747,7 @@ export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData 
         <nav
           aria-label="Related event pages"
           data-header-theme="light"
-          className="border-t border-[#252A23]/12 bg-[#FAF8F3] py-8 text-[#252A23]"
+          className="border-t border-ink/12 bg-ivory py-8 text-ink"
         >
           <div className="editorial-grid flex flex-wrap items-center justify-between gap-6">
             {data.footerNav.map((item) => (
@@ -734,23 +755,23 @@ export function EventUnifiedTemplate({ data }: { data: EventUnifiedTemplateData 
                 key={`${item.direction}-${item.label}`}
                 to={item.to}
                 params={item.params as never}
-                className={`group inline-flex min-h-[44px] items-center gap-3 transition-colors hover:text-[#7A382B] ${
+                className={`group inline-flex min-h-[44px] items-center gap-3 transition-colors hover:text-antique-gold ${
                   item.direction === "Next" ? "ml-auto text-right" : ""
                 }`}
               >
                 {item.direction === "Previous" ? (
-                  <ArrowLeft className="size-3.5 text-[#65715C] transition-transform group-hover:-translate-x-1" />
+                  <ArrowLeft className="size-3.5 text-antique-gold transition-transform group-hover:-translate-x-1" />
                 ) : null}
                 <span>
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#65715C]">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-antique-gold">
                     {item.direction}
                   </span>
-                  <span className="font-display text-lg text-[#252A23] group-hover:text-[#7A382B]">
+                  <span className="font-display text-xl font-medium text-ink group-hover:text-antique-gold">
                     {item.label}
                   </span>
                 </span>
                 {item.direction === "Next" ? (
-                  <ArrowRight className="size-3.5 text-[#65715C] transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="size-3.5 text-antique-gold transition-transform group-hover:translate-x-1" />
                 ) : null}
               </Link>
             ))}

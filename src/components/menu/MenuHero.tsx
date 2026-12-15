@@ -1,64 +1,82 @@
-import { HeroLines } from "@/components/internal";
-import { menuHeroCopy } from "@/lib/menu-data";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { LUXURY_EASE, MaskedEditorialLines } from "@/components/framer-motion-primitives";
 import { menuEventMedia } from "@/lib/menu-media";
+import { buildResponsiveImageProps } from "@/lib/responsive-image";
 
 export function MenuHero() {
   const hero = menuEventMedia.hero;
+  const heroRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
 
   return (
     <section
+      ref={heroRef}
       data-header-theme="dark"
       aria-label="The Diamond Menu"
-      className="relative flex min-h-[560px] h-[72svh] max-h-[820px] items-end overflow-hidden bg-[#181B17] text-[#FAF8F3] md:min-h-[620px] lg:h-[74svh] lg:min-h-[640px]"
+      className="relative flex min-h-[84svh] items-end overflow-hidden bg-ink text-ivory md:min-h-[90svh]"
     >
-      {/* Editorial dining photograph: warm linen, candlelit stemware and evening hospitality */}
-      <div className="absolute inset-0 overflow-hidden">
-        <img
-          src={hero.src}
+      {/* Rich culinary backdrop with calm scroll-linked parallax */}
+      <motion.div
+        style={prefersReducedMotion ? undefined : { y: bgY }}
+        className="absolute inset-0 overflow-hidden"
+      >
+        <motion.img
+          {...buildResponsiveImageProps(hero.src, "hero", { eager: true, fetchPriority: "high" })}
           alt={hero.alt}
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          className={`menu-hero-scale h-full w-full object-cover ${hero.objectPosition ?? "object-center"}`}
-        />
-        {/* Restrained directional scrim ONLY behind lower editorial copy and top nav bar */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#141713]/92 via-[#141713]/36 to-transparent"
+          initial={prefersReducedMotion ? false : { scale: 1.07 }}
+          animate={{ scale: 1.01 }}
+          transition={{ duration: 1.25, ease: LUXURY_EASE }}
+          className={`editorial-photo h-full w-full object-cover ${hero.objectPosition ?? "object-center"}`}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#141713]/62 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-ink via-ink/52 to-ink/25"
         />
-      </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/80 to-transparent"
+        />
+      </motion.div>
 
-      {/* Editorial composition: headline lower-left, narrow supporting column lower-right */}
-      <div className="editorial-grid relative z-10 w-full pb-12 pt-32 md:pb-16 lg:pb-20">
-        <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <p
-              className="eyebrow ih-fade text-[#D8B874]"
-              style={{ animationDelay: "100ms" }}
+      <div className="editorial-grid relative z-10 w-full pb-14 pt-40 md:pb-20">
+        <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-8">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08, ease: LUXURY_EASE }}
+              className="flex items-center gap-4"
             >
-              {menuHeroCopy.eyebrow}
-            </p>
-            <h1 className="menu-hero-title mt-5 text-[#FAF8F3]">
-              <HeroLines
-                start={180}
-                lines={["Come to", <>the <em>table.</em></>]}
-                mobile={["Come to", <>the <em>table.</em></>]}
-              />
-            </h1>
+              <span aria-hidden="true" className="h-px w-8 bg-gold/75" />
+              <p className="eyebrow text-gold">The Diamond Menu</p>
+            </motion.div>
+
+            <MaskedEditorialLines
+              as="h1"
+              immediate
+              delay={0.14}
+              lines={["Pure vegetarian craft.", "Unbound by cuisine."]}
+              className="mt-6 font-display text-[clamp(2.9rem,6vw,5.75rem)] font-normal not-italic leading-[0.98] tracking-[-0.028em] text-ivory"
+            />
           </div>
 
-          <div
-            className="ih-fade border-t border-[#FAF8F3]/22 pt-5 lg:col-span-4 lg:col-start-9 lg:border-t-0 lg:border-l lg:border-[#FAF8F3]/22 lg:pl-8 lg:pt-0"
-            style={{ animationDelay: "420ms" }}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.32, ease: LUXURY_EASE }}
+            className="border-t border-ivory/20 pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
           >
-            <p className="t-body max-w-[40ch] text-[#F4F0E8]/88">
-              {menuHeroCopy.supporting}
+            <p className="t-body max-w-[38ch] text-ivory/86">
+              Eleven thematic worlds, ten cuisines, and live kitchens — composed from scratch for
+              every gathering.
             </p>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -1,173 +1,249 @@
+import { LuxuryReveal, LuxuryStagger, LuxuryStaggerItem } from "@/components/framer-motion-primitives";
 import { Heading } from "@/components/internal";
 import {
+  communityGatheringsGroup,
   communityIntro,
   communityMoments,
-  communityMomentsIntro,
   communityOrganisations,
   communityOrganisationsIntro,
+  communityReliefGroup,
+  type CommunityMoment,
 } from "@/lib/house-story";
+import { buildResponsiveImageProps } from "@/lib/responsive-image";
 
+/**
+ * Community & CSR — Redesigned two-chapter architectural monograph:
+ *  1. Obsidian Civic Relief showcase (Kutch 2001 & Mumbai Police 2025)
+ *  2. Warm Limestone Sacred Gatherings split + airy Samaj & Community roster
+ */
 export function HouseCommunity() {
+  const reliefMoments = communityMoments.filter((m) => m.group === "relief");
+  const gatheringMoments = communityMoments.filter((m) => m.group === "gathering");
+
   return (
     <div data-house-community="">
-      {/* PART A: THE INTRODUCTION (Deep Charcoal, ~340-390px) */}
+      {/* CHAPTER 1: PUBLIC SERVICE & CIVIC RELIEF (Unified Obsidian Canvas) */}
       <section
         data-header-theme="dark"
         data-community-intro=""
-        className="border-t border-[#FAF8F3]/12 bg-[#161915] py-20 text-[#FAF8F3] md:py-24"
-      >
-        <div className="editorial-grid grid min-h-[210px] items-end gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="eyebrow text-[#C1984C]">{communityIntro.eyebrow}</p>
-            <Heading className="mt-5 text-[#FAF8F3]" lines={[...communityIntro.headlineLines]} />
-          </div>
-          <div className="border-t border-[#C1984C]/60 pt-6 lg:col-span-4 lg:col-start-9">
-            <div className="space-y-4">
-              {communityIntro.paragraphs.map((paragraph) => (
-                <p key={paragraph} data-reveal="" className="t-body text-[#FAF8F3]/80">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PART B: MOMENTS OF CONTRIBUTION (Paper, 4 horizontal editorial entries) */}
-      <section
-        data-header-theme="light"
-        data-community-moments=""
-        className="bg-[#F4F0E8] py-20 text-[#252A23] md:py-28"
+        data-community-relief=""
+        className="border-t border-ivory/10 bg-ink py-20 text-ivory md:py-28 lg:py-32"
       >
         <div className="editorial-grid">
-          <div className="grid gap-8 pb-12 lg:grid-cols-12 lg:items-end lg:pb-16">
+          <LuxuryReveal className="grid gap-8 border-b border-ivory/12 pb-12 lg:grid-cols-12 lg:items-end lg:pb-16">
             <div className="lg:col-span-7">
-              <p className="eyebrow text-[#9E7832]">{communityMomentsIntro.eyebrow}</p>
-              <Heading className="mt-5 text-[#252A23]" lines={[communityMomentsIntro.headline]} />
-            </div>
-            <p data-reveal="" className="t-body text-[#4A5046] lg:col-span-4 lg:col-start-9">
-              {communityMomentsIntro.copy}
-            </p>
-          </div>
-
-          <ol className="border-t border-[#252A23]/18">
-            {communityMoments.map((moment) => (
-              <li
-                key={moment.index}
-                data-community-entry={moment.index}
-                className={`relative border-b border-[#252A23]/15 transition-colors ${
-                  moment.featured
-                    ? "bg-[#FAF8F3]/75 px-5 py-10 sm:px-8 md:py-14 lg:-mx-6 lg:px-6"
-                    : "py-9 md:py-11"
-                }`}
-              >
-                <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
-                  {/* Left 2 Columns: Large Ochre Date / Year */}
-                  <div className="overflow-hidden lg:col-span-2">
-                    <p
-                      data-community-date=""
-                      className={`font-display leading-[1.04] tracking-[-0.025em] tabular-nums ${
-                        moment.featured
-                          ? "text-[clamp(1.75rem,2.2vw,2.35rem)] text-[#7A382B]"
-                          : "text-[clamp(1.85rem,2.4vw,2.5rem)] text-[#9E7832]"
-                      }`}
-                    >
-                      <span className="block">{moment.date}</span>
-                      {moment.dateSecondary ? (
-                        <span className="block">{moment.dateSecondary}</span>
-                      ) : null}
-                    </p>
-                    <p className="t-num mt-2 text-[#4A5046]/65">{moment.index} / 04</p>
-                  </div>
-
-                  {/* Middle 4 Columns: Event Category, Display Serif Title & Confirmed Figure */}
-                  <div className="lg:col-span-4">
-                    <p
-                      className={`eyebrow ${moment.featured ? "text-[#7A382B]" : "text-[#9E7832]"}`}
-                    >
-                      {moment.category}
-                    </p>
-                    <h3 className="mt-3 font-display text-[clamp(1.55rem,1.95vw,2.05rem)] font-normal leading-[1.14] tracking-[-0.022em] text-[#252A23]">
-                      {moment.headline}
-                    </h3>
-                    {moment.callout ? (
-                      <p className="mt-4 inline-flex items-center gap-3 font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9E7832] tabular-nums">
-                        <span aria-hidden="true" className="h-px w-5 bg-[#C1984C]" />
-                        <span>{moment.callout}</span>
-                      </p>
-                    ) : null}
-                  </div>
-
-                  {/* Right 6 Columns: Supporting Narrative */}
-                  <div className="space-y-3.5 lg:col-span-6 lg:pt-5">
-                    {moment.paragraphs.map((paragraph) => (
-                      <p key={paragraph} className="t-body text-[#4A5046]">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* PART C: COMMUNITY ORGANISATIONS (3x3 Editorial Index — all 9 exact names) */}
-      <section
-        data-header-theme="light"
-        data-community-orgs=""
-        className="border-t border-[#252A23]/12 bg-[#EDE6D8] py-20 text-[#252A23] md:py-28"
-      >
-        <div className="editorial-grid">
-          <div className="grid gap-8 pb-12 lg:grid-cols-12 lg:items-end lg:pb-16">
-            <div className="lg:col-span-7">
-              <p className="eyebrow text-[#9E7832]">{communityOrganisationsIntro.eyebrow}</p>
+              <div className="flex items-center gap-3.5">
+                <span aria-hidden="true" className="h-px w-8 bg-gold/75" />
+                <p className="eyebrow text-gold">{communityIntro.eyebrow}</p>
+              </div>
               <Heading
-                className="mt-5 text-[#252A23]"
-                lines={[communityOrganisationsIntro.headline]}
+                className="mt-5 text-ivory"
+                animate={false}
+                lines={[...communityIntro.headlineLines]}
               />
             </div>
-            <p data-reveal="" className="t-body text-[#4A5046] lg:col-span-4 lg:col-start-9">
-              {communityOrganisationsIntro.copy}
-            </p>
+            <div className="lg:col-span-5 lg:col-start-8">
+              <p className="t-lead text-ivory/76">{communityIntro.paragraphs[0]}</p>
+            </div>
+          </LuxuryReveal>
+
+          {/* Relief Sub-header */}
+          <div className="mt-12 flex flex-col justify-between gap-4 md:flex-row md:items-end lg:mt-16">
+            <div>
+              <p className="eyebrow text-[#D8A58A]">{communityReliefGroup.eyebrow}</p>
+              <h3 className="mt-2.5 font-display text-[clamp(1.75rem,2.6vw,2.5rem)] font-normal leading-[1.1] text-ivory">
+                {communityReliefGroup.headline}
+              </h3>
+            </div>
+            <p className="t-body max-w-md text-ivory/60">{communityReliefGroup.summary}</p>
           </div>
 
-          {/* 3-column x 3-row hairline-ruled editorial directory */}
-          <ol
-            data-community-org-grid=""
-            className="grid grid-cols-1 border-t border-[#252A23]/18 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {communityOrganisations.map((org, idx) => {
-              const colRightDesktop = (idx + 1) % 3 !== 0;
-              const colRightTablet = (idx + 1) % 2 !== 0;
-              return (
+          {/* 2 Sculptural Relief Cards */}
+          <LuxuryStagger className="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
+            {reliefMoments.map((moment) => (
+              <LuxuryStaggerItem key={moment.index}>
+                <ReliefMonographCard moment={moment} />
+              </LuxuryStaggerItem>
+            ))}
+          </LuxuryStagger>
+        </div>
+      </section>
+
+      {/* CHAPTER 2: COMMUNITY GATHERINGS + ORGANISATIONS ROSTER (Warm Limestone Canvas) */}
+      <section
+        data-header-theme="light"
+        data-community-gatherings=""
+        data-community-orgs=""
+        className="border-t border-ink/10 bg-ivory py-20 text-ink md:py-28 lg:py-32"
+      >
+        <div className="editorial-grid">
+          {/* Sacred & Community Gatherings Split */}
+          <LuxuryReveal className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+            <div className="lg:col-span-6">
+              <div className="flex items-center gap-3.5">
+                <span aria-hidden="true" className="h-px w-8 bg-antique-gold" />
+                <p className="eyebrow text-antique-gold">{communityGatheringsGroup.eyebrow}</p>
+              </div>
+              <h3 className="mt-4 font-display text-[clamp(2rem,3vw,3rem)] font-normal leading-[1.08] tracking-[-0.02em] text-ink">
+                {communityGatheringsGroup.headline}
+              </h3>
+              <p className="t-body mt-4 text-ink/68">{communityGatheringsGroup.summary}</p>
+
+              <figure className="group m-0 mt-8">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink">
+                  <img
+                    {...buildResponsiveImageProps(communityGatheringsGroup.image.src, "card")}
+                    alt={communityGatheringsGroup.image.alt}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="editorial-photo h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+              </figure>
+            </div>
+
+            <ol className="space-y-6 lg:col-span-6">
+              {gatheringMoments.map((moment) => (
+                <GatheringMonographCard key={moment.index} moment={moment} />
+              ))}
+            </ol>
+          </LuxuryReveal>
+
+          {/* Architectural Divider into Community Organisations Directory */}
+          <div className="mt-20 border-t border-ink/12 pt-16 lg:mt-24 lg:pt-20">
+            <LuxuryReveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-6">
+                <p className="eyebrow text-antique-gold">{communityOrganisationsIntro.eyebrow}</p>
+                <h3 className="mt-3 font-display text-[clamp(1.85rem,2.6vw,2.6rem)] font-normal leading-[1.1] text-ink">
+                  {communityOrganisationsIntro.headline}
+                </h3>
+              </div>
+              <p className="t-body text-ink/65 lg:col-span-5 lg:col-start-8">
+                {communityOrganisationsIntro.copy}
+              </p>
+            </LuxuryReveal>
+
+            <ol
+              data-community-org-grid=""
+              className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
+            >
+              {communityOrganisations.map((org) => (
                 <li
                   key={`${org.index}-${org.name}-${org.location ?? ""}`}
                   data-community-org={org.index}
-                  className={`flex flex-col justify-between border-b border-[#252A23]/15 py-8 pr-6 transition-colors sm:py-9 ${
-                    colRightTablet ? "sm:border-r sm:border-[#252A23]/12" : "sm:pl-7"
-                  } ${
-                    colRightDesktop ? "lg:border-r lg:border-[#252A23]/12" : "lg:border-r-0"
-                  } ${idx % 3 === 0 ? "lg:pl-0" : "lg:pl-8"}`}
+                  className="group flex items-start justify-between gap-4 border border-ink/10 bg-[#FAF8F3] px-6 py-5 transition-colors duration-300 hover:border-antique-gold/45"
                 >
-                  <span className="t-num tracking-[0.14em] text-[#9E7832]">{org.index}</span>
-                  <div className="mt-4">
-                    <h3 className="font-display text-[clamp(1.35rem,1.65vw,1.7rem)] font-normal leading-[1.2] tracking-[-0.02em] text-[#252A23]">
+                  <div className="min-w-0">
+                    <p className="font-display text-[1.28rem] font-medium leading-[1.25] tracking-[-0.012em] text-ink">
                       {org.name}
-                    </h3>
+                    </p>
                     {org.location ? (
-                      <p className="t-caption mt-2 uppercase tracking-[0.1em] text-[#4A5046]">
+                      <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-ink/55">
                         {org.location}
                       </p>
                     ) : null}
                   </div>
+                  <span className="t-num shrink-0 pt-1 text-[11px] tracking-[0.14em] text-antique-gold/85">
+                    {org.index}
+                  </span>
                 </li>
-              );
-            })}
-          </ol>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
     </div>
+  );
+}
+
+function ReliefMonographCard({ moment }: { moment: CommunityMoment }) {
+  return (
+    <article
+      data-community-entry={moment.index}
+      data-community-group="relief"
+      className="flex h-full flex-col justify-between border border-ivory/12 bg-ivory/[0.03] p-8 transition-colors duration-500 hover:border-gold/35 md:p-10"
+    >
+      <div>
+        <div className="flex items-baseline justify-between gap-4 border-b border-ivory/10 pb-5">
+          <p
+            data-community-date=""
+            className="font-display text-[clamp(2rem,2.8vw,2.75rem)] leading-none tracking-[-0.025em] text-gold tabular-nums"
+          >
+            {moment.date}
+            {moment.dateSecondary ? (
+              <span className="ml-2 text-base text-ivory/55">{moment.dateSecondary}</span>
+            ) : null}
+          </p>
+          <p className="eyebrow text-ivory/50">{moment.category}</p>
+        </div>
+
+        <h4 className="mt-6 font-display text-[clamp(1.6rem,2.1vw,2rem)] font-normal leading-[1.15] text-ivory">
+          {moment.title}
+        </h4>
+
+        <div className="mt-4 space-y-3">
+          {moment.paragraphs.map((paragraph) => (
+            <p key={paragraph} className="t-body text-ivory/74">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </div>
+
+      {moment.figure ? (
+        <div className="mt-8 border-t border-ivory/10 pt-5">
+          <p className="font-sans text-[12.5px] font-semibold uppercase tracking-[0.14em] text-gold tabular-nums">
+            {moment.figure}
+          </p>
+          {moment.confirmationNote ? (
+            <p className="t-caption mt-1.5 text-ivory/50">{moment.confirmationNote}</p>
+          ) : null}
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+function GatheringMonographCard({ moment }: { moment: CommunityMoment }) {
+  return (
+    <li
+      data-community-entry={moment.index}
+      data-community-group="gathering"
+      className="border border-ink/12 bg-[#FAF8F3] p-7 transition-colors duration-300 hover:border-antique-gold/40 md:p-8"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-ink/10 pb-4">
+        <p
+          data-community-date=""
+          className="font-display text-[clamp(1.7rem,2.2vw,2.2rem)] leading-none tracking-[-0.02em] text-antique-gold tabular-nums"
+        >
+          {moment.date}
+        </p>
+        <p className="eyebrow text-ink/55">{moment.category}</p>
+      </div>
+
+      <h4 className="mt-5 font-display text-[clamp(1.5rem,1.9vw,1.85rem)] font-medium leading-[1.16] text-ink">
+        {moment.title}
+      </h4>
+
+      <div className="mt-3 space-y-2.5">
+        {moment.paragraphs.map((paragraph) => (
+          <p key={paragraph} className="t-body text-ink/72">
+            {paragraph}
+          </p>
+        ))}
+      </div>
+
+      {moment.figure ? (
+        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2 border-t border-ink/10 pt-4">
+          <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-antique-gold tabular-nums">
+            {moment.figure}
+          </p>
+          {moment.confirmationNote ? (
+            <p className="t-caption text-ink/55">{moment.confirmationNote}</p>
+          ) : null}
+        </div>
+      ) : null}
+    </li>
   );
 }
