@@ -1,44 +1,58 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Expand } from "lucide-react";
+import { useMemo, useState } from "react";
+import {
+  EditorialLightbox,
+  SegmentedChapterSelect,
+  type EditorialTabItem,
+  type LightboxImageItem,
+} from "@/components/editorial-controls";
 import {
   EditorialMediaPlate,
+  LUXURY_EASE,
   LuxuryReveal,
   MagneticControl,
   MaskedEditorialLines,
   UnifiedInternalHero,
 } from "@/components/framer-motion-primitives";
-import { ClosingPlan } from "@/components/internal";
 import { SiteFooter, SiteHeader } from "@/components/site";
-import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
+import { useClientReducedMotion } from "@/lib/use-hydrated";
 
-const SWEET_AFFAIR_PILLARS = [
+const SWEET_AFFAIR_EXPRESSIONS = [
   {
+    id: "collector-box",
     number: "01",
-    title: "The Keepsake Box",
+    tabLabel: "Keepsake Box",
+    title: "Collector Keepsake Box",
     subtitle: "Collector Festive Edition",
     note: "Designed to be kept long after the season concludes.",
     description:
-      "Every annual edition of Diamond Sweet Affair arrives in bespoke botanical-embossed boxes paired with a ceremonial festive diya and refined ribbon detailing.",
-    image: DRIVE_PHOTOS.sweetAffair2025Boxes,
-    alt: "Embossed Diamond Sweet Affair collector keepsake gift boxes arranged for the festive edition",
+      "Every annual edition arrives in botanical-embossed keepsake packaging paired with a ceremonial diya and refined ribbon detailing.",
+    image: "/images/diamond/official/gifting/diamond-sweet-affair-2026-box.webp",
+    alt: "Diamond Sweet Affair botanical olive-gold keepsake box opened on champagne silk revealing mithai and a ceremonial diya",
   },
   {
+    id: "nut-mithai",
     number: "02",
+    tabLabel: "Nut Mithai",
     title: "Small-Batch Nut Mithai",
     subtitle: "Hand-Finished Confectionery",
     note: "Roasted nuts, Kashmiri saffron, and balanced sweetness.",
     description:
-      "Prepared exclusively for the festive window in measured batches — pairing hand-selected pistachios, almonds, dark cocoa, and pure saffron with clean, delicate sweetness.",
-    image: DRIVE_PHOTOS.sweetAffairNutMithai,
-    alt: "Diamond Sweet Affair handcrafted roasted-nut and dark-cocoa festive mithai assortment",
+      "Prepared exclusively for the festive window in measured batches — pairing pistachios, almonds, dark cocoa, and pure saffron.",
+    image: "/images/diamond/official/food/artisan-mithai-platter.webp",
+    alt: "Saffron-pomegranate barfi and chocolate-nut artisan mithai platter styled beside a Diamond Hospitality card",
   },
   {
+    id: "festive-hampers",
     number: "03",
-    title: "Festive Gifting Editions",
+    tabLabel: "Hampers",
+    title: "Festive & Corporate Hampers",
     subtitle: "Personal & Corporate Releases",
     note: "Curated for family tables and thoughtful festive gestures.",
     description:
-      "Offered in curated box formats for intimate family visits, milestone Diwali exchanges, and bespoke corporate gifting across Mumbai and beyond.",
+      "Tailored multi-box allocations styled for intimate family visits, milestone Diwali exchanges, and corporate gifting lists across Mumbai.",
     image: "/images/diamond/official/gifting/victorian-rose-mithai-hampers.webp",
     alt: "Bespoke festive mithai hampers styled with botanical floral accents for family and corporate gifting",
   },
@@ -49,19 +63,19 @@ const SWEET_AFFAIR_HIGHLIGHTS = [
     number: "01",
     label: "ANNUAL RELEASE",
     detail:
-      "Released exclusively once a year during Diwali and the festive calendar — never mass-produced or stocked year-round.",
+      "Created once a year exclusively for Diwali and the festive calendar — prepared fresh to order rather than stocked year-round.",
   },
   {
     number: "02",
-    label: "PURE INGREDIENTS",
+    label: "100% PURE VEGETARIAN",
     detail:
-      "100% pure vegetarian confections crafted in Diamond’s Mumbai kitchens using roasted nuts, pure ghee, saffron, and zero shortcuts.",
+      "Handcrafted in Diamond’s Mumbai kitchens using roasted dry fruits, pure ghee, saffron, and restrained festive sweetness.",
   },
   {
     number: "03",
-    label: "BESPOKE EDITIONS",
+    label: "BESPOKE PRE-BOOKING",
     detail:
-      "Custom family monograms, ribbon finishes, and coordinated multi-box allocations for personal and corporate festive lists.",
+      "Box counts, custom ribbons, monograms, and coordinated delivery schedules are confirmed directly during your festive enquiry.",
   },
 ] as const;
 
@@ -77,8 +91,7 @@ export const Route = createFileRoute("/sweets")({
       { property: "og:title", content: "Diamond Sweet Affair | Diamond Hospitality" },
       {
         property: "og:description",
-        content:
-          "Released once a year for Diwali and the festive calendar by Diamond Hospitality.",
+        content: "Released once a year for Diwali and the festive calendar by Diamond Hospitality.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -88,11 +101,40 @@ export const Route = createFileRoute("/sweets")({
 });
 
 function SweetsPage() {
-  return (
-    <main className="bg-ivory text-ink">
-      <SiteHeader />
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const prefersReducedMotion = useClientReducedMotion();
 
-      {/* 01 · DIAMOND SWEET AFFAIR FULL-BLEED HERO */}
+  const expressionTabs = useMemo<EditorialTabItem[]>(
+    () =>
+      SWEET_AFFAIR_EXPRESSIONS.map((item) => ({
+        id: item.id,
+        prefix: item.number,
+        label: item.tabLabel,
+      })),
+    [],
+  );
+
+  const lightboxItems = useMemo<LightboxImageItem[]>(
+    () =>
+      SWEET_AFFAIR_EXPRESSIONS.map((item) => ({
+        id: item.id,
+        src: item.image,
+        alt: item.alt,
+        category: item.subtitle,
+        caption: item.title,
+        note: item.note,
+      })),
+    [],
+  );
+
+  const activeItem = SWEET_AFFAIR_EXPRESSIONS[activeIndex] ?? SWEET_AFFAIR_EXPRESSIONS[0]!;
+
+  return (
+    <main className="internal-page bg-ivory text-ink">
+      <SiteHeader internal />
+
+      {/* 01 · OBJECT-LED COMPACT HERO */}
       <UnifiedInternalHero
         testId="sweets-hero"
         eyebrow="DIAMOND SWEET AFFAIR"
@@ -101,6 +143,7 @@ function SweetsPage() {
         imageSrc="/images/diamond/official/gifting/diamond-sweet-affair-collection.webp"
         imageAlt="Official Diamond Sweet Affair collection of crimson, olive-gold, and indigo keepsake gift boxes arranged on champagne silk"
         imageObjectPosition="50% 48%"
+        variant="documentary"
         actions={
           <MagneticControl>
             <Link
@@ -115,108 +158,147 @@ function SweetsPage() {
         }
       />
 
-      {/* 02 · THE STORY OF DIAMOND SWEET AFFAIR (WARM LINEN EDITORIAL SPREAD) */}
-      <section
-        id="sweet-affair-story"
-        data-header-theme="light"
-        data-testid="sweet-affair-story"
-        className="scroll-mt-24 border-t border-ink/10 bg-linen py-24 text-ink md:py-32"
-      >
-        <div className="editorial-grid grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <LuxuryReveal y={14}>
-              <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
-                <span aria-hidden="true" className="h-px w-8 bg-antique-gold/75" />
-                <span>SEASONAL COLLECTOR EDITION</span>
-              </p>
-            </LuxuryReveal>
-            <MaskedEditorialLines
-              as="h2"
-              text="Crafted for the season of light and gifting."
-              maxCharsPerLine={24}
-              className="t-h2 mt-4 text-balance text-ink"
-            />
-            <LuxuryReveal delay={0.1}>
-              <p className="t-body mt-6 text-ink/74">
-                Diamond Sweet Affair is our annual festive expression — conceived with the same
-                discipline and warmth that guide every Diamond celebration. Each edition is created
-                exclusively for the Diwali calendar in limited allocations.
-              </p>
-              <p className="t-body mt-4 text-ink/74">
-                From the tactile weight of the collector keepsake box to the freshness of every
-                hand-finished confection inside, every detail is shaped to feel personal when handed
-                across a family table or corporate desk.
-              </p>
-            </LuxuryReveal>
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-7">
-            <EditorialMediaPlate
-              src="/images/diamond/official/gifting/diamond-sweet-affair-2026-box.webp"
-              alt="Diamond Sweet Affair botanical olive-gold keepsake box opened on champagne silk revealing mithai and a ceremonial diya"
-              aspectClass="aspect-[4/5]"
-              figureCode="FIG. 01"
-              caption="Collector Boxes"
-              metaRight="FESTIVE RELEASE"
-            />
-            <EditorialMediaPlate
-              src="/images/diamond/official/food/artisan-mithai-platter.webp"
-              alt="Saffron-pomegranate barfi and chocolate-nut artisan mithai platter styled beside a Diamond card"
-              aspectClass="aspect-[4/5]"
-              figureCode="FIG. 02"
-              caption="Small-Batch Mithai"
-              metaRight="MUMBAI KITCHENS"
-              delay={0.08}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* 03 · INSIDE EVERY EDITION (THREE SIGNATURE PLATES ON IVORY) */}
+      {/* 02 · THE THREE EXPRESSIONS (MOBILE SELECTOR + DESKTOP 3-COLUMN SPREAD) */}
       <section
         id="sweets-collections"
         data-header-theme="light"
         data-testid="sweets-collections"
-        className="scroll-mt-24 border-t border-ink/10 bg-ivory py-24 text-ink md:py-32"
+        className="scroll-mt-24 border-t border-ink/10 bg-linen py-14 text-ink md:py-24"
       >
         <div className="editorial-grid">
-          <div className="grid items-end gap-8 pb-16 lg:grid-cols-12">
+          <div className="grid items-end gap-5 pb-8 md:pb-14 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <LuxuryReveal y={12}>
                 <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
                   <span aria-hidden="true" className="h-px w-8 bg-antique-gold/70" />
-                  <span>INSIDE DIAMOND SWEET AFFAIR</span>
+                  <span>THREE FESTIVE EXPRESSIONS</span>
                 </p>
               </LuxuryReveal>
               <MaskedEditorialLines
                 as="h2"
                 text="Made to be given. Made to linger."
                 maxCharsPerLine={26}
-                className="t-h2 mt-4 text-balance text-ink"
+                className="t-h2 mt-3.5 text-balance text-ink"
               />
             </div>
-            <p className="t-body text-ink/70 lg:col-span-5 lg:col-start-8">
-              Every box brings together heirloom packaging, hand-roasted dry-fruit mithai, and
-              ceremonial touches curated exclusively for the festive season.
+            <p className="t-body text-ink/72 lg:col-span-5 lg:col-start-8">
+              Each seasonal edition brings together collector keepsake packaging, small-batch
+              dry-fruit mithai, and tailored family or corporate hampers prepared in Mumbai.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-3 lg:gap-12">
-            {SWEET_AFFAIR_PILLARS.map((item, idx) => (
+          {/* Mobile (< md): Interactive 3-Expression Selector */}
+          <div className="md:hidden">
+            <SegmentedChapterSelect
+              items={expressionTabs}
+              activeId={activeItem.id}
+              onSelect={(id) => {
+                const idx = SWEET_AFFAIR_EXPRESSIONS.findIndex((item) => item.id === id);
+                if (idx >= 0) setActiveIndex(idx);
+              }}
+              ariaLabel="Diamond Sweet Affair expressions"
+              layoutId="sweets-expression-tab"
+              tone="light"
+            />
+
+            <div className="mt-4 overflow-hidden border border-antique-gold/30 bg-ivory">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.article
+                  key={activeItem.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                  transition={{ duration: prefersReducedMotion ? 0.01 : 0.28, ease: LUXURY_EASE }}
+                  className="p-4"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(activeIndex)}
+                    aria-label={`Inspect ${activeItem.title} photograph`}
+                    className="group relative block w-full cursor-pointer text-left"
+                  >
+                    <EditorialMediaPlate
+                      src={activeItem.image}
+                      alt={activeItem.alt}
+                      aspectClass="aspect-[4/3]"
+                      figureCode={`FIG. ${activeItem.number}`}
+                      caption={activeItem.subtitle}
+                      priority
+                    />
+                    <span className="absolute right-3 top-3 inline-flex size-9 items-center justify-center bg-ink/80 text-ivory backdrop-blur-sm">
+                      <Expand className="size-4" aria-hidden="true" />
+                    </span>
+                  </button>
+
+                  <h3 className="t-h3 mt-4 text-ink">{activeItem.title}</h3>
+                  <p className="font-display !italic mt-1.5 text-[17px] leading-snug text-antique-gold">
+                    {activeItem.note}
+                  </p>
+                  <p className="t-body mt-2.5 text-ink/74">{activeItem.description}</p>
+
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-ink/10 pt-3.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveIndex((prev) =>
+                          prev <= 0 ? SWEET_AFFAIR_EXPRESSIONS.length - 1 : prev - 1,
+                        )
+                      }
+                      aria-label="Previous sweet affair expression"
+                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-ink/18 px-3.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
+                    >
+                      <ArrowLeft className="size-3.5" aria-hidden="true" />
+                      <span>Prev</span>
+                    </button>
+
+                    <span className="t-num text-[11px] uppercase tracking-[0.16em] text-antique-gold">
+                      {activeItem.number} / 03
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveIndex((prev) => (prev + 1) % SWEET_AFFAIR_EXPRESSIONS.length)
+                      }
+                      aria-label="Next sweet affair expression"
+                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-ink/18 px-3.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
+                    >
+                      <span>Next</span>
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </motion.article>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Desktop & Tablet (md+): Three Signature Plates */}
+          <div className="hidden grid-cols-3 gap-8 md:grid lg:gap-10">
+            {SWEET_AFFAIR_EXPRESSIONS.map((item, idx) => (
               <article
-                key={item.number}
-                className="group flex flex-col border border-antique-gold/30 bg-linen/60 p-4 md:p-5"
+                key={item.id}
+                className="group flex flex-col border border-antique-gold/30 bg-ivory p-4 lg:p-5"
               >
-                <EditorialMediaPlate
-                  src={item.image}
-                  alt={item.alt}
-                  aspectClass="aspect-[4/5]"
-                  figureCode={`FIG. ${item.number}`}
-                  caption={item.subtitle}
-                  delay={idx * 0.08}
-                  imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
-                <div className="mt-6 flex flex-1 flex-col">
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  aria-label={`Inspect ${item.title} photograph`}
+                  className="relative block w-full cursor-pointer text-left"
+                >
+                  <EditorialMediaPlate
+                    src={item.image}
+                    alt={item.alt}
+                    aspectClass="aspect-[4/5]"
+                    figureCode={`FIG. ${item.number}`}
+                    caption={item.subtitle}
+                    delay={idx * 0.08}
+                    imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                  <span className="absolute right-3 top-3 inline-flex size-9 items-center justify-center bg-ink/80 text-ivory opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+                    <Expand className="size-4" aria-hidden="true" />
+                  </span>
+                </button>
+                <div className="mt-5 flex flex-1 flex-col">
                   <h3 className="t-h3 text-ink">{item.title}</h3>
                   <p className="font-display !italic mt-2 text-lg leading-snug text-antique-gold">
                     {item.note}
@@ -229,32 +311,34 @@ function SweetsPage() {
         </div>
       </section>
 
-      {/* 04 · SEASONAL PRE-BOOKING & ALLOCATION DOSSIER (DARK OBSIDIAN) */}
+      {/* 03 · CONSOLIDATED SEASONAL RELEASE & PRE-BOOKING CHAPTER */}
       <section
+        id="sweet-affair-story"
         data-header-theme="dark"
-        className="border-t border-ivory/15 bg-ink py-24 text-ivory md:py-32"
+        data-testid="sweet-affair-story"
+        className="border-t border-ivory/15 bg-ink py-16 text-ivory md:py-26"
       >
-        <div className="editorial-grid grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="editorial-grid grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <LuxuryReveal className="lg:col-span-5">
             <p className="eyebrow inline-flex items-center gap-3 text-gold">
               <span aria-hidden="true" className="h-px w-8 bg-gold/75" />
-              <span>PRE-BOOKING & ALLOCATIONS</span>
+              <span>SEASONAL PRE-BOOKING</span>
             </p>
 
             <MaskedEditorialLines
               as="h2"
               text="Reserve ahead of the festive calendar."
               maxCharsPerLine={24}
-              className="t-h2 mt-5 text-balance text-ivory"
+              className="t-h2 mt-4 text-balance text-ivory"
             />
 
-            <p className="t-body mt-6 text-ivory/76">
-              Because every batch of Diamond Sweet Affair is prepared fresh in limited quantities,
-              early conversations allow our team to coordinate bespoke family boxes, corporate
-              gifting volumes, and scheduled Mumbai deliveries smoothly.
+            <p className="t-body mt-5 text-ivory/76">
+              Because every batch of Diamond Sweet Affair is prepared fresh for the Diwali window,
+              early enquiries let our kitchen team confirm allocation counts, bespoke ribbons, and
+              Mumbai delivery timing without guesswork.
             </p>
 
-            <div className="mt-9">
+            <div className="mt-8">
               <MagneticControl>
                 <Link
                   to="/contact"
@@ -272,13 +356,13 @@ function SweetsPage() {
             {SWEET_AFFAIR_HIGHLIGHTS.map((item) => (
               <div
                 key={item.number}
-                className="grid gap-3 border-b border-ivory/15 py-7 sm:grid-cols-12 sm:items-baseline"
+                className="grid gap-2.5 border-b border-ivory/15 py-5 sm:grid-cols-12 sm:items-baseline md:py-7"
               >
                 <div className="flex items-baseline gap-3 sm:col-span-5">
                   <span className="t-num text-xs text-gold">{item.number}</span>
                   <span className="eyebrow text-ivory">{item.label}</span>
                 </div>
-                <p className="text-[15px] leading-relaxed text-ivory/72 sm:col-span-7">
+                <p className="text-[14.5px] leading-relaxed text-ivory/74 sm:col-span-7">
                   {item.detail}
                 </p>
               </div>
@@ -287,8 +371,15 @@ function SweetsPage() {
         </div>
       </section>
 
-      <ClosingPlan lines={["Reserve your", "festive edition."]} />
-      <SiteFooter />
+      <EditorialLightbox
+        items={lightboxItems}
+        activeIndex={lightboxIndex}
+        onChangeIndex={(nextIdx) => setLightboxIndex(nextIdx)}
+        onClose={() => setLightboxIndex(null)}
+        ariaLabel="Diamond Sweet Affair photography viewer"
+      />
+
+      <SiteFooter internal />
     </main>
   );
 }

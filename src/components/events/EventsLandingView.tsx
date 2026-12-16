@@ -1,16 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useState } from "react";
+import { SegmentedChapterSelect } from "@/components/editorial-controls";
 import {
   EditorialFoodIntroSection,
   EventEditorialClosingBand,
   EventFaqWithProofSection,
   EventsCenteredHero,
-  FoodForwardGalleryRibbon,
 } from "@/components/events/EventEditorialComponents";
 import {
-  CurtainImage,
   LUXURY_EASE,
   LuxuryReveal,
   MaskedEditorialLines,
@@ -18,10 +17,11 @@ import {
 import { getEditorialIndexState } from "@/lib/editorial-layouts";
 import { eventCategories, eventsLandingCopy, type EventCategorySlug } from "@/lib/events-data";
 import { EVENTS_LANDING_FOOD_MEDIA } from "@/lib/events-editorial-media";
+import { useClientReducedMotion } from "@/lib/use-hydrated";
 
 const EVENT_CATEGORY_CARD_MEDIA: Record<
   EventCategorySlug,
-  { src: string; alt: string; objectPosition: string; scaleClass?: string }
+  { src: string; alt: string; objectPosition: string; scaleClass?: string | undefined }
 > = {
   weddings: {
     src: "/assets/aistudio/image_c36b1034.png",
@@ -57,19 +57,16 @@ const EVENT_CATEGORY_CARD_MEDIA: Record<
 };
 
 /**
- * Main /events landing page — Awwwards editorial luxury architecture:
- * 01. Cinema-Poster Full-Bleed Atmospheric Hero (Dark Obsidian)
- * 02. Interactive Sticky Split Editorial Index (Warm Limestone) — giant numbered
- *     typographic chapter rows on left paired with a sticky museum-scale Live Cinema
- *     Frame & 6-plate filmstrip showcasing all 6 user-uploaded event photographs
- * 03. Moody Dark Obsidian Culinary Philosophy Diptych (Parallax Dual-Speed Frames)
- * 04. Asymmetric 7/5 & 5/7 Editorial Culinary Contact Spread (Warm Stone)
- * 05. Obsidian Milestone Proof Bar + Clean Sticky 4/8 Split FAQ
- * 06. Signature Dark Obsidian Typewriter Closing Band
+ * Main /events landing page:
+ * 01. Documentary Event Hero + Pinned Category Bar
+ * 02. Interactive 6-Chapter Index + Single Active Category Showcase (mobile & desktop)
+ * 03. Single Kitchen Philosophy Section (no duplicated food ribbon from /menu)
+ * 04. Proof Bar + FAQ
+ * 05. Dark Obsidian Closing Band
  */
 export function EventsLandingView() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useClientReducedMotion();
 
   const indexState = getEditorialIndexState(activeIndex, eventCategories.length);
   const activeCategory = eventCategories[indexState.index] ?? eventCategories[0]!;
@@ -81,27 +78,25 @@ export function EventsLandingView() {
 
   return (
     <>
-      {/* 01 · FULL-BLEED CINEMA-POSTER HOSPITALITY HERO */}
+      {/* 01 · DOCUMENTARY HOSPITALITY HERO */}
       <EventsCenteredHero
         eyebrow="DIAMOND EVENTS"
         headlineLines={["Making every occasion", "worth remembering"]}
         standfirst="From intimate gatherings and grand weddings to corporate events, every occasion receives the same care and attention."
         backdrop={EVENTS_LANDING_FOOD_MEDIA.heroBackdrop}
-        dishSpotlight={EVENTS_LANDING_FOOD_MEDIA.heroDishSpotlight}
         ctaLabel={eventsLandingCopy.closing.ctaLabel}
         scrollTargetId="explore-occasions"
       />
 
-      {/* 02 · INTERACTIVE STICKY SPLIT EDITORIAL INDEX */}
+      {/* 02 · INTERACTIVE 6-CHAPTER INDEX */}
       <section
         id="explore-occasions"
         data-header-theme="light"
         data-testid="events-editorial-index"
-        className="scroll-mt-32 border-t border-ink/10 bg-ivory py-24 text-ink md:py-32 lg:py-36"
+        className="scroll-mt-32 overflow-x-clip border-t border-ink/10 bg-ivory py-12 text-ink md:py-24 lg:py-28"
       >
         <div className="editorial-grid">
-          {/* Editorial Section Opener */}
-          <div className="grid items-end gap-8 pb-14 lg:grid-cols-12 lg:pb-20">
+          <div className="grid items-end gap-4 pb-6 lg:grid-cols-12 lg:gap-8 lg:pb-14">
             <div className="lg:col-span-6">
               <LuxuryReveal y={14}>
                 <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
@@ -113,17 +108,16 @@ export function EventsLandingView() {
                 as="h2"
                 text={eventsLandingCopy.mosaic.headline}
                 maxCharsPerLine={26}
-                className="t-h2 mt-4 text-balance text-ink"
+                className="t-h2 mt-3.5 text-balance text-ink"
               />
             </div>
-            <LuxuryReveal delay={0.08} className="lg:col-span-5 lg:col-start-8">
+            <LuxuryReveal delay={0.08} className="hidden md:block lg:col-span-5 lg:col-start-8">
               <p className="t-body text-ink/70">{eventsLandingCopy.mosaic.supporting}</p>
             </LuxuryReveal>
           </div>
 
           {/* DESKTOP: Interactive Split Monumental Chapter Index + Sticky Live Cinema Frame */}
           <div className="hidden lg:grid lg:grid-cols-12 lg:items-start lg:gap-12 xl:gap-16">
-            {/* Left 6 cols: Monumental Hover/Focus Chapter List */}
             <div className="lg:col-span-6">
               <div className="border-t border-ink/10">
                 {eventCategories.map((category, idx) => {
@@ -141,13 +135,15 @@ export function EventsLandingView() {
                       onMouseEnter={() => setActiveIndex(idx)}
                       onFocus={() => setActiveIndex(idx)}
                       data-active={isActive ? "true" : "false"}
-                      className="group relative block border-b border-ink/10 py-7 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                      className="group relative block border-b border-ink/10 py-6 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                     >
-                      {/* Animated top gold hairline cue when active */}
                       {isActive ? (
                         <motion.span
                           layoutId="events-index-active-line"
-                          transition={{ duration: 0.42, ease: LUXURY_EASE }}
+                          transition={{
+                            duration: prefersReducedMotion ? 0.01 : 0.42,
+                            ease: LUXURY_EASE,
+                          }}
                           className="pointer-events-none absolute inset-x-0 top-[-1px] h-[2px] bg-antique-gold"
                         />
                       ) : null}
@@ -156,13 +152,15 @@ export function EventsLandingView() {
                         <div className="flex items-baseline gap-6">
                           <span
                             className={`t-num text-xs tracking-[0.16em] transition-colors duration-300 ${
-                              isActive ? "text-antique-gold" : "text-ink/45 group-hover:text-antique-gold"
+                              isActive
+                                ? "text-antique-gold"
+                                : "text-ink/45 group-hover:text-antique-gold"
                             }`}
                           >
                             {category.number}
                           </span>
                           <h3
-                            className={`font-display text-[clamp(2.35rem,3.6vw,3.45rem)] font-normal leading-[1.04] tracking-[-0.02em] transition-all duration-400 ${
+                            className={`font-display text-[clamp(2.2rem,3.4vw,3.2rem)] font-normal leading-[1.04] tracking-[-0.02em] transition-all duration-400 ${
                               isActive
                                 ? "translate-x-2 text-ink"
                                 : "text-ink/55 group-hover:translate-x-2 group-hover:text-ink"
@@ -186,6 +184,7 @@ export function EventsLandingView() {
                                 ? "translate-x-0.5 text-antique-gold opacity-100"
                                 : "-translate-x-1 text-ink/40 opacity-50 group-hover:translate-x-0.5 group-hover:text-antique-gold group-hover:opacity-100"
                             }`}
+                            aria-hidden="true"
                           />
                         </div>
                       </div>
@@ -194,13 +193,16 @@ export function EventsLandingView() {
                         {isActive ? (
                           <motion.div
                             key={`${category.slug}-excerpt`}
-                            initial={{ height: 0, opacity: 0 }}
+                            initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.36, ease: LUXURY_EASE }}
+                            transition={{
+                              duration: prefersReducedMotion ? 0.01 : 0.36,
+                              ease: LUXURY_EASE,
+                            }}
                             className="overflow-hidden"
                           >
-                            <p className="mt-4 max-w-lg pl-11 text-[15px] leading-relaxed text-ink/72">
+                            <p className="mt-3 max-w-lg pl-11 text-[15px] leading-relaxed text-ink/72">
                               {category.tileDescription}
                             </p>
                           </motion.div>
@@ -211,14 +213,12 @@ export function EventsLandingView() {
                 })}
               </div>
 
-              {/* Subtle architectural reading footer under the index */}
-              <div className="mt-8 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-ink/55">
-                <span>Hover or select a chapter to preview</span>
+              <div className="mt-6 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-ink/55">
+                <span>Hover, focus, or select a chapter to enter</span>
                 <span className="t-num text-antique-gold">{indexState.counterLabel}</span>
               </div>
             </div>
 
-            {/* Right 6 cols: Sticky Museum-Scale Live Cinema Preview Frame + 6-Plate Filmstrip */}
             <div className="lg:sticky lg:top-36 lg:col-span-6">
               <div className="mb-3 flex items-baseline justify-between border-b border-ink/10 pb-2.5 text-[10.5px] uppercase tracking-[0.16em]">
                 <span className="t-num font-medium text-antique-gold">
@@ -238,11 +238,14 @@ export function EventsLandingView() {
                     initial={
                       prefersReducedMotion
                         ? { opacity: 0 }
-                        : { opacity: 0, clipPath: "inset(100% 0% 0% 0%)", scale: 1.08 }
+                        : { opacity: 0, clipPath: "inset(100% 0% 0% 0%)", scale: 1.06 }
                     }
                     animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
                     exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
-                    transition={{ duration: 0.72, ease: LUXURY_EASE }}
+                    transition={{
+                      duration: prefersReducedMotion ? 0.01 : 0.65,
+                      ease: LUXURY_EASE,
+                    }}
                     className="absolute inset-0"
                   >
                     <img
@@ -255,13 +258,11 @@ export function EventsLandingView() {
                   </motion.div>
                 </AnimatePresence>
 
-                {/* Atmospheric vignette for crisp caption legibility */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-ink/92 via-ink/42 to-transparent"
                 />
 
-                {/* Bottom obsidian editorial plaque */}
                 <div className="absolute inset-x-0 bottom-0 p-7 xl:p-8">
                   <div className="flex items-end justify-between gap-6">
                     <div>
@@ -276,23 +277,27 @@ export function EventsLandingView() {
                       className="t-button group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 bg-gold px-5 py-2.5 font-semibold text-ink transition-colors duration-300 hover:bg-ivory"
                     >
                       <span>Enter Chapter</span>
-                      <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                      <ArrowRight
+                        className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </Link>
                   </div>
 
-                  {/* Animated progress hairline */}
                   <div className="mt-5 h-px w-full bg-ivory/15">
                     <motion.div
                       initial={false}
                       animate={{ width: `${indexState.progressPercent}%` }}
-                      transition={{ duration: 0.45, ease: LUXURY_EASE }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0.01 : 0.45,
+                        ease: LUXURY_EASE,
+                      }}
                       className="h-full bg-gold"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* 6-Frame Curated Filmstrip showing all 6 scenes immediately */}
               <div
                 aria-label="Preview all six event categories"
                 className="mt-4 grid grid-cols-6 gap-2.5"
@@ -305,6 +310,7 @@ export function EventsLandingView() {
                       key={category.slug}
                       type="button"
                       onMouseEnter={() => setActiveIndex(idx)}
+                      onFocus={() => setActiveIndex(idx)}
                       onClick={() => setActiveIndex(idx)}
                       aria-label={`Preview ${category.name}`}
                       aria-pressed={isSelected}
@@ -328,58 +334,131 @@ export function EventsLandingView() {
             </div>
           </div>
 
-          {/* MOBILE & TABLET (< 1024px): Editorial Full-Bleed Story Stack */}
-          <div className="space-y-14 lg:hidden">
-            {eventCategories.map((category, idx) => {
-              const cardMedia = EVENT_CATEGORY_CARD_MEDIA[category.slug];
-              const countLabel =
-                category.occasions.length > 0
-                  ? `${category.occasions.length} Formats`
-                  : "Multi-Day Travel";
+          {/* MOBILE & TABLET (< 1024px): Compact 6-Category Index + Single Active Preview Card */}
+          <div className="lg:hidden">
+            <SegmentedChapterSelect
+              items={eventCategories.map((cat) => ({
+                id: cat.slug,
+                prefix: cat.number,
+                label: cat.name,
+              }))}
+              activeId={activeCategory.slug}
+              onSelect={(slug) => {
+                const idx = eventCategories.findIndex((c) => c.slug === slug);
+                if (idx >= 0) setActiveIndex(idx);
+              }}
+              ariaLabel="Event categories"
+              layoutId="events-mobile-chapter-tab"
+              tone="light"
+            />
 
-              return (
-                <article key={category.slug} className="group">
-                  <Link
-                    to="/events/$category"
-                    params={{ category: category.slug }}
-                    className="block"
-                  >
-                    <div className="mb-3 flex items-baseline justify-between border-b border-ink/10 pb-2.5">
-                      <span className="t-num text-[11px] tracking-[0.16em] text-antique-gold">
-                        FIG. {category.number}
-                      </span>
-                      <span className="text-[10.5px] uppercase tracking-[0.16em] text-ink/55">
-                        {countLabel}
-                      </span>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.article
+                key={`mobile-cat-${activeCategory.slug}`}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: prefersReducedMotion ? 0.01 : 0.3, ease: LUXURY_EASE }}
+                className="mt-4 border border-ink/14 bg-linen/50"
+              >
+                <Link
+                  to="/events/$category"
+                  params={{ category: activeCategory.slug }}
+                  className="block aspect-[16/10] w-full overflow-hidden bg-ink"
+                >
+                  <img
+                    src={activeMedia.src}
+                    alt={activeMedia.alt}
+                    loading="eager"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    style={{ objectPosition: activeMedia.objectPosition }}
+                    className={`editorial-photo h-full w-full object-cover ${activeMedia.scaleClass ?? ""}`}
+                  />
+                </Link>
+
+                <div className="p-4">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="t-num text-[10.5px] font-medium uppercase tracking-[0.16em] text-antique-gold">
+                      CHAPTER {activeCategory.number}
+                    </span>
+                    <span className="text-[10px] uppercase tracking-[0.14em] text-ink/55">
+                      {activeCountLabel}
+                    </span>
+                  </div>
+                  <h3 className="mt-1 font-display text-[1.55rem] leading-tight text-ink">
+                    {activeCategory.name}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-[1.6] text-ink/75">
+                    {activeCategory.tileDescription}
+                  </p>
+
+                  <div className="mt-4 flex items-center justify-between gap-3">
+                    <Link
+                      to="/events/$category"
+                      params={{ category: activeCategory.slug }}
+                      className="t-button inline-flex min-h-[44px] flex-1 items-center justify-between gap-2 bg-ink px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-antique-gold hover:text-ink"
+                    >
+                      <span>Explore {activeCategory.name}</span>
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
+                    </Link>
+
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        aria-label="Previous event category"
+                        onClick={() =>
+                          setActiveIndex(
+                            (indexState.index - 1 + eventCategories.length) %
+                              eventCategories.length,
+                          )
+                        }
+                        className="inline-flex size-11 cursor-pointer items-center justify-center border border-ink/18 text-ink"
+                      >
+                        <ArrowLeft className="size-4" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next event category"
+                        onClick={() =>
+                          setActiveIndex((indexState.index + 1) % eventCategories.length)
+                        }
+                        className="inline-flex size-11 cursor-pointer items-center justify-center border border-ink/18 text-ink"
+                      >
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </button>
                     </div>
+                  </div>
+                </div>
+              </motion.article>
+            </AnimatePresence>
 
-                    <CurtainImage
-                      src={cardMedia.src}
-                      alt={cardMedia.alt}
-                      objectPosition={cardMedia.objectPosition}
-                      delay={(idx % 2) * 0.05}
-                      className="aspect-[16/10] w-full"
-                      imgClassName={cardMedia.scaleClass ?? "group-hover:scale-[1.04]"}
-                    />
-
-                    <div className="mt-4 flex items-baseline justify-between gap-4">
-                      <h3 className="font-display text-[2rem] font-normal leading-tight tracking-[-0.015em] text-ink">
-                        {category.name}
-                      </h3>
-                      <ArrowRight className="size-4 shrink-0 text-antique-gold" />
-                    </div>
-                    <p className="mt-2 text-[14.5px] leading-relaxed text-ink/70">
-                      {category.tileDescription}
-                    </p>
-                  </Link>
-                </article>
-              );
-            })}
+            {/* Quick 2-column category link directory */}
+            <div className="mt-4 grid grid-cols-2 gap-1.5">
+              {eventCategories.map((cat) => (
+                <Link
+                  key={`mob-cat-link-${cat.slug}`}
+                  to="/events/$category"
+                  params={{ category: cat.slug }}
+                  className="flex min-h-[44px] items-center justify-between gap-2 border border-ink/12 bg-ivory px-3 py-2 text-left transition-colors hover:border-antique-gold"
+                >
+                  <span className="flex min-w-0 items-baseline gap-2">
+                    <span className="t-num shrink-0 text-[10px] text-antique-gold">
+                      {cat.number}
+                    </span>
+                    <span className="truncate font-display text-[0.95rem] text-ink">
+                      {cat.name}
+                    </span>
+                  </span>
+                  <ArrowRight className="size-3 shrink-0 text-antique-gold" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 03 · CLEAN SINGLE-IMAGE + TEXT EDITORIAL INTRO */}
+      {/* 03 · CLEAN SINGLE KITCHEN PHILOSOPHY BAND */}
       <EditorialFoodIntroSection
         id="events-intro"
         eyebrow={eventsLandingCopy.intro.eyebrow}
@@ -390,16 +469,7 @@ export function EventsLandingView() {
         theme="dark"
       />
 
-      {/* 04 · ASYMMETRIC EDITORIAL CULINARY CONTACT SPREAD */}
-      <FoodForwardGalleryRibbon
-        eyebrow="THE CRAFT ON THE PLATE"
-        headline="The right flavours for every gathering"
-        supporting="From slow-simmered heritage Indian classics and live chaat stations to crisp global small plates and handcrafted mithai, every menu is composed fresh for your occasion."
-        photos={EVENTS_LANDING_FOOD_MEDIA.foodRibbon}
-        surface="paper"
-      />
-
-      {/* 05 · ARCHITECTURAL MILESTONE PROOF BAR + CLEAN SPLIT FAQ */}
+      {/* 04 · ARCHITECTURAL MILESTONE PROOF BAR + CLEAN SPLIT FAQ */}
       <EventFaqWithProofSection
         eyebrow={eventsLandingCopy.faq.eyebrow}
         headline={eventsLandingCopy.faq.headline}
@@ -420,7 +490,7 @@ export function EventsLandingView() {
         ]}
       />
 
-      {/* 06 · SIGNATURE DARK OBSIDIAN TYPEWRITER CLOSING BAND */}
+      {/* 05 · CLOSING BAND */}
       <EventEditorialClosingBand
         eyebrow={eventsLandingCopy.closing.eyebrow}
         prefix="Hospitality with care, crafted for every"

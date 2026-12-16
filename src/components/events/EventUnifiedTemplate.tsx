@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -7,33 +7,31 @@ import {
   Clock,
   Compass,
   Expand,
+  Minus,
   Plus,
   Sparkles,
   Utensils,
 } from "lucide-react";
-import { useCallback, useId, useMemo, useState } from "react";
-import {
-  EditorialTypewriterText,
-  RollingMetricCounter,
-} from "@/components/events/EventEditorialComponents";
+import { useCallback, useId, useMemo, useRef, useState } from "react";
+import { EditorialDisclosure } from "@/components/editorial-controls";
 import { EventLightbox } from "@/components/events/EventLightbox";
 import {
-  CurtainImage,
-  EditorialMediaPlate,
   LUXURY_EASE,
   LuxuryReveal,
   MagneticControl,
   MaskedEditorialLines,
 } from "@/components/framer-motion-primitives";
 import type { EventMediaAsset } from "@/lib/event-images";
-import type {
-  EventUnifiedTemplateData,
-  TemplateHighlightPillar,
+import {
+  splitSubEventDishes,
+  type EventUnifiedTemplateData,
+  type TemplateHighlightPillar,
 } from "@/lib/events-template-model";
-import { getSubEventDriveMedia, type DishCourseGroup } from "@/lib/sub-event-food-items";
+import { getSubEventDriveMedia } from "@/lib/sub-event-food-items";
+import { useClientReducedMotion } from "@/lib/use-hydrated";
 
 function PillarIcon({ icon }: { icon: TemplateHighlightPillar["icon"] }) {
-  const cls = "size-6 stroke-[1.35] text-antique-gold";
+  const cls = "size-5 stroke-[1.25] text-antique-gold";
   switch (icon) {
     case "utensils":
       return <Utensils className={cls} aria-hidden="true" />;
@@ -46,16 +44,14 @@ function PillarIcon({ icon }: { icon: TemplateHighlightPillar["icon"] }) {
   }
 }
 
-const DISH_COURSE_TABS: readonly { id: "all" | DishCourseGroup; label: string }[] = [
-  { id: "all", label: "All Signature Dishes" },
-  { id: "starters", label: "Starters & Live Counters" },
-  { id: "mains", label: "Mains & Sharing Tables" },
-  { id: "sweets", label: "Sweets & Pours" },
-];
-
 /**
- * Awwwards-tier food-forward sub-event editorial architecture for all 27
- * individual occasion pages (/events/:category/:sub).
+ * Focused 5-chapter architectural layout for all 27 sub-event pages
+ * (/events/:category/:sub):
+ *  1. Opening Dual-Photo Hero + direct /contact?event=...&occasion=... CTA
+ *  2. Three Planning Considerations (01 / 02 / 03 interactive pillars)
+ *  3. Curated Signature Dishes (initial 3-dish slice + accessible Disclosure for remaining + Lightbox)
+ *  4. Documentary Atmosphere Showcase (distinct photograph + plaque + service rhythm pillars)
+ *  5. Practical FAQ (4 items), clean Closing CTA & Sibling Occasion Traversal
  */
 export function EventUnifiedTemplate({
   data,
@@ -64,18 +60,41 @@ export function EventUnifiedTemplate({
   occasionTitle,
 }: {
   data: EventUnifiedTemplateData;
-  categorySlug?: string;
-  occasionSlug?: string;
-  occasionTitle?: string;
+  categorySlug?: string | undefined;
+  occasionSlug?: string | undefined;
+  occasionTitle?: string | undefined;
 }) {
-  const [activeDishFilter, setActiveDishFilter] = useState<"all" | DishCourseGroup>("all");
+  const prefersReducedMotion = useClientReducedMotion();
+  const [openPillarIndex, setOpenPillarIndex] = useState<number | null>(0);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [lightboxState, setLightboxState] = useState<{
     source: "dishes" | "atmosphere";
     index: number;
   } | null>(null);
 
+  const pillarBaseId = useId();
   const faqBaseId = useId();
+
+  // Always-mounted section refs for hydration-safe scroll motion
+  const heroRef = useRef<HTMLElement>(null);
+  const spotlightRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroBackY = useTransform(heroProgress, [0, 1], [0, prefersReducedMotion ? 0 : -20]);
+  const heroFrontY = useTransform(heroProgress, [0, 1], [0, prefersReducedMotion ? 0 : 22]);
+
+  const { scrollYProgress: spotlightProgress } = useScroll({
+    target: spotlightRef,
+    offset: ["start end", "end start"],
+  });
+  const plaqueY = useTransform(
+    spotlightProgress,
+    [0, 1],
+    [prefersReducedMotion ? 0 : 14, prefersReducedMotion ? 0 : -14],
+  );
 
   const driveMedia = useMemo(
     () => getSubEventDriveMedia(categorySlug, occasionSlug),
@@ -84,22 +103,34 @@ export function EventUnifiedTemplate({
 
   const resolvedTitle =
     occasionTitle ?? data.breadcrumbs[data.breadcrumbs.length - 1]?.label ?? "Occasion";
+  const categoryLabel = data.breadcrumbs[1]?.label ?? categorySlug.replace(/-/g, " ");
 
-  const visibleDishes = useMemo(() => {
-    if (activeDishFilter === "all") return driveMedia.signatureDishes;
-    return driveMedia.signatureDishes.filter((dish) => dish.courseGroup === activeDishFilter);
-  }, [activeDishFilter, driveMedia.signatureDishes]);
+  // Curated 3-dish initial slice + remaining dishes inside Disclosure (never hides lightbox access)
+  const dishSlices = useMemo(
+    () => splitSubEventDishes(driveMedia.signatureDishes, 3),
+    [driveMedia.signatureDishes],
+  );
 
   const dishLightboxItems: EventMediaAsset[] = useMemo(
     () =>
-      visibleDishes.map((dish) => ({
+      driveMedia.signatureDishes.map((dish) => ({
         src: dish.src,
         alt: dish.alt,
         caption: `${dish.name} — ${dish.note}`,
         categoryLabel: dish.courseLabel,
       })),
-    [visibleDishes],
+    [driveMedia.signatureDishes],
   );
+
+  // Pick one documentary/atmosphere photo that is distinct from the hero pair
+  const spotlightPhoto = useMemo(() => {
+    const heroSrcs = new Set([driveMedia.heroBackdrop.src, driveMedia.heroDishSpotlight.src]);
+    return (
+      driveMedia.driveAtmosphere.find((frame) => !heroSrcs.has(frame.src)) ??
+      driveMedia.driveAtmosphere[0] ??
+      driveMedia.heroBackdrop
+    );
+  }, [driveMedia]);
 
   const atmosphereLightboxItems: EventMediaAsset[] = useMemo(
     () =>
@@ -132,22 +163,68 @@ export function EventUnifiedTemplate({
     [atmosphereLightboxItems.length, dishLightboxItems.length],
   );
 
-  const closingFeaturePhoto = driveMedia.driveAtmosphere[0] ?? driveMedia.heroBackdrop;
+  const plaqueHeadline = useMemo(() => {
+    const raw = data.approach.overlayStatement?.trim();
+    if (raw && raw.length <= 44) return raw;
+    return `Crafted around every moment of ${resolvedTitle.toLowerCase()}.`;
+  }, [data.approach.overlayStatement, resolvedTitle]);
+
+  const renderDishCard = (
+    dish: (typeof driveMedia.signatureDishes)[number],
+    indexInFullList: number,
+  ) => (
+    <figure key={dish.id} className="group m-0 flex flex-col border border-ink/10 bg-ivory">
+      <button
+        type="button"
+        onClick={() =>
+          setLightboxState({
+            source: "dishes",
+            index: indexInFullList,
+          })
+        }
+        aria-label={`Inspect ${dish.name}`}
+        className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden bg-ink/5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+      >
+        <img
+          src={dish.src}
+          alt={dish.alt}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className="editorial-photo h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute right-3 top-3 flex size-8 items-center justify-center bg-ink/80 text-ivory transition-opacity duration-200 md:opacity-0 md:group-hover:opacity-100"
+        >
+          <Expand className="size-3.5" />
+        </span>
+      </button>
+      <figcaption className="p-4">
+        <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-antique-gold">
+          {dish.courseLabel}
+        </p>
+        <p className="font-display mt-1 text-[1.2rem] leading-snug text-ink">{dish.name}</p>
+        <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-ink/68">{dish.note}</p>
+      </figcaption>
+    </figure>
+  );
 
   return (
     <div className="bg-ivory text-ink">
       {/* =====================================================================
-       * BAND 1: AIRY NEGATIVE-SPACE EDITORIAL HERO (GOOD FOOD CONCEPTS STYLE)
+       * CHAPTER 1: OPENING ASYMMETRIC DUAL-PHOTO SPLIT HERO
        * ===================================================================== */}
       <section
+        ref={heroRef}
         data-header-theme="light"
         data-testid="sub-event-hero"
-        className="bg-ivory pb-16 pt-32 text-ink md:pb-24 md:pt-40 lg:pt-44"
+        className="bg-ivory pb-12 pt-20 text-ink md:pb-20 md:pt-32 lg:pb-24 lg:pt-36"
       >
         <div className="editorial-grid">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-ink/52"
+            className="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-ink/55"
           >
             {data.breadcrumbs.map((item, idx) => {
               const isLast = idx === data.breadcrumbs.length - 1;
@@ -160,7 +237,7 @@ export function EventUnifiedTemplate({
                     <Link
                       to={item.to}
                       params={item.params as never}
-                      className="transition-colors hover:text-antique-gold"
+                      className="inline-flex min-h-[40px] items-center transition-colors hover:text-antique-gold"
                     >
                       {item.label}
                     </Link>
@@ -172,603 +249,450 @@ export function EventUnifiedTemplate({
             })}
           </nav>
 
-          <div className="mt-10 grid items-end gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: LUXURY_EASE }}
-              className="lg:col-span-7"
-            >
-              <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
-                <span aria-hidden="true" className="h-px w-8 bg-antique-gold/75" />
-                <span>{categorySlug.replace("-", " ").toUpperCase()}</span>
-              </p>
-              <h1 className="t-h1 mt-5 text-balance text-ink">
-                {data.hero.headline}
-              </h1>
-            </motion.div>
+          <div className="mt-6 grid items-center gap-8 md:mt-10 lg:grid-cols-12 lg:gap-14">
+            <div className="relative lg:col-span-6">
+              <div className="relative mx-auto max-w-[460px] pb-10 pr-2 sm:pb-14 sm:pr-4 lg:mx-0 lg:max-w-[540px]">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-[10%] top-[10%] z-0 hidden h-20 w-16 sm:block"
+                  style={{
+                    backgroundImage:
+                      "repeating-linear-gradient(to right, rgba(24,27,22,0.16) 0 1px, transparent 1px 8px)",
+                  }}
+                />
+
+                <motion.div
+                  style={{ y: heroBackY }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: prefersReducedMotion ? 0.01 : 0.7, ease: LUXURY_EASE }}
+                  className="relative z-10 w-[76%] overflow-hidden bg-linen sm:w-[70%]"
+                >
+                  <img
+                    src={driveMedia.heroBackdrop.src}
+                    alt={driveMedia.heroBackdrop.alt}
+                    loading="eager"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    style={{ objectPosition: driveMedia.heroBackdrop.objectPosition ?? "50% 45%" }}
+                    className="aspect-[4/4.5] w-full object-cover md:aspect-[3/4]"
+                  />
+                </motion.div>
+
+                <motion.div
+                  style={{ y: heroFrontY }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0.01 : 0.78,
+                    delay: prefersReducedMotion ? 0 : 0.12,
+                    ease: LUXURY_EASE,
+                  }}
+                  className="absolute bottom-0 right-0 z-20 w-[54%] border-[6px] border-ivory bg-linen shadow-[0_18px_42px_-20px_rgba(24,27,22,0.28)] sm:w-[52%] sm:border-[8px]"
+                >
+                  <img
+                    src={driveMedia.heroDishSpotlight.src}
+                    alt={driveMedia.heroDishSpotlight.alt}
+                    loading="eager"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="aspect-[4/4.2] w-full object-cover"
+                  />
+                </motion.div>
+              </div>
+            </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.1, ease: LUXURY_EASE }}
-              className="lg:col-span-4 lg:col-start-9 lg:pb-1"
+              transition={{
+                duration: prefersReducedMotion ? 0.01 : 0.65,
+                delay: prefersReducedMotion ? 0 : 0.08,
+                ease: LUXURY_EASE,
+              }}
+              className="lg:col-span-6 lg:pl-4"
             >
-              <p className="t-lead text-ink/72">{data.hero.paragraphs[0] ?? ""}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-6">
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="size-1.5 rotate-45 bg-antique-gold" />
+                <p className="eyebrow text-antique-gold">
+                  {categoryLabel} · {resolvedTitle}
+                </p>
+              </div>
+
+              <h1 className="t-h1 mt-3.5 text-balance text-ink md:mt-5">{data.hero.headline}</h1>
+
+              <div className="mt-4 max-w-lg space-y-3 text-ink/72 md:mt-6 md:space-y-4">
+                <p className="t-body">{data.hero.paragraphs[0]}</p>
+                {data.hero.paragraphs[1] ? (
+                  <p className="t-body hidden md:block">{data.hero.paragraphs[1]}</p>
+                ) : null}
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-5 md:mt-8">
                 <MagneticControl>
                   <Link
                     to={data.hero.cta.to}
-                    search={data.hero.cta.search}
-                    className="t-button group inline-flex min-h-[48px] items-center gap-3.5 bg-ink px-7 py-3.5 font-semibold text-ivory transition-colors duration-300 hover:bg-antique-gold"
+                    search={data.hero.cta.search ?? {}}
+                    className="t-button group inline-flex min-h-[48px] items-center gap-3 whitespace-nowrap bg-[#735C2F] px-7 py-3.5 font-semibold text-ivory transition-colors duration-300 hover:bg-ink"
                   >
                     <span>{data.hero.cta.label}</span>
-                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <ArrowRight
+                      className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </MagneticControl>
+
                 <a
                   href="#occasion-signature-dishes"
                   className="inline-flex min-h-[44px] items-center border-b border-ink/25 pb-1 text-[11px] font-medium uppercase tracking-[0.16em] text-ink/75 transition-colors hover:border-antique-gold hover:text-antique-gold"
                 >
-                  View Menu Notes
+                  See Curated Dishes
                 </a>
               </div>
             </motion.div>
           </div>
-
-          {/* Generous negative space leading into a wide, unframed editorial hero plate */}
-          <div className="mt-14 md:mt-20 lg:mt-24">
-            <CurtainImage
-              src={driveMedia.heroBackdrop.src}
-              alt={driveMedia.heroBackdrop.alt}
-              objectPosition={driveMedia.heroBackdrop.objectPosition ?? "50% 45%"}
-              priority
-              className="aspect-[16/10] w-full sm:aspect-[16/9]"
-            />
-          </div>
         </div>
       </section>
 
       {/* =====================================================================
-       * BAND 2A: 4:5 PORTRAIT CULINARY ARCHIVE SHOWCASE
+       * CHAPTER 2: THREE PLANNING CONSIDERATIONS (01 / 02 / 03)
        * ===================================================================== */}
       <section
-        id="occasion-signature-dishes"
         data-header-theme="light"
-        data-testid="occasion-food-section"
-        className="scroll-mt-24 border-t border-ink/10 bg-linen py-24 text-ink md:py-32"
+        data-testid="occasion-context-section"
+        className="border-t border-ink/10 bg-ivory py-12 text-ink md:py-22 lg:py-24"
       >
-        <div className="editorial-grid">
-          <div className="grid items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <LuxuryReveal y={14}>
-                <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
-                  <span aria-hidden="true" className="h-px w-8 bg-antique-gold/70" />
-                  <span>ON THE TABLE</span>
-                </p>
-              </LuxuryReveal>
-              <MaskedEditorialLines
-                as="h2"
-                text={`Signature food crafted for ${resolvedTitle.toLowerCase()}.`}
-                maxCharsPerLine={28}
-                className="t-h2 mt-3.5 text-balance text-ink"
-              />
-            </div>
-            {data.hero.paragraphs[1] ? (
-              <LuxuryReveal delay={0.08} className="lg:col-span-5 lg:col-start-8">
-                <p className="t-body text-ink/70">{data.hero.paragraphs[1]}</p>
-              </LuxuryReveal>
-            ) : null}
-          </div>
-
-          <div
-            role="tablist"
-            aria-label={`Filter signature food items for ${resolvedTitle}`}
-            className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-2 border-b border-ink/10"
-          >
-            {DISH_COURSE_TABS.map((tab) => {
-              const isSelected = activeDishFilter === tab.id;
-              const count =
-                tab.id === "all"
-                  ? driveMedia.signatureDishes.length
-                  : driveMedia.signatureDishes.filter((d) => d.courseGroup === tab.id).length;
-
-              if (count === 0) return null;
-
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveDishFilter(tab.id)}
-                  className={`relative cursor-pointer pb-3.5 text-[11.5px] uppercase tracking-[0.15em] transition-colors duration-200 ${
-                    isSelected ? "font-semibold text-ink" : "text-ink/55 hover:text-ink"
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                  <span className="t-num ml-2 text-[11px] text-antique-gold">
-                    {String(count).padStart(2, "0")}
-                  </span>
-                  {isSelected ? (
-                    <motion.span
-                      layoutId={`sub-dish-filter-${categorySlug}-${occasionSlug}`}
-                      transition={{ duration: 0.34, ease: LUXURY_EASE }}
-                      className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-antique-gold"
-                    />
-                  ) : null}
-                </button>
-              );
-            })}
-          </div>
-
-          <motion.div
-            key={activeDishFilter}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.44, ease: LUXURY_EASE }}
-            className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3"
-          >
-            {visibleDishes.map((dish, idx) => (
-              <figure key={dish.id} className="group m-0 flex flex-col">
-                <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-ink/10 pb-2 text-[10.5px] uppercase tracking-[0.16em]">
-                  <span className="t-num font-medium text-antique-gold">
-                    FIG. {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span className="truncate text-ink/55">{dish.courseLabel}</span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setLightboxState({ source: "dishes", index: idx })}
-                  aria-label={`View ${dish.name} closer`}
-                  className="relative block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-                >
-                  <CurtainImage
-                    src={dish.src}
-                    alt={dish.alt}
-                    delay={(idx % 3) * 0.05}
-                    className="aspect-[4/5] w-full"
-                    imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-4 top-4 flex size-9 items-center justify-center bg-ink/80 text-ivory opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                  >
-                    <Expand className="size-3.5" />
-                  </span>
-                </button>
-
-                <figcaption className="mt-4 pt-1">
-                  <h3 className="font-display text-[1.55rem] font-normal leading-snug text-ink transition-colors duration-300 group-hover:text-antique-gold">
-                    {dish.name}
-                  </h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-ink/70">{dish.note}</p>
-                </figcaption>
-              </figure>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-       * BAND 2B: MOODY OBSIDIAN SIGNATURE MENUS CHAPTER
-       * ===================================================================== */}
-      <section
-        data-header-theme="dark"
-        className="border-t border-ivory/15 bg-ink py-28 text-ivory md:py-36"
-      >
-        <div className="editorial-grid grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:col-span-5">
+        <div className="editorial-grid grid items-start gap-7 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
             <LuxuryReveal y={14}>
-              <p className="eyebrow inline-flex items-center gap-3 text-gold">
-                <span aria-hidden="true" className="h-px w-8 bg-gold/75" />
-                <span>SIGNATURE MENUS</span>
-              </p>
+              <p className="eyebrow text-antique-gold">{data.overview.eyebrow}</p>
             </LuxuryReveal>
             <MaskedEditorialLines
               as="h2"
-              text={data.foodSection.headline}
+              text={data.overview.headline}
               maxCharsPerLine={26}
-              className="t-h2 mt-4 text-balance text-ivory"
+              className="t-h2 mt-3 text-balance text-ink md:mt-4"
             />
-            <LuxuryReveal delay={0.1} className="mt-9">
-              <Link
-                to={data.foodSection.linkTo}
-                className="group inline-flex items-center gap-2.5 border-b border-gold/55 pb-1 text-[11.5px] font-medium uppercase tracking-[0.16em] text-gold transition-colors hover:border-ivory hover:text-ivory"
-              >
-                <span>{data.foodSection.linkLabel}</span>
-                <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </LuxuryReveal>
           </div>
 
-          <LuxuryReveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
-            <div className="space-y-4 text-ivory/78">
-              <p className="t-body">{data.foodSection.paragraphs[0]}</p>
-              {data.foodSection.paragraphs[1] ? (
-                <p className="t-body">{data.foodSection.paragraphs[1]}</p>
-              ) : null}
-            </div>
-
-            <div className="mt-12 border-t border-ivory/15">
-              {data.foodSection.tiles.map((tile) => (
-                <Link
-                  key={tile.id}
-                  to={tile.to ?? "/menu"}
-                  params={tile.params as never}
-                  hash={tile.hash}
-                  className="group flex items-baseline justify-between gap-6 border-b border-ivory/15 py-6 transition-colors"
-                >
-                  <div className="flex items-baseline gap-5">
-                    <span className="t-num text-xs text-gold">{tile.number}</span>
-                    <div>
-                      <h3 className="font-display text-2xl font-normal text-ivory transition-all duration-300 group-hover:translate-x-1.5 group-hover:text-gold md:text-[1.75rem]">
-                        {tile.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-ivory/65">
-                        {tile.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowRight className="size-4 shrink-0 text-gold transition-transform duration-300 group-hover:translate-x-1.5" />
-                </Link>
-              ))}
-            </div>
-          </LuxuryReveal>
-        </div>
-      </section>
-
-      {/* =====================================================================
-       * BAND 3: CENTERED EDITORIAL TYPEWRITER INTERLUDE
-       * ===================================================================== */}
-      <section
-        data-header-theme="light"
-        className="border-t border-ink/10 bg-linen py-28 text-center text-ink md:py-36"
-      >
-        <div className="editorial-grid mx-auto max-w-4xl">
-          <LuxuryReveal>
-            <div className="flex items-center justify-center gap-4">
-              <span aria-hidden="true" className="h-px w-10 bg-antique-gold/45" />
-              <span aria-hidden="true" className="size-1.5 rotate-45 bg-antique-gold" />
-              <span aria-hidden="true" className="h-px w-10 bg-antique-gold/45" />
-            </div>
-
-            <p className="eyebrow mt-6 text-antique-gold">A WORLD OF FLAVOURS</p>
-
-            <h2 className="t-h2 mt-5 text-balance text-ink">
-              <span className="block">Explore menus shaped around your</span>
-              <span className="mt-1 block min-h-[1.18em]">
-                <EditorialTypewriterText
-                  words={driveMedia.closingWords}
-                  className="font-display !italic text-antique-gold"
-                  cursorClassName="bg-ink"
-                />
-              </span>
-            </h2>
-
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
-              <MagneticControl>
-                <Link
-                  to="/menu"
-                  className="t-button group inline-flex min-h-[48px] items-center gap-3 bg-ink px-8 py-3.5 font-semibold text-ivory transition-colors duration-300 hover:bg-antique-gold"
-                >
-                  <span>Explore Full Menu</span>
-                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-              </MagneticControl>
-            </div>
-          </LuxuryReveal>
-        </div>
-      </section>
-
-      {/* =====================================================================
-       * BAND 4: EDITORIAL PACING + STAGGERED 3:4 & 16:9 ATMOSPHERE MOSAIC
-       * ===================================================================== */}
-      <section
-        data-header-theme="light"
-        data-testid="occasion-event-gallery"
-        className="border-t border-ink/10 bg-ivory py-24 text-ink md:py-32"
-      >
-        <div className="editorial-grid">
-          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <LuxuryReveal y={14}>
-                <p className="eyebrow text-antique-gold">{data.approach.eyebrow}</p>
-              </LuxuryReveal>
-              <MaskedEditorialLines
-                as="h2"
-                text={data.approach.headline}
-                maxCharsPerLine={26}
-                className="t-h2 mt-3.5 text-balance text-ink"
-              />
-              <LuxuryReveal delay={0.08}>
-                <p className="t-body mt-5 text-ink/70">{data.approach.paragraphs[1]}</p>
-              </LuxuryReveal>
-            </div>
-
-            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:col-span-7 lg:gap-12">
-              {data.highlights.pillars.map((pillar) => (
-                <LuxuryReveal key={pillar.title} className="border-t border-ink/10 pt-6">
-                  <PillarIcon icon={pillar.icon} />
-                  <h3 className="font-display mt-5 text-2xl font-medium leading-snug text-ink">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-ink/70">{pillar.body}</p>
-                </LuxuryReveal>
-              ))}
-            </div>
-          </div>
-
-          <div
-            data-testid="occasion-context-section"
-            className="mt-16 grid grid-cols-1 gap-8 border-y border-ink/10 py-12 md:grid-cols-3 lg:gap-12"
-          >
-            {data.overview.items.map((item) => (
-              <div key={item.number}>
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-antique-gold">
-                  {item.number} · {item.title}
-                </p>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-ink/70">{item.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-16 md:mt-20">
-            <LuxuryReveal className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <p className="eyebrow text-antique-gold">{data.eventGallery.eyebrow}</p>
-                <h2 className="t-h3 mt-2 text-balance text-ink">{data.eventGallery.headline}</h2>
-              </div>
-              <Link
-                to={data.eventGallery.linkTo}
-                className="group inline-flex items-center gap-2.5 border-b border-ink/30 pb-1 text-[11.5px] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
-              >
-                <span>{data.eventGallery.linkLabel}</span>
-                <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+          <div className="lg:col-span-7">
+            <LuxuryReveal delay={0.06} className="space-y-3 text-ink/72">
+              <p className="t-body">{data.overview.paragraphs[0]}</p>
             </LuxuryReveal>
 
-            {/* Staggered alternating 3:4 portraits & 16:9 banquet horizontals */}
-            <div className="mt-12 grid grid-cols-1 items-end gap-8 md:grid-cols-12 md:gap-10">
-              {driveMedia.driveAtmosphere.map((frame, idx) => {
-                const isWide = idx % 2 === 1;
-                const colClass = isWide ? "md:col-span-7" : "md:col-span-5";
-                const aspectClass = isWide ? "aspect-[16/9]" : "aspect-[3/4]";
+            <div className="mt-6 border-t border-ink/10 md:mt-8">
+              {data.overview.items.map((item, idx) => {
+                const isOpen = openPillarIndex === idx;
+                const btnId = `${pillarBaseId}-btn-${idx}`;
+                const panelId = `${pillarBaseId}-panel-${idx}`;
 
                 return (
-                  <figure
-                    key={`${frame.src}-${idx}`}
-                    className={`group m-0 flex flex-col ${colClass}`}
-                  >
+                  <div key={item.number} className="border-b border-ink/10">
                     <button
+                      id={btnId}
                       type="button"
-                      onClick={() => setLightboxState({ source: "atmosphere", index: idx })}
-                      aria-label={`View ${frame.caption} larger`}
-                      className="relative block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenPillarIndex(isOpen ? null : idx)}
+                      className="group flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left transition-colors duration-200 hover:text-antique-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:py-4"
                     >
-                      <CurtainImage
-                        src={frame.src}
-                        alt={frame.alt}
-                        delay={(idx % 2) * 0.08}
-                        className={`w-full ${aspectClass}`}
-                        imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                      />
+                      <span className="flex items-baseline gap-4 md:gap-5">
+                        <span className="t-num font-display text-[1.1rem] text-antique-gold md:text-[1.25rem]">
+                          {item.number}.
+                        </span>
+                        <span className="font-display text-[1.12rem] font-normal uppercase tracking-[0.06em] text-ink transition-colors duration-200 group-hover:text-antique-gold md:text-[1.3rem]">
+                          {item.title}
+                        </span>
+                      </span>
                       <span
                         aria-hidden="true"
-                        className="absolute right-4 top-4 flex size-9 items-center justify-center bg-ink/80 text-ivory opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                        className="flex size-7 shrink-0 items-center justify-center text-antique-gold/80"
                       >
-                        <Expand className="size-3.5" />
+                        {isOpen ? <Minus className="size-3.5" /> : <Plus className="size-3.5" />}
                       </span>
                     </button>
-                    <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-ink/10 pt-2.5 text-[11px] uppercase tracking-[0.14em] text-ink/60">
-                      <span className="t-num shrink-0 font-medium text-antique-gold">
-                        FIG. {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <span className="truncate text-right normal-case tracking-normal text-[13.5px] text-ink/72">
-                        {frame.caption}
-                      </span>
-                    </figcaption>
-                  </figure>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen ? (
+                        <motion.div
+                          id={panelId}
+                          role="region"
+                          aria-labelledby={btnId}
+                          initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{
+                            duration: prefersReducedMotion ? 0.01 : 0.32,
+                            ease: LUXURY_EASE,
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <p className="t-body pb-4 pl-9 pr-4 text-ink/70 md:pb-5 md:pl-11">
+                            {item.body}
+                          </p>
+                        </motion.div>
+                      ) : null}
+                    </AnimatePresence>
+                  </div>
                 );
               })}
             </div>
           </div>
         </div>
-
-        <EventLightbox
-          items={activeLightboxItems}
-          activeIndex={lightboxState ? lightboxState.index : null}
-          onClose={handleCloseLightbox}
-          onStep={handleStepLightbox}
-        />
       </section>
 
       {/* =====================================================================
-       * BAND 5A: OBSIDIAN PROOF STRIP
-       * ===================================================================== */}
-      <section data-header-theme="dark" className="border-y border-ivory/15 bg-ink text-ivory">
-        <div className="editorial-grid grid divide-y divide-ivory/15 md:grid-cols-3 md:divide-x md:divide-y-0">
-          <div className="py-16 md:px-10 md:py-24 md:first:pl-0">
-            <p className="eyebrow text-gold">{data.faq.factLeft.label}</p>
-            <p className="font-display mt-5 text-[clamp(3.75rem,6vw,5.75rem)] leading-[0.92] tracking-[-0.03em] text-ivory">
-              <RollingMetricCounter value={45} suffix="+" />
-            </p>
-            <p className="mt-4 max-w-xs text-[15.5px] leading-relaxed text-ivory/74">
-              {data.faq.factLeft.caption}
-            </p>
-          </div>
-
-          <div className="py-16 md:px-10 md:py-24">
-            <p className="eyebrow text-gold">{data.faq.factRight.label}</p>
-            <p className="font-display mt-5 text-[clamp(3.75rem,6vw,5.75rem)] leading-[0.92] tracking-[-0.03em] text-ivory">
-              <RollingMetricCounter value={100} suffix="%" />
-            </p>
-            <p className="mt-4 max-w-xs text-[15.5px] leading-relaxed text-ivory/74">
-              {data.faq.factRight.caption}
-            </p>
-          </div>
-
-          <div className="flex flex-col justify-between py-16 md:py-24 md:pl-10">
-            <div>
-              <p className="eyebrow text-gold">The Kitchen Standard</p>
-              <p className="font-display !italic mt-5 text-[clamp(1.75rem,2.4vw,2.35rem)] leading-[1.2] text-ivory">
-                Pure vegetarian craft, composed fresh on site.
-              </p>
-            </div>
-            <p className="mt-5 text-[15.5px] leading-relaxed text-ivory/72">
-              Jain, Satvik, heritage Indian & global live stations tailored around your brief.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-       * BAND 5B: CLEAN 4/8 SPLIT FAQ
-       * ===================================================================== */}
-      <section data-header-theme="light" className="bg-ivory py-24 text-ink md:py-32">
-        <div className="editorial-grid grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          <LuxuryReveal className="lg:sticky lg:top-28 lg:col-span-4">
-            <p className="eyebrow text-antique-gold">{data.faq.eyebrow}</p>
-            <MaskedEditorialLines
-              as="h2"
-              text={data.faq.headline}
-              maxCharsPerLine={24}
-              className="t-h2 mt-3.5 text-balance text-ink"
-            />
-            <p className="t-body mt-5 text-ink/70">
-              Share your venue, timing, and dietary preferences — our team can walk you through
-              sample menus for {resolvedTitle.toLowerCase()}.
-            </p>
-            <div className="mt-7">
-              <Link
-                to={data.hero.cta.to}
-                search={data.hero.cta.search}
-                className="group inline-flex items-center gap-2.5 border-b border-ink/25 pb-1 text-[11.5px] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
-              >
-                <span>Speak with our team</span>
-                <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </LuxuryReveal>
-
-          <div className="border-t border-ink/10 lg:col-span-8">
-            {data.faq.items.map((item, idx) => {
-              const isOpen = openFaqIndex === idx;
-              const buttonId = `${faqBaseId}-btn-${idx}`;
-              const panelId = `${faqBaseId}-panel-${idx}`;
-              return (
-                <div key={item.question} className="border-b border-ink/10">
-                  <button
-                    id={buttonId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="flex min-h-[68px] w-full cursor-pointer items-center justify-between gap-6 py-5 text-left transition-colors duration-200 hover:text-antique-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-                  >
-                    <span className="font-display text-xl font-medium leading-snug text-ink md:text-[1.4rem]">
-                      {item.question}
-                    </span>
-                    <motion.span
-                      animate={{ rotate: isOpen ? 45 : 0 }}
-                      transition={{ duration: 0.28, ease: LUXURY_EASE }}
-                      className="flex size-8 shrink-0 items-center justify-center text-antique-gold"
-                    >
-                      <Plus className="size-4" aria-hidden="true" />
-                    </motion.span>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen ? (
-                      <motion.div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={buttonId}
-                        key={`${item.question}-answer`}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.34, ease: LUXURY_EASE }}
-                        className="overflow-hidden"
-                      >
-                        <p className="t-body pb-6 pr-8 text-ink/72">{item.answer}</p>
-                      </motion.div>
-                    ) : null}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-       * BAND 5C: LUMINOUS SPLIT CLOSING BAND
+       * CHAPTER 3: CURATED DISHES (3-DISH SLICE + DISCLOSURE + LIGHTBOX)
        * ===================================================================== */}
       <section
+        id="occasion-signature-dishes"
         data-header-theme="light"
-        className="border-t border-ink/10 bg-linen py-24 text-ink md:py-32"
+        data-testid="occasion-food-section"
+        className="scroll-mt-24 border-t border-ink/10 bg-linen py-12 text-ink md:py-22 lg:py-24"
       >
-        <div className="editorial-grid grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
-            <LuxuryReveal y={14}>
-              <p className="eyebrow text-antique-gold">PLAN YOUR {resolvedTitle.toUpperCase()}</p>
-            </LuxuryReveal>
+        <div className="editorial-grid">
+          <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
+              <LuxuryReveal y={14}>
+                <p className="eyebrow text-antique-gold">{data.foodSection.eyebrow}</p>
+              </LuxuryReveal>
+              <MaskedEditorialLines
+                as="h2"
+                text={data.foodSection.headline}
+                maxCharsPerLine={26}
+                className="t-h2 mt-3 text-balance text-ink md:mt-4"
+              />
+            </div>
 
-            <MaskedEditorialLines
-              as="h2"
-              text={`Hospitality composed with care for your ${resolvedTitle.toLowerCase()}.`}
-              maxCharsPerLine={28}
-              className="t-h2 mt-4 text-balance text-ink"
-            />
-
-            <LuxuryReveal delay={0.08}>
-              <p className="t-body mt-5 max-w-xl text-ink/70">{data.closing.body}</p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-6">
-                <MagneticControl>
-                  <Link
-                    to={data.closing.cta.to}
-                    search={data.closing.cta.search}
-                    className="t-button group inline-flex min-h-[50px] items-center gap-3.5 bg-ink px-8 py-3.5 font-semibold text-ivory transition-colors duration-300 hover:bg-antique-gold"
-                  >
-                    <span>{data.closing.cta.label}</span>
-                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
-                </MagneticControl>
-
+            <LuxuryReveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
+              <p className="t-body text-ink/72">{data.foodSection.paragraphs[0]}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-6">
                 <Link
-                  to="/menu"
-                  className="group inline-flex min-h-[46px] items-center gap-2 border-b border-ink/25 pb-1 text-[11.5px] uppercase tracking-[0.16em] text-ink/85 transition-colors hover:border-antique-gold hover:text-antique-gold"
+                  to={data.foodSection.linkTo}
+                  className="group inline-flex min-h-[44px] items-center gap-2 border-b border-ink pb-1 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
                 >
-                  <span>Browse full Menu</span>
-                  <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                  <span>{data.foodSection.linkLabel}</span>
+                  <ArrowRight
+                    className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </Link>
+
+                <button
+                  type="button"
+                  onClick={() => setLightboxState({ source: "dishes", index: 0 })}
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ink/65 transition-colors hover:text-antique-gold"
+                >
+                  <span>Open dish viewer ({driveMedia.signatureDishes.length})</span>
+                </button>
               </div>
             </LuxuryReveal>
           </div>
 
-          <div className="lg:col-span-5 lg:col-start-8">
-            <EditorialMediaPlate
-              src={closingFeaturePhoto.src}
-              alt={closingFeaturePhoto.alt}
-              aspectClass="aspect-[16/10]"
-              figureCode="FIG. 01"
-              caption={resolvedTitle}
-              metaRight="DIAMOND EVENTS"
+          {/* Initial 3-dish slice across all viewports */}
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3 lg:mt-12 lg:gap-7">
+            {dishSlices.initial.map((dish, idx) => renderDishCard(dish, idx))}
+          </div>
+
+          {/* Accessible disclosure revealing the remaining dishes cleanly */}
+          {dishSlices.hasOverflow ? (
+            <EditorialDisclosure
+              label={`Show all ${driveMedia.signatureDishes.length} curated dishes`}
+              openLabel="Show fewer dishes"
+              tone="light"
+              className="mt-6"
+            >
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 lg:gap-7">
+                {dishSlices.overflow.map((dish, idx) =>
+                  renderDishCard(dish, dishSlices.initial.length + idx),
+                )}
+              </div>
+            </EditorialDisclosure>
+          ) : null}
+        </div>
+      </section>
+
+      {/* =====================================================================
+       * CHAPTER 4: DOCUMENTARY ATMOSPHERE PHOTO + SERVICE RHYTHM PILLARS
+       * ===================================================================== */}
+      <section
+        ref={spotlightRef}
+        data-header-theme="light"
+        data-testid="occasion-event-gallery"
+        className="border-t border-ink/10 bg-ivory py-12 text-ink md:py-22 lg:py-24"
+      >
+        <div className="editorial-grid grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+          <div className="relative lg:col-span-6">
+            <div className="relative pb-8 sm:pr-8">
+              <button
+                type="button"
+                onClick={() => setLightboxState({ source: "atmosphere", index: 0 })}
+                aria-label={`Inspect ${spotlightPhoto.caption}`}
+                className="group relative block w-full cursor-pointer overflow-hidden bg-linen text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              >
+                <img
+                  src={spotlightPhoto.src}
+                  alt={spotlightPhoto.alt}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="aspect-[16/11] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:aspect-[4/4.2]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute right-4 top-4 flex size-9 items-center justify-center bg-ink/80 text-ivory transition-opacity duration-200 md:opacity-0 md:group-hover:opacity-100"
+                >
+                  <Expand className="size-3.5" />
+                </span>
+              </button>
+
+              <motion.div
+                style={{ y: plaqueY }}
+                className="relative -mt-10 ml-auto w-[86%] bg-ink px-5 py-5 text-ivory shadow-[0_20px_48px_-24px_rgba(24,27,22,0.5)] sm:absolute sm:bottom-0 sm:right-0 sm:mt-0 sm:w-[58%] sm:px-7 sm:py-7"
+              >
+                <p className="font-display text-[1.2rem] font-normal uppercase leading-[1.22] tracking-[0.04em] text-ivory sm:text-[1.4rem]">
+                  {plaqueHeadline}
+                </p>
+              </motion.div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 lg:pl-4">
+            <LuxuryReveal y={14}>
+              <p className="eyebrow text-antique-gold">{data.approach.eyebrow}</p>
+            </LuxuryReveal>
+            <MaskedEditorialLines
+              as="h2"
+              text={data.approach.headline}
+              maxCharsPerLine={26}
+              className="t-h2 mt-3 text-balance text-ink md:mt-4"
             />
+            <p className="t-body mt-4 text-ink/72">{data.approach.paragraphs[0]}</p>
+
+            <div className="mt-7 grid grid-cols-1 gap-5 border-t border-ink/10 pt-6 sm:grid-cols-2">
+              {data.highlights.pillars.map((pillar) => (
+                <div key={pillar.title}>
+                  <div className="flex items-center gap-2.5">
+                    <PillarIcon icon={pillar.icon} />
+                    <h3 className="font-display text-[1.1rem] font-normal uppercase tracking-[0.06em] text-ink">
+                      {pillar.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2 text-[14px] leading-relaxed text-ink/70">{pillar.body}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Quiet hairline adjacent page navigation strip above SiteFooter */}
+      {/* =====================================================================
+       * CHAPTER 5: PRACTICAL FAQ, CLOSING CTA & SIBLING OCCASIONS
+       * ===================================================================== */}
+      <section
+        data-header-theme="light"
+        className="border-t border-ink/10 bg-linen py-12 text-ink md:py-22"
+      >
+        <div className="editorial-grid grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <LuxuryReveal y={14}>
+              <p className="eyebrow text-antique-gold">{data.faq.eyebrow}</p>
+              <h2 className="t-h2 mt-3 text-balance text-ink">{data.faq.headline}</h2>
+            </LuxuryReveal>
+
+            <div className="mt-6 border-t border-ink/10">
+              {data.faq.items.slice(0, 4).map((item, idx) => {
+                const isOpen = openFaqIndex === idx;
+                const buttonId = `${faqBaseId}-btn-${idx}`;
+                const panelId = `${faqBaseId}-panel-${idx}`;
+
+                return (
+                  <div key={item.question} className="border-b border-ink/10">
+                    <button
+                      id={buttonId}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                      className="flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left transition-colors duration-200 hover:text-antique-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                    >
+                      <span className="font-display text-[1.1rem] font-medium leading-snug text-ink md:text-[1.25rem]">
+                        {item.question}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="flex size-7 shrink-0 items-center justify-center text-antique-gold"
+                      >
+                        {isOpen ? <Minus className="size-3.5" /> : <Plus className="size-3.5" />}
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen ? (
+                        <motion.div
+                          id={panelId}
+                          role="region"
+                          aria-labelledby={buttonId}
+                          key={`${item.question}-answer`}
+                          initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{
+                            duration: prefersReducedMotion ? 0.01 : 0.32,
+                            ease: LUXURY_EASE,
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <p className="t-body pb-4 pr-2 text-ink/72">{item.answer}</p>
+                        </motion.div>
+                      ) : null}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="border-t border-ink/15 pt-8 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+            <p className="eyebrow text-antique-gold">BEGIN A CONVERSATION</p>
+            <h2 className="t-h2 mt-3 text-balance text-ink">{data.closing.headline}</h2>
+            <p className="t-body mt-4 text-ink/72">{data.closing.body}</p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-5">
+              <MagneticControl>
+                <Link
+                  to={data.closing.cta.to}
+                  search={data.closing.cta.search ?? {}}
+                  className="t-button group inline-flex min-h-[48px] items-center gap-3 whitespace-nowrap bg-[#735C2F] px-7 py-3.5 font-semibold text-ivory transition-colors duration-300 hover:bg-ink"
+                >
+                  <span>{data.closing.cta.label}</span>
+                  <ArrowRight
+                    className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </MagneticControl>
+
+              <Link
+                to="/menu"
+                className="inline-flex min-h-[44px] items-center gap-2 border-b border-ink/25 pb-1 text-[11px] font-medium uppercase tracking-[0.16em] text-ink/80 transition-colors hover:border-antique-gold hover:text-antique-gold"
+              >
+                <span>Browse full menu</span>
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {data.footerNav.length > 0 ? (
         <nav
           aria-label="Related event pages"
           data-header-theme="light"
-          className="border-t border-ink/10 bg-ivory py-8 text-ink"
+          className="border-t border-ink/10 bg-ivory py-6 text-ink md:py-8"
         >
-          <div className="editorial-grid flex flex-wrap items-center justify-between gap-6">
+          <div className="editorial-grid flex flex-wrap items-center justify-between gap-4">
             {data.footerNav.map((item) => (
               <Link
                 key={`${item.direction}-${item.label}`}
@@ -779,24 +703,37 @@ export function EventUnifiedTemplate({
                 }`}
               >
                 {item.direction === "Previous" ? (
-                  <ArrowLeft className="size-3.5 text-antique-gold transition-transform group-hover:-translate-x-1" />
+                  <ArrowLeft
+                    className="size-3.5 text-antique-gold transition-transform group-hover:-translate-x-1"
+                    aria-hidden="true"
+                  />
                 ) : null}
                 <span>
                   <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-antique-gold">
                     {item.direction}
                   </span>
-                  <span className="font-display text-xl font-medium text-ink group-hover:text-antique-gold">
+                  <span className="font-display text-lg font-medium text-ink group-hover:text-antique-gold md:text-xl">
                     {item.label}
                   </span>
                 </span>
                 {item.direction === "Next" ? (
-                  <ArrowRight className="size-3.5 text-antique-gold transition-transform group-hover:translate-x-1" />
+                  <ArrowRight
+                    className="size-3.5 text-antique-gold transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 ) : null}
               </Link>
             ))}
           </div>
         </nav>
       ) : null}
+
+      <EventLightbox
+        items={activeLightboxItems}
+        activeIndex={lightboxState ? lightboxState.index : null}
+        onClose={handleCloseLightbox}
+        onStep={handleStepLightbox}
+      />
     </div>
   );
 }

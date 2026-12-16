@@ -26,14 +26,14 @@ export const Route = createFileRoute("/diamond-experience")({
 
 function ExperiencePage() {
   return (
-    <main className="overflow-x-clip bg-linen text-ink">
-      <SiteHeader />
+    <main className="internal-page overflow-x-clip bg-linen text-ink">
+      <SiteHeader internal />
       <ExperienceHero />
       <ExperienceFlowSection />
       <ExperienceDifferentiatorsSection />
       <ExperienceSensesSection />
       <ExperienceSixthSenseSection />
-      <SiteFooter />
+      <SiteFooter internal />
     </main>
   );
 }

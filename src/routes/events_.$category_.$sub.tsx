@@ -59,7 +59,7 @@ export const Route = createFileRoute("/events_/$category_/$sub")({
     };
   },
   notFoundComponent: () => (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-ink px-6 text-center text-ivory">
+    <main className="internal-page flex min-h-screen flex-col items-center justify-center gap-6 bg-ink px-6 text-center text-ivory">
       <p className="eyebrow text-gold">Events</p>
       <p className="font-display text-4xl">Occasion not found.</p>
       <Link
@@ -71,7 +71,7 @@ export const Route = createFileRoute("/events_/$category_/$sub")({
     </main>
   ),
   errorComponent: () => (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-ink px-6 text-center text-ivory">
+    <main className="internal-page flex min-h-screen flex-col items-center justify-center gap-6 bg-ink px-6 text-center text-ivory">
       <p className="font-display text-3xl">Something went wrong.</p>
       <Link
         to="/events"
@@ -89,8 +89,8 @@ function SubEventPage() {
   const found = getOccasionBySlug(categorySlug, occasionSlug)!;
 
   return (
-    <main className="overflow-x-clip bg-ivory text-ink">
-      <SiteHeader light />
+    <main className="internal-page overflow-x-clip bg-ivory text-ink">
+      <SiteHeader internal light />
       <EventUnifiedTemplate
         key={`${found.category.slug}/${found.occasion.slug}`}
         categorySlug={found.category.slug}
@@ -98,7 +98,7 @@ function SubEventPage() {
         occasionTitle={found.occasion.title}
         data={buildOccasionTemplateProps(found.category, found.occasion)}
       />
-      <SiteFooter />
+      <SiteFooter internal />
     </main>
   );
 }

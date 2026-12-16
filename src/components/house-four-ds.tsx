@@ -1,5 +1,9 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useId, useMemo, useRef, useState } from "react";
 import markSvg from "@/assets/diamond-mark.svg?raw";
+import { SegmentedChapterSelect } from "@/components/editorial-controls";
+import { LUXURY_EASE } from "@/components/framer-motion-primitives";
 import { usePinned, useScrollProgress } from "@/components/internal";
 import {
   centralDInterpolatedTransform,
@@ -11,13 +15,8 @@ import {
   fourDsIntro,
   type FourDPhase,
 } from "@/lib/house-story";
+import { useClientReducedMotion } from "@/lib/use-hydrated";
 
-/**
- * Extracts exact <path d="..."> strings from the approved official Diamond emblem SVG.
- * Paths 0..12 and 15..31 remain strictly stationary; ONLY the four central D shapes
- * (path 13 = top D, path 14 clipped along its diagonal seams = right/bottom/left Ds)
- * are separated into individually controllable vector groups with stable React keys.
- */
 function parseDiamondMarkPaths(raw: string): string[] {
   const paths: string[] = [];
   const regex = /<path\s+d="([^"]+)"\s*\/>/g;
@@ -29,21 +28,17 @@ function parseDiamondMarkPaths(raw: string): string[] {
   return paths;
 }
 
-// Exact geometric centres of the 4 central D shapes in viewBox (0..1000, 0..976)
-// around the emblem centre star at (447.7, 534.8).
 const D_ORIGINS: readonly [number, number][] = [
-  [447.2, 463.2], // 0: Top D (Dish)
-  [520.0, 534.8], // 1: Right D (Detail)
-  [447.7, 608.0], // 2: Bottom D (Diversity)
-  [374.0, 534.8], // 3: Left D (Devotion)
+  [447.2, 463.2],
+  [520.0, 534.8],
+  [447.7, 608.0],
+  [374.0, 534.8],
 ];
 
-// Tight geometric clip regions isolating ONLY the Right, Bottom, and Left D letterforms
-// inside path 14 while cleanly excluding the two ornamental diagonal corner joins at y > 589.5.
 const JOINED_D_WEDGES: Record<number, string> = {
-  1: "472,472 576,472 576,589.5 504,589.5 472,566", // Right D (Detail)
-  2: "392,590 424,565 472,565 503,590 503,658 392,658", // Bottom D (Diversity)
-  3: "322,472 424,472 424,566 392,589.5 322,589.5", // Left D (Devotion)
+  1: "472,472 576,472 576,589.5 504,589.5 472,566",
+  2: "392,590 424,565 472,565 503,590 503,658 392,658",
+  3: "322,472 424,472 424,566 392,589.5 322,589.5",
 };
 
 function DiamondEmblemVector({
@@ -74,7 +69,6 @@ function DiamondEmblemVector({
   const maxWeight = Math.max(...weights);
   const isComposed = phase === "intro" || phase === "resolved";
 
-  // Smoothly track the spotlight aura centre towards whichever D has weight > 0
   const auraCenter = useMemo(() => {
     let cx = 447.7;
     let cy = 534.8;
@@ -98,9 +92,7 @@ function DiamondEmblemVector({
     dDataAttrs[`data-d-${idx}-active`] = String(phase === idx);
   });
 
-  // Outer wreath stays calm and complete when composed, dims gently when a D steps forward
   const outerOpacity = 0.94 - 0.44 * maxWeight;
-  // Subtle recessed socket outline of the resting 4 Ds only fades in while a D lifts out
   const socketOpacity = 0.18 * maxWeight;
 
   return (
@@ -116,33 +108,28 @@ function DiamondEmblemVector({
       className="h-full w-full overflow-visible select-none"
     >
       <defs>
-        {/* Resting brushed antique-warm gold for the complete emblem */}
         <linearGradient id={`${uid}-gold-base`} x1="12%" y1="8%" x2="88%" y2="92%">
           <stop offset="0%" stopColor="#DFBA72" />
           <stop offset="48%" stopColor="#C1984C" />
           <stop offset="100%" stopColor="#9E7832" />
         </linearGradient>
 
-        {/* High-contrast luminous champagne gold for the emerging central D */}
         <linearGradient id={`${uid}-gold-active`} x1="15%" y1="5%" x2="85%" y2="95%">
           <stop offset="0%" stopColor="#FFF5D6" />
           <stop offset="45%" stopColor="#EAC16C" />
           <stop offset="100%" stopColor="#C1984C" />
         </linearGradient>
 
-        {/* Restrained ambient glow behind the currently emerging central D */}
         <radialGradient id={`${uid}-active-aura`} cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#D9AE5B" stopOpacity="0.34" />
           <stop offset="56%" stopColor="#C1984C" stopOpacity="0.1" />
           <stop offset="100%" stopColor="#C1984C" stopOpacity="0" />
         </radialGradient>
 
-        {/* Dimensional elevation shadow when a central D steps forward */}
         <filter id={`${uid}-lift-shadow`} x="-45%" y="-45%" width="190%" height="190%">
           <feDropShadow dx="0" dy="14" stdDeviation="16" floodColor="#070907" floodOpacity="0.88" />
         </filter>
 
-        {/* Exact seam wedges isolating Right, Bottom, and Left Ds from path 14 */}
         {[1, 2, 3].map((idx) => (
           <clipPath key={idx} id={`${uid}-wedge-${idx}`} clipPathUnits="userSpaceOnUse">
             <polygon points={JOINED_D_WEDGES[idx]} />
@@ -150,7 +137,6 @@ function DiamondEmblemVector({
         ))}
       </defs>
 
-      {/* Ambient glow behind the emerging D (gentle warm halo when composed) */}
       <circle
         cx={auraCenter[0]}
         cy={auraCenter[1]}
@@ -159,7 +145,6 @@ function DiamondEmblemVector({
         opacity={0.42 + 0.58 * maxWeight}
       />
 
-      {/* Stationary outer wreath, ornate flourishes, and central diamond star (never moved) */}
       <g
         data-emblem-stationary=""
         transform="translate(0, 976) scale(0.1, -0.1)"
@@ -171,7 +156,6 @@ function DiamondEmblemVector({
         ))}
       </g>
 
-      {/* Faint resting socket silhouette revealed only while a D steps forward */}
       <g
         aria-hidden="true"
         transform="translate(0, 976) scale(0.1, -0.1)"
@@ -182,7 +166,6 @@ function DiamondEmblemVector({
         <path d={joinedDPath} />
       </g>
 
-      {/* Four individually separated central Ds with stable React keys (zero remount flicker) */}
       {([0, 1, 2, 3] as const).map((idx) => {
         const w = weights[idx] ?? 0;
         const t = centralDInterpolatedTransform(idx, w, maxWeight);
@@ -210,9 +193,7 @@ function DiamondEmblemVector({
           >
             <g clipPath={clipUrl}>
               <g transform="translate(0, 976) scale(0.1, -0.1)">
-                {/* Resting brushed gold base */}
                 <path d={dPath} fill={`url(#${uid}-gold-base)`} />
-                {/* Luminous champagne gold & bright rim smoothly blended in by emergence weight w */}
                 <path
                   d={dPath}
                   fill={`url(#${uid}-gold-active)`}
@@ -231,132 +212,27 @@ function DiamondEmblemVector({
 }
 
 /**
- * Computes continuous 0..1 progress anchored directly to the DOM positions of the
- * 4 mobile principle cards + closing block relative to the reading line directly
- * beneath the sticky emblem, guaranteeing exact 1:1 lock on phones.
+ * Desktop (>= 1024px, motion allowed): Pinned interactive scroll stage highlighting each D in the emblem.
+ * Mobile / Reduced motion: Crisp single-screen interactive 4-D selector (replaces 245svh scroll gate).
  */
-function useMobileTrackProgress(
-  cardRefs: React.RefObject<(HTMLElement | null)[]>,
-  completeRef: React.RefObject<HTMLDivElement | null>,
-  stickyRef: React.RefObject<HTMLDivElement | null>,
-  enabled: boolean,
-) {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    if (!enabled) return;
-    let raf = 0;
-    const measure = () => {
-      raf = 0;
-      const cards = cardRefs.current;
-      const first = cards[0];
-      if (!first) return;
-      const stickyBottom = stickyRef.current
-        ? stickyRef.current.getBoundingClientRect().bottom
-        : window.innerHeight * 0.36;
-      // Anchor sits right below the sticky emblem where the active principle heading lands
-      const anchorY = stickyBottom + 48;
-
-      const anchors: { y: number; p: number }[] = [];
-      const firstTop = first.getBoundingClientRect().top;
-      anchors.push({ y: firstTop - 160, p: 0 });
-      const midpoints = [0.195, 0.385, 0.575, 0.765];
-      cards.forEach((card, i) => {
-        if (card) {
-          const r = card.getBoundingClientRect();
-          anchors.push({ y: r.top + Math.min(48, r.height * 0.25), p: midpoints[i] ?? 0.5 });
-        }
-      });
-      if (completeRef.current) {
-        const cr = completeRef.current.getBoundingClientRect();
-        anchors.push({ y: cr.top + 24, p: 0.96 });
-      }
-
-      let next = 0;
-      const firstAnchor = anchors[0];
-      const lastAnchor = anchors[anchors.length - 1];
-      if (firstAnchor && anchorY <= firstAnchor.y) {
-        next = firstAnchor.p;
-      } else if (lastAnchor && anchorY >= lastAnchor.y) {
-        next = lastAnchor.p;
-      } else {
-        for (let i = 0; i < anchors.length - 1; i++) {
-          const a = anchors[i];
-          const b = anchors[i + 1];
-          if (a && b && anchorY >= a.y && anchorY <= b.y) {
-            const span = Math.max(1, b.y - a.y);
-            const t = (anchorY - a.y) / span;
-            next = a.p + (b.p - a.p) * t;
-            break;
-          }
-        }
-      }
-
-      const clamped = Math.min(1, Math.max(0, next));
-      setProgress((prev) => (Math.abs(prev - clamped) > 0.002 ? clamped : prev));
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(measure);
-    };
-    measure();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, [cardRefs, completeRef, stickyRef, enabled]);
-
-  return progress;
-}
-
 export function HouseFourDs() {
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const mobileTrackRef = useRef<HTMLDivElement>(null);
-  const mobileStickyRef = useRef<HTMLDivElement>(null);
-  const mobileCompleteRef = useRef<HTMLDivElement>(null);
-  const mobileCardRefs = useRef<(HTMLElement | null)[]>([]);
-
   const desktopScrollDriven = usePinned(1024);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [manualPhase, setManualPhase] = useState<FourDPhase>("intro");
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
+  const reducedMotion = useClientReducedMotion();
+  const [mobileSelected, setMobileSelected] = useState<0 | 1 | 2 | 3>(0);
 
   const desktopProgress = useScrollProgress(wrapperRef, desktopScrollDriven);
-  const mobileScrollDriven = !desktopScrollDriven && !reducedMotion;
-  const mobileProgress = useMobileTrackProgress(
-    mobileCardRefs,
-    mobileCompleteRef,
-    mobileStickyRef,
-    mobileScrollDriven,
-  );
-
   const effectiveProgress = desktopScrollDriven
     ? desktopProgress
-    : mobileScrollDriven
-      ? mobileProgress
-      : FOUR_D_PHASE_MIDPOINTS[manualPhase];
+    : FOUR_D_PHASE_MIDPOINTS[mobileSelected];
 
-  const phase: FourDPhase = fourDPhase(effectiveProgress);
+  const phase: FourDPhase = desktopScrollDriven ? fourDPhase(effectiveProgress) : mobileSelected;
   const activeIdea = typeof phase === "number" ? fourDIdeas[phase] : null;
   const isIntro = phase === "intro";
   const isResolved = phase === "resolved";
 
   const selectPhase = (target: FourDPhase) => {
-    if (reducedMotion) {
-      setManualPhase(target);
-      return;
-    }
-    if (desktopScrollDriven) {
+    if (desktopScrollDriven && !reducedMotion) {
       const el = wrapperRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -366,27 +242,112 @@ export function HouseFourDs() {
       window.scrollTo({ top: targetY, behavior: "smooth" });
       return;
     }
-    // Mobile: scroll smoothly so the card sits directly below the sticky emblem
     if (typeof target === "number") {
-      const card = mobileCardRefs.current[target];
-      if (card) {
-        const stickyBottom = mobileStickyRef.current
-          ? mobileStickyRef.current.getBoundingClientRect().bottom
-          : window.innerHeight * 0.36;
-        const rect = card.getBoundingClientRect();
-        const targetY = window.scrollY + rect.top - (stickyBottom + 24);
-        window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
-      }
-    } else if (target === "intro" && wrapperRef.current) {
-      const top = window.scrollY + wrapperRef.current.getBoundingClientRect().top - 64;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    } else if (target === "resolved" && mobileTrackRef.current) {
-      const rect = mobileTrackRef.current.getBoundingClientRect();
-      const targetY = window.scrollY + rect.bottom - window.innerHeight * 0.55;
-      window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+      setMobileSelected(target);
     }
   };
 
+  if (!desktopScrollDriven) {
+    const mobileIdea = fourDIdeas[mobileSelected] ?? fourDIdeas[0]!;
+    const tabItems = fourDIdeas.map((idea, idx) => ({
+      id: String(idx),
+      prefix: idea.index,
+      label: idea.name,
+    }));
+
+    return (
+      <section
+        data-header-theme="dark"
+        data-four-ds=""
+        data-phase={String(mobileSelected)}
+        data-active-d={mobileSelected}
+        className="border-t border-ivory/15 bg-ink py-12 text-ivory md:py-16"
+      >
+        <div className="editorial-grid w-full">
+          <div className="flex items-baseline justify-between gap-4 border-b border-ivory/14 pb-4">
+            <div>
+              <p className="eyebrow text-gold">{fourDsIntro.eyebrow}</p>
+              <h2 className="mt-2 font-display text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.06] text-ivory">
+                {fourDsIntro.headlineLines.join(" ")}
+              </h2>
+            </div>
+            <span className="t-num shrink-0 text-xs text-gold">{mobileIdea.index} / 04</span>
+          </div>
+
+          <div className="my-5 flex flex-col items-center">
+            <div
+              data-emblem-container=""
+              className="relative aspect-square w-[min(56vw,216px)] sm:w-[250px]"
+            >
+              <DiamondEmblemVector
+                progress={FOUR_D_PHASE_MIDPOINTS[mobileSelected]}
+                phase={mobileSelected}
+                reducedMotion={reducedMotion}
+                onSelectD={(idx) => setMobileSelected(idx)}
+              />
+            </div>
+          </div>
+
+          <SegmentedChapterSelect
+            items={tabItems}
+            activeId={String(mobileSelected)}
+            onSelect={(id) => setMobileSelected(Number(id) as 0 | 1 | 2 | 3)}
+            ariaLabel="The Four Ds of Diamond"
+            layoutId="house-four-ds-mobile-tab"
+            tone="dark"
+          />
+
+          <div aria-live="polite" className="mt-5 min-h-[156px]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.article
+                key={mobileIdea.name}
+                initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: reducedMotion ? 0.01 : 0.28, ease: LUXURY_EASE }}
+                data-mobile-d-card={mobileSelected}
+              >
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="font-display text-[1.65rem] font-normal leading-tight text-ivory">
+                    <span className="text-gold">{mobileIdea.name}</span> — {mobileIdea.sub}
+                  </h3>
+                </div>
+                <p className="t-body mt-2.5 text-ivory/80">{mobileIdea.body}</p>
+              </motion.article>
+            </AnimatePresence>
+          </div>
+
+          <div className="mt-5 flex items-center justify-between border-t border-ivory/14 pt-4">
+            <button
+              type="button"
+              onClick={() => setMobileSelected(((mobileSelected + 3) % 4) as 0 | 1 | 2 | 3)}
+              aria-label="Previous D principle"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-ivory/22 px-3.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:border-gold hover:text-gold"
+            >
+              <ArrowLeft className="size-3.5" aria-hidden="true" />
+              <span>Previous</span>
+            </button>
+
+            <span className="text-[10.5px] uppercase tracking-[0.16em] text-ivory/50">
+              Tap emblem or tabs
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setMobileSelected(((mobileSelected + 1) % 4) as 0 | 1 | 2 | 3)}
+              aria-label="Next D principle"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-ivory/22 px-3.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:border-gold hover:text-gold"
+            >
+              <span>Next</span>
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  /* DESKTOP STICKY SCROLL-DRIVEN STAGE (>= 1024px) */
   return (
     <section
       ref={wrapperRef}
@@ -394,196 +355,25 @@ export function HouseFourDs() {
       data-four-ds=""
       data-phase={String(phase)}
       data-active-d={typeof phase === "number" ? phase : isResolved ? 4 : -1}
-      className={`relative border-t border-ivory/15 bg-ink text-ivory ${
-        desktopScrollDriven ? "house-four-ds-scroll" : "py-14 md:py-16"
-      }`}
+      className="house-four-ds-scroll relative border-t border-ivory/15 bg-ink text-ivory"
     >
-      {/* DESKTOP STICKY SCROLL-DRIVEN STAGE (>= 1024px) */}
-      {desktopScrollDriven ? (
-        <div className="house-four-ds-stage sticky top-0 flex items-center">
-          <div className="editorial-grid w-full">
-            <div className="grid grid-cols-12 items-center gap-8">
-              {/* LEFT: 3 Columns — Title & Interactive Phase Index */}
-              <div className="col-span-3">
-                <p className="eyebrow text-gold">{fourDsIntro.eyebrow}</p>
-                <h2 className="mt-4 text-ivory">
-                  {fourDsIntro.headlineLines.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </h2>
+      <div className="house-four-ds-stage sticky top-0 flex items-center">
+        <div className="editorial-grid w-full">
+          <div className="grid grid-cols-12 items-center gap-8">
+            <div className="col-span-3">
+              <p className="eyebrow text-gold">{fourDsIntro.eyebrow}</p>
+              <h2 className="mt-4 text-ivory">
+                {fourDsIntro.headlineLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </h2>
 
-                <div
-                  role="tablist"
-                  aria-label="The Four Ds of Diamond"
-                  className="mt-7 flex flex-col gap-1.5 border-t border-ivory/15 pt-5"
-                >
-                  {fourDIdeas.map((idea, idx) => {
-                    const isCurrent = phase === idx;
-                    return (
-                      <button
-                        key={idea.name}
-                        type="button"
-                        role="tab"
-                        aria-selected={isCurrent}
-                        onClick={() => selectPhase(idx as 0 | 1 | 2 | 3)}
-                        className={`group flex items-center justify-between py-1.5 text-left transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
-                          isCurrent ? "text-gold" : "text-ivory/50 hover:text-ivory/85"
-                        }`}
-                      >
-                        <span className="flex items-center gap-3">
-                          <span className="t-num">{idea.index}</span>
-                          <span className="font-sans text-[13px] font-medium uppercase tracking-[0.06em]">
-                            {idea.name}
-                          </span>
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className={`h-px transition-all duration-300 ${
-                            isCurrent ? "w-8 bg-gold" : "w-3 bg-ivory/20 group-hover:w-5"
-                          }`}
-                        />
-                      </button>
-                    );
-                  })}
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={isResolved}
-                    onClick={() => selectPhase("resolved")}
-                    className={`mt-1 flex items-center justify-between border-t border-ivory/15 pt-2.5 text-left transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
-                      isResolved ? "text-gold" : "text-ivory/45 hover:text-ivory/80"
-                    }`}
-                  >
-                    <span className="font-sans text-[12px] font-medium uppercase tracking-[0.08em]">
-                      Complete Mark
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={`h-px transition-all duration-300 ${
-                        isResolved ? "w-8 bg-gold" : "w-3 bg-ivory/20"
-                      }`}
-                    />
-                  </button>
-                </div>
-              </div>
-
-              {/* CENTRE: 5 Columns — Large Official Diamond Emblem */}
-              <div className="col-span-5 flex flex-col items-center justify-center">
-                <div
-                  data-emblem-container=""
-                  className="relative aspect-square h-[min(62svh,500px)] w-[min(62svh,500px)] max-w-full"
-                >
-                  <DiamondEmblemVector
-                    progress={effectiveProgress}
-                    phase={phase}
-                    reducedMotion={reducedMotion}
-                    onSelectD={(idx) => selectPhase(idx)}
-                  />
-                </div>
-              </div>
-
-              {/* RIGHT: 4 Columns — Synced Principle Editorial Copy & 4-Step Progress */}
-              <div className="col-span-4">
-                <div aria-live="polite" className="min-h-[290px] border-l border-ivory/15 pl-8">
-                  {activeIdea ? (
-                    <article key={activeIdea.name} className="house-d-panel-enter">
-                      <p className="t-num tracking-[0.14em] text-gold">
-                        {activeIdea.index} / 04
-                      </p>
-                      <h3 className="house-d-heading mt-3 font-display font-normal text-ivory">
-                        {activeIdea.name}
-                      </h3>
-                      <p className="t-lead mt-3 text-gold">{activeIdea.sub}</p>
-                      <p className="t-body mt-4 text-ivory/80">{activeIdea.body}</p>
-                    </article>
-                  ) : isIntro ? (
-                    <article key="intro" className="house-d-panel-enter">
-                      <p className="t-num tracking-[0.14em] text-gold">THE MARK · COMPOSED</p>
-                      <h3 className="house-d-heading mt-3 font-display font-normal text-ivory">
-                        {fourDsIntro.introTitle}
-                      </h3>
-                      <p className="t-body mt-4 text-ivory/80">{fourDsIntro.introBody}</p>
-                    </article>
-                  ) : (
-                    <article key="resolved" className="house-d-panel-enter">
-                      <p className="t-num tracking-[0.14em] text-gold">04 / 04 · COMPLETE</p>
-                      <h3 className="house-d-heading mt-3 font-display font-normal text-ivory">
-                        {fourDsIntro.resolutionTitle}
-                      </h3>
-                      <p className="t-body mt-4 text-ivory/80">{fourDsIntro.resolutionBody}</p>
-                    </article>
-                  )}
-
-                  <div className="mt-7 border-t border-ivory/15 pt-5">
-                    <div className="grid grid-cols-4 gap-2" aria-hidden="true">
-                      {fourDIdeas.map((idea, idx) => {
-                        const filled = isResolved || (typeof phase === "number" && idx <= phase);
-                        const current = phase === idx;
-                        return (
-                          <div key={idea.name} className="space-y-1.5">
-                            <div className="h-[2px] w-full overflow-hidden bg-ivory/15">
-                              <div
-                                className="h-full origin-left bg-gold transition-transform duration-300"
-                                style={{ transform: filled ? "scaleX(1)" : "scaleX(0)" }}
-                              />
-                            </div>
-                            <span
-                              className={`block font-sans text-[11px] uppercase tracking-[0.06em] transition-colors duration-200 ${
-                                current || isResolved ? "text-gold" : "text-ivory/40"
-                              }`}
-                            >
-                              {idea.name}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : (
-        /* MOBILE & TABLET SEQUENTIAL SCROLL-DRIVEN STAGE (< 1024px) */
-        <div className="w-full">
-          <div className="editorial-grid pb-6">
-            <p className="eyebrow text-gold">{fourDsIntro.eyebrow}</p>
-            <h2 className="mt-3 text-ivory">
-              {fourDsIntro.headlineLines.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </h2>
-            <p className="t-body mt-3 text-ivory/75">{fourDsIntro.introBody}</p>
-          </div>
-
-          {/* Sticky Emblem Stage stays visible while scrolling through Dish -> Detail -> Diversity -> Devotion */}
-          <div
-            ref={mobileStickyRef}
-            className="sticky top-[56px] z-20 border-y border-ivory/15 bg-ink/95 py-4 backdrop-blur-sm"
-          >
-            <div className="editorial-grid flex flex-col items-center">
-              <div
-                data-emblem-container=""
-                className="relative aspect-square w-[196px] sm:w-[230px]"
-              >
-                <DiamondEmblemVector
-                  progress={effectiveProgress}
-                  phase={phase}
-                  reducedMotion={reducedMotion}
-                  onSelectD={(idx) => selectPhase(idx)}
-                />
-              </div>
-
-              {/* Compact direct-jump controls + live active state */}
               <div
                 role="tablist"
                 aria-label="The Four Ds of Diamond"
-                className="mt-3 grid w-full max-w-md grid-cols-4 gap-1.5"
+                className="mt-7 flex flex-col gap-1.5 border-t border-ivory/15 pt-5"
               >
                 {fourDIdeas.map((idea, idx) => {
                   const isCurrent = phase === idx;
@@ -594,58 +384,120 @@ export function HouseFourDs() {
                       role="tab"
                       aria-selected={isCurrent}
                       onClick={() => selectPhase(idx as 0 | 1 | 2 | 3)}
-                      className={`min-h-[40px] border px-2 py-1.5 text-center font-sans text-[11px] font-medium uppercase tracking-[0.06em] transition-colors ${
-                        isCurrent
-                          ? "border-gold bg-gold text-ink"
-                          : "border-ivory/18 text-ivory/70 hover:border-gold/60"
+                      className={`group flex min-h-[40px] cursor-pointer items-center justify-between py-1.5 text-left transition-colors duration-200 ${
+                        isCurrent ? "text-gold" : "text-ivory/50 hover:text-ivory/85"
                       }`}
                     >
-                      {idea.name}
+                      <span className="flex items-center gap-3">
+                        <span className="t-num">{idea.index}</span>
+                        <span className="font-sans text-[13px] font-medium uppercase tracking-[0.06em]">
+                          {idea.name}
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`h-px transition-all duration-300 ${
+                          isCurrent ? "w-8 bg-gold" : "w-3 bg-ivory/20 group-hover:w-5"
+                        }`}
+                      />
                     </button>
                   );
                 })}
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isResolved}
+                  onClick={() => selectPhase("resolved")}
+                  className={`mt-1 flex min-h-[40px] cursor-pointer items-center justify-between border-t border-ivory/15 pt-2.5 text-left transition-colors duration-200 ${
+                    isResolved ? "text-gold" : "text-ivory/45 hover:text-ivory/80"
+                  }`}
+                >
+                  <span className="font-sans text-[12px] font-medium uppercase tracking-[0.08em]">
+                    Complete Mark
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`h-px transition-all duration-300 ${
+                      isResolved ? "w-8 bg-gold" : "w-3 bg-ivory/20"
+                    }`}
+                  />
+                </button>
               </div>
             </div>
-          </div>
 
-          {/* Scrollable sequential principle chapters driving the sticky emblem above */}
-          <div ref={mobileTrackRef} className="editorial-grid pt-6">
-            <div className="space-y-4">
-              {fourDIdeas.map((idea, idx) => {
-                const isCurrent = phase === idx;
-                return (
-                  <article
-                    key={idea.name}
-                    ref={(el) => {
-                      mobileCardRefs.current[idx] = el;
-                    }}
-                    data-mobile-d-card={idx}
-                    className={`border-b border-ivory/15 py-6 transition-opacity duration-300 ${
-                      isCurrent || isResolved || reducedMotion ? "opacity-100" : "opacity-65"
-                    }`}
-                  >
-                    <p className="t-num tracking-[0.14em] text-gold">
-                      {idea.index} / 04 · {idea.name}
-                    </p>
-                    <h3 className="mt-2 font-display text-[1.7rem] font-normal leading-[1.12] text-ivory">
-                      {idea.sub}
+            <div className="col-span-5 flex flex-col items-center justify-center">
+              <div
+                data-emblem-container=""
+                className="relative aspect-square h-[min(62svh,500px)] w-[min(62svh,500px)] max-w-full"
+              >
+                <DiamondEmblemVector
+                  progress={effectiveProgress}
+                  phase={phase}
+                  reducedMotion={reducedMotion}
+                  onSelectD={(idx) => selectPhase(idx)}
+                />
+              </div>
+            </div>
+
+            <div className="col-span-4">
+              <div aria-live="polite" className="min-h-[290px] border-l border-ivory/15 pl-8">
+                {activeIdea ? (
+                  <article key={activeIdea.name} className="house-d-panel-enter">
+                    <p className="t-num tracking-[0.14em] text-gold">{activeIdea.index} / 04</p>
+                    <h3 className="house-d-heading mt-3 font-display font-normal text-ivory">
+                      {activeIdea.name}
                     </h3>
-                    <p className="t-body mt-2.5 text-ivory/80">{idea.body}</p>
+                    <p className="t-lead mt-3 text-gold">{activeIdea.sub}</p>
+                    <p className="t-body mt-4 text-ivory/80">{activeIdea.body}</p>
                   </article>
-                );
-              })}
+                ) : isIntro ? (
+                  <article key="intro" className="house-d-panel-enter">
+                    <p className="t-num tracking-[0.14em] text-gold">THE MARK · COMPOSED</p>
+                    <h3 className="house-d-heading mt-3 font-display font-normal text-ivory">
+                      {fourDsIntro.introTitle}
+                    </h3>
+                    <p className="t-body mt-4 text-ivory/80">{fourDsIntro.introBody}</p>
+                  </article>
+                ) : (
+                  <article key="resolved" className="house-d-panel-enter">
+                    <p className="t-num tracking-[0.14em] text-gold">04 / 04 · COMPLETE</p>
+                    <h3 className="house-d-heading mt-3 font-display font-normal text-ivory">
+                      {fourDsIntro.resolutionTitle}
+                    </h3>
+                    <p className="t-body mt-4 text-ivory/80">{fourDsIntro.resolutionBody}</p>
+                  </article>
+                )}
 
-              <div ref={mobileCompleteRef} className="pb-2 pt-4">
-                <p className="t-num tracking-[0.14em] text-gold">04 / 04 · COMPLETE</p>
-                <p className="mt-2 font-display text-[1.45rem] leading-[1.2] text-ivory">
-                  {fourDsIntro.resolutionTitle}
-                </p>
-                <p className="t-body mt-2 text-ivory/75">{fourDsIntro.resolutionBody}</p>
+                <div className="mt-7 border-t border-ivory/15 pt-5">
+                  <div className="grid grid-cols-4 gap-2" aria-hidden="true">
+                    {fourDIdeas.map((idea, idx) => {
+                      const filled = isResolved || (typeof phase === "number" && idx <= phase);
+                      const current = phase === idx;
+                      return (
+                        <div key={idea.name} className="space-y-1.5">
+                          <div className="h-[2px] w-full overflow-hidden bg-ivory/15">
+                            <div
+                              className="h-full origin-left bg-gold transition-transform duration-300"
+                              style={{ transform: filled ? "scaleX(1)" : "scaleX(0)" }}
+                            />
+                          </div>
+                          <span
+                            className={`block font-sans text-[11px] uppercase tracking-[0.06em] transition-colors duration-200 ${
+                              current || isResolved ? "text-gold" : "text-ivory/40"
+                            }`}
+                          >
+                            {idea.name}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }

@@ -30,7 +30,14 @@ function createStonewareTexture(maxAnisotropy: number): THREE.CanvasTexture {
   canvas.height = size;
   const ctx = canvas.getContext("2d")!;
 
-  const grad = ctx.createRadialGradient(size * 0.5, size * 0.5, 24, size * 0.5, size * 0.5, size * 0.52);
+  const grad = ctx.createRadialGradient(
+    size * 0.5,
+    size * 0.5,
+    24,
+    size * 0.5,
+    size * 0.5,
+    size * 0.52,
+  );
   grad.addColorStop(0, "#EFEAE0");
   grad.addColorStop(0.68, "#E5DEC9");
   grad.addColorStop(0.92, "#D8CEB9");
@@ -77,7 +84,14 @@ function createTableSurfaceTexture(maxAnisotropy: number): THREE.CanvasTexture {
   canvas.height = size;
   const ctx = canvas.getContext("2d")!;
 
-  const grad = ctx.createRadialGradient(size * 0.5, size * 0.5, 30, size * 0.5, size * 0.5, size * 0.55);
+  const grad = ctx.createRadialGradient(
+    size * 0.5,
+    size * 0.5,
+    30,
+    size * 0.5,
+    size * 0.5,
+    size * 0.55,
+  );
   grad.addColorStop(0, "#242722");
   grad.addColorStop(0.6, "#1B1E19");
   grad.addColorStop(1, "#141613");
@@ -95,7 +109,8 @@ function createTableSurfaceTexture(maxAnisotropy: number): THREE.CanvasTexture {
     const y = rand() * size;
     const w = 1 + rand() * 3;
     const alpha = 0.025 + rand() * 0.045;
-    ctx.fillStyle = rand() > 0.5 ? `rgba(244, 240, 232, ${alpha})` : `rgba(8, 10, 8, ${alpha * 1.4})`;
+    ctx.fillStyle =
+      rand() > 0.5 ? `rgba(244, 240, 232, ${alpha})` : `rgba(8, 10, 8, ${alpha * 1.4})`;
     ctx.fillRect(x, y, w, 1);
   }
 
@@ -202,8 +217,16 @@ function buildCulinaryDish(castShadow: boolean): { group: THREE.Group; refs: Dis
 
   // 2. Two seared spiced medallions (primary foundation)
   const medallionsGroup = new THREE.Group();
-  const medBaseMat = new THREE.MeshStandardMaterial({ color: 0x7e4824, roughness: 0.68, metalness: 0.02 });
-  const medCrustMat = new THREE.MeshStandardMaterial({ color: 0x4c2914, roughness: 0.55, metalness: 0.02 });
+  const medBaseMat = new THREE.MeshStandardMaterial({
+    color: 0x7e4824,
+    roughness: 0.68,
+    metalness: 0.02,
+  });
+  const medCrustMat = new THREE.MeshStandardMaterial({
+    color: 0x4c2914,
+    roughness: 0.55,
+    metalness: 0.02,
+  });
   const medallionSpecs: [number, number, number, number][] = [
     [-0.19, WELL_Y + 0.022, 0.09, 0.21],
     [0.18, WELL_Y + 0.022, -0.07, 0.19],
@@ -214,7 +237,10 @@ function buildCulinaryDish(castShadow: boolean): { group: THREE.Group; refs: Dis
     body.position.y = 0.055;
     body.castShadow = castShadow;
     body.receiveShadow = true;
-    const sear = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.88, rad * 0.94, 0.016, 24), medCrustMat);
+    const sear = new THREE.Mesh(
+      new THREE.CylinderGeometry(rad * 0.88, rad * 0.94, 0.016, 24),
+      medCrustMat,
+    );
     sear.position.y = 0.112;
     mGroup.add(body, sear);
     mGroup.position.set(mx, my, mz);
@@ -231,7 +257,11 @@ function buildCulinaryDish(castShadow: boolean): { group: THREE.Group; refs: Dis
     clearcoat: 0.65,
     clearcoatRoughness: 0.18,
   });
-  const floretMat = new THREE.MeshStandardMaterial({ color: 0x9b5a28, roughness: 0.62, metalness: 0.02 });
+  const floretMat = new THREE.MeshStandardMaterial({
+    color: 0x9b5a28,
+    roughness: 0.62,
+    metalness: 0.02,
+  });
   const cubeSpecs: [number, number, number, number][] = [
     [-0.16, WELL_Y + 0.145, 0.08, 0.28],
     [0.15, WELL_Y + 0.145, -0.05, -0.42],
@@ -270,7 +300,11 @@ function buildCulinaryDish(castShadow: boolean): { group: THREE.Group; refs: Dis
     bevelSize: 0.005,
     bevelSegments: 2,
   });
-  const tuileMat = new THREE.MeshStandardMaterial({ color: 0xc27b3c, roughness: 0.74, metalness: 0.0 });
+  const tuileMat = new THREE.MeshStandardMaterial({
+    color: 0xc27b3c,
+    roughness: 0.74,
+    metalness: 0.0,
+  });
   const tuile1 = new THREE.Mesh(tuileGeo, tuileMat);
   tuile1.position.set(-0.08, WELL_Y + 0.22, 0.03);
   tuile1.rotation.set(-0.62, 0.45, 0.35);
@@ -662,7 +696,11 @@ export default function OnePlateCanvas({ progress }: { progress: number }) {
     scene.add(dishGroup);
 
     // Chef hands with subtle warm skin-tone variety across the 5 hands
-    const jacketMat = new THREE.MeshStandardMaterial({ color: 0x222520, roughness: 0.82, metalness: 0.02 });
+    const jacketMat = new THREE.MeshStandardMaterial({
+      color: 0x222520,
+      roughness: 0.82,
+      metalness: 0.02,
+    });
     const skinTones = [0xb6815b, 0xa26d48, 0xc3916b, 0x976342, 0xb88560];
     const initialTimeline = getPlateTimelineState(0);
     const handRigs = new Map<string, THREE.Group>();

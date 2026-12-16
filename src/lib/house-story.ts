@@ -281,7 +281,7 @@ export const houseTimeline: readonly LegacyMilestone[] = [
     emphasis: true,
     narrative: false,
     image: {
-      src: DRIVE_PHOTOS.goldenBuffetEveningArch,
+      src: DRIVE_PHOTOS.royalGreekKeyTurbanedBuffet,
       alt: "Illuminated golden jali-arch catering buffet tended by turbaned Diamond Hospitality stewards with gleaming brass urns",
       objectPosition: "50% 46%",
       caption: "Contemporary hospitality led across generations",
@@ -526,7 +526,7 @@ export const communityGatheringsGroup = {
   summary:
     "High-volume community catering engagements delivered for major religious observances and centenary celebrations.",
   image: {
-    src: DRIVE_PHOTOS.whiteWoodenLawnCurve,
+    src: DRIVE_PHOTOS.tablescapeMarqueeGrand,
     alt: "Sweeping sunlit curved white wooden buffet stretching across manicured outdoor grounds for large-scale community hospitality by Diamond Hospitality",
     caption: "Large-scale dining coordination by Diamond Hospitality",
   },

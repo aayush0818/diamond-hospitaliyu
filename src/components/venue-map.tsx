@@ -130,7 +130,7 @@ export default function VenueMap({
           btn.type = "button";
           btn.className = `venue-pin-btn venue-pin--${placement}`;
           btn.setAttribute("aria-label", `${city.number} ${city.displayLabel}, ${city.state}`);
-          btn.dataset.cityId = city.id;
+          btn.dataset["cityId"] = city.id;
 
           const badge = document.createElement("span");
           badge.className = "venue-pin-dot";

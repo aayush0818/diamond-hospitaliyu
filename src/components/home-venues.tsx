@@ -45,17 +45,17 @@ export function HomeVenueSection() {
       data-header-theme="light"
       data-venue-carousel=""
       aria-label="Venues Diamond has worked with"
-      className="border-t border-ink/15 bg-ivory py-16 text-ink md:py-24"
+      className="border-t border-ink/15 bg-ivory py-12 text-ink md:py-24"
     >
       <div className="editorial-grid">
         <LuxuryReveal
           y={16}
-          className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
+          className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-6"
         >
           <div>
             <p className="eyebrow text-gold">{HOME_VENUES_SECTION.eyebrow}</p>
-            <h2 className="display-lg mt-4">{HOME_VENUES_SECTION.headline}</h2>
-            <p className="t-body mt-4 text-ink/70">{HOME_VENUES_SECTION.copy}</p>
+            <h2 className="display-lg mt-3 md:mt-4">{HOME_VENUES_SECTION.headline}</h2>
+            <p className="t-body mt-3 hidden text-ink/70 sm:block md:mt-4">{HOME_VENUES_SECTION.copy}</p>
           </div>
 
           <div className="flex items-center gap-2.5 self-start lg:self-end">
@@ -93,7 +93,7 @@ export function HomeVenueSection() {
           onBlurCapture={() => {
             pausedRef.current = false;
           }}
-          className="relative mt-12 border-y border-ink/15 py-10 md:mt-14 md:py-12"
+          className="relative mt-7 border-y border-ink/15 py-6 md:mt-14 md:py-12"
         >
           {/* Subtle edge fades matching ivory background */}
           <div
@@ -147,7 +147,7 @@ export function HomeVenueSection() {
           </div>
         </div>
 
-        <LuxuryReveal delay={0.1} y={14} className="mt-10 flex justify-start">
+        <LuxuryReveal delay={0.08} y={12} className="mt-7 flex justify-start md:mt-10">
           <Link
             to="/venues"
             className="t-button group inline-flex w-full items-center justify-center gap-3 border border-ink bg-ink px-7 py-4 uppercase text-ivory transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-[#161915] sm:w-auto"
@@ -171,12 +171,12 @@ export function HomeFinalCta() {
     <section
       data-header-theme="dark"
       data-final-cta=""
-      className="flex items-center border-t border-ivory/15 bg-[#161915] py-20 text-ivory md:py-24 lg:min-h-[420px]"
+      className="flex items-center border-t border-ivory/15 bg-[#161915] py-14 text-ivory md:py-24 lg:min-h-[420px]"
     >
-      <div className="editorial-grid grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div className="editorial-grid grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-7">
           <p className="eyebrow text-gold">{HOME_FINAL_CTA.eyebrow}</p>
-          <h2 className="display-lg mt-5 max-w-[720px] text-ivory">
+          <h2 className="display-lg mt-3.5 max-w-[720px] text-ivory md:mt-5">
             {HOME_FINAL_CTA.headlineLines.map((line) => (
               <span key={line} data-cta-line="" className="block overflow-hidden pb-[0.06em]">
                 <span className="block">{line}</span>
@@ -186,11 +186,11 @@ export function HomeFinalCta() {
         </div>
 
         <div className="lg:col-span-4 lg:col-start-9">
-          <div aria-hidden="true" className="mb-6 h-px w-12 bg-gold/80" />
+          <div aria-hidden="true" className="mb-4 h-px w-12 bg-gold/80 md:mb-6" />
           <p data-cta-copy="" className="t-body text-ivory/75">
             {HOME_FINAL_CTA.copy}
           </p>
-          <div data-cta-btn="" className="mt-8">
+          <div data-cta-btn="" className="mt-6 md:mt-8">
             <Link
               to="/contact"
               className="t-button group inline-flex w-full items-center justify-center gap-3 border border-gold bg-gold px-7 py-4 uppercase text-[#161915] transition-colors duration-300 hover:bg-transparent hover:text-gold sm:w-auto"

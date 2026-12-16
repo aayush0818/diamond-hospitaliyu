@@ -93,9 +93,11 @@ describe("venues-data: selected five-star hotel venues", () => {
     );
 
     const westin = FIVE_STAR_HOTELS[0];
+    assert.ok(westin);
     assert.match(westin.formerNameNote ?? "", /Hotel Renaissance/i);
 
     const jw = FIVE_STAR_HOTELS[2];
+    assert.ok(jw);
     const jwText = [
       jw.name,
       jw.locationLabel,

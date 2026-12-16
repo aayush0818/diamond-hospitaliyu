@@ -2193,8 +2193,8 @@ const categoryToEnquiryType: Record<EventCategorySlug, string> = {
 export function buildContactHref(
   categorySlug?: EventCategorySlug,
   occasionSlug?: string,
-): { to: "/contact"; search?: { event?: string; occasion?: string } } {
-  if (!categorySlug) return { to: "/contact" };
+): { to: "/contact"; search: { event?: string | undefined; occasion?: string | undefined } } {
+  if (!categorySlug) return { to: "/contact", search: {} };
   return {
     to: "/contact",
     search: occasionSlug
@@ -2203,7 +2203,10 @@ export function buildContactHref(
   };
 }
 
-export function resolveContactPrefill(search: { event?: string; occasion?: string }): {
+export function resolveContactPrefill(search: {
+  event?: string | undefined;
+  occasion?: string | undefined;
+}): {
   eventType: string;
   categoryName: string | null;
   occasionTitle: string | null;

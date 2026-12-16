@@ -9,7 +9,7 @@ export const Route = createFileRoute("/events")({
       {
         name: "description",
         content:
-          "Vegetarian hospitality for weddings, corporate gatherings, private celebrations, community occasions, large-scale events and destinations.",
+          "Pure vegetarian hospitality for weddings, corporate gatherings, private celebrations, community occasions, large-scale events and destinations.",
       },
       { property: "og:title", content: "Events | Diamond Hospitality" },
       {
@@ -25,10 +25,10 @@ export const Route = createFileRoute("/events")({
 
 function EventsPage() {
   return (
-    <main className="overflow-x-clip bg-ivory text-ink">
-      <SiteHeader />
+    <main className="internal-page overflow-x-clip bg-ivory text-ink">
+      <SiteHeader internal />
       <EventsLandingView />
-      <SiteFooter />
+      <SiteFooter internal />
     </main>
   );
 }

@@ -72,7 +72,9 @@ test("wrapColumnOffset seamlessly wraps positive and negative offsets into [-loo
 
 test("virtualized column layout keeps DOM tiny (~8-15 cards/column) with full vertical coverage across wrap seams", () => {
   const cols = distributePhotosIntoColumns(GALLERY_PHOTOS, 5);
-  const layout = buildColumnLayout(cols[0], 280, 6, 2400);
+  const firstCol = cols[0];
+  assert.ok(firstCol);
+  const layout = buildColumnLayout(firstCol, 280, 6, 2400);
   assert.ok(layout.loopHeight > 20000);
 
   for (const testOffset of [0, -10, -500, -layout.loopHeight + 50, 420]) {

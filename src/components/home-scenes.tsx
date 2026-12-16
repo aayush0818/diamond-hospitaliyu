@@ -1,7 +1,11 @@
 import { Link } from "@tanstack/react-router";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
+import { LUXURY_EASE } from "@/components/framer-motion-primitives";
+import { MobileSegmentTabs } from "@/components/mobile-editorial-deck";
+import { MobileStickyStack } from "@/components/mobile-scroll-choreography";
 import { Button } from "@/components/ui/button";
 import { HOME_EVENTS_SECTION, HOME_RANGE_SECTION, type HomeRangeItem } from "@/lib/home-data";
 import { buildResponsiveImageProps } from "@/lib/responsive-image";
@@ -11,6 +15,7 @@ export type RangeItem = HomeRangeItem;
 export function RangeSwitcher({ items }: { items: readonly RangeItem[] }) {
   const [active, setActive] = useState(0);
   const current = items[active] ?? items[0];
+  const mobileImgProps = current ? buildResponsiveImageProps(current.image, "card", { eager: true }) : null;
 
   return (
     <section
@@ -19,11 +24,100 @@ export function RangeSwitcher({ items }: { items: readonly RangeItem[] }) {
       aria-label="The culinary range"
       className="bg-ink text-ivory"
     >
-      <div className="grid lg:grid-cols-2 lg:items-start">
-        {/* Desktop left full-bleed sticky visual half — preserved edge-to-edge on lg+ */}
+      {/* Mobile & Tablet (< lg): Compact interactive tab strip + animated visual stage */}
+      <div className="editorial-grid py-12 lg:hidden">
+        <p className="eyebrow text-gold">{HOME_RANGE_SECTION.eyebrow}</p>
+        <h2 data-mask-heading="" className="display-lg mt-3 max-w-xl">
+          {HOME_RANGE_SECTION.headlineLines[0]}{" "}
+          {HOME_RANGE_SECTION.headlineLines[1]}
+        </h2>
+
+        <MobileSegmentTabs
+          items={items.map((item) => ({
+            id: item.name,
+            prefix: item.number,
+            label: item.name,
+          }))}
+          activeId={current?.name ?? ""}
+          onSelect={(id) => {
+            const idx = items.findIndex((it) => it.name === id);
+            if (idx >= 0) setActive(idx);
+          }}
+          tone="dark"
+          layoutId="home-range-mobile-tab"
+          ariaLabel="Culinary range categories"
+          className="mt-6"
+        />
+
+        {current && mobileImgProps ? (
+          <div data-testid="range-mobile-preview" className="mt-5">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.name}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.34, ease: LUXURY_EASE }}
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141713]">
+                  <motion.img
+                    {...mobileImgProps}
+                    alt={current.alt}
+                    initial={{ scale: 1.05 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.55, ease: LUXURY_EASE }}
+                    style={{ objectPosition: current.objectPosition }}
+                    className="h-full w-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent"
+                  />
+                  <div className="absolute inset-x-4 bottom-3.5 flex items-baseline justify-between gap-3">
+                    <h3 className="font-display text-2xl leading-none text-ivory">
+                      {current.name}
+                    </h3>
+                    <span className="t-num text-gold">
+                      {current.number} / {String(items.length).padStart(2, "0")}
+                    </span>
+                  </div>
+                </div>
+                <p className="t-body mt-3.5 text-ivory/78">{current.description}</p>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="mt-4 flex items-center justify-between border-t border-ivory/12 pt-3.5">
+              <span className="text-[10.5px] uppercase tracking-[0.16em] text-ivory/48">
+                10 Culinary Traditions
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  aria-label="Previous cuisine"
+                  onClick={() => setActive((prev) => (prev - 1 + items.length) % items.length)}
+                  className="inline-flex size-10 items-center justify-center border border-ivory/20 text-ivory transition-colors active:scale-95 hover:border-gold hover:text-gold"
+                >
+                  <ArrowLeft className="size-3.5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next cuisine"
+                  onClick={() => setActive((prev) => (prev + 1) % items.length)}
+                  className="inline-flex size-10 items-center justify-center border border-ivory/20 text-ivory transition-colors active:scale-95 hover:border-gold hover:text-gold"
+                >
+                  <ArrowRight className="size-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : null}
+      </div>
+
+      {/* Desktop (lg+): Full-bleed sticky visual half + 10-cuisine editorial index */}
+      <div className="hidden lg:grid lg:grid-cols-2 lg:items-start">
         <div
           data-testid="range-stage-frame"
-          className="relative hidden w-full overflow-hidden bg-[#141713] lg:sticky lg:top-0 lg:block lg:h-screen"
+          className="relative w-full overflow-hidden bg-[#141713] lg:sticky lg:top-0 lg:block lg:h-screen"
         >
           {items.map((item, index) => {
             const isActive = active === index;
@@ -63,7 +157,6 @@ export function RangeSwitcher({ items }: { items: readonly RangeItem[] }) {
           </div>
         </div>
 
-        {/* Right interactive 10-cuisine editorial index (inline mobile photography inside expanded row) */}
         <div className="px-5 py-16 sm:px-8 md:px-12 md:py-24 lg:px-14 lg:py-28 xl:px-20">
           <p className="eyebrow text-gold">{HOME_RANGE_SECTION.eyebrow}</p>
           <h2 data-mask-heading="" className="display-lg mt-5 max-w-xl">
@@ -76,7 +169,6 @@ export function RangeSwitcher({ items }: { items: readonly RangeItem[] }) {
           <div data-testid="home-range-list" className="mt-9 border-b border-ivory/15 md:mt-10">
             {items.map((item, index) => {
               const isActive = active === index;
-              const imgProps = buildResponsiveImageProps(item.image, "card", { eager: true });
               return (
                 <div key={item.name} className="border-t border-ivory/15">
                   <Button
@@ -114,30 +206,6 @@ export function RangeSwitcher({ items }: { items: readonly RangeItem[] }) {
                       </span>
                     </span>
                   </Button>
-
-                  {/* Inline framed dish preview for phones and tablets */}
-                  {isActive ? (
-                    <div
-                      data-testid="range-mobile-preview"
-                      className="mb-5 overflow-hidden bg-[#141713] lg:hidden"
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden">
-                        <img
-                          {...imgProps}
-                          alt={item.alt}
-                          style={{ objectPosition: item.objectPosition }}
-                          className="h-full w-full object-cover"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink/75 to-transparent"
-                        />
-                        <span className="t-num absolute bottom-3 right-3 text-gold">
-                          {item.number} / {String(items.length).padStart(2, "0")}
-                        </span>
-                      </div>
-                    </div>
-                  ) : null}
                 </div>
               );
             })}
@@ -228,60 +296,83 @@ export function OccasionScene({
         </div>
       </div>
 
-      {/* Mobile & tablet editorial stack — zero negative margin voids or stuck overlays */}
-      <div className="lg:hidden">
-        <div className="relative overflow-hidden py-16 sm:py-20">
+      {/* Mobile & tablet (< lg): Sticky overlapping card stack matching desktop choreography */}
+      <div className="relative overflow-x-clip lg:hidden">
+        <div className="sticky top-0 h-[100svh] overflow-hidden">
           <img
             src={background}
             alt="Sunlit draped garden dining pavilion prepared for a celebration"
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-center opacity-35"
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-28"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/70 to-ink" />
-          <div className="editorial-grid relative">
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/82 via-ink/88 to-ink" />
+        </div>
+
+        <div className="editorial-grid relative -mt-[100svh] pb-14 pt-12">
+          <div className="pb-6">
             <p className="eyebrow text-gold">{HOME_EVENTS_SECTION.eyebrow}</p>
-            <h2 className="display-lg mt-4 max-w-md">{HOME_EVENTS_SECTION.headline}</h2>
-            <p className="t-body mt-4 max-w-md text-ivory/82">{HOME_EVENTS_SECTION.supporting}</p>
+            <h2 className="display-lg mt-3 max-w-md">{HOME_EVENTS_SECTION.headline}</h2>
+            <p className="t-body mt-3 max-w-sm text-ivory/72">
+              {HOME_EVENTS_SECTION.supporting}
+            </p>
+          </div>
+
+          <MobileStickyStack
+            items={occasions}
+            getKey={(item) => item.title}
+            baseTop={84}
+            offsetStep={11}
+            cardGapClassName="mb-6"
+            tone="dark"
+            showProgressBar
+            renderCard={(item, index) => (
+              <article
+                data-occasion-mobile-card={index}
+                className="overflow-hidden border border-gold/35 bg-[#161914] text-ivory shadow-[0_18px_42px_-18px_rgba(0,0,0,0.75)]"
+              >
+                <Link
+                  to="/events/$category"
+                  params={{ category: item.title.toLowerCase().replace(" ", "-") }}
+                  className="group block active:scale-[0.99]"
+                >
+                  <header className="flex min-h-[48px] items-center justify-between border-b border-gold/25 px-4 py-2.5">
+                    <h3 className="t-accordion text-ivory transition-colors group-hover:text-gold">
+                      {item.title}
+                    </h3>
+                    <span className="t-num text-gold">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </header>
+                  <div className="overflow-hidden bg-[#141713]">
+                    <img
+                      src={item.image}
+                      alt={`${item.title} by Diamond Hospitality`}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ objectPosition: item.objectPosition ?? "50% 50%" }}
+                      className={`aspect-[16/10] w-full object-cover ${item.imageClassName ?? ""}`}
+                    />
+                  </div>
+                  <div className="flex items-end justify-between gap-3 border-t border-gold/20 px-4 py-3.5">
+                    <p className="line-clamp-2 text-[14px] leading-snug text-ivory/78">
+                      {item.body}
+                    </p>
+                    <ArrowRight className="size-4 shrink-0 text-gold transition-transform group-hover:translate-x-0.5" />
+                  </div>
+                </Link>
+              </article>
+            )}
+          />
+
+          <div className="relative z-20 mt-8">
             <Link
               to="/contact"
-              className="t-button mt-6 inline-flex min-h-[44px] items-center gap-3 border-b border-gold pb-1 uppercase text-gold transition-colors hover:text-ivory"
+              className="t-button inline-flex min-h-[44px] items-center gap-3 border-b border-gold pb-1 uppercase text-gold transition-colors hover:text-ivory"
             >
               {HOME_EVENTS_SECTION.ctaLabel} <ArrowRight className="size-3.5" />
             </Link>
           </div>
-        </div>
-
-        <div className="editorial-grid space-y-6 pb-16">
-          {occasions.map((item, index) => (
-            <Link
-              key={item.title}
-              to="/events/$category"
-              params={{ category: item.title.toLowerCase().replace(" ", "-") }}
-              className="group block overflow-hidden border border-gold/30 bg-[#181B16] text-ivory transition-colors hover:border-gold"
-            >
-              <div className="flex min-h-[54px] items-center justify-between border-b border-gold/20 px-5 py-3">
-                <h3 className="t-accordion text-ivory transition-colors group-hover:text-gold">
-                  {item.title}
-                </h3>
-                <span className="t-num text-gold">{String(index + 1).padStart(2, "0")}</span>
-              </div>
-              <div className="overflow-hidden bg-[#141713]">
-                <img
-                  src={item.image}
-                  alt={`${item.title} by Diamond Hospitality`}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ objectPosition: item.objectPosition ?? "50% 50%" }}
-                  className={`aspect-[16/10] w-full object-cover ${item.imageClassName ?? ""}`}
-                />
-              </div>
-              <div className="flex items-end justify-between gap-4 border-t border-gold/20 px-5 py-4">
-                <p className="t-support text-ivory/78">{item.body}</p>
-                <ArrowRight className="size-4 shrink-0 text-gold transition-transform duration-300 group-hover:translate-x-1" />
-              </div>
-            </Link>
-          ))}
         </div>
       </div>
     </section>

@@ -14,8 +14,7 @@ export function ExperienceHero() {
       imageSrc={heroMedia.src}
       imageAlt={heroMedia.alt}
       imageObjectPosition="50% 45%"
-      scrollHref="#flow-of-the-event"
-      scrollLabel={`${experienceHero.scrollLabel} to explore the six stages`}
+      variant="documentary"
       ariaLabel="The Experience"
     />
   );

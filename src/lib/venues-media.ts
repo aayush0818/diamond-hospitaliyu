@@ -9,9 +9,9 @@ export interface VenueMediaAsset {
 }
 
 export const VENUES_HERO_MEDIA: VenueMediaAsset = {
-  src: DRIVE_PHOTOS.whiteWoodenLawnCurve,
-  alt: "Sweeping curved white architectural garden pavilion glowing at twilight on a manicured lawn framed by royal palms and fairy lights by Diamond Hospitality",
-  objectPosition: "50% 48%",
+  src: DRIVE_PHOTOS.tablescapeMarqueeGrand,
+  alt: "Grand white-draped crystal chandelier marquee pavilion framed by towering floral arches and sweeping banquet buffets by Diamond Hospitality",
+  objectPosition: "50% 46%",
   isActualVenuePhoto: true,
 };
 

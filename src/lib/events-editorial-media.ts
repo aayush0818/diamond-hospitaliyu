@@ -51,33 +51,33 @@ export const EVENTS_LANDING_FOOD_MEDIA = {
     objectPosition: "50% 50%",
   },
   introPortrait: {
-    src: DRIVE_PHOTOS.signatureBuffetChefPortrait,
-    alt: "Uniformed Diamond Hospitality chef standing ready behind an ornate brass-and-black architectural catering buffet beneath twilight palms",
-    label: "Signature Buffet Craft",
-    objectPosition: "50% 34%",
+    src: DRIVE_PHOTOS.diamondChefLiveGriddle,
+    alt: "Diamond Hospitality chef in crisp crested white jacket preparing fresh dosa live on a dark stone griddle",
+    label: "Signature Chef Craft",
+    objectPosition: "50% 24%",
   },
   introSecondary: {
     src: DRIVE_PHOTOS.royalGreenChefBrigade,
-    alt: "Diamond Hospitality culinary brigade poised behind gleaming brass chafers on a pleated royal-green outdoor buffet",
+    alt: "Diamond Hospitality culinary brigade poised behind gleaming golden domed chafers",
     label: "On-Site Chef Brigade",
     objectPosition: "50% 44%",
   },
   introPlaque: "CRAFTED AROUND YOUR OCCASION",
   foodRibbon: [
     {
-      src: DRIVE_PHOTOS.foodChaatCrystalCoupes,
-      alt: "Freshly assembled Indian chaat layered in crystal coupes with curd, pomegranate pearls and crisp sev",
-      label: "Crystal Coupe Chaat",
+      src: "/images/diamond/official/food/dal-makhani.webp",
+      alt: "Overnight slow-simmered signature dal makhani finished with hand-churned butter and cream",
+      label: "Overnight Dal Makhani",
     },
     {
-      src: DRIVE_PHOTOS.foodVegetarianSushi,
-      alt: "Hand-rolled vegetarian sushi maki garnished with micro-herbs and pickled ginger",
-      label: "Artisan Veg Sushi",
+      src: DRIVE_PHOTOS.copperHandiSpicedMacro,
+      alt: "Gleaming copper handi brimming with rich slow-simmered spiced vegetarian delicacy",
+      label: "Royal Copper Handi",
     },
     {
-      src: DRIVE_PHOTOS.foodIndianPaneerRich,
-      alt: "Rich slow-simmered Indian paneer course finished with saffron cream and roasted spices",
-      label: "Royal Indian Mains",
+      src: DRIVE_PHOTOS.artisanOakPlatterFlatbread,
+      alt: "Gourmet wood-fired artisan flatbread plated on an engraved oak board",
+      label: "Artisan Flatbread",
     },
     {
       src: "/images/diamond/official/food/hearty-dim-sums.webp",
@@ -85,35 +85,35 @@ export const EVENTS_LANDING_FOOD_MEDIA = {
       label: "Steamed Dim Sum",
     },
     {
-      src: DRIVE_PHOTOS.foodWoodFiredPizzeria,
-      alt: "Blistered wood-fired artisan vegetarian pizza baked live to order",
-      label: "Wood-Fired Ovens",
+      src: "/images/diamond/official/food/palak-paneer.webp",
+      alt: "Vibrant slow-simmered palak paneer served in hammered kadhai beside blistered garlic naan",
+      label: "Indian Classics",
     },
     {
-      src: "/images/diamond/official/food/dal-makhani.webp",
-      alt: "Overnight slow-simmered signature dal makhani finished with hand-churned butter",
-      label: "Overnight Dal Makhani",
+      src: "/images/diamond/official/food/mumbai-pav-bhaji.webp",
+      alt: "Mumbai special butter-topped spiced pav bhaji served piping hot with toasted pav",
+      label: "Live Street Kitchen",
     },
     {
-      src: DRIVE_PHOTOS.foodPlatedChocolateCylinder,
-      alt: "Sculptural dark chocolate mousse cylinder plated with gold leaf and berry coulis",
+      src: "/images/diamond/official/food/tantalizing-tiramisu.webp",
+      alt: "Layered Italian tiramisu dusted in dark cocoa plated on dark slate",
       label: "Plated Patisserie",
     },
     {
-      src: DRIVE_PHOTOS.sweetsArtisanJalebi,
-      alt: "Crisp hand-spun saffron jalebi fried live and finished with pistachio slivers",
-      label: "Live Saffron Jalebi",
+      src: "/images/diamond/official/food/delightful-rasmalai.webp",
+      alt: "Chilled saffron-steeped rasmalai garnished with crimson saffron strands and pistachios",
+      label: "Saffron Rasmalai",
     },
   ] as readonly EditorialFoodPhoto[],
   faqProofPhoto: {
-    src: DRIVE_PHOTOS.foodIndianDalTadka,
-    alt: "Slow-simmered heritage Indian dal finished with aromatic ghee tempering",
-    label: "Signature Dal",
+    src: DRIVE_PHOTOS.copperChafersLanternGlow,
+    alt: "Warm glowing copper chafers beside a pierced brass lantern during evening service",
+    label: "Copper Chafer Service",
   },
   closingPhoto: {
-    src: DRIVE_PHOTOS.foodFrenchPetite,
-    alt: "Petite plated contemporary desserts and hors d'oeuvres crafted by Diamond Hospitality",
-    label: "Plated Finales",
+    src: DRIVE_PHOTOS.goldenLanternBrassChafers,
+    alt: "Twilight golden domed brass chafers glowing beside pierced Moroccan brass lanterns",
+    label: "Evening Hospitality",
   },
 } as const;
 
@@ -165,13 +165,13 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
     foodRibbonHeadline: "Menus that shift naturally from sunlit mornings to midnight feasts.",
     foodRibbonPhotos: [
       {
-        src: DRIVE_PHOTOS.foodIndianNaanCurry,
-        alt: "Rich regional Indian vegetarian feast with blistered tandoor breads",
+        src: "/images/diamond/official/food/dal-makhani.webp",
+        alt: "Velvety slow-simmered Punjabi dal makhani prepared for royal wedding feasts",
         label: "Royal Indian Classics",
       },
       {
-        src: DRIVE_PHOTOS.foodChaatCrystalCoupes,
-        alt: "Vibrant live chaat counter served in crystal coupes with crisp sev and pomegranate",
+        src: "/images/diamond/official/food/chaat-bazaar-panipuri.jpg",
+        alt: "Crisp golden pani puri arranged on hammered brass with spiced mint pani and chutneys",
         label: "Live Chaat Bazaar",
       },
       {
@@ -185,9 +185,9 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "Royal Paneer Course",
       },
       {
-        src: "/images/diamond/official/food/live-chaat-platter.webp",
-        alt: "Freshly assembled Old Delhi live wedding chaat platter",
-        label: "Mehendi Chaat",
+        src: "/images/diamond/official/food/classic-dahi-vada.webp",
+        alt: "Chilled saffron dahi vada garnished with roasted cumin and tamarind",
+        label: "Heritage Chaat",
       },
       {
         src: "/images/diamond/official/food/delightful-rasmalai.webp",
@@ -195,14 +195,14 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "Saffron Rasmalai",
       },
       {
-        src: DRIVE_PHOTOS.foodPlatedChocolateCylinder,
-        alt: "Plated sculptural chocolate finale for wedding reception evenings",
+        src: "/images/diamond/official/food/tantalizing-tiramisu.webp",
+        alt: "Rich espresso-dusted tiramisu plated on dark slate for wedding reception evenings",
         label: "Reception Patisserie",
       },
       {
-        src: DRIVE_PHOTOS.sweetsArtisanJalebi,
-        alt: "Crisp hand-spun saffron jalebi fried live for wedding dessert stations",
-        label: "Live Saffron Jalebi",
+        src: DRIVE_PHOTOS.copperHandiSpicedMacro,
+        alt: "Gleaming hammered copper handi brimming with fragrant wedding delicacies",
+        label: "Royal Handi Service",
       },
     ],
     occasionBadges: {
@@ -255,9 +255,9 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
       objectPosition: "50% 50%",
     },
     heroPrimaryPhoto: {
-      src: DRIVE_PHOTOS.foodVegetarianSushi,
-      alt: "Cleanly plated vegetarian sushi maki crafted for executive corporate hospitality",
-      label: "Executive Sushi",
+      src: DRIVE_PHOTOS.artisanOakPlatterFlatbread,
+      alt: "Artisan gourmet flatbread plated cleanly on an engraved oak board for executive hospitality",
+      label: "Artisan Flatbread",
       objectPosition: "50% 48%",
     },
     heroSecondaryPhoto: {
@@ -278,9 +278,9 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
     closingPrefix: "Composed hospitality, crafted for every",
     closingWords: ["conference.", "boardroom.", "launch.", "gathering."],
     closingPhoto: {
-      src: DRIVE_PHOTOS.foodWoodFiredPizzeria,
-      alt: "Wood-fired artisan pizza prepared fresh for corporate receptions",
-      label: "Artisan Ovens",
+      src: DRIVE_PHOTOS.copperHandiSpicedMacro,
+      alt: "Gleaming hammered copper handi brimming with vibrant slow-simmered cuisine for executive lunches",
+      label: "Copper Handi Service",
     },
     faqProofPhoto: {
       src: "/images/diamond/official/food/italian-bruschetta.webp",
@@ -305,13 +305,13 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
     foodRibbonHeadline: "Clean, effortless formats designed to keep working rooms energised.",
     foodRibbonPhotos: [
       {
-        src: DRIVE_PHOTOS.foodSushiAvocadoRoll,
-        alt: "Precision-rolled avocado vegetarian sushi for seamless networking receptions",
+        src: "/images/diamond/official/food/savory-vegan-dumplings.webp",
+        alt: "Hand-folded sesame-glazed vegetarian dumplings for seamless networking receptions",
         label: "Networking Small Plates",
       },
       {
-        src: DRIVE_PHOTOS.foodGlobalFusionBowl,
-        alt: "Composed global fusion vegetarian bowl tailored for executive lunches",
+        src: "/images/diamond/official/food/japanese-soba-noodle-bowl.webp",
+        alt: "Composed sesame soba noodle bowl tailored for executive lunches",
         label: "Executive Bowls",
       },
       {
@@ -330,8 +330,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "Plated Indian",
       },
       {
-        src: DRIVE_PHOTOS.foodFrenchPetite,
-        alt: "Individual petite plated desserts for closing sessions",
+        src: "/images/diamond/official/food/tantalizing-tiramisu.webp",
+        alt: "Espresso mascarpone tiramisu plated cleanly for closing sessions",
         label: "Plated Finales",
       },
     ],
@@ -348,49 +348,49 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
     },
     occasionPhotos: {
       "product-launches": {
-        src: DRIVE_PHOTOS.forestGeometricCounter,
-        alt: "Sleek geometric black-and-gold architectural buffet line under chandeliers for refined product launches",
+        src: DRIVE_PHOTOS.glasshouseFloralBuffet,
+        alt: "Marble-and-botanical glasshouse pavilion buffet crowned with cascading white florals for refined product launches",
         objectPosition: "50% 48%",
       },
       "brand-activations": {
-        src: DRIVE_PHOTOS.canePavilionBrigade,
-        alt: "Backlit woven-cane architectural pagoda counter staffed by Diamond Hospitality hosts for live brand activations",
-        objectPosition: "50% 42%",
+        src: DRIVE_PHOTOS.oliveTieredBrassStation,
+        alt: "Sculptural olive-green tiered brass tasting station designed for live brand activations",
+        objectPosition: "50% 44%",
       },
       "award-nights": {
-        src: DRIVE_PHOTOS.dubaiBallroomChandeliers,
-        alt: "Grand chandelier ballroom dressed for formal corporate award galas",
-        objectPosition: "50% 50%",
-      },
-      "annual-meets": {
-        src: DRIVE_PHOTOS.royalGreenFlutedPizzaLine,
-        alt: "Fluted backlit royal-green hospitality counter styled for company annual meets",
+        src: DRIVE_PHOTOS.fairyLitBallroomVillage,
+        alt: "Illuminated luxury hotel ballroom dressed for formal corporate award galas by Diamond Hospitality",
         objectPosition: "50% 48%",
       },
+      "annual-meets": {
+        src: "/assets/aistudio/image_68fb9f6f.png",
+        alt: "Sunlit carved white paneled buffet lined with sculptural teakwood bowls overlooking the Mumbai skyline",
+        objectPosition: "50% 60%",
+      },
       conferences: {
-        src: DRIVE_PHOTOS.tablescapeWhiteBrigade,
-        alt: "Clean indoor white banquet buffet tended by uniformed chefs for multi-session conferences",
-        objectPosition: "50% 44%",
+        src: DRIVE_PHOTOS.sunlitBallroomCopperLine,
+        alt: "Soaring sunlit modern ballroom lined with gleaming hammered copper chafers for multi-session conferences",
+        objectPosition: "50% 48%",
       },
       "town-halls": {
-        src: DRIVE_PHOTOS.rusticTeakPergola,
-        alt: "Expansive handcrafted teakwood pergola catering counters built for high-energy town halls",
-        objectPosition: "50% 44%",
+        src: DRIVE_PHOTOS.tablescapeCopperUrns,
+        alt: "Carved ivory hospitality counter lined with hammered copper urns built for high-energy town halls",
+        objectPosition: "50% 48%",
       },
       "boardroom-dinners": {
-        src: DRIVE_PHOTOS.intimateBuffetSteward,
-        alt: "Boutique indoor copper-chafer service tended by a suited Diamond Hospitality steward for executive boardroom dinners",
-        objectPosition: "50% 38%",
+        src: "/assets/aistudio/image_df441a81.png",
+        alt: "Refined indoor dining table with gold-framed chairs and hammered brass soup station for executive dinners",
+        objectPosition: "50% 50%",
       },
       "team-celebrations": {
-        src: DRIVE_PHOTOS.oliveGreenVintageTrolley,
-        alt: "Floral-draped vintage emerald buffet trolley and garden counter for relaxed team celebrations",
+        src: DRIVE_PHOTOS.oliveGreenTrolley,
+        alt: "Emerald-olive vintage buffet trolley and garden counter under evening palms for relaxed team celebrations",
         objectPosition: "50% 48%",
       },
       "institutional-gatherings": {
-        src: DRIVE_PHOTOS.goldenBuffetPlateCrest,
-        alt: "Architectural brass-and-gold Diamond Hospitality counter prepared for dignified institutional hosting",
-        objectPosition: "50% 44%",
+        src: "/assets/aistudio/image_5541a2df.png",
+        alt: "Opulent white-and-gold botanical urn and candelabra buffet styled for dignified institutional hosting",
+        objectPosition: "50% 50%",
       },
     },
   },
@@ -403,14 +403,14 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
       objectPosition: "50% 58%",
     },
     heroPrimaryPhoto: {
-      src: DRIVE_PHOTOS.foodPlatedChocolateCylinder,
-      alt: "Handcrafted dark chocolate cylinder dessert plated for intimate private dinners",
+      src: DRIVE_PHOTOS.nauticalTieredPatisserie,
+      alt: "Sculptural tiered celebration patisserie tower crafted for private milestone gatherings",
       label: "Artisan Patisserie",
       objectPosition: "50% 48%",
     },
     heroSecondaryPhoto: {
-      src: DRIVE_PHOTOS.foodGlobalFusionBowl,
-      alt: "Vibrant sharing bowl crafted for unhurried private gatherings",
+      src: DRIVE_PHOTOS.copperHandiSpicedMacro,
+      alt: "Gleaming copper handi brimming with slow-simmered vegetarian cuisine for private tables",
       label: "Sharing Tables",
       objectPosition: "50% 50%",
     },
@@ -431,8 +431,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
       label: "Mezze Table",
     },
     faqProofPhoto: {
-      src: "/images/diamond/official/food/berry-glaze-cheesecake.webp",
-      alt: "Berry-glazed cheesecake plated for intimate celebration tables",
+      src: "/images/diamond/official/food/fluffy-chocolate-mousse.webp",
+      alt: "Whipped dark chocolate mousse plated for intimate celebration tables",
       label: "Celebration Desserts",
     },
     proofMetrics: [
@@ -463,8 +463,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "Italian Comforts",
       },
       {
-        src: DRIVE_PHOTOS.foodArtisanStarterPatty,
-        alt: "Crisp golden savoury starter patties garnished with herbs and chutneys",
+        src: "/images/diamond/official/food/mexican-burrito-wraps.webp",
+        alt: "Crisp spiced black-bean wraps and warm sharing platters",
         label: "Warm Small Plates",
       },
       {
@@ -473,8 +473,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "Artisan Mezze",
       },
       {
-        src: "/images/diamond/official/food/berry-glaze-cheesecake.webp",
-        alt: "Berry-glazed celebration cheesecake for private family tables",
+        src: "/images/diamond/official/food/fluffy-chocolate-mousse.webp",
+        alt: "Whipped dark chocolate mousse for private family tables",
         label: "Celebration Patisserie",
       },
       {
@@ -492,28 +492,28 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
     },
     occasionPhotos: {
       birthdays: {
-        src: DRIVE_PHOTOS.qawaliCourtyardCabana,
-        alt: "Warm draped twilight courtyard cabana lounge with crystal chandelier for milestone birthdays",
+        src: DRIVE_PHOTOS.floralPergolaChevronBuffet,
+        alt: "White floral pergola chandelier buffet rising over a chevron floor for milestone birthdays",
         objectPosition: "50% 48%",
       },
       anniversaries: {
-        src: DRIVE_PHOTOS.qawaliCandlelitTable,
-        alt: "Candlelit outdoor celebration dining table with brass lanterns and florals for milestone anniversaries",
-        objectPosition: "50% 50%",
+        src: "/images/diamond/official/thematic-events/victorian-rose-candelabra-portrait.webp",
+        alt: "Candlelit crimson rose candelabra dinner table dressed in velvet linen and crystal stemware for milestone anniversaries",
+        objectPosition: "50% 44%",
       },
       "baby-showers": {
-        src: DRIVE_PHOTOS.greenFlowerTable,
-        alt: "Sunlit sage-and-gold garden table dressed with fresh orchids for daytime baby showers",
+        src: "/assets/aistudio/image_df441a81.png",
+        alt: "Sunlit pastel floral-fan dining room with gold-framed chairs and hammered brass soup station for daytime baby showers",
         objectPosition: "50% 50%",
       },
       "family-gatherings": {
-        src: DRIVE_PHOTOS.intimateTurbanedHosts,
-        alt: "Warm charcoal-and-brass indoor catering buffet tended by turbaned Diamond hosts for multi-generational family tables",
-        objectPosition: "50% 44%",
+        src: DRIVE_PHOTOS.royalHeritageCarvedBuffet,
+        alt: "Ornate carved heritage buffet with glowing arched niches and brass vessels for multi-generational family tables",
+        objectPosition: "50% 48%",
       },
       "house-parties": {
-        src: DRIVE_PHOTOS.intimateCharcoalLanterns,
-        alt: "Sleek candlelit intimate buffet with glowing lanterns and fresh spreads for home house parties",
+        src: DRIVE_PHOTOS.copperChafersLanternGlow,
+        alt: "Warm glowing copper chafers and pierced brass lantern prepared for intimate evening house parties",
         objectPosition: "50% 48%",
       },
     },
@@ -527,8 +527,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
       objectPosition: "50% 44%",
     },
     heroPrimaryPhoto: {
-      src: DRIVE_PHOTOS.foodJainSatvikSpread,
-      alt: "Pure Jain and Satvik vegetarian spread prepared with strict kitchen discipline",
+      src: DRIVE_PHOTOS.copperHandiSpicedMacro,
+      alt: "Gleaming copper handi vegetarian preparation crafted with strict kitchen discipline",
       label: "Jain & Satvik",
       objectPosition: "50% 48%",
     },
@@ -571,13 +571,13 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
     foodRibbonHeadline: "Strict Jain and Satvik care paired with authentic regional depth.",
     foodRibbonPhotos: [
       {
-        src: DRIVE_PHOTOS.foodJainSatvikSpread,
-        alt: "Pure Jain and Satvik vegetarian dishes in traditional vessels",
+        src: DRIVE_PHOTOS.copperHandiSpicedMacro,
+        alt: "Pure Jain and Satvik vegetarian dishes in traditional copper handis",
         label: "Jain & Satvik Menus",
       },
       {
-        src: "/images/diamond/official/food/gujarat-ni-rasoi-swati.webp",
-        alt: "Authentic Gujarati regional heritage delicacies",
+        src: DRIVE_PHOTOS.foodIndianKajuCurry,
+        alt: "Authentic regional rich cashew curry delicacies",
         label: "Regional Heritage",
       },
       {
@@ -608,8 +608,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
     },
     occasionPhotos: {
       "religious-cultural-gatherings": {
-        src: DRIVE_PHOTOS.whiteWoodenLawnCurve,
-        alt: "Sweeping sunlit curved white wooden buffet prepared for pure Satvik and religious gatherings",
+        src: DRIVE_PHOTOS.sunlitLawnWhiteBuffet,
+        alt: "Expansive sunlit carved white garden lawn buffet prepared for pure Satvik and religious gatherings",
         objectPosition: "50% 50%",
       },
       "community-feasts": {
@@ -618,8 +618,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         objectPosition: "50% 48%",
       },
       "festival-gatherings": {
-        src: DRIVE_PHOTOS.rusticTimberTwilight,
-        alt: "Warm amber-lit carved timber outdoor festive buffet glowing under evening trees",
+        src: DRIVE_PHOTOS.goldenDrapedTwilightBuffet,
+        alt: "Warm golden-draped open-air twilight banquet buffet glowing for festive community gatherings",
         objectPosition: "50% 48%",
       },
     },
@@ -683,12 +683,12 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "High-Flame Wok",
       },
       {
-        src: "/images/diamond/official/food/khaugalli-mysore-pudla.webp",
-        alt: "Fresh Mumbai khaugalli street specialities",
-        label: "Khaugalli Live",
+        src: "/images/diamond/official/food/spicy-tofu-stir-fry.webp",
+        alt: "Chilli-garlic stir-fried wok tofu at live counters",
+        label: "Live Wok Tofu",
       },
       {
-        src: DRIVE_PHOTOS.foodWoodFiredPizzeria,
+        src: "/images/diamond/official/food/thin-crust-pizza.webp",
         alt: "Wood-fired thin crust pizzas baked continuously",
         label: "Live Pizza Ovens",
       },
@@ -703,9 +703,9 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "Live Grill Skewers",
       },
       {
-        src: "/images/diamond/official/food/benne-dosa-station.webp",
-        alt: "Crisp golden benne dosa cooked fresh on live tawa stations",
-        label: "Live Benne Dosa",
+        src: "/images/diamond/official/food/chinese-spring-rolls.webp",
+        alt: "Crisp vegetarian cigar spring rolls served hot from live bays",
+        label: "Live Crispy Rolls",
       },
     ],
     occasionBadges: {
@@ -716,24 +716,24 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
     },
     occasionPhotos: {
       exhibitions: {
-        src: DRIVE_PHOTOS.tablescapeAerialGala,
-        alt: "High-angle view of a massive multi-bay hospitality floor and banquet seating engineered for exhibitions",
+        src: DRIVE_PHOTOS.sunlitBallroomCopperLine,
+        alt: "Soaring sunlit hall fitted with a sweeping hammered-copper chafer line engineered for exhibitions",
         objectPosition: "50% 50%",
       },
       "sports-events": {
-        src: DRIVE_PHOTOS.royalGreenDiagonalSweep,
-        alt: "Illuminated wide fluted royal-green hospitality counter styled for VIP sporting arenas",
-        objectPosition: "50% 48%",
+        src: "/assets/aistudio/image_68fb9f6f.png",
+        alt: "Sunlit carved white hospitality buffet overlooking Mumbai's Turf Club skyline for VIP sporting arenas",
+        objectPosition: "50% 60%",
       },
       concerts: {
-        src: DRIVE_PHOTOS.rusticTeakHosts,
-        alt: "Wide illuminated handcrafted teakwood food counters tended by uniformed hosts for concert grounds",
-        objectPosition: "50% 44%",
+        src: DRIVE_PHOTOS.coastalPalmHandiCounter,
+        alt: "Expansive waterfront palm-shaded earthen handi counters built for high-energy outdoor concerts",
+        objectPosition: "50% 48%",
       },
       festivals: {
-        src: DRIVE_PHOTOS.whiteWoodenLawnTables,
-        alt: "Expansive twilight outdoor festival lawn filled with dressed round dining tables",
-        objectPosition: "50% 52%",
+        src: DRIVE_PHOTOS.botanicalLawnLiveCounters,
+        alt: "Sunlit botanical outdoor festival lawn lined with sculptural live catering stations",
+        objectPosition: "50% 50%",
       },
     },
   },
@@ -746,14 +746,14 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
       objectPosition: "50% 38%",
     },
     heroPrimaryPhoto: {
-      src: DRIVE_PHOTOS.foodIndianNaanCurry,
-      alt: "Signature Diamond Hospitality culinary craft travelling seamlessly to destination venues",
+      src: DRIVE_PHOTOS.copperHandiSpicedMacro,
+      alt: "Gleaming copper handi brimming with vibrant slow-simmered cuisine prepared by Diamond's travelling kitchen",
       label: "Heritage Travelling Kitchens",
       objectPosition: "50% 48%",
     },
     heroSecondaryPhoto: {
-      src: DRIVE_PHOTOS.qawaliGoldenCanopy,
-      alt: "Evening destination courtyard canopy styled with golden lighting and lounge tables",
+      src: DRIVE_PHOTOS.mountainValleyLawnBuffet,
+      alt: "Sweeping destination hillside lawn outdoor buffet framed by misty green mountains",
       label: "Destination Dining",
       objectPosition: "50% 50%",
     },
@@ -796,8 +796,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "Poolside Brunches",
       },
       {
-        src: DRIVE_PHOTOS.foodBangkokBlueRice,
-        alt: "Vibrant Bangkok blue rice and Asian fusion plates for twilight destination lounges",
+        src: DRIVE_PHOTOS.foodOrientalHakkaNoodles,
+        alt: "High-flame twilight noodles and Asian grill plates for destination lounges",
         label: "Twilight Lounges",
       },
       {

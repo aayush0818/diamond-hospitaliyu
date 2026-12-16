@@ -1,4 +1,6 @@
+import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { LUXURY_EASE } from "@/components/framer-motion-primitives";
 import { HOME_OFFERINGS_SECTION, type HomeOffering } from "@/lib/home-data";
 
 const steps = [
@@ -258,37 +260,118 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
         </div>
       </div>
 
-      {/* MOBILE & TABLET (< lg): Stacked editorial cards */}
-      <div className="editorial-grid pb-20 pt-10 md:pb-24 md:pt-14 lg:hidden">
-        <div className="bg-ink px-5 py-6 text-ivory md:px-7">
-          <p className="eyebrow text-gold">{HOME_OFFERINGS_SECTION.eyebrow}</p>
-          <h2 className="display-lg mt-3 text-ivory">{HOME_OFFERINGS_SECTION.headline}</h2>
+      {/* MOBILE & TABLET (< lg): Framer Motion architectural accordion mirroring desktop */}
+      <div className="editorial-grid pb-14 pt-8 md:pb-16 md:pt-12 lg:hidden">
+        <div className="flex items-end justify-between gap-4 bg-ink px-5 py-5 text-ivory md:px-7">
+          <div>
+            <p className="eyebrow text-gold">{HOME_OFFERINGS_SECTION.eyebrow}</p>
+            <h2 className="font-display mt-2 text-[1.75rem] leading-[1.08] tracking-[-0.025em] text-ivory">
+              {HOME_OFFERINGS_SECTION.headline}
+            </h2>
+          </div>
+          <div className="flex shrink-0 flex-col items-end gap-2 pb-0.5">
+            <span className="t-num text-gold" aria-live="polite">
+              {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+            </span>
+            <div aria-hidden="true" className="h-px w-16 overflow-hidden bg-ivory/20">
+              <motion.span
+                className="block h-full w-full origin-left bg-gold"
+                animate={{ scaleX: (active + 1) / Math.max(1, items.length) }}
+                transition={{ duration: 0.35, ease: LUXURY_EASE }}
+              />
+            </div>
+          </div>
         </div>
 
         <div
-          className="divide-y divide-ink/15 border-x border-b border-ink/15 bg-ivory"
           data-testid="signature-offerings-mobile"
+          className="border-x border-b border-ink/15 bg-ivory"
         >
-          {items.map((item) => (
-            <article key={item.title} data-signature-panel="" className="px-5 py-7 md:px-7 md:py-9">
-              <div className="flex items-baseline gap-4">
-                <span className="t-num text-antique-gold">{item.number}</span>
-                <h3 className="t-accordion text-ink">{item.title}</h3>
-              </div>
-              <p className="t-body mt-3.5 text-ink/75">{item.body}</p>
-              <div className="relative mt-5 aspect-[16/10] w-full overflow-hidden bg-ink/8">
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  style={{ objectPosition: item.objectPosition }}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </div>
-            </article>
-          ))}
+          {items.map((item, index) => {
+            const isOpen = index === active;
+            return (
+              <article
+                key={item.title}
+                data-signature-panel=""
+                data-active={isOpen ? "true" : "false"}
+                className={`relative border-t border-ink/15 transition-colors duration-300 first:border-t-0 ${
+                  isOpen ? "bg-linen/75" : "bg-ivory"
+                }`}
+              >
+                {isOpen ? (
+                  <motion.span
+                    layoutId="sig-mobile-bar"
+                    aria-hidden="true"
+                    transition={{ type: "spring", stiffness: 360, damping: 34 }}
+                    className="absolute inset-y-0 left-0 w-[3px] bg-gold"
+                  />
+                ) : null}
+
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setActive(index)}
+                  className="flex min-h-[54px] w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left"
+                >
+                  <span className="flex items-baseline gap-3.5">
+                    <span
+                      className={`t-num w-6 shrink-0 transition-colors ${
+                        isOpen ? "text-antique-gold" : "text-ink/45"
+                      }`}
+                    >
+                      {item.number}
+                    </span>
+                    <span
+                      className={`font-display text-[1.35rem] leading-none tracking-[-0.02em] transition-colors ${
+                        isOpen ? "text-ink" : "text-ink/60"
+                      }`}
+                    >
+                      {item.title}
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`text-[10px] font-medium uppercase tracking-[0.14em] transition-colors ${
+                      isOpen ? "text-antique-gold" : "text-ink/40"
+                    }`}
+                  >
+                    {isOpen ? "Active" : "View"}
+                  </span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen ? (
+                    <motion.div
+                      key="body"
+                      initial={reducedMotion ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={reducedMotion ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.42, ease: LUXURY_EASE }}
+                      className="overflow-hidden"
+                    >
+                      <div className="space-y-4 px-4 pb-5 pt-1">
+                        <div className="relative aspect-[16/10] w-full overflow-hidden border border-ink/12 bg-ink/8">
+                          <motion.img
+                            src={item.image}
+                            alt={item.alt}
+                            loading="eager"
+                            decoding="async"
+                            referrerPolicy="no-referrer"
+                            initial={reducedMotion ? false : { scale: 1.07 }}
+                            animate={{ scale: 1 }}
+                            transition={{ duration: 0.65, ease: LUXURY_EASE }}
+                            style={{ objectPosition: item.objectPosition }}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                        <p className="t-body text-ink/78">{item.body}</p>
+                      </div>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

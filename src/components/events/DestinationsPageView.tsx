@@ -24,32 +24,32 @@ const DESTINATION_MODULE_MEDIA: readonly {
     eyebrow: "THE BRIGADE",
     badge: "SELF-CONTAINED TRAVELLING KITCHENS",
     photo: {
-      src: DRIVE_PHOTOS.tablescapeChefBrigade,
-      alt: "Uniformed Diamond Hospitality culinary brigade ready behind dressed destination service counters",
+      src: DRIVE_PHOTOS.royalGreenChefBrigade,
+      alt: "Uniformed Diamond Hospitality culinary brigade standing ready behind gleaming golden domed chafers",
     },
   },
   {
     eyebrow: "MULTI-DAY MENUS",
     badge: "NO TWO MEALS EVER REPEAT",
     photo: {
-      src: DRIVE_PHOTOS.foodIndianNaanCurry,
-      alt: "Signature Diamond Hospitality multi-day Indian feast prepared fresh on location",
+      src: DRIVE_PHOTOS.copperHandiSpicedMacro,
+      alt: "Gleaming hammered copper handi brimming with vibrant slow-simmered vegetarian cuisine prepared on location",
     },
   },
   {
     eyebrow: "THE SETTING",
     badge: "PALACES, RESORTS & HERITAGE ESTATES",
     photo: {
-      src: DRIVE_PHOTOS.qawaliGoldenCanopy,
-      alt: "Destination courtyard lounge and golden dining canopy styled under evening light",
+      src: DRIVE_PHOTOS.mountainValleyLawnBuffet,
+      alt: "Sweeping hillside destination lawn buffet framed by misty green mountains by Diamond Hospitality",
     },
   },
   {
     eyebrow: "CONTINUITY",
     badge: "SUNRISE TO MIDNIGHT CARE",
     photo: {
-      src: DRIVE_PHOTOS.foodPlatedChocolateCylinder,
-      alt: "Refined plated dark chocolate dessert finishing an evening destination gala",
+      src: DRIVE_PHOTOS.goldenLanternBrassChafers,
+      alt: "Twilight golden domed brass chafers glowing beside pierced Moroccan brass lanterns for evening destination service",
     },
   },
 ];
@@ -82,7 +82,10 @@ export function DestinationsPageView({ category }: { category: EventCategoryData
       <CategorySplitFoodHero
         categoryName={category.name}
         headlineLines={category.heroLines}
-        paragraphs={[category.heroSupporting, category.introParagraphs[0]]}
+        paragraphs={[
+          category.heroSupporting,
+          ...(category.introParagraphs[0] ? [category.introParagraphs[0]] : []),
+        ]}
         primaryPhoto={config.heroPrimaryPhoto}
         ctaLabel={category.closingCtaLabel}
         categorySlug="destinations"

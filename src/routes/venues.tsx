@@ -15,7 +15,7 @@ export const Route = createFileRoute("/venues")({
       {
         name: "description",
         content:
-          "Explore Diamond Hospitality's four empanelled venues in Mumbai and Thane, selected five-star hotel settings, other event locations and destination cities across India.",
+          "Explore Diamond Hospitality's four empanelled venues in Mumbai and Thane, selected five-star hotel settings, historical catering locations and destination cities across India.",
       },
       { property: "og:title", content: "Venues | Diamond Hospitality" },
       {
@@ -31,8 +31,8 @@ export const Route = createFileRoute("/venues")({
 
 function VenuesPage() {
   return (
-    <main className="bg-ivory text-ink">
-      <SiteHeader />
+    <main className="internal-page bg-ivory text-ink">
+      <SiteHeader internal />
       <VenuesHero />
       <VenuesEmpanelledSection />
       <VenuesPartnershipsSection />
@@ -40,7 +40,7 @@ function VenuesPage() {
       <VenuesOtherLocationsSection />
       <VenuesDestinationsSection />
       <VenuesFinalCta />
-      <SiteFooter />
+      <SiteFooter internal />
     </main>
   );
 }

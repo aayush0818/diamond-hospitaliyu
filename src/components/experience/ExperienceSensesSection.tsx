@@ -1,11 +1,15 @@
-import { useEffect, useRef } from "react";
-import { MaskedEditorialLines } from "@/components/framer-motion-primitives";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { SegmentedChapterSelect, type EditorialTabItem } from "@/components/editorial-controls";
+import { LUXURY_EASE, MaskedEditorialLines } from "@/components/framer-motion-primitives";
 import {
   experienceSenseBands,
   experienceSensesIntro,
   type SensePanelTone,
 } from "@/lib/experience-data";
 import { experienceMedia } from "@/lib/experience-media";
+import { useClientReducedMotion } from "@/lib/use-hydrated";
 
 function getBandPalette(tone: SensePanelTone) {
   switch (tone) {
@@ -51,10 +55,27 @@ function getBandPalette(tone: SensePanelTone) {
 
 export function ExperienceSensesSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [mobileSenseIdx, setMobileSenseIdx] = useState(0);
+  const prefersReducedMotion = useClientReducedMotion();
 
-  /** Calibrated GSAP clip-path curtain unmasking & typography choreography per sensory band. */
+  const senseTabs = useMemo<EditorialTabItem[]>(
+    () =>
+      experienceSenseBands.map((band) => ({
+        id: band.id,
+        prefix: band.number,
+        label: band.label.replace(/^\d+\s*\/\s*THE\s+/i, ""),
+      })),
+    [],
+  );
+
+  const activeMobileBand = experienceSenseBands[mobileSenseIdx] ?? experienceSenseBands[0]!;
+  const activeMobileMedia = experienceMedia[activeMobileBand.imageKey];
+  const activeMobilePalette = getBandPalette(activeMobileBand.panelTone);
+
+  /** Calibrated GSAP clip-path curtain unmasking & typography choreography per sensory band (md+). */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(min-width: 768px)").matches) return;
     let cancelled = false;
     let revert = () => {};
 
@@ -91,12 +112,7 @@ export function ExperienceSensesSection() {
               );
             }
             if (photo) {
-              tl.fromTo(
-                photo,
-                { scale: 1.08 },
-                { scale: 1, duration: 1.2, ease: "power3.out" },
-                0,
-              );
+              tl.fromTo(photo, { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power3.out" }, 0);
             }
             if (hindi) {
               tl.fromTo(
@@ -141,17 +157,17 @@ export function ExperienceSensesSection() {
       id="five-senses"
       aria-labelledby="senses-heading"
       data-header-theme="dark"
-      className="bg-ink text-ivory"
+      className="overflow-x-clip bg-ink text-ivory"
     >
       {/* Strong Opening Composition on Deep Obsidian with Thin Champagne Gold Divider */}
-      <div className="editorial-grid pb-12 pt-20 md:pb-16 md:pt-24">
-        <div className="grid items-end gap-6 border-b border-ivory/15 pb-12 lg:grid-cols-12 lg:gap-10">
+      <div className="editorial-grid pb-6 pt-14 md:pb-16 md:pt-24">
+        <div className="grid items-end gap-4 border-b border-ivory/15 pb-7 md:pb-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <p className="eyebrow inline-flex items-center gap-3 text-gold">
               <span aria-hidden="true" className="h-px w-8 bg-gold/75" />
               <span>{experienceSensesIntro.eyebrow}</span>
             </p>
-            <div id="senses-heading" className="mt-4">
+            <div id="senses-heading" className="mt-3.5">
               <MaskedEditorialLines
                 as="h2"
                 lines={experienceSensesIntro.headlineLines}
@@ -164,9 +180,9 @@ export function ExperienceSensesSection() {
             {experienceSensesIntro.paragraphs.map((paragraph, idx) => (
               <p
                 key={paragraph}
-                className={`text-[15px] leading-[1.64] md:text-[15.5px] ${
+                className={`text-[14.5px] leading-[1.6] md:text-[15.5px] md:leading-[1.64] ${
                   idx === 2 ? "text-ivory/95" : "text-ivory/76"
-                }`}
+                } ${idx > 0 ? "hidden md:block" : ""}`}
               >
                 {paragraph}
               </p>
@@ -175,8 +191,108 @@ export function ExperienceSensesSection() {
         </div>
       </div>
 
-      {/* Five Full-Viewport-Width Alternating Horizontal Sensory Bands (65% Photo / 35% Type Panel) */}
-      <div className="flex flex-col divide-y divide-ivory/15 border-t border-ivory/15 bg-ink">
+      {/* Mobile (< md): Interactive 5-Sense Colour-Blocked Selector */}
+      <div className="editorial-grid pb-14 md:hidden">
+        <SegmentedChapterSelect
+          items={senseTabs}
+          activeId={activeMobileBand.id}
+          onSelect={(id) => {
+            const idx = experienceSenseBands.findIndex((band) => band.id === id);
+            if (idx >= 0) setMobileSenseIdx(idx);
+          }}
+          ariaLabel="Five senses of the Diamond experience"
+          layoutId="experience-sense-tab"
+          tone="dark"
+        />
+
+        <div className="mt-4 overflow-hidden border border-ivory/18">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.article
+              key={activeMobileBand.id}
+              data-sense-mobile-card={activeMobileBand.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={{ duration: prefersReducedMotion ? 0.01 : 0.28, ease: LUXURY_EASE }}
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink">
+                <img
+                  src={activeMobileMedia.src}
+                  alt={activeMobileMedia.alt}
+                  loading="eager"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className={`editorial-photo h-full w-full object-cover ${activeMobileMedia.objectPosition ?? "object-center"}`}
+                />
+                <div className="pointer-events-none absolute bottom-3 left-3.5 bg-ink/84 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-gold backdrop-blur-sm">
+                  {activeMobileBand.label}
+                </div>
+              </div>
+
+              <div className={`px-5 py-5 ${activeMobilePalette.surface}`}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className={`eyebrow ${activeMobilePalette.eyebrow}`}>
+                    {activeMobileBand.label}
+                  </p>
+                  <span
+                    lang="hi"
+                    className={`font-rozha overflow-visible text-[2.4rem] leading-[1.18] ${activeMobilePalette.hindi}`}
+                  >
+                    {activeMobileBand.hindi}
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className={`my-2.5 block h-px w-10 ${activeMobilePalette.rule}`}
+                />
+                <h3
+                  className={`font-display text-[20px] font-medium leading-[1.2] ${activeMobilePalette.headline}`}
+                >
+                  {activeMobileBand.headline}
+                </h3>
+                <p className={`mt-2 text-[14px] leading-[1.58] ${activeMobilePalette.copy}`}>
+                  {activeMobileBand.copy}
+                </p>
+
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-current/15 pt-3.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileSenseIdx((prev) =>
+                        prev <= 0 ? experienceSenseBands.length - 1 : prev - 1,
+                      )
+                    }
+                    aria-label="Previous sense"
+                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-current/25 px-3.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-opacity hover:opacity-80"
+                  >
+                    <ArrowLeft className="size-3.5" aria-hidden="true" />
+                    <span>Prev</span>
+                  </button>
+
+                  <span className="t-num text-[11px] uppercase tracking-[0.16em] opacity-80">
+                    {activeMobileBand.number} / 05
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileSenseIdx((prev) => (prev + 1) % experienceSenseBands.length)
+                    }
+                    aria-label="Next sense"
+                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-current/25 px-3.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-opacity hover:opacity-80"
+                  >
+                    <span>Next</span>
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </motion.article>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* Desktop & Tablet (md+): Five Full-Viewport-Width Alternating Horizontal Sensory Bands (65% Photo / 35% Type Panel) */}
+      <div className="hidden flex-col divide-y divide-ivory/15 border-t border-ivory/15 bg-ink md:flex">
         {experienceSenseBands.map((band, idx) => {
           const media = experienceMedia[band.imageKey];
           const palette = getBandPalette(band.panelTone);
@@ -229,7 +345,10 @@ export function ExperienceSensesSection() {
                   {band.hindi}
                 </div>
 
-                <span aria-hidden="true" className={`mb-3.5 mt-1 block h-px w-10 ${palette.rule}`} />
+                <span
+                  aria-hidden="true"
+                  className={`mb-3.5 mt-1 block h-px w-10 ${palette.rule}`}
+                />
 
                 <div
                   data-sense-headline=""

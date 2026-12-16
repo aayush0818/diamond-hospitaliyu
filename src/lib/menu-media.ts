@@ -15,13 +15,13 @@ export const ONE_PLATE_POSTER_SRC = "/images/diamond/menu-one-plate-poster.jpg";
 /** Thematic artwork & hospitality atmosphere photography for /menu. */
 export const menuEventMedia: Record<MenuEventImageKey, MenuMediaAsset> = {
   hero: {
-    src: DRIVE_PHOTOS.royalGreenNightFloralArch,
-    alt: "Illuminated emerald and white floral arched night buffet pavilion with hanging crystal chandeliers and gleaming brass chafers by Diamond Hospitality",
+    src: DRIVE_PHOTOS.royalHeritageCarvedBuffet,
+    alt: "Ornate carved heritage catering buffet framed by jewel-toned drapes, gleaming brass vessels and illuminated display arches by Diamond Hospitality",
     objectPosition: "object-[50%_46%]",
   },
   "closing-detail": {
-    src: DRIVE_PHOTOS.royalGreenTwilightArch,
-    alt: "Illuminated fluted royal-green architectural catering buffet crowned with a glowing floral arch and fairy lights by Diamond Hospitality",
+    src: DRIVE_PHOTOS.glasshouseFloralBuffet,
+    alt: "Marble-and-botanical glasshouse pavilion buffet crowned with cascading white florals by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "theme-temples": {
@@ -89,18 +89,18 @@ export const menuFoodMedia: Record<MenuFoodImageKey, MenuMediaAsset> = {
     objectPosition: "object-center",
   },
   "note-global-street": {
-    src: DRIVE_PHOTOS.foodBangkokBlueRice,
-    alt: "Bangkok Street culinary spread by Diamond Hospitality featuring butterfly-pea blue jasmine rice and golden Thai yellow curry",
+    src: "/images/diamond/official/food/thai-sticky-rice-mango.webp",
+    alt: "Thai coconut sticky rice paired with ripe sliced golden mango and jasmine blossoms on banana leaf by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "note-indian-street": {
-    src: DRIVE_PHOTOS.foodChaatCrystalCoupes,
-    alt: "Jewel-like layered Indian chaat presented in crystal coupes on a hammered brass tray by Diamond Hospitality",
+    src: "/images/diamond/official/food/mumbai-pav-bhaji.webp",
+    alt: "Mumbai special butter-topped spiced pav bhaji served hot in a wooden bowl with toasted pav and chutneys by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "note-gujarat": {
-    src: DRIVE_PHOTOS.foodIndianDalTadka,
-    alt: "Authentic regional Indian homestyle dal and vegetarian specialities plated in sunlit ceramics by Diamond Hospitality",
+    src: "/images/diamond/official/food/gujarat-ni-rasoi-swati.webp",
+    alt: "Authentic Gujarati regional heritage delicacies plated with traditional brass ware by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "note-seoul": {
@@ -109,33 +109,33 @@ export const menuFoodMedia: Record<MenuFoodImageKey, MenuMediaAsset> = {
     objectPosition: "object-center",
   },
   "note-cherry-blossom": {
-    src: DRIVE_PHOTOS.foodVegetarianSushi,
-    alt: "Handcrafted blue-pea and vegetarian sushi maki rolls plated delicately on porcelain by Diamond Hospitality",
+    src: "/images/diamond/official/food/japanese-soba-noodle-bowl.webp",
+    alt: "Artisan Japanese buckwheat soba noodle bowl topped with sautéed mushrooms, golden tofu and crisp greens by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-indian-classics": {
-    src: DRIVE_PHOTOS.foodIndianNaanCurry,
-    alt: "Indian classics spread by Diamond Hospitality with slow-simmered vegetarian curries and blistered garlic naan",
+    src: "/images/diamond/official/food/dal-makhani.webp",
+    alt: "Slow-simmered velvety Punjabi dal makhani finished with fresh cream and coriander by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-european": {
-    src: DRIVE_PHOTOS.foodWoodFiredPizzeria,
-    alt: "Artisan wood-fired pizzas and European bakes presented freshly from Diamond Hospitality's ovens",
+    src: DRIVE_PHOTOS.artisanOakPlatterFlatbread,
+    alt: "Artisan gourmet flatbread plated on an engraved rustic oak board by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-oriental": {
-    src: DRIVE_PHOTOS.foodOrientalWok,
-    alt: "Glossy high-flame Oriental wok vegetables and mushrooms plated in porcelain by Diamond Hospitality",
+    src: "/images/diamond/official/food/hearty-dim-sums.webp",
+    alt: "Steamed Oriental dim sum baskets and bao presented beside a clay teapot by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-american": {
-    src: "/images/diamond/official/food/international-curry-martini.webp",
-    alt: "Contemporary American and Tex-Mex loaded bowls topped with crisp tortilla chips, melted cheese and fresh tomato salsa by Diamond Hospitality",
+    src: "/images/diamond/official/food/mexican-burrito-wraps.webp",
+    alt: "Char-grilled wraps filled with roasted vegetables, black beans, sweet corn and fresh herbs by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-mediterranean": {
-    src: "/images/diamond/official/food/mediterranean-fusion-bowl.webp",
-    alt: "Vibrant plated Mediterranean sharing bowl with pomegranate, fresh herbs and accompanying dipping bowls by Diamond Hospitality",
+    src: "/images/diamond/official/food/pita-falafel-tahini.webp",
+    alt: "Warm pita bread, crisp herb falafel and creamy tahini dip plated on rustic timber by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-molecular": {
@@ -154,13 +154,13 @@ export const menuFoodMedia: Record<MenuFoodImageKey, MenuMediaAsset> = {
     objectPosition: "object-center",
   },
   "cuisine-jain-satvik": {
-    src: DRIVE_PHOTOS.foodJainSatvikSpread,
-    alt: "Pure Jain and Satvik vegetarian spread arranged with seasonal sabzi, slow-simmered curry and warm breads by Diamond Hospitality",
+    src: DRIVE_PHOTOS.foodIndianKajuCurry,
+    alt: "Pure Jain and Satvik vegetarian cashew and herb preparation served cleanly by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "cuisine-desserts": {
-    src: DRIVE_PHOTOS.foodPlatedChocolateCylinder,
-    alt: "Sculpted fine-dining chocolate cylinder dessert finished with delicate cocoa dusting by Diamond Hospitality",
+    src: "/images/diamond/official/food/delightful-rasmalai.webp",
+    alt: "Saffron-steeped spongy rasmalai garnished with crimson saffron strands and pistachios by Diamond Hospitality",
     objectPosition: "object-center",
   },
 };

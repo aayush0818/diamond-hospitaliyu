@@ -267,8 +267,8 @@ export function ClosingPlan({
   lines?: ReactNode[];
 }) {
   return (
-    <section data-header-theme="dark" className="bg-ink py-24 text-ivory md:py-32">
-      <LuxuryReveal className="editorial-grid grid gap-10 border-y border-ivory/18 py-14 md:grid-cols-12 md:items-end md:py-20">
+    <section data-header-theme="dark" className="bg-ink py-14 text-ivory md:py-28">
+      <LuxuryReveal className="editorial-grid grid gap-6 border-y border-ivory/18 py-10 md:grid-cols-12 md:items-end md:gap-10 md:py-20">
         <div className="md:col-span-3">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-6 bg-gold/70" />
@@ -277,7 +277,7 @@ export function ClosingPlan({
         </div>
         <div className="md:col-span-9">
           <Heading lines={lines} animate={false} />
-          <div className="mt-10">
+          <div className="mt-7 md:mt-10">
             <PlanCta />
           </div>
         </div>

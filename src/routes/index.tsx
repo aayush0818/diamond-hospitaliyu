@@ -26,7 +26,7 @@ import diamondLogo from "@/assets/diamond-hospitality-logo.png.asset.json";
 import { SiteFooter, SiteHeader } from "@/components/site";
 import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
 
-const officialLoaderPhoto = DRIVE_PHOTOS.qawaliCandlelitTable;
+const officialLoaderPhoto = DRIVE_PHOTOS.goldenLanternBrassChafers;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -197,7 +197,7 @@ function Home() {
         </div>
       </section>
 
-      <AboutUsSection image={DRIVE_PHOTOS.qawaliCandlelitTable} />
+      <AboutUsSection image={DRIVE_PHOTOS.goldenLanternBrassChafers} />
 
       <RangeSwitcher items={HOME_RANGE_ITEMS} />
       <StatisticsStrip />

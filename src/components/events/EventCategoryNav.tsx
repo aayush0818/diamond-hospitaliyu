@@ -17,13 +17,13 @@ import {
 export function PinnedEventsCategoryBar({
   activeSlug,
 }: {
-  activeSlug?: EventCategorySlug;
+  activeSlug?: EventCategorySlug | undefined;
 }) {
   return (
     <nav
       aria-label="Event categories"
       data-testid="events-category-selector-bar"
-      className="sticky top-16 z-30 border-y border-ink/10 bg-ivory/95 text-ink backdrop-blur-md lg:top-[82px]"
+      className="sticky top-[56px] z-30 border-y border-ink/10 bg-ivory/95 text-ink backdrop-blur-md lg:top-[82px]"
     >
       <div className="editorial-grid overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="flex min-w-max items-center justify-between gap-2 md:gap-4">
@@ -110,10 +110,7 @@ export function StickyOccasionNav({
         <span className="hidden shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-antique-gold md:inline">
           {categoryName}
         </span>
-        <span
-          aria-hidden="true"
-          className="hidden h-4 w-px shrink-0 bg-ink/15 md:inline-block"
-        />
+        <span aria-hidden="true" className="hidden h-4 w-px shrink-0 bg-ink/15 md:inline-block" />
         <div className="flex items-center gap-1 sm:gap-2">
           {occasions.map((occasion) => {
             const isActive = activeSlug === occasion.slug;
@@ -128,9 +125,7 @@ export function StickyOccasionNav({
                 }`}
               >
                 <span
-                  className={`t-num text-[11px] ${
-                    isActive ? "text-antique-gold" : "text-ink/45"
-                  }`}
+                  className={`t-num text-[11px] ${isActive ? "text-antique-gold" : "text-ink/45"}`}
                 >
                   {occasion.number}
                 </span>

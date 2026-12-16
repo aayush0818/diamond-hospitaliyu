@@ -41,6 +41,8 @@ export const DRIVE_PHOTOS = {
     "https://lh3.googleusercontent.com/d/1xJFxo7eOsewiQdb2sB8WMjhln4ldsOXl=w1080",
   forestBanquetGathering:
     "https://lh3.googleusercontent.com/d/1vuw_fRbrUNKDigp_8mehr-GeVi6eOkht=w1080",
+  forestGrandChandelierBanquet:
+    "https://lh3.googleusercontent.com/d/1Putusfhpkd-5h-vyiS99VF23MvJYRUBx=w1080",
   greenFlowerTable: "https://lh3.googleusercontent.com/d/1Lc92qRCR4h8BGYeizwIMkDbJ0ng_2vX6=w1080",
   greenFlowerPavilion:
     "https://lh3.googleusercontent.com/d/16LspSH91jtZr5V_hEG5cqWp77dm7Kl6v=w1080",
@@ -72,6 +74,10 @@ export const DRIVE_PHOTOS = {
     "https://lh3.googleusercontent.com/d/15OWw6PHu-VQv7GZg1GP959CZxFXkZchJ=w1080",
   royalGreenEveningCounter:
     "https://lh3.googleusercontent.com/d/1PGbcgEIEpRMELqofwft6iZ7USNi4oGOZ=w1080",
+  royalGreenGoldHandi:
+    "https://lh3.googleusercontent.com/d/1V5AmA4dSwnrI-Xsid8k3WLSGnvhuo2EM=w1080",
+  palaceHeritageLawnBuffet:
+    "https://lh3.googleusercontent.com/d/1RJqnj4n2w0uCKNmqmt_QOlNCXb4ylXbx=w1080",
   goldenBuffetChefs: "https://lh3.googleusercontent.com/d/1ZC5iwhOwFuGzom6Jt7INaQBDJYoqSoW6=w1080",
   goldenBuffetBrass: "https://lh3.googleusercontent.com/d/1oxX4aXWOb2-UK9IpGF3KK4pH7uYrqMXV=w1080",
   goldenBuffetArch: "https://lh3.googleusercontent.com/d/1-j4-d7YUsVj1wZp-9H3Ex7CrHg8od4Bk=w1080",
@@ -102,6 +108,14 @@ export const DRIVE_PHOTOS = {
   caneBuffetDiagonal:
     "https://lh3.googleusercontent.com/d/1z7c4izSJKHPUBmn5Qja8bsmWp0cRRyNP=w1080",
   caneLiveStation: "https://lh3.googleusercontent.com/d/1ujpa9vc6O3baxP0jCgRIJCo8Q_VNXfzy=w1080",
+  caneTwilightBrassBuffet:
+    "https://lh3.googleusercontent.com/d/1dgEzuKvNBYbrU10glHtQ96pDu2E36ZfM=w1080",
+  caneTwilightIslandBuffet:
+    "https://lh3.googleusercontent.com/d/1sk-0YFyeCukFqgnEDzw51kXek1NfSbiz=w1080",
+  caneAtriumTeakBuffet:
+    "https://lh3.googleusercontent.com/d/17lQaaSWAAA6ezCEX0bPQjw6LZ2Bj9QxB=w1080",
+  caneBallroomTeakBuffet:
+    "https://lh3.googleusercontent.com/d/1B5WiEHCAAL7nFS_kw9qmXDoiWjQkhWNj=w1080",
   rusticSetupLights: "https://lh3.googleusercontent.com/d/1r0uZ0ZD9FHADI7vvL4OWgnEkqWfwYxK-=w1080",
   rusticTimberTwilight:
     "https://lh3.googleusercontent.com/d/1QRk1acum-lbp_ZDtmhsmSxtiLJOYNPYn=w1080",
@@ -121,6 +135,8 @@ export const DRIVE_PHOTOS = {
     "https://lh3.googleusercontent.com/d/124BIml8RYbu9LBHpLMAxJWRlRhFeRaqV=w1080",
   whiteWoodenTwilightBuffet:
     "https://lh3.googleusercontent.com/d/1Dgpo8LRbZEDQkWdO5fY3Pb_p3ryIabAs=w1080",
+  whiteWoodenMountainTwilight:
+    "https://lh3.googleusercontent.com/d/1vUImtIK2SHG5hX0WRSZPXz9mBL27TCDL=w1080",
 
   // Tablescapes, Intimate Gatherings & Banquet Hall Lines (Landscape)
   tablescapeSunlitLawn:
@@ -147,6 +163,56 @@ export const DRIVE_PHOTOS = {
     "https://lh3.googleusercontent.com/d/11U10-9577rVrbWtkSMxAuqaYBdwT94zO=w1080",
   intimateTurbanedHosts:
     "https://lh3.googleusercontent.com/d/12VrIgHneL4tyDGcnS1UT_O8X0Zss2ovs=w1080",
+  intimatePlatedCroquettes:
+    "https://lh3.googleusercontent.com/d/1jiHEGnv9arlCSEwYM29NvJWVgpYxy0cf=w1080",
+
+  // User-Selected Curated Highlights (Buffets, Chefs, Copper Handis & Grand Settings)
+  tablescapeCopperChafersServe:
+    "https://lh3.googleusercontent.com/d/1C6W5Uwhc2Veatfzmba6EYRzNQz4AMqss=w1080",
+  royalHeritageCarvedBuffet:
+    "https://lh3.googleusercontent.com/d/1BjVSMKLJyr7i3aoUqVEAZw08wwnuANPF=w1080",
+  sunlitLawnWhiteBuffet:
+    "https://lh3.googleusercontent.com/d/1p-QGE37j9vRzyDPrc2HsV6s_swESBylK=w1080",
+  rusticHarvestCart:
+    "https://lh3.googleusercontent.com/d/1QAeMvRNv-5ICuEymHC2RC6MU3RpHo1nn=w1080",
+  fairyLitBallroomVillage:
+    "https://lh3.googleusercontent.com/d/1vog3yQkmrLRBhJV8AFni-rO18KHd0hYK=w1080",
+  sunlitBallroomCopperLine:
+    "https://lh3.googleusercontent.com/d/19sSKq8dhgWe2JNa0caNy_ZmJ3gC9wfdt=w1080",
+  goldenDrapedTwilightBuffet:
+    "https://lh3.googleusercontent.com/d/126yNQk9g7VdihrFnff6_Z5Uwxm1T5eI3=w1080",
+  floralPergolaChevronBuffet:
+    "https://lh3.googleusercontent.com/d/1LaRHnGYeKaH9ZmCmj8gtj9YHkbjf0Zic=w1080",
+  earthenHandiStoneHearth:
+    "https://lh3.googleusercontent.com/d/1z_pqSOCH81Z9KJOp_F1ykcIkFIyOd2kL=w1080",
+  royalHeritageBuffetAngle:
+    "https://lh3.googleusercontent.com/d/1mL7QCGTFe6VnFBut0qq__OGrIHF5RLNQ=w1080",
+  coastalPalmHandiCounter:
+    "https://lh3.googleusercontent.com/d/1Gq5Yi8vRmge93b6CqtOlTzcZQISK2MHp=w1080",
+  botanicalLawnLiveCounters:
+    "https://lh3.googleusercontent.com/d/1WxHLL_LIuFfpmmyhCsGm-hhrrzU0NNdq=w1080",
+  diamondChefLiveGriddle:
+    "https://lh3.googleusercontent.com/d/1orHadSCNn2QZe9o96iuEDOx8beTyZztl=w1080",
+  copperChafersLanternGlow:
+    "https://lh3.googleusercontent.com/d/140ne-E7Stv1jgkEvvFdCslcPUhYBITfX=w1080",
+  copperHandiSpicedMacro:
+    "https://lh3.googleusercontent.com/d/1xQwpOR1zPFJWdweecjH_E4oN-77c81r-=w1080",
+  royalGreekKeyTurbanedBuffet:
+    "https://lh3.googleusercontent.com/d/12JMAs9zalB-BIHhqb1cb9jtEPY1jwzn0=w1080",
+  oliveTieredBrassStation:
+    "https://lh3.googleusercontent.com/d/1vj_NsNtXniRSbjNlYYfDmIPMMerX6fuV=w1080",
+  whiteWoodenCrockeryArch:
+    "https://lh3.googleusercontent.com/d/1-s1fBHHPr4VP_8P3o7ZcHc4qe_8l3izM=w1080",
+  artisanOakPlatterFlatbread:
+    "https://lh3.googleusercontent.com/d/1Bd4sSx50lZtJT8UT0ZwCrVas_DcqJtf5=w1080",
+  nauticalTieredPatisserie:
+    "https://lh3.googleusercontent.com/d/1tXKZ_anMQGRvwQUFlaCYBjPERp4CIti9=w1080",
+  glasshouseFloralBuffet:
+    "https://lh3.googleusercontent.com/d/1WAvjSRH23jawz2zrSPOO5R8KuSf-nIup=w1080",
+  mountainValleyLawnBuffet:
+    "https://lh3.googleusercontent.com/d/1qxGTVebwRm1uHeHAzn4klYGeDT0_4DOm=w1080",
+  goldenLanternBrassChafers:
+    "https://lh3.googleusercontent.com/d/1q9MbVs3b2rkDTsk9-Wfv0MvJzW4lMKzH=w1080",
 
   // Studio Drive Food, Desserts & Diamond Sweet Affair (Portrait / Editorial)
   foodIndianNaanCurry:
@@ -184,4 +250,14 @@ export const DRIVE_PHOTOS = {
     "https://lh3.googleusercontent.com/d/1nULJ2IEjDdP0ZN3brfRlw6QZZhOGDV9g=w1080",
   sweetsSaffronRabdi:
     "https://lh3.googleusercontent.com/d/1tkh1awBoKRrO69-I8Z29g1vjMGEB_GjD=w1080",
+  foodIndianKajuCurry:
+    "https://lh3.googleusercontent.com/d/1WAUN-PCWJgw0ks8B4Cafr2CwZCLiXWqJ=w1080",
+  foodArtisanTomatoSoup:
+    "https://lh3.googleusercontent.com/d/1m1Q2d6aNgFGEBK1WVNTUJj4gVkv6WDqT=w1080",
+  foodGlobalMasalaCrunch:
+    "https://lh3.googleusercontent.com/d/1T5dV_Kf0563A5A6uIur_fiVdp-EIUOf5=w1080",
+  foodOrientalHakkaNoodles:
+    "https://lh3.googleusercontent.com/d/12b8RZhgVzjArWDkCtd5pTPyy3iWUWJ9J=w1080",
+  foodArtisanSpicedShorba:
+    "https://lh3.googleusercontent.com/d/13xEEz0wYWDVzG-SQDNMQMc9lZYTGLRaN=w1080",
 } as const;

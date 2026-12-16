@@ -8,8 +8,14 @@ import { Navigation13 } from "@/components/navigation-13";
 import { Button } from "@/components/ui/button";
 import { assetUrl } from "@/lib/asset-url";
 
-export function SiteHeader({ light = false }: { light?: boolean }) {
-  return <Navigation13 light={light} />;
+export function SiteHeader({
+  light = false,
+  internal = false,
+}: {
+  light?: boolean;
+  internal?: boolean;
+}) {
+  return <Navigation13 light={light} internal={internal} />;
 }
 
 const footerDiscover = [
@@ -25,38 +31,42 @@ const footerExplore = [
   ["Diamond Sweets", "/sweets"],
 ] as const;
 
-export function SiteFooter() {
+export function SiteFooter({ internal = false }: { internal?: boolean } = {}) {
   return (
-    <footer className="overflow-hidden border-t border-ivory/12 bg-ink text-ivory">
-      <div className="editorial-grid pb-12 pt-20 md:pb-14 md:pt-24">
-        <LuxuryReveal y={18} className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
+    <footer
+      className={`overflow-hidden border-t border-ivory/12 bg-ink text-ivory lg:pb-0 ${
+        internal ? "pb-24" : "pb-20"
+      }`}
+    >
+      <div className="editorial-grid pb-10 pt-12 md:pb-14 md:pt-24">
+        <LuxuryReveal y={16} className="grid grid-cols-1 gap-9 lg:grid-cols-12 lg:gap-10">
           {/* Brand Signature: 4 columns */}
           <div className="lg:col-span-4">
             <Link to="/" aria-label="Diamond Hospitality home" className="inline-block">
               <img
                 src={assetUrl(logo.url)}
                 alt="Diamond Hospitality"
-                className="h-14 w-auto object-contain md:h-16"
+                className="h-12 w-auto object-contain md:h-16"
               />
             </Link>
-            <p className="font-display mt-6 max-w-[20ch] text-2xl leading-snug text-ivory/92 md:text-[1.75rem]">
+            <p className="font-display mt-4 max-w-[22ch] text-xl leading-snug text-ivory/92 md:mt-6 md:text-[1.75rem]">
               Food, people and the details that bring them together.
             </p>
-            <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.16em] text-gold/90">
-              Mumbai, India · Est. 1979
+            <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-gold/90 md:mt-5">
+              {internal ? "Mumbai, India · Est. 1981" : "Mumbai, India · Est. 1979"}
             </p>
           </div>
 
           {/* Four Navigation Groups: 8 columns */}
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4 lg:col-span-8 lg:gap-x-8">
             <nav aria-label="Discover">
               <p className="eyebrow text-gold">Discover</p>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-3.5 space-y-2 md:mt-5 md:space-y-3">
                 {footerDiscover.map(([label, to]) => (
                   <li key={to}>
                     <Link
                       to={to}
-                      className="inline-block text-[14px] leading-6 text-ivory/78 transition-colors duration-200 hover:text-gold"
+                      className="inline-block text-[13.5px] leading-6 text-ivory/78 transition-colors duration-200 hover:text-gold md:text-[14px]"
                     >
                       {label}
                     </Link>
@@ -67,12 +77,12 @@ export function SiteFooter() {
 
             <nav aria-label="Explore">
               <p className="eyebrow text-gold">Explore</p>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-3.5 space-y-2 md:mt-5 md:space-y-3">
                 {footerExplore.map(([label, to]) => (
                   <li key={to}>
                     <Link
                       to={to}
-                      className="inline-block text-[14px] leading-6 text-ivory/78 transition-colors duration-200 hover:text-gold"
+                      className="inline-block text-[13.5px] leading-6 text-ivory/78 transition-colors duration-200 hover:text-gold md:text-[14px]"
                     >
                       {label}
                     </Link>
@@ -83,11 +93,11 @@ export function SiteFooter() {
 
             <nav aria-label="Plan">
               <p className="eyebrow text-gold">Plan</p>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-3.5 space-y-2 md:mt-5 md:space-y-3">
                 <li>
                   <Link
                     to="/contact"
-                    className="inline-block text-[14px] leading-6 text-ivory/78 transition-colors duration-200 hover:text-gold"
+                    className="inline-block text-[13.5px] leading-6 text-ivory/78 transition-colors duration-200 hover:text-gold md:text-[14px]"
                   >
                     Plan Your Event
                   </Link>
@@ -96,7 +106,7 @@ export function SiteFooter() {
                   <Link
                     to="/contact"
                     search={{ occasion: "Proposal request" }}
-                    className="inline-block text-[14px] leading-6 text-ivory/78 transition-colors duration-200 hover:text-gold"
+                    className="inline-block text-[13.5px] leading-6 text-ivory/78 transition-colors duration-200 hover:text-gold md:text-[14px]"
                   >
                     Request a Proposal
                   </Link>
@@ -104,7 +114,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     to="/contact"
-                    className="inline-block text-[14px] leading-6 text-ivory/78 transition-colors duration-200 hover:text-gold"
+                    className="inline-block text-[13.5px] leading-6 text-ivory/78 transition-colors duration-200 hover:text-gold md:text-[14px]"
                   >
                     Contact
                   </Link>
@@ -114,37 +124,37 @@ export function SiteFooter() {
 
             <div aria-label="Connect">
               <p className="eyebrow text-gold">Connect</p>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-3.5 space-y-2 md:mt-5 md:space-y-3">
                 <li>
                   <Link
                     to="/contact"
-                    className="group inline-flex items-center gap-2 text-[14px] leading-6 text-ivory/88 transition-colors duration-200 hover:text-gold"
+                    className="group inline-flex items-center gap-2 text-[13.5px] leading-6 text-ivory/88 transition-colors duration-200 hover:text-gold md:text-[14px]"
                   >
                     <span>Begin a Conversation</span>
                     <ArrowRight className="size-3.5 text-gold transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
                 </li>
               </ul>
-              <p className="mt-4 text-[13px] leading-relaxed text-ivory/52">
+              <p className="mt-3 hidden text-[13px] leading-relaxed text-ivory/52 sm:block md:mt-4">
                 Private consultations across Mumbai and destination venues.
               </p>
             </div>
           </div>
         </LuxuryReveal>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-5 border-t border-ivory/12 pt-7 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] tracking-[0.04em] text-ivory/55">
+        <div className="mt-10 flex flex-row items-center justify-between gap-4 border-t border-ivory/12 pt-5 md:mt-16 md:pt-7">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] tracking-[0.04em] text-ivory/55 md:text-[12px]">
             <span>© 2026 Diamond Hospitality</span>
             <span aria-hidden="true" className="hidden text-ivory/25 sm:inline">
               ·
             </span>
-            <span>Pure Vegetarian Culinary Craft</span>
+            <span className="hidden sm:inline">Pure Vegetarian Culinary Craft</span>
           </div>
           <img
             src={assetUrl(logo.url)}
             alt=""
             aria-hidden="true"
-            className="h-8 w-auto object-contain opacity-75"
+            className="h-7 w-auto object-contain opacity-75 md:h-8"
           />
         </div>
       </div>
