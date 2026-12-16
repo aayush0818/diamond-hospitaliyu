@@ -1,12 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { AnimatePresence, motion } from "framer-motion";
 import { assetUrl } from "@/lib/asset-url";
 import { useIsInView } from "@/lib/use-in-view-observer";
 import heroVideo from "@/assets/diamond-hero-web.mp4";
 import heroVideoWebm from "@/assets/diamond-hero-web.webm";
 import heroPoster from "@/assets/diamond-hero-web-poster.jpg";
-import { OccasionScene, RangeSwitcher } from "@/components/home-scenes";
+import { RangeSwitcher } from "@/components/home-scenes";
 import {
   AboutUsSection,
   DiamondLoader,
@@ -53,37 +56,42 @@ export const Route = createFileRoute("/")({
 const events = [
   {
     title: "Weddings",
+    tag: "01 / Multi-Day Celebrations",
     body: "A multi-part celebration held together by menus, timings and service that feel effortless.",
     image: "/assets/aistudio/image_c36b1034.png",
     objectPosition: "50% 44%",
-    imageClassName: "scale-[1.08]",
   },
   {
     title: "Corporate",
+    tag: "02 / Executive & Summits",
     body: "Clear planning, disciplined service and food that gives a working room energy.",
     image: "/assets/aistudio/image_4802a604.png",
     objectPosition: "50% 52%",
   },
   {
     title: "Private",
+    tag: "03 / Intimate Dining",
     body: "An intimate table with the attention usually reserved for a much larger room.",
     image: "/assets/aistudio/image_0ad0ac3d.png",
     objectPosition: "50% 62%",
   },
   {
     title: "Community",
+    tag: "04 / Cultural Gatherings",
     body: "Generous food and considered flow for gatherings built around belonging.",
     image: "/assets/aistudio/image_124d1d06.png",
     objectPosition: "50% 46%",
   },
   {
     title: "Large Scale",
+    tag: "05 / Galas & Conventions",
     body: "Teams, kitchens and service systems designed to move as one.",
     image: "/assets/aistudio/image_f5477ae9.png",
     objectPosition: "50% 56%",
   },
   {
     title: "Destinations",
+    tag: "06 / Palaces & Resorts",
     body: "Multi-day hospitality that travels cleanly across palaces, resorts and heritage settings.",
     image: "/assets/aistudio/image_147fcc2c.png",
     objectPosition: "50% 38%",
@@ -91,10 +99,16 @@ const events = [
 ];
 
 function Home() {
+  const pageRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const horizontalTrackRef = useRef<HTMLDivElement>(null);
+  const horizontalSectionRef = useRef<HTMLElement>(null);
+
+  const [activeEventIndex, setActiveEventIndex] = useState(0);
   const heroInView = useIsInView(heroRef, { rootMargin: "100px 0px", initialValue: true });
 
+  // Video play/pause observer
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -109,14 +123,110 @@ function Home() {
     }
   }, [heroInView]);
 
+  // Awwwards-grade GSAP Choreography with strict Desktop vs Mobile separation
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+
+    const ctx = gsap.context(() => {
+      // 1. Masked Hero Headline Entrance (GPU-only transform)
+      gsap.fromTo(
+        "[data-hero-line-inner]",
+        { yPercent: 110, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 1.15,
+          stagger: 0.12,
+          ease: "power4.out",
+          delay: 0.25,
+        }
+      );
+
+      gsap.fromTo(
+        "[data-hero-meta]",
+        { y: 18, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          stagger: 0.1,
+          ease: "power3.out",
+          delay: 0.55,
+        }
+      );
+
+      // 2. Desktop-only Pinned Horizontal Occasion Gallery + Subtle Video Parallax
+      mm.add("(min-width: 768px)", () => {
+        if (videoRef.current && heroRef.current) {
+          gsap.to(videoRef.current, {
+            scale: 1.08,
+            yPercent: 10,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+        }
+
+        const section = horizontalSectionRef.current;
+        const track = horizontalTrackRef.current;
+        if (section && track) {
+          const getScrollAmount = () => -(track.scrollWidth - window.innerWidth + 120);
+          gsap.to(track, {
+            x: getScrollAmount,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              pin: true,
+              scrub: 0.8,
+              invalidateOnRefresh: true,
+              end: () => `+=${Math.abs(getScrollAmount())}`,
+            },
+          });
+        }
+
+        // Smooth section reveal rhythm
+        gsap.utils.toArray<HTMLElement>("[data-reveal-chapter]").forEach((el) => {
+          gsap.fromTo(
+            el,
+            { y: 36, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.95,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 82%",
+                once: true,
+              },
+            }
+          );
+        });
+      });
+    }, pageRef);
+
+    return () => {
+      ctx.revert();
+      mm.revert();
+    };
+  }, []);
+
   return (
-    <main className="bg-ivory text-ink">
+    <main ref={pageRef} className="bg-ivory text-ink selection:bg-gold selection:text-ink">
       <DiamondLoader logo={assetUrl(diamondLogo.url)} image={officialLoaderPhoto} />
 
+      {/* =====================================================================
+          CHAPTER 1: EDITORIAL FULL-BLEED HERO (Bottom-anchored asymmetry)
+         ===================================================================== */}
       <section
         ref={heroRef}
         data-hero-handoff=""
-        className="relative min-h-[100svh] overflow-hidden bg-ink text-ivory md:min-h-screen"
+        className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-ink text-ivory"
       >
         <video
           ref={videoRef}
@@ -127,7 +237,7 @@ function Home() {
           playsInline
           preload="metadata"
           poster={heroPoster}
-          className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+          className="transform-gpu absolute inset-0 h-full w-full object-cover will-change-transform motion-reduce:hidden"
         >
           <source src={heroVideoWebm} type="video/webm" />
           <source src={heroVideo} type="video/mp4" />
@@ -138,92 +248,125 @@ function Home() {
           fetchPriority="high"
           className="absolute inset-0 hidden h-full w-full object-cover motion-reduce:block"
         />
-        <div className="absolute inset-0 bg-ink/45" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-[linear-gradient(to_top,var(--ink),transparent)] opacity-70" />
+
+        {/* Cinema vignette so video breathes in the center */}
+        <div className="pointer-events-none absolute inset-0 bg-ink/35" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[65%] bg-[linear-gradient(to_top,var(--ink)_8%,transparent)] opacity-90" />
+
         <SiteHeader />
 
+        {/* Bottom-Anchored Editorial Split (Replaces crowded center stack) */}
         <div
           data-hero-content=""
-          className="editorial-grid relative flex min-h-[100svh] flex-col justify-between pb-6 pt-24 md:min-h-screen md:pb-8 md:pt-36"
+          className="editorial-grid relative z-10 mt-auto flex flex-col justify-end pb-24 pt-32 md:pb-10"
         >
-          <div />
-          <div className="py-6 text-center md:py-0">
-            <h1 className="display-xl mx-auto max-w-5xl">
-              {HOME_HERO_COPY.headlineLines.map((line) => (
-                <span key={line} data-hero-line="" className="block overflow-hidden pb-[.06em]">
-                  <span className="block">{line}</span>
-                </span>
-              ))}
-            </h1>
-            <p className="t-lead mx-auto mt-5 max-w-[640px] text-ivory/85 md:mt-7">
-              {HOME_HERO_COPY.supporting}
-            </p>
-            <p className="eyebrow mt-5 text-gold md:mt-6">Diamond Hospitality</p>
-            <div
-              data-hero-ctas=""
-              className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 md:mt-10"
-            >
-              <Link
-                to="/house"
-                className="t-button group inline-flex min-h-[48px] w-full items-center justify-center gap-3 border border-ivory/60 px-6 py-3.5 uppercase transition-colors duration-300 hover:border-gold hover:text-gold sm:w-auto sm:py-4"
-              >
-                Explore Diamond{" "}
-                <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-              <Link
-                to="/contact"
-                className="t-button group inline-flex min-h-[48px] w-full items-center justify-center gap-3 border border-gold bg-gold px-6 py-3.5 uppercase text-ink transition-colors duration-300 hover:bg-transparent hover:text-gold sm:w-auto sm:py-4"
-              >
-                Plan your event{" "}
-                <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+          <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12 md:gap-10">
+            <div className="md:col-span-8">
+              <p data-hero-meta="" className="eyebrow mb-4 text-gold">
+                Diamond Hospitality · Est. 1979
+              </p>
+              <h1 className="display-xl max-w-4xl">
+                {HOME_HERO_COPY.headlineLines.map((line) => (
+                  <span key={line} data-hero-line="" className="block overflow-hidden pb-[0.08em]">
+                    <span data-hero-line-inner="" className="transform-gpu block">
+                      {line}
+                    </span>
+                  </span>
+                ))}
+              </h1>
             </div>
-          </div>
 
-          <div
-            data-hero-banner=""
-            className="flex items-end justify-between gap-4 border-t border-ivory/30 pt-4 md:gap-6 md:pt-5"
-          >
-            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 md:gap-4">
-              <strong className="font-display text-[clamp(2rem,3.6vw,3.4rem)] font-normal leading-none tracking-[-0.025em] text-gold">
-                45+ years
-              </strong>
-              <span className="t-caption uppercase text-ivory/80">
-                of catering &amp; hospitality
-              </span>
-            </p>
-            <span className="t-caption hidden uppercase text-ivory/60 md:block">Scroll ↓</span>
-          </div>
-        </div>
-      </section>
+            <div data-hero-meta="" className="flex flex-col justify-between md:col-span-4 md:pb-2">
+              <p className="t-lead max-w-md text-ivory/80">{HOME_HERO_COPY.supporting}</p>
+              <div className="mt-6 hidden items-center gap-4 md:flex">
+                <Link
+                  to="/contact"
+                  className="t-button group inline-flex min-h-[48px] items-center justify-center gap-3 border border-gold bg-gold px-6 py-3.5 uppercase text-ink transition-colors duration-300 hover:bg-transparent hover:text-gold"
+                >
+                  Plan your event
+Our House
+{/* Minimalist Heritage Hairline Bar */}
 
-      <AboutUsSection image={DRIVE_PHOTOS.goldenLanternBrassChafers} />
 
-      <RangeSwitcher items={HOME_RANGE_ITEMS} />
-      <StatisticsStrip />
+45+ Years
 
-      <GalleryPreview
-        shots={HOME_GALLERY_SHOTS}
-        cta={
-          <Link
-            to="/gallery"
-            className="t-button group inline-flex w-full items-center justify-center gap-3 border border-ink bg-ink px-7 py-4 uppercase text-ivory transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-[#161915] sm:w-auto"
-          >
-            <span>{HOME_GALLERY_SECTION.ctaLabel}</span>
-            <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
-        }
-      />
+Culinary Craft & Orchestration
 
-      <OccasionScene occasions={events} background="/assets/aistudio/image_3346f9b0.png" />
 
-      <SignatureOfferings items={HOME_SIGNATURE_OFFERINGS} />
 
-      <HomeVenueSection />
+Scroll to explore ↓
 
-      <HomeFinalCta />
 
-      <SiteFooter />
-    </main>
-  );
+{/* =====================================================================
+CHAPTER 2: HERITAGE & PROOF (Generous breathing room)
+===================================================================== */}
+
+
+
+
+
+{/* =====================================================================
+CHAPTER 3: OCCASIONS (Desktop Horizontal Pinned Track / Mobile Native Snap)
+===================================================================== */}
+Curated Formats
+Every scale, one standard.
+{/* Desktop: GSAP Horizontal Track | Mobile: 120fps CSS Scroll-Snap */}
+
+{events.map((event, idx) => (
+<article
+key={event.title}
+onClick={() => setActiveEventIndex(idx)}
+className="group relative w-[82vw] shrink-0 snap-center overflow-hidden border border-ivory/15 bg-ivory/[0.03] md:w-[34vw] lg:w-[28vw]"
+>
+
+<img
+src={event.image}
+alt={event.title}
+loading="lazy"
+style={{ objectPosition: event.objectPosition }}
+className="transform-gpu h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+/>
+
+
+{event.tag}
+
+{event.title}
+{event.body}
+))}
+{/* =====================================================================
+CHAPTER 4: CULINARY RANGE & SIGNATURE OFFERINGS (Grouped cleanly)
+===================================================================== */}
+
+
+
+
+
+{/* =====================================================================
+CHAPTER 5: VISUAL ARCHIVE, VENUES & FINAL INVITATION
+===================================================================== */}
+
+<GalleryPreview
+shots={HOME_GALLERY_SHOTS}
+cta={
+}
+/>
+{/* =====================================================================
+MOBILE THUMB-ZONE STICKY ACTION BAR (Zero clutter, 48px tap targets)
+===================================================================== */}
+
+{!heroInView && (
+<motion.div
+initial={{ y: 80, opacity: 0 }}
+animate={{ y: 0, opacity: 1 }}
+exit={{ y: 80, opacity: 0 }}
+transition={{ type: "spring", stiffness: 380, damping: 32 }}
+className="fixed inset-x-0 bottom-0 z-40 border-t border-ivory/15 bg-ink/90 px-4 py-3 backdrop-blur-md md:hidden"
+>
+Explore
+Plan Your Event
+</motion.div>
+)}
+
+
+);
 }

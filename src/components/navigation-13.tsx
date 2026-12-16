@@ -282,9 +282,9 @@ export function Navigation13({
         ref={headerRef}
         data-navigation-block="navigation-13"
         style={internal ? { paddingTop: "env(safe-area-inset-top)" } : undefined}
-        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,backdrop-filter,border-color,color,box-shadow] duration-[420ms] ease-[cubic-bezier(.19,1,.22,1)] ${
-          hidden && !open ? "-translate-y-full" : "translate-y-0"
-        } ${headerSurfaceClass}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,backdrop-filter,border-color,color,box-shadow] ease-[cubic-bezier(.19,1,.22,1)] ${
+          internal ? "duration-200" : "duration-[420ms]"
+        } ${hidden && !open ? "-translate-y-full" : "translate-y-0"} ${headerSurfaceClass}`}
       >
         <div
           onMouseLeave={() => setHoveredNavRoute(null)}

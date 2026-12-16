@@ -1,9 +1,9 @@
+import { Link } from "@tanstack/react-router";
 import { AnimatePresence, animate, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { SegmentedChapterSelect } from "@/components/editorial-controls";
 import { LUXURY_EASE, LuxuryReveal } from "@/components/framer-motion-primitives";
-import { usePinnedScene } from "@/components/internal";
 import { DRIVE_PHOTOS } from "@/lib/drive-highlights";
 import { onePlateCopy } from "@/lib/menu-data";
 import {
@@ -212,7 +212,7 @@ function ScrollFillingPlateStage({
       data-testid="one-plate-animation-stage"
       data-plated-count={platedCount}
       className={`relative mx-auto w-full ${
-        compact ? "max-w-[min(78vw,308px)] sm:max-w-[350px]" : "max-w-[520px]"
+        compact ? "max-w-[min(78vw,308px)] sm:max-w-[360px]" : "max-w-[500px]"
       }`}
     >
       <div className="mb-2.5 flex items-baseline justify-between text-[10.5px] font-medium uppercase tracking-[0.18em] text-ink/58">
@@ -385,12 +385,16 @@ function ScrollFillingPlateStage({
 }
 
 /**
- * Interactive stepper stage for mobile & reduced motion — zero unhydrated useScroll target refs
- * and fits comfortably within ~1 viewport without endless scroll traps.
+ * Compact optional craft interaction for "One Plate, Many Hands" across all viewports.
+ * Replaces any multi-screen sticky scroll lock with smooth click/keyboard/step Framer Motion plating.
  */
-function InteractiveOnePlateStepper({ reducedMotion }: { reducedMotion: boolean }) {
+export function OnePlateSection() {
+  const reducedMotion = useClientReducedMotion();
   const [stageIndex, setStageIndex] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const [animatedProgress, setAnimatedProgress] = useState(() => getProgressForPlateStage(0));
+  const progressRef = useRef(animatedProgress);
+  progressRef.current = animatedProgress;
 
   const targetProgress = getProgressForPlateStage(stageIndex);
   const activeStage = PLATE_STAGES[stageIndex] ?? PLATE_STAGES[0]!;
@@ -401,143 +405,149 @@ function InteractiveOnePlateStepper({ reducedMotion }: { reducedMotion: boolean 
       setAnimatedProgress(targetProgress);
       return;
     }
-    const controls = animate(animatedProgress, targetProgress, {
-      duration: 0.55,
+    const controls = animate(progressRef.current, targetProgress, {
+      duration: 0.62,
       ease: LUXURY_EASE,
       onUpdate: (latest) => setAnimatedProgress(latest),
     });
     return () => controls.stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stageIndex, reducedMotion]);
+  }, [stageIndex, targetProgress, reducedMotion]);
+
+  useEffect(() => {
+    if (!isAutoPlaying || reducedMotion) return;
+    const timer = window.setInterval(() => {
+      setStageIndex((prev) => {
+        if (prev >= PLATE_STAGES.length - 1) {
+          setIsAutoPlaying(false);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 1500);
+    return () => window.clearInterval(timer);
+  }, [isAutoPlaying, reducedMotion]);
 
   const stepStage = (delta: number) => {
+    setIsAutoPlaying(false);
     setStageIndex((prev) => (prev + delta + PLATE_STAGES.length) % PLATE_STAGES.length);
   };
 
-  return (
-    <section
-      id="behind-every-plate"
-      data-header-theme="light"
-      data-testid="one-plate-section"
-      data-active-stage={activeStage.number}
-      className="border-t border-ink/10 bg-linen py-12 text-ink md:py-20"
-    >
-      <div className="editorial-grid">
-        <LuxuryReveal className="max-w-2xl border-b border-ink/10 pb-5 md:pb-8">
-          <p className="eyebrow text-antique-gold">{onePlateCopy.eyebrow}</p>
-          <h2 className="menu-plate-title mt-2.5 not-italic text-ink">{onePlateCopy.headline}</h2>
-          <p className="t-body mt-2.5 text-ink/72">{onePlateCopy.supporting}</p>
-        </LuxuryReveal>
-
-        <div className="mt-5">
-          <SegmentedChapterSelect
-            items={PLATE_STAGES.map((stage) => ({
-              id: String(stage.index),
-              prefix: stage.number,
-              label: stage.label,
-            }))}
-            activeId={String(stageIndex)}
-            onSelect={(id) => setStageIndex(Number(id))}
-            tone="light"
-            layoutId="one-plate-interactive-tab"
-            ariaLabel="Stages of preparing a plate"
-          />
-        </div>
-
-        <div className="mt-6">
-          <ScrollFillingPlateStage
-            progress={animatedProgress}
-            activeStageIndex={stageIndex}
-            completionGlow={timelineState.completionGlow}
-            compact
-          />
-        </div>
-
-        <div className="mt-5 flex items-start justify-between gap-4 border-t border-ink/12 pt-4">
-          <div className="min-w-0 flex-1">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.p
-                key={activeStage.number}
-                initial={reducedMotion ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: reducedMotion ? 0.01 : 0.24, ease: LUXURY_EASE }}
-                className="font-display text-lg not-italic leading-snug text-ink md:text-2xl"
-              >
-                {activeStage.caption}
-              </motion.p>
-            </AnimatePresence>
-            <p className="mt-1.5 text-[11px] uppercase tracking-[0.14em] text-ink/55">
-              {onePlateCopy.closingLine}
-            </p>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => stepStage(-1)}
-              aria-label="Previous preparation stage"
-              className="inline-flex size-11 cursor-pointer items-center justify-center border border-ink/20 text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
-            >
-              <ArrowLeft className="size-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => stepStage(1)}
-              aria-label="Next preparation stage"
-              className="inline-flex size-11 cursor-pointer items-center justify-center border border-ink/20 text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
-            >
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function OnePlateSection() {
-  const { ref, pinned, progress } = usePinnedScene();
-  const reducedMotion = useClientReducedMotion();
-
-  if (!pinned) {
-    return <InteractiveOnePlateStepper reducedMotion={reducedMotion} />;
-  }
-
-  const timelineState = getPlateTimelineState(progress);
-  const activeStageIndex = timelineState.activeStageIndex;
-  const activeStage = PLATE_STAGES[activeStageIndex] ?? PLATE_STAGES[0]!;
-
-  const jumpToStage = (stageIndex: number) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const sectionTop = rect.top + window.scrollY;
-    const travel = Math.max(0, rect.height - window.innerHeight);
-    const targetProgress = getProgressForPlateStage(stageIndex);
-    const targetTop = sectionTop + targetProgress * travel;
-
-    window.dispatchEvent(
-      new CustomEvent("diamond:scroll-to", {
-        detail: { top: targetTop },
-      }),
-    );
+  const selectStage = (idx: number) => {
+    setIsAutoPlaying(false);
+    setStageIndex(idx);
   };
 
-  /* Desktop (>= 1024px, motion allowed): 5-col narrative + 7-col scroll-driven filling plate animation */
+  const togglePlaySequence = () => {
+    if (isAutoPlaying) {
+      setIsAutoPlaying(false);
+      return;
+    }
+    if (stageIndex >= PLATE_STAGES.length - 1) {
+      setStageIndex(0);
+    }
+    setIsAutoPlaying(true);
+  };
+
   return (
     <section
       id="behind-every-plate"
-      ref={ref}
       data-header-theme="light"
       data-testid="one-plate-section"
       data-active-stage={activeStage.number}
-      className="relative border-t border-ink/10 bg-linen text-ink"
-      style={{ height: "320svh" }}
+      className="border-t border-ink/10 bg-linen py-12 text-ink md:py-20 lg:py-24"
     >
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden pb-6 pt-24">
-        <div className="editorial-grid grid w-full items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* LEFT: 5 columns — editorial framing + 6-stage interactive rail */}
+      <div className="editorial-grid">
+        {/* Mobile & Tablet (< lg): Compact Interactive Stage Selector + Direct Next Action */}
+        <div className="lg:hidden">
+          <LuxuryReveal className="max-w-2xl border-b border-ink/10 pb-5">
+            <p className="eyebrow text-antique-gold">{onePlateCopy.eyebrow}</p>
+            <h2 className="menu-plate-title mt-2.5 not-italic text-ink">{onePlateCopy.headline}</h2>
+            <p className="t-body mt-2.5 text-ink/72">{onePlateCopy.supporting}</p>
+          </LuxuryReveal>
+
+          <div className="mt-5">
+            <SegmentedChapterSelect
+              items={PLATE_STAGES.map((stage) => ({
+                id: String(stage.index),
+                prefix: stage.number,
+                label: stage.label,
+              }))}
+              activeId={String(stageIndex)}
+              onSelect={(id) => selectStage(Number(id))}
+              tone="light"
+              layoutId="one-plate-mobile-tab"
+              ariaLabel="Stages of preparing a plate"
+            />
+          </div>
+
+          <div className="mt-6">
+            <ScrollFillingPlateStage
+              progress={animatedProgress}
+              activeStageIndex={stageIndex}
+              completionGlow={timelineState.completionGlow}
+              compact
+            />
+          </div>
+
+          <div className="mt-5 flex items-start justify-between gap-4 border-t border-ink/12 pt-4">
+            <div className="min-w-0 flex-1">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.p
+                  key={activeStage.number}
+                  initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: reducedMotion ? 0.01 : 0.24, ease: LUXURY_EASE }}
+                  className="font-display text-lg not-italic leading-snug text-ink md:text-2xl"
+                >
+                  {activeStage.caption}
+                </motion.p>
+              </AnimatePresence>
+              <p className="mt-1.5 text-[11px] uppercase tracking-[0.14em] text-ink/55">
+                {onePlateCopy.closingLine}
+              </p>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => stepStage(-1)}
+                aria-label="Previous preparation stage"
+                className="inline-flex size-11 cursor-pointer items-center justify-center border border-ink/20 text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
+              >
+                <ArrowLeft className="size-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => stepStage(1)}
+                aria-label="Next preparation stage"
+                className="inline-flex size-11 cursor-pointer items-center justify-center border border-ink/20 text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
+              >
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-4">
+            <a
+              href="#menu-discovery"
+              className="inline-flex min-h-[44px] items-center gap-2 border-b border-ink/30 pb-0.5 text-[11px] font-medium uppercase tracking-[0.15em] text-ink"
+            >
+              <span>Browse cuisines &amp; themes</span>
+            </a>
+            <Link
+              to="/contact"
+              search={{ occasion: "Private Tasting & Menu Consultation" }}
+              className="t-button inline-flex min-h-[44px] items-center gap-2 bg-ink px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ivory"
+            >
+              <span>Book a tasting</span>
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Desktop (>= lg): Single-Viewport Interactive 5/7 Craft Spread (No 320svh mandatory pin) */}
+        <div className="hidden lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-5">
             <p className="eyebrow text-antique-gold">{onePlateCopy.eyebrow}</p>
             <h2 className="menu-plate-title mt-3 not-italic text-ink">{onePlateCopy.headline}</h2>
@@ -546,11 +556,11 @@ export function OnePlateSection() {
               {onePlateCopy.supporting}
             </p>
 
-            <div className="relative mt-7 border-t border-ink/14 pt-4">
+            <div className="mt-6 border-t border-ink/14 pt-4">
               <ol className="space-y-1.5">
                 {PLATE_STAGES.map((stage) => {
-                  const isActive = stage.index === timelineState.activeStageIndex;
-                  const isCompleted = stage.index < timelineState.activeStageIndex;
+                  const isActive = stage.index === stageIndex;
+                  const isCompleted = stage.index < stageIndex;
                   return (
                     <li key={stage.number} className="relative pl-6">
                       <span
@@ -561,10 +571,10 @@ export function OnePlateSection() {
                       />
                       <button
                         type="button"
-                        onClick={() => jumpToStage(stage.index)}
+                        onClick={() => selectStage(stage.index)}
                         aria-current={isActive ? "step" : undefined}
                         className="group block w-full cursor-pointer py-1.5 text-left transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-antique-gold"
-                        style={{ opacity: isActive ? 1 : isCompleted ? 0.72 : 0.42 }}
+                        style={{ opacity: isActive ? 1 : isCompleted ? 0.78 : 0.54 }}
                       >
                         <div className="flex items-baseline gap-3">
                           <span
@@ -590,7 +600,7 @@ export function OnePlateSection() {
                           {isActive ? (
                             <motion.p
                               key={stage.number}
-                              initial={{ opacity: 0, y: 5 }}
+                              initial={reducedMotion ? false : { opacity: 0, y: 5 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -3 }}
                               transition={{ duration: 0.24, ease: LUXURY_EASE }}
@@ -605,25 +615,68 @@ export function OnePlateSection() {
                   );
                 })}
               </ol>
+
+              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-ink/10 pt-4">
+                {!reducedMotion ? (
+                  <button
+                    type="button"
+                    onClick={togglePlaySequence}
+                    className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 border border-ink/20 bg-ivory px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
+                  >
+                    {isAutoPlaying ? (
+                      <>
+                        <Pause className="size-3.5 text-antique-gold" aria-hidden="true" />
+                        <span>Pause sequence</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play className="size-3.5 text-antique-gold" aria-hidden="true" />
+                        <span>Play full sequence</span>
+                      </>
+                    )}
+                  </button>
+                ) : null}
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => stepStage(-1)}
+                    aria-label="Previous preparation stage"
+                    className="inline-flex size-[42px] cursor-pointer items-center justify-center border border-ink/20 text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
+                  >
+                    <ArrowLeft className="size-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepStage(1)}
+                    aria-label="Next preparation stage"
+                    className="inline-flex size-[42px] cursor-pointer items-center justify-center border border-ink/20 text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
+                  >
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <Link
+                  to="/contact"
+                  search={{ occasion: "Private Tasting & Menu Consultation" }}
+                  className="ml-auto inline-flex min-h-[42px] items-center gap-2 border-b border-ink/30 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
+                >
+                  <span>Book a tasting</span>
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
 
-          {/* RIGHT: 7 columns — scroll-driven overhead Royal Thali filling choreography */}
           <div className="lg:col-span-7">
             <ScrollFillingPlateStage
-              progress={progress}
-              activeStageIndex={timelineState.activeStageIndex}
+              progress={animatedProgress}
+              activeStageIndex={stageIndex}
               completionGlow={timelineState.completionGlow}
             />
 
-            <div className="mx-auto mt-4 max-w-[520px] border-t border-ink/14 pt-3.5">
-              <p
-                className="font-display text-lg not-italic leading-snug text-ink transition-[opacity,transform] duration-300 xl:text-[1.22rem]"
-                style={{
-                  opacity: 0.65 + timelineState.closingOpacity * 0.35,
-                  transform: `translateY(${(1 - timelineState.closingOpacity) * 6}px)`,
-                }}
-              >
+            <div className="mx-auto mt-4 max-w-[500px] border-t border-ink/14 pt-3.5">
+              <p className="font-display text-lg not-italic leading-snug text-ink xl:text-[1.22rem]">
                 {onePlateCopy.closingLine}
               </p>
             </div>

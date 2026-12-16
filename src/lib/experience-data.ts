@@ -296,6 +296,22 @@ export const experienceDifferentiators: readonly ExperienceDifferentiatorItem[] 
   },
 ];
 
+export const EXPERIENCE_STAGE_DIFFERENTIATOR_MAP: Record<string, readonly string[]> = {
+  "the-brief": ["menus-around-people", "experience-earned-over-time"],
+  "the-plan": ["infrastructure-that-delivers"],
+  "the-table": ["food-with-range"],
+  "the-preparation": ["team-behind-the-table"],
+  "the-occasion": ["live-culinary-experiences"],
+  "the-last-plate": ["scale-with-attention"],
+};
+
+export function getDifferentiatorsForStage(stageId: string): ExperienceDifferentiatorItem[] {
+  const ids = EXPERIENCE_STAGE_DIFFERENTIATOR_MAP[stageId] ?? [];
+  return ids
+    .map((id) => experienceDifferentiators.find((item) => item.id === id))
+    .filter((item): item is ExperienceDifferentiatorItem => Boolean(item));
+}
+
 export const experienceSensesIntro = {
   eyebrow: "03 / FIVE SENSES + THE SIXTH",
   headlineLines: ["An occasion is experienced,", "not just served."] as const,

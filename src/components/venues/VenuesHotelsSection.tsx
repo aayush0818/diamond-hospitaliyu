@@ -93,9 +93,14 @@ export function VenuesHotelsSection() {
               </div>
 
               <div className="p-4">
-                <span className="t-num text-[10px] font-medium uppercase tracking-[0.16em] text-gold">
-                  FIG. {activeHotel.number}
-                </span>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="t-num text-[10px] font-medium uppercase tracking-[0.16em] text-gold">
+                    FIG. {activeHotel.number}
+                  </span>
+                  <span className="text-[10px] uppercase tracking-[0.12em] text-ivory/65">
+                    Past Catering Venue · Independent Hotel
+                  </span>
+                </div>
                 <h3 className="t-h3 mt-1 text-ivory">{activeHotel.name}</h3>
                 {activeHotel.formerNameNote ? (
                   <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-gold/85">
@@ -149,7 +154,9 @@ export function VenuesHotelsSection() {
                 >
                   <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-ivory/15 pb-2 text-[10.5px] uppercase tracking-[0.16em]">
                     <span className="t-num font-medium text-gold">FIG. {hotel.number}</span>
-                    <span className="truncate text-ivory/60">{hotel.locationLabel}</span>
+                    <span className="truncate text-ivory/65">
+                      Past Catering Venue · Independent
+                    </span>
                   </div>
 
                   <a

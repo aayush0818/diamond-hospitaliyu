@@ -25,57 +25,57 @@ const SWEET_AFFAIR_EXPRESSIONS = [
     number: "01",
     tabLabel: "Keepsake Box",
     title: "Collector Keepsake Box",
-    subtitle: "Collector Festive Edition",
-    note: "Designed to be kept long after the season concludes.",
+    subtitle: "Seasonal Keepsake Packaging",
+    note: "Botanical olive-gold boxes presented with dates, almonds, and a lotus brass diya.",
     description:
-      "Every annual edition arrives in botanical-embossed keepsake packaging paired with a ceremonial diya and refined ribbon detailing.",
+      "Featured in our festive collection photography: embossed keepsake boxes arranged beside trays of sixteen chocolate-and-nut confections and ceremonial diya accents.",
     image: "/images/diamond/official/gifting/diamond-sweet-affair-2026-box.webp",
-    alt: "Diamond Sweet Affair botanical olive-gold keepsake box opened on champagne silk revealing mithai and a ceremonial diya",
+    alt: "Diamond Sweet Affair botanical olive-gold keepsake box beside an opened box of sixteen chocolate-and-roasted-nut confections, dates, almonds, and a brass lotus diya",
   },
   {
     id: "nut-mithai",
     number: "02",
     tabLabel: "Nut Mithai",
-    title: "Small-Batch Nut Mithai",
-    subtitle: "Hand-Finished Confectionery",
-    note: "Roasted nuts, Kashmiri saffron, and balanced sweetness.",
+    title: "Small-Batch Mithai Selection",
+    subtitle: "Pure Vegetarian Confectionery",
+    note: "Golden rose-petal confections, rasmalai, and roasted dry-fruit mithai.",
     description:
-      "Prepared exclusively for the festive window in measured batches — pairing pistachios, almonds, dark cocoa, and pure saffron.",
+      "Prepared as a 100% pure vegetarian festive assortment featuring nut-topped confections finished with dried rose petals, chilled rasmalai, and dark dry-fruit mithai.",
     image: "/images/diamond/official/food/artisan-mithai-platter.webp",
-    alt: "Saffron-pomegranate barfi and chocolate-nut artisan mithai platter styled beside a Diamond Hospitality card",
+    alt: "Artisan platter of golden confections topped with rose petals and slivered nuts, a bowl of rasmalai, and dark dry-fruit mithai beside a Diamond Hospitality card",
   },
   {
     id: "festive-hampers",
     number: "03",
     tabLabel: "Hampers",
     title: "Festive & Corporate Hampers",
-    subtitle: "Personal & Corporate Releases",
-    note: "Curated for family tables and thoughtful festive gestures.",
+    subtitle: "Seasonal Gifting Formats",
+    note: "Embossed ivory-gold keepsake boxes paired with netted brass potli wraps.",
     description:
-      "Tailored multi-box allocations styled for intimate family visits, milestone Diwali exchanges, and corporate gifting lists across Mumbai.",
+      "Multi-box festive hampers and keepsake trays styled for Diwali family exchanges and corporate gifting lists, with quantities and box compositions confirmed on enquiry.",
     image: "/images/diamond/official/gifting/victorian-rose-mithai-hampers.webp",
-    alt: "Bespoke festive mithai hampers styled with botanical floral accents for family and corporate gifting",
+    alt: "Embossed ivory-and-gold rose keepsake mithai hampers arranged with netted brass potli wrapping, pillar candle, and pink carnations",
   },
 ] as const;
 
 const SWEET_AFFAIR_HIGHLIGHTS = [
   {
     number: "01",
-    label: "ANNUAL RELEASE",
+    label: "SEASONAL AVAILABILITY",
     detail:
-      "Created once a year exclusively for Diwali and the festive calendar — prepared fresh to order rather than stocked year-round.",
+      "Diamond Sweet Affair is a seasonal Diwali and festive gifting collection rather than a permanent year-round catalogue; availability for an upcoming season is confirmed directly upon enquiry.",
   },
   {
     number: "02",
     label: "100% PURE VEGETARIAN",
     detail:
-      "Handcrafted in Diamond’s Mumbai kitchens using roasted dry fruits, pure ghee, saffron, and restrained festive sweetness.",
+      "Crafted within Diamond Hospitality’s 100% pure vegetarian kitchen traditions alongside roasted nuts, dry fruits, and classic Indian festive sweets.",
   },
   {
     number: "03",
-    label: "BESPOKE PRE-BOOKING",
+    label: "ENQUIRY-LED COORDINATION",
     detail:
-      "Box counts, custom ribbons, monograms, and coordinated delivery schedules are confirmed directly during your festive enquiry.",
+      "Preferred box assortments, festive gifting quantities, ribbon details, and collection or logistics arrangements are discussed directly with our hospitality team.",
   },
 ] as const;
 
@@ -86,12 +86,13 @@ export const Route = createFileRoute("/sweets")({
       {
         name: "description",
         content:
-          "Diamond Sweet Affair — a festive-only keepsake collection pairing small-batch dry-fruit mithai with collector gift boxes and ceremonial diyas.",
+          "Diamond Sweet Affair — Diamond Hospitality’s seasonal Diwali and festive keepsake gifting collection pairing pure vegetarian mithai with collector boxes.",
       },
       { property: "og:title", content: "Diamond Sweet Affair | Diamond Hospitality" },
       {
         property: "og:description",
-        content: "Released once a year for Diwali and the festive calendar by Diamond Hospitality.",
+        content:
+          "A seasonal festive keepsake collection of pure vegetarian mithai and hampers by Diamond Hospitality.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -137,21 +138,21 @@ function SweetsPage() {
       {/* 01 · OBJECT-LED COMPACT HERO */}
       <UnifiedInternalHero
         testId="sweets-hero"
-        eyebrow="DIAMOND SWEET AFFAIR"
-        headlineLines={["A festive-only", "keepsake collection."]}
-        lead="Released once a year for Diwali and the festive calendar — pairing small-batch dry-fruit mithai with heirloom keepsake boxes and ceremonial diyas."
+        eyebrow="DIAMOND SWEET AFFAIR · SEASONAL"
+        headlineLines={["A seasonal festive", "keepsake collection."]}
+        lead="Presented for Diwali and festive gatherings — pairing pure vegetarian mithai assortments with keepsake gift boxes, netted hampers, and ceremonial diya details."
         imageSrc="/images/diamond/official/gifting/diamond-sweet-affair-collection.webp"
-        imageAlt="Official Diamond Sweet Affair collection of crimson, olive-gold, and indigo keepsake gift boxes arranged on champagne silk"
+        imageAlt="Official Diamond Sweet Affair collection featuring crimson, olive-gold botanical, and opened periwinkle boxes of dry-fruit barfi beside a brass lotus diya"
         imageObjectPosition="50% 48%"
         variant="documentary"
         actions={
           <MagneticControl>
             <Link
               to="/contact"
-              search={{ occasion: "Diamond Sweet Affair" }}
+              search={{ occasion: "Diamond Sweet Affair — Seasonal Availability Enquiry" }}
               className="t-button group inline-flex min-h-[48px] items-center gap-3.5 bg-gold px-7 py-3.5 font-semibold text-ink transition-colors duration-300 hover:bg-ivory"
             >
-              <span>Pre-book your festive edition</span>
+              <span>Enquire about seasonal availability</span>
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </MagneticControl>
@@ -166,7 +167,7 @@ function SweetsPage() {
         className="scroll-mt-24 border-t border-ink/10 bg-linen py-14 text-ink md:py-24"
       >
         <div className="editorial-grid">
-          <div className="grid items-end gap-5 pb-8 md:pb-14 lg:grid-cols-12">
+          <div className="grid items-end gap-5 pb-8 md:pb-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <LuxuryReveal y={12}>
                 <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
@@ -176,14 +177,14 @@ function SweetsPage() {
               </LuxuryReveal>
               <MaskedEditorialLines
                 as="h2"
-                text="Made to be given. Made to linger."
+                text="Made to be given. Crafted to keep."
                 maxCharsPerLine={26}
                 className="t-h2 mt-3.5 text-balance text-ink"
               />
             </div>
             <p className="t-body text-ink/72 lg:col-span-5 lg:col-start-8">
-              Each seasonal edition brings together collector keepsake packaging, small-batch
-              dry-fruit mithai, and tailored family or corporate hampers prepared in Mumbai.
+              Drawn directly from Diamond Hospitality’s festive gifting showcase across collector
+              keepsake boxes, 100% pure vegetarian mithai selections, and ceremonial family hampers.
             </p>
           </div>
 
@@ -272,7 +273,7 @@ function SweetsPage() {
             </div>
           </div>
 
-          {/* Desktop & Tablet (md+): Three Signature Plates */}
+          {/* Desktop & Tablet (md+): Three Signature 4:3 Plates matching landscape frames */}
           <div className="hidden grid-cols-3 gap-8 md:grid lg:gap-10">
             {SWEET_AFFAIR_EXPRESSIONS.map((item, idx) => (
               <article
@@ -288,7 +289,7 @@ function SweetsPage() {
                   <EditorialMediaPlate
                     src={item.image}
                     alt={item.alt}
-                    aspectClass="aspect-[4/5]"
+                    aspectClass="aspect-[4/3]"
                     figureCode={`FIG. ${item.number}`}
                     caption={item.subtitle}
                     delay={idx * 0.08}
@@ -311,41 +312,41 @@ function SweetsPage() {
         </div>
       </section>
 
-      {/* 03 · CONSOLIDATED SEASONAL RELEASE & PRE-BOOKING CHAPTER */}
+      {/* 03 · HONEST SEASONAL QUALIFICATION & ENQUIRY CHAPTER */}
       <section
         id="sweet-affair-story"
         data-header-theme="dark"
         data-testid="sweet-affair-story"
-        className="border-t border-ivory/15 bg-ink py-16 text-ivory md:py-26"
+        className="border-t border-ivory/15 bg-ink py-16 text-ivory md:py-24"
       >
         <div className="editorial-grid grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <LuxuryReveal className="lg:col-span-5">
             <p className="eyebrow inline-flex items-center gap-3 text-gold">
               <span aria-hidden="true" className="h-px w-8 bg-gold/75" />
-              <span>SEASONAL PRE-BOOKING</span>
+              <span>SEASONAL GIFTING ENQUIRIES</span>
             </p>
 
             <MaskedEditorialLines
               as="h2"
-              text="Reserve ahead of the festive calendar."
-              maxCharsPerLine={24}
+              text="Seasonal editions, confirmed on enquiry."
+              maxCharsPerLine={26}
               className="t-h2 mt-4 text-balance text-ivory"
             />
 
             <p className="t-body mt-5 text-ivory/76">
-              Because every batch of Diamond Sweet Affair is prepared fresh for the Diwali window,
-              early enquiries let our kitchen team confirm allocation counts, bespoke ribbons, and
-              Mumbai delivery timing without guesswork.
+              Diamond Sweet Affair is offered seasonally around the Diwali calendar rather than as an
+              always-open retail storefront. Speak with our hospitality team to check upcoming
+              seasonal release windows and bespoke gifting formats.
             </p>
 
             <div className="mt-8">
               <MagneticControl>
                 <Link
                   to="/contact"
-                  search={{ occasion: "Diamond Sweet Affair" }}
+                  search={{ occasion: "Diamond Sweet Affair — Seasonal Availability Enquiry" }}
                   className="t-button group inline-flex min-h-[48px] items-center gap-3.5 bg-gold px-7 py-3.5 font-semibold text-ink transition-colors duration-300 hover:bg-ivory"
                 >
-                  <span>Enquire for festive editions</span>
+                  <span>Enquire about availability</span>
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </MagneticControl>

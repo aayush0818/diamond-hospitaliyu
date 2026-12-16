@@ -1,7 +1,12 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { Link } from "@tanstack/react-router";
+import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SegmentedChapterSelect, type EditorialTabItem } from "@/components/editorial-controls";
+import {
+  EditorialDisclosure,
+  SegmentedChapterSelect,
+  type EditorialTabItem,
+} from "@/components/editorial-controls";
 import { LUXURY_EASE, MaskedEditorialLines } from "@/components/framer-motion-primitives";
 import {
   clampFlowProgress,
@@ -10,6 +15,7 @@ import {
   EXPERIENCE_FLOW_SERPENTINE_VIEWBOX,
   experienceFlowIntro,
   experienceFlowStages,
+  getDifferentiatorsForStage,
   getSerpentineFlowState,
 } from "@/lib/experience-data";
 import { experienceMedia } from "@/lib/experience-media";
@@ -30,6 +36,7 @@ export function ExperienceFlowSection() {
     completed: false,
   });
 
+  const [manualDesktopIndex, setManualDesktopIndex] = useState<number | null>(null);
   const [mobileStageIndex, setMobileStageIndex] = useState(0);
   const prefersReducedMotion = useClientReducedMotion();
 
@@ -47,8 +54,20 @@ export function ExperienceFlowSection() {
     [],
   );
 
+  const effectiveDesktopIndex = manualDesktopIndex ?? desktopState.activeIndex;
+  const activeDesktopStage =
+    experienceFlowStages[effectiveDesktopIndex] ?? experienceFlowStages[0]!;
+  const activeDesktopStrengths = useMemo(
+    () => getDifferentiatorsForStage(activeDesktopStage.id),
+    [activeDesktopStage.id],
+  );
+
   const activeMobileStage = experienceFlowStages[mobileStageIndex] ?? experienceFlowStages[0]!;
   const activeMobileMedia = experienceMedia[activeMobileStage.imageKey];
+  const activeMobileStrengths = useMemo(
+    () => getDifferentiatorsForStage(activeMobileStage.id),
+    [activeMobileStage.id],
+  );
 
   useEffect(() => {
     const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -103,7 +122,6 @@ export function ExperienceFlowSection() {
       gsap.registerPlugin(ScrollTrigger);
 
       const ctx = gsap.context(() => {
-        /* ── DESKTOP COMPACT STEPPED SERPENTINE (>= 1024px) ─────────────── */
         if (desktopCanvasRef.current && desktopActivePathRef.current && desktopMarkerRef.current) {
           const path = desktopActivePathRef.current;
           const marker = desktopMarkerRef.current;
@@ -190,10 +208,10 @@ export function ExperienceFlowSection() {
       id="flow-of-the-event"
       aria-labelledby="flow-heading"
       data-header-theme="light"
-      className="scroll-mt-24 overflow-x-clip border-t border-ink/10 bg-linen py-14 text-ink md:py-28"
+      className="scroll-mt-24 overflow-x-clip border-t border-ink/10 bg-linen py-14 text-ink md:py-24"
     >
       {/* Introductory Row */}
-      <div className="editorial-grid pb-7 md:pb-16">
+      <div className="editorial-grid pb-7 md:pb-14">
         <div className="grid items-end gap-4 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <p className="eyebrow inline-flex items-center gap-3 text-antique-gold">
@@ -208,20 +226,22 @@ export function ExperienceFlowSection() {
             />
           </div>
 
-          <div className="hidden md:block lg:col-span-4 lg:col-start-8">
+          <div className="hidden md:block lg:col-span-5 lg:col-start-8">
             <p className="t-body text-ink/72">{experienceFlowIntro.supportingCopy}</p>
+            <p className="mt-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-antique-gold">
+              Seven core Diamond strengths integrated across each stage below
+            </p>
           </div>
         </div>
       </div>
 
-      {/* DESKTOP COMPACT STEPPED SERPENTINE ROUTE (>= 1024px)
-          1360x1140 balanced proportions with travel-and-dwell pauses at every checkpoint */}
+      {/* DESKTOP COMPACT STEPPED SERPENTINE ROUTE (>= 1024px) */}
       <div className="editorial-grid mt-6 hidden lg:block">
         <div
           ref={desktopCanvasRef}
           data-serpentine-flow=""
           data-serpentine-progress="0.0000"
-          data-active-stage={String(desktopState.activeIndex + 1).padStart(2, "0")}
+          data-active-stage={activeDesktopStage.number}
           className="relative mx-auto aspect-[1360/1140] w-full max-w-[1280px]"
         >
           <svg
@@ -230,7 +250,6 @@ export function ExperienceFlowSection() {
             preserveAspectRatio="xMidYMid meet"
             className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
           >
-            {/* Inactive Linen Serpentine Track */}
             <path
               d={EXPERIENCE_FLOW_SERPENTINE_PATH}
               fill="none"
@@ -239,7 +258,6 @@ export function ExperienceFlowSection() {
               strokeLinecap="round"
             />
 
-            {/* Active Scroll-Drawn Bright Ochre Serpentine Route */}
             <path
               ref={desktopActivePathRef}
               data-serpentine-active-path=""
@@ -250,7 +268,6 @@ export function ExperienceFlowSection() {
               strokeLinecap="round"
             />
 
-            {/* Subtle Directional Chevrons Along Each Row */}
             <path
               d="M 656 238 L 666 245 L 656 252"
               fill="none"
@@ -279,10 +296,9 @@ export function ExperienceFlowSection() {
               opacity={desktopState.reachedCount >= 6 ? 0.8 : 0.35}
             />
 
-            {/* Six Milestone Nodes & Vertical Stems */}
             {experienceFlowStages.map((stage, idx) => {
               const isReached = idx < desktopState.reachedCount;
-              const isActive = idx === desktopState.activeIndex && !desktopState.completed;
+              const isActive = idx === effectiveDesktopIndex && !desktopState.completed;
               const isDwelling = desktopState.dwellingIndex === idx;
               const connectorEndY =
                 stage.placement === "above" ? stage.nodeY - 22 : stage.nodeY + 22;
@@ -298,7 +314,7 @@ export function ExperienceFlowSection() {
                     strokeWidth="1.5"
                     opacity={isReached ? 0.85 : 0.55}
                   />
-                  {isDwelling ? (
+                  {isDwelling || isActive ? (
                     <circle
                       cx={stage.nodeX}
                       cy={stage.nodeY}
@@ -310,7 +326,7 @@ export function ExperienceFlowSection() {
                   <circle
                     cx={stage.nodeX}
                     cy={stage.nodeY}
-                    r={isDwelling ? 11.5 : isActive ? 9.5 : isReached ? 7 : 5.5}
+                    r={isDwelling || isActive ? 11 : isReached ? 7 : 5.5}
                     fill={isActive || isDwelling ? "#C1984C" : isReached ? "#9E7832" : "#F4F0E8"}
                     stroke={isActive || isDwelling ? "#FAF8F3" : isReached ? "#9E7832" : "#B9A789"}
                     strokeWidth={isActive || isDwelling ? 2.6 : 1.8}
@@ -320,7 +336,6 @@ export function ExperienceFlowSection() {
               );
             })}
 
-            {/* Glowing Ochre Travelling Marker */}
             <g ref={desktopMarkerRef} data-serpentine-marker="" transform="translate(68, 245)">
               <circle
                 r={desktopState.dwellingIndex !== null ? "21" : "15"}
@@ -334,15 +349,15 @@ export function ExperienceFlowSection() {
             </g>
           </svg>
 
-          {/* Six Compact, Crisp Stage Checkpoints */}
           <ol className="pointer-events-none absolute inset-0 m-0 list-none p-0">
             {experienceFlowStages.map((stage, idx) => {
               const media = experienceMedia[stage.imageKey];
               const isReached = idx < desktopState.reachedCount;
-              const isActive = idx === desktopState.activeIndex && !desktopState.completed;
+              const isActive = idx === effectiveDesktopIndex;
               const isDwelling = desktopState.dwellingIndex === idx;
               const isLeftColumn = stage.nodeX < 680;
               const topPct = (stage.nodeY / EXPERIENCE_FLOW_SERPENTINE_VIEWBOX.height) * 100;
+              const stageDiffs = getDifferentiatorsForStage(stage.id);
 
               const positionStyle = isLeftColumn
                 ? stage.placement === "above"
@@ -369,7 +384,7 @@ export function ExperienceFlowSection() {
                   key={stage.id}
                   data-flow-checkpoint={stage.number}
                   data-checkpoint-state={
-                    desktopState.completed
+                    desktopState.completed && manualDesktopIndex === null
                       ? "completed"
                       : isDwelling
                         ? "dwelling"
@@ -385,13 +400,20 @@ export function ExperienceFlowSection() {
                       ? "translate-y-0 opacity-100"
                       : isReached
                         ? "translate-y-0 opacity-85"
-                        : "translate-y-2 opacity-50"
+                        : "translate-y-2 opacity-60"
                   }`}
                 >
-                  <div className="grid grid-cols-[164px_minmax(0,1fr)] items-center gap-4 xl:grid-cols-[202px_minmax(0,1fr)] xl:gap-5">
+                  <button
+                    type="button"
+                    onClick={() => setManualDesktopIndex(idx)}
+                    aria-pressed={isActive}
+                    className="group grid w-full cursor-pointer grid-cols-[164px_minmax(0,1fr)] items-center gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-antique-gold xl:grid-cols-[202px_minmax(0,1fr)] xl:gap-5"
+                  >
                     <div
                       className={`relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-ink transition-shadow duration-500 ${
-                        isDwelling ? "ring-1 ring-gold/70 ring-offset-2 ring-offset-linen" : ""
+                        isActive || isDwelling
+                          ? "ring-1 ring-gold/80 ring-offset-2 ring-offset-linen"
+                          : ""
                       }`}
                     >
                       <img
@@ -401,10 +423,10 @@ export function ExperienceFlowSection() {
                         decoding="async"
                         referrerPolicy="no-referrer"
                         style={{
-                          filter: isReached ? undefined : "saturate(0.42) brightness(0.92)",
-                          transform: isReached ? "scale(1)" : "scale(1.04)",
+                          filter: isReached || isActive ? undefined : "saturate(0.45) brightness(0.92)",
+                          transform: isReached || isActive ? "scale(1)" : "scale(1.04)",
                         }}
-                        className={`editorial-photo h-full w-full object-cover transition-all duration-700 ease-out ${media.objectPosition ?? "object-center"}`}
+                        className={`editorial-photo h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.03] ${media.objectPosition ?? "object-center"}`}
                       />
                     </div>
 
@@ -413,9 +435,9 @@ export function ExperienceFlowSection() {
                         <span
                           className={`font-display text-[28px] leading-none tracking-[-0.02em] tabular-nums transition-colors duration-300 xl:text-[34px] ${
                             isActive || isDwelling || desktopState.completed
-                              ? "text-gold"
+                              ? "text-antique-gold"
                               : isReached
-                                ? "text-antique-gold"
+                                ? "text-antique-gold/80"
                                 : "text-ink/40"
                           }`}
                         >
@@ -424,23 +446,134 @@ export function ExperienceFlowSection() {
                         <span className="eyebrow text-ink/60">{stage.label}</span>
                       </div>
 
-                      <h3 className="font-display mt-1.5 text-[18px] font-medium leading-[1.18] text-ink xl:text-[21px]">
+                      <h3 className="font-display mt-1.5 text-[18px] font-medium leading-[1.18] text-ink transition-colors group-hover:text-antique-gold xl:text-[21px]">
                         {stage.headline}
                       </h3>
 
-                      <p className="mt-1.5 text-[13.5px] leading-[1.52] text-ink/70 xl:text-[14px]">
+                      <p className="mt-1.5 text-[13.5px] leading-[1.5] text-ink/70 xl:text-[14px]">
                         {stage.copy}
                       </p>
+
+                      <p className="mt-1.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-antique-gold">
+                        Strength{" "}
+                        {stageDiffs.map((d) => `${d.number} · ${d.label}`).join(" + ")}
+                      </p>
                     </div>
-                  </div>
+                  </button>
                 </li>
               );
             })}
           </ol>
         </div>
+
+        {/* Integrated Diamond Strengths Panel anchored beneath Serpentine (Zero redundant 7-block stack) */}
+        <div
+          data-testid="integrated-stage-strengths"
+          className="mt-8 border border-ink/12 bg-ivory p-6 xl:p-8"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/10 pb-4">
+            <div>
+              <p className="eyebrow text-antique-gold">
+                02 / WHAT MAKES DIAMOND DIAMOND · STAGE {activeDesktopStage.number} ({activeDesktopStage.label})
+              </p>
+              <p className="mt-1 font-display text-xl text-ink">
+                The difference in how {activeDesktopStage.label.toLowerCase()} comes together
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Select process stage strength">
+              {experienceFlowStages.map((stage, idx) => {
+                const isSelected = idx === effectiveDesktopIndex;
+                return (
+                  <button
+                    key={`desk-stage-tab-${stage.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setManualDesktopIndex(idx)}
+                    className={`min-h-[38px] cursor-pointer border px-3 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors ${
+                      isSelected
+                        ? "border-ink bg-ink text-ivory"
+                        : "border-ink/15 text-ink/65 hover:border-antique-gold hover:text-ink"
+                    }`}
+                  >
+                    <span className="t-num mr-1.5 text-gold">{stage.number}</span>
+                    {stage.label.replace(/^THE /, "")}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <motion.div
+            key={activeDesktopStage.id}
+            initial={prefersReducedMotion ? false : { opacity: 0.45, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0.01 : 0.2, ease: LUXURY_EASE }}
+            className={`mt-6 grid gap-6 ${
+              activeDesktopStrengths.length > 1 ? "lg:grid-cols-2 lg:gap-8" : "lg:grid-cols-12 lg:items-center lg:gap-10"
+            }`}
+          >
+              {activeDesktopStrengths.map((diff) => {
+                const diffMedia = experienceMedia[diff.imageKey];
+                const singleItem = activeDesktopStrengths.length === 1;
+                return (
+                  <article
+                    key={diff.id}
+                    data-integrated-strength={diff.id}
+                    className={
+                      singleItem
+                        ? "grid items-center gap-8 lg:col-span-12 lg:grid-cols-12"
+                        : "grid items-center gap-5 border border-ink/10 bg-linen/45 p-5 sm:grid-cols-[200px_minmax(0,1fr)]"
+                    }
+                  >
+                    <div
+                      className={`overflow-hidden bg-ink ${
+                        singleItem ? "aspect-[16/10] lg:col-span-5" : "aspect-[4/3]"
+                      }`}
+                    >
+                      <img
+                        src={diffMedia.src}
+                        alt={diffMedia.alt}
+                        loading="eager"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className={`editorial-photo h-full w-full object-cover ${diffMedia.objectPosition ?? "object-center"}`}
+                      />
+                    </div>
+
+                    <div className={singleItem ? "lg:col-span-7" : ""}>
+                      <p className="eyebrow text-antique-gold">
+                        STRENGTH {diff.number} / 07 · {diff.label}
+                      </p>
+                      <h3 className="t-h3 mt-2 text-ink">{diff.headline}</h3>
+                      <div className="mt-2.5 space-y-2.5">
+                        {diff.paragraphs.map((p) => (
+                          <p key={p} className="text-[14.5px] leading-[1.6] text-ink/74">
+                            {p}
+                          </p>
+                        ))}
+                      </div>
+                      {diff.linkTo && diff.linkLabel ? (
+                        <div className="mt-4">
+                          <Link
+                            to={diff.linkTo}
+                            className="group inline-flex min-h-[40px] items-center gap-2 border-b border-ink pb-0.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
+                          >
+                            <span>{diff.linkLabel}</span>
+                            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                          </Link>
+                        </div>
+                      ) : null}
+                    </div>
+                  </article>
+                );
+              })}
+            </motion.div>
+        </div>
       </div>
 
-      {/* MOBILE & TABLET (< 1024px): Interactive 6-Stage Process Selector */}
+      {/* MOBILE & TABLET (< 1024px): Interactive 6-Stage Process Selector with Integrated Strengths */}
       <div data-mobile-flow="" className="editorial-grid lg:hidden">
         <SegmentedChapterSelect
           items={flowTabs}
@@ -455,15 +588,13 @@ export function ExperienceFlowSection() {
         />
 
         <div className="mt-4 overflow-hidden border border-ink/14 bg-ivory">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.article
-              key={activeMobileStage.id}
-              data-mobile-checkpoint={activeMobileStage.number}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-              transition={{ duration: prefersReducedMotion ? 0.01 : 0.28, ease: LUXURY_EASE }}
-            >
+          <motion.article
+            key={activeMobileStage.id}
+            data-mobile-checkpoint={activeMobileStage.number}
+            initial={prefersReducedMotion ? false : { opacity: 0.45, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0.01 : 0.2, ease: LUXURY_EASE }}
+          >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink">
                 <img
                   src={activeMobileMedia.src}
@@ -492,6 +623,59 @@ export function ExperienceFlowSection() {
                 <p className="mt-2 text-[14.5px] leading-[1.6] text-ink/74">
                   {activeMobileStage.copy}
                 </p>
+
+                {/* Integrated stage differentiator note + expandable strength photo/detail */}
+                {activeMobileStrengths.length > 0 ? (
+                  <EditorialDisclosure
+                    label={`Integrated strength: ${activeMobileStrengths.map((s) => `${s.number} ${s.label}`).join(" · ")}`}
+                    openLabel="Hide integrated strength"
+                    tone="light"
+                    className="mt-4"
+                    buttonClassName="w-full"
+                  >
+                    <div className="space-y-4">
+                      {activeMobileStrengths.map((diff) => {
+                        const diffMedia = experienceMedia[diff.imageKey];
+                        return (
+                          <div
+                            key={`mob-diff-${diff.id}`}
+                            data-integrated-strength={diff.id}
+                            className="border border-ink/10 bg-linen/50 p-3.5"
+                          >
+                            <div className="aspect-[16/10] w-full overflow-hidden bg-ink">
+                              <img
+                                src={diffMedia.src}
+                                alt={diffMedia.alt}
+                                loading="lazy"
+                                decoding="async"
+                                referrerPolicy="no-referrer"
+                                className={`editorial-photo h-full w-full object-cover ${diffMedia.objectPosition ?? "object-center"}`}
+                              />
+                            </div>
+                            <p className="eyebrow mt-3 text-antique-gold">
+                              STRENGTH {diff.number} / 07 · {diff.label}
+                            </p>
+                            <p className="font-display mt-1 text-[17px] leading-snug text-ink">
+                              {diff.headline}
+                            </p>
+                            <p className="mt-1.5 text-[13.5px] leading-[1.55] text-ink/74">
+                              {diff.paragraphs[0]}
+                            </p>
+                            {diff.linkTo && diff.linkLabel ? (
+                              <Link
+                                to={diff.linkTo}
+                                className="mt-3 inline-flex min-h-[40px] items-center gap-2 border-b border-ink pb-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink"
+                              >
+                                <span>{diff.linkLabel}</span>
+                                <ArrowRight className="size-3.5" aria-hidden="true" />
+                              </Link>
+                            ) : null}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </EditorialDisclosure>
+                ) : null}
 
                 <div className="mt-5 flex items-center justify-between gap-3 border-t border-ink/10 pt-3.5">
                   <button
@@ -526,12 +710,11 @@ export function ExperienceFlowSection() {
                 </div>
               </div>
             </motion.article>
-          </AnimatePresence>
         </div>
       </div>
 
       {/* Restrained Closing Line */}
-      <div className="editorial-grid pt-8 md:pt-16">
+      <div className="editorial-grid pt-8 md:pt-14">
         <div className="border-t border-ink/10 pt-5 md:pt-6">
           <p className="font-display !italic text-[21px] font-normal leading-[1.25] tracking-[-0.01em] text-ink md:text-[28px]">
             {experienceFlowIntro.closingLine}

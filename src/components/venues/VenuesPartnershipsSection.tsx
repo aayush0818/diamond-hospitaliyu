@@ -1,81 +1,55 @@
 import { EditorialDisclosure } from "@/components/editorial-controls";
-import { LuxuryStagger, LuxuryStaggerItem } from "@/components/framer-motion-primitives";
 import { PARTNERSHIP_REASONS, PARTNERSHIPS_SECTION } from "@/lib/venues-data";
 
+/**
+ * Compact factual explanation + accessible disclosure for empanelled venue coordination
+ * across both desktop and mobile (replaces the tall 5-column desktop filler band).
+ */
 export function VenuesPartnershipsSection() {
   return (
     <section
       data-header-theme="dark"
       data-testid="venues-partnerships-strip"
       aria-label="Why venue partnerships matter"
-      className="border-y border-ivory/10 bg-ink py-10 text-ivory lg:py-20"
+      className="border-y border-ivory/10 bg-ink py-10 text-ivory lg:py-14"
     >
       <div className="editorial-grid">
-        {/* Mobile (< lg): Calm summary + accessible disclosure for 5 operational benefits */}
-        <div className="lg:hidden">
-          <p className="eyebrow text-gold">{PARTNERSHIPS_SECTION.eyebrow}</p>
-          <p className="mt-2 font-display text-[1.4rem] not-italic leading-[1.2] text-ivory">
-            {PARTNERSHIPS_SECTION.headline}
-          </p>
+        <div className="grid items-start gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div className="lg:col-span-6">
+            <p className="eyebrow text-gold">{PARTNERSHIPS_SECTION.eyebrow}</p>
+            <h2 className="mt-2 font-display text-[1.45rem] not-italic leading-[1.2] text-ivory lg:text-[1.75rem]">
+              {PARTNERSHIPS_SECTION.headline}
+            </h2>
+          </div>
 
-          <EditorialDisclosure
-            label="Why empanelled coordination matters (01–05)"
-            openLabel="Hide empanelled coordination guide"
-            tone="dark"
-            className="mt-4"
-            buttonClassName="w-full"
-          >
-            <div className="divide-y divide-ivory/12 border-t border-ivory/12">
-              {PARTNERSHIP_REASONS.map((reason) => (
-                <div key={reason.id} className="py-3.5">
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="t-num text-xs text-gold">{reason.number}</span>
-                    <p className="font-display text-[1.05rem] not-italic text-ivory">
-                      {reason.title}
-                    </p>
-                  </div>
-                  <p className="mt-1 text-[13.5px] leading-[1.55] text-ivory/70">
-                    {reason.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </EditorialDisclosure>
+          <p className="text-[14px] leading-[1.6] text-ivory/74 lg:col-span-6">
+            {PARTNERSHIPS_SECTION.copy}
+          </p>
         </div>
 
-        {/* Desktop (>= lg): 5-column architectural strip */}
-        <LuxuryStagger
-          staggerDelay={0.07}
-          className="hidden grid-cols-1 divide-y divide-ivory/12 md:divide-y-0 lg:grid lg:grid-cols-5 lg:divide-x lg:divide-ivory/12"
+        <EditorialDisclosure
+          label="Why empanelled coordination matters (01–05)"
+          openLabel="Hide empanelled coordination guide"
+          tone="dark"
+          className="mt-6"
+          buttonClassName="w-full lg:w-auto"
         >
-          {PARTNERSHIP_REASONS.map((reason, idx) => (
-            <LuxuryStaggerItem
-              key={reason.id}
-              className={`py-4 ${
-                idx === 0
-                  ? "lg:pl-0 lg:pr-6"
-                  : idx === PARTNERSHIP_REASONS.length - 1
-                    ? "lg:pl-6 lg:pr-0"
-                    : "lg:px-6"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-display text-[32px] leading-none text-gold/85 tabular-nums">
-                  {reason.number}
-                </span>
-                <span aria-hidden="true" className="h-px w-6 bg-ivory/18" />
+          <div className="grid grid-cols-1 divide-y divide-ivory/12 border-t border-ivory/12 lg:grid-cols-5 lg:gap-6 lg:divide-y-0 lg:pt-4">
+            {PARTNERSHIP_REASONS.map((reason) => (
+              <div key={reason.id} className="py-3.5 lg:border-l lg:border-ivory/12 lg:py-0 lg:pl-4 lg:first:border-l-0 lg:first:pl-0">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="t-num text-xs text-gold">{reason.number}</span>
+                  <p className="font-display text-[1.05rem] not-italic text-ivory">
+                    {reason.title}
+                  </p>
+                </div>
+                <p className="mt-1.5 text-[13.5px] leading-[1.55] text-ivory/72">
+                  {reason.description}
+                </p>
               </div>
-
-              <p className="eyebrow mt-5 text-gold/80">{reason.eyebrow}</p>
-              <p className="mt-2 font-display text-[22px] not-italic leading-[1.2] text-ivory">
-                {reason.title}
-              </p>
-              <p className="mt-3 text-[14.5px] leading-[1.64] text-ivory/68">
-                {reason.description}
-              </p>
-            </LuxuryStaggerItem>
-          ))}
-        </LuxuryStagger>
+            ))}
+          </div>
+        </EditorialDisclosure>
       </div>
     </section>
   );

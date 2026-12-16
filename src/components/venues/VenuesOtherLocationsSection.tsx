@@ -148,12 +148,12 @@ export function VenuesOtherLocationsSection() {
                     className="flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-4 text-left lg:pointer-events-none lg:items-start"
                   >
                     <div>
-                      <div className="flex items-baseline gap-2.5">
+                      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                         <span className="t-num text-[11px] font-medium tracking-[0.16em] text-antique-gold">
                           {group.number}
                         </span>
-                        <span className="text-[10px] uppercase tracking-[0.14em] text-ink/50 lg:hidden">
-                          {group.venues.length} venues
+                        <span className="text-[10px] uppercase tracking-[0.12em] text-ink/55">
+                          Past Catering · Independent ({group.venues.length})
                         </span>
                       </div>
                       <h3 className="t-h3 mt-0.5 text-ink">{group.title}</h3>

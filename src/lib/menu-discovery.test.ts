@@ -21,6 +21,10 @@ describe("menu-discovery helpers", () => {
       "editorial-illustration",
     );
     assert.equal(
+      resolveMenuAssetKind("/images/diamond/thematic/temples.webp", "theme"),
+      "editorial-illustration",
+    );
+    assert.equal(
       resolveMenuAssetKind("/images/diamond/official/hero/sample.webp", "theme"),
       "event-photograph",
     );

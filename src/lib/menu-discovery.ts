@@ -18,7 +18,7 @@ export function parseMenuSearch(search: Record<string, unknown>): MenuSearchPara
 export type MenuAssetKind = "editorial-illustration" | "culinary-photograph" | "event-photograph";
 
 export function resolveMenuAssetKind(src: string, context: "theme" | "cuisine"): MenuAssetKind {
-  if (src.startsWith("/assets/aistudio/")) {
+  if (src.startsWith("/assets/aistudio/") || src.includes("/thematic/")) {
     return "editorial-illustration";
   }
   return context === "theme" ? "event-photograph" : "culinary-photograph";

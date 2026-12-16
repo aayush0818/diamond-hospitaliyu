@@ -862,7 +862,7 @@ export function FoodForwardGalleryRibbon({
     <section
       data-header-theme={isDark ? "dark" : "light"}
       data-testid="food-carousel-section"
-      className={`${bgClass} overflow-hidden border-t py-10 md:py-20`}
+      className={`${bgClass} hidden overflow-hidden border-t py-10 md:block md:py-20`}
     >
       <div className="editorial-grid flex flex-wrap items-end justify-between gap-4 md:gap-6">
         <div className="max-w-2xl">

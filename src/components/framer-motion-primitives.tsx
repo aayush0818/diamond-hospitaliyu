@@ -782,6 +782,8 @@ export function UnifiedInternalHero({
   imageSrc,
   imageAlt,
   imageObjectPosition = "50% 45%",
+  scrollHref,
+  scrollLabel,
   breadcrumb,
   actions,
   bottomBar,
@@ -846,11 +848,11 @@ export function UnifiedInternalHero({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-ink via-ink/52 to-ink/28"
+          className="absolute inset-0 bg-gradient-to-t from-ink via-ink/66 to-ink/38"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink/75 to-transparent"
+          className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/82 to-transparent"
         />
       </motion.div>
 
@@ -903,12 +905,12 @@ export function UnifiedInternalHero({
               delay: 0.22,
               ease: LUXURY_EASE,
             }}
-            className="t-lead mt-3.5 max-w-[46ch] text-ivory/86 md:mt-5 md:max-w-[58ch]"
+            className="t-lead mt-3.5 max-w-[46ch] text-ivory/90 md:mt-5 md:max-w-[58ch]"
           >
             {lead}
           </motion.p>
 
-          {actions ? (
+          {actions || scrollHref ? (
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -920,6 +922,14 @@ export function UnifiedInternalHero({
               className="mt-5 flex flex-wrap items-center gap-4 md:mt-7 md:gap-6"
             >
               {actions}
+              {scrollHref && scrollLabel ? (
+                <a
+                  href={scrollHref}
+                  className="inline-flex min-h-[44px] items-center border-b border-ivory/40 pb-0.5 text-[11px] font-medium uppercase tracking-[0.16em] text-ivory/88 transition-colors hover:border-gold hover:text-gold"
+                >
+                  {scrollLabel}
+                </a>
+              ) : null}
             </motion.div>
           ) : null}
         </div>
