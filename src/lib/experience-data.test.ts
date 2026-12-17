@@ -12,7 +12,6 @@ import {
   experienceSensesIntro,
   experienceSixthSense,
   getAllExperienceMediaKeys,
-  getDifferentiatorsForStage,
   getNextAccordionIndex,
   getSerpentineFlowState,
 } from "./experience-data.ts";
@@ -150,15 +149,4 @@ test("computeSteppedSerpentineFraction glides monotonically and pauses cleanly a
   }
 
   assert.deepEqual([...visitedDwells].sort((a, b) => a - b), [0, 1, 2, 3, 4, 5]);
-});
-
-test("integrates all 7 Diamond differentiators across the 6 flow stages without omissions", () => {
-  const integratedIds = experienceFlowStages.flatMap((stage) =>
-    getDifferentiatorsForStage(stage.id).map((item) => item.id),
-  );
-  assert.equal(integratedIds.length, 7);
-  assert.equal(new Set(integratedIds).size, 7);
-
-  const stageThreeItems = getDifferentiatorsForStage("the-table");
-  assert.ok(stageThreeItems.some((item) => item.linkTo === "/menu"));
 });

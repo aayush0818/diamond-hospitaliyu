@@ -42,7 +42,12 @@ export function ExperienceSixthSenseSection() {
           });
 
           if (photo) {
-            tl.fromTo(photo, { scale: 1.07 }, { scale: 1, duration: 1.15, ease: "power3.out" }, 0);
+            tl.fromTo(
+              photo,
+              { scale: 1.07 },
+              { scale: 1, duration: 1.15, ease: "power3.out" },
+              0,
+            );
           }
           if (mark) {
             tl.fromTo(
@@ -150,7 +155,7 @@ export function ExperienceSixthSenseSection() {
         </div>
 
         {/* RIGHT 60%: Full-Bleed Attentive Hospitality Photograph + Lower Dark Overlay Narrative */}
-        <div className="relative flex min-h-[380px] flex-col justify-end overflow-hidden bg-ink lg:min-h-[540px]">
+        <div className="relative flex min-h-[440px] flex-col justify-end overflow-hidden bg-ink lg:min-h-[540px]">
           <img
             data-sixth-photo=""
             src={serviceMedia.src}
@@ -166,7 +171,7 @@ export function ExperienceSixthSenseSection() {
             className="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 via-[48%] to-ink/15"
           />
 
-          <div className="relative z-10 px-5 pb-8 pt-24 sm:px-8 md:px-12 lg:px-14 lg:pb-11 xl:px-16">
+          <div className="relative z-10 px-5 pb-9 pt-28 sm:px-8 md:px-12 lg:px-14 lg:pb-11 xl:px-16">
             <div
               id="sixth-sense-heading"
               role="heading"
@@ -182,7 +187,10 @@ export function ExperienceSixthSenseSection() {
               className="mt-4 max-w-[540px] space-y-2.5 text-[15px] leading-[1.64] md:text-[15.5px]"
             >
               {experienceSixthSense.paragraphs.map((paragraph, idx) => (
-                <p key={paragraph} className={idx === 2 ? "text-ivory/95" : "text-ivory/80"}>
+                <p
+                  key={paragraph}
+                  className={idx === 2 ? "text-ivory/95" : "text-ivory/80"}
+                >
                   {paragraph}
                 </p>
               ))}

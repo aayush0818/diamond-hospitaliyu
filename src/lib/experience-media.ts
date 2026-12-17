@@ -22,14 +22,14 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
     objectPosition: "object-[50%_38%]",
   },
   "flow-brief": {
-    src: DRIVE_PHOTOS.intimateTurbanedHosts,
-    alt: "Turbaned Diamond Hospitality hosts and service leads coordinating guest reception details before service",
-    objectPosition: "object-[50%_28%]",
+    src: "/assets/aistudio/image_df441a81.png",
+    alt: "Sunlit pastel floral-fan dining room with gold-framed chairs and hammered brass soup station styled by Diamond Hospitality",
+    objectPosition: "object-center",
   },
   "flow-plan": {
-    src: DRIVE_PHOTOS.tablescapeWhiteBrigade,
-    alt: "Uniformed Diamond Hospitality culinary and service brigade aligned along a long ceremonial banquet table",
-    objectPosition: "object-[50%_32%]",
+    src: DRIVE_PHOTOS.tablescapeMarqueeGrand,
+    alt: "Grand white-draped chandelier marquee banquet hall laid with symmetrical buffet stations and towering floral arches",
+    objectPosition: "object-center",
   },
   "flow-table": {
     src: DRIVE_PHOTOS.copperHandiSpicedMacro,
@@ -47,8 +47,8 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
     objectPosition: "object-center",
   },
   "flow-last-plate": {
-    src: DRIVE_PHOTOS.foodPlatedChocolateCylinder,
-    alt: "Plated signature dark chocolate cylindrical dessert finished with crisp garnish by Diamond Hospitality",
+    src: "/assets/aistudio/image_5541a2df.png",
+    alt: "Opulent white-and-gold botanical urn and brass candelabra dessert buffet prepared by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "diff-food-range": {
@@ -62,9 +62,9 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
     objectPosition: "object-center",
   },
   "diff-scale": {
-    src: DRIVE_PHOTOS.tablescapeChefBrigade,
-    alt: "Coordinated Diamond Hospitality chef team prepared to serve substantial banquet gatherings with steady pacing",
-    objectPosition: "object-[50%_30%]",
+    src: DRIVE_PHOTOS.forestChandelierHall,
+    alt: "Botanical forest chandelier banquet hall dressed for grand multi-hundred-guest dining by Diamond Hospitality",
+    objectPosition: "object-center",
   },
   "diff-team": {
     src: DRIVE_PHOTOS.royalGreenChefBrigade,
@@ -87,13 +87,13 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
     objectPosition: "object-center",
   },
   "sense-sight": {
-    src: DRIVE_PHOTOS.foodSushiAvocadoRoll,
-    alt: "Handcrafted vegetarian avocado sushi rolls plated with visual balance by Diamond Hospitality",
+    src: DRIVE_PHOTOS.floralPergolaChevronBuffet,
+    alt: "White floral pergola chandelier buffet rising over a bold chevron floor by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "sense-sound": {
-    src: DRIVE_PHOTOS.foodOrientalWok,
-    alt: "High-flame Oriental wok noodles tossed live to order by Diamond Hospitality chefs",
+    src: DRIVE_PHOTOS.fairyLitBallroomVillage,
+    alt: "Fairy-lit illuminated timber buffet setting inside a bustling celebration ballroom by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "sense-smell": {
@@ -107,8 +107,8 @@ export const experienceMedia: Record<ExperienceMediaKey, ExperienceMediaItem> = 
     objectPosition: "object-center",
   },
   "sense-touch": {
-    src: DRIVE_PHOTOS.foodIndianNaanCurry,
-    alt: "Warm blistered naan breads served alongside slow-simmered vegetarian curries in hammered copper vessels",
+    src: DRIVE_PHOTOS.tablescapeCopperUrns,
+    alt: "Carved ivory buffet lined with hammered copper urns and warm tactile brass vessels by Diamond Hospitality",
     objectPosition: "object-center",
   },
   "sixth-sense-service": {

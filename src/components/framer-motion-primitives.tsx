@@ -3,6 +3,7 @@ import {
   motion,
   useMotionValue,
   useMotionValueEvent,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -15,7 +16,6 @@ import {
   splitEditorialLines,
 } from "@/lib/awwwards-motion";
 import { computeWrittenWordState, tokenizeManifestoParagraphs } from "@/lib/editorial-layouts";
-import { useClientReducedMotion } from "@/lib/use-hydrated";
 
 /** Calibrated Awwwards "Slow Web" expo-out bezier — weighted arrival, never bouncy. */
 export const LUXURY_EASE = [0.19, 1, 0.22, 1] as const;
@@ -41,13 +41,12 @@ export function LuxuryReveal({
   className = "",
   ...rest
 }: LuxuryRevealProps) {
-  const prefersReducedMotion = useClientReducedMotion();
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={LUXURY_VIEWPORT}
-      transition={{ duration: prefersReducedMotion ? 0.01 : duration, delay, ease: LUXURY_EASE }}
+      transition={{ duration, delay, ease: LUXURY_EASE }}
       className={className}
       {...rest}
     >
@@ -70,18 +69,17 @@ export function LuxuryStagger({
   className = "",
   ...rest
 }: LuxuryStaggerProps) {
-  const prefersReducedMotion = useClientReducedMotion();
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : "hidden"}
+      initial="hidden"
       whileInView="visible"
       viewport={LUXURY_VIEWPORT}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: prefersReducedMotion ? 0 : staggerDelay,
-            delayChildren: prefersReducedMotion ? 0 : delayChildren,
+            staggerChildren: staggerDelay,
+            delayChildren,
           },
         },
       }}
@@ -105,15 +103,14 @@ export function LuxuryStaggerItem({
   className = "",
   ...rest
 }: LuxuryStaggerItemProps) {
-  const prefersReducedMotion = useClientReducedMotion();
   return (
     <motion.div
       variants={{
-        hidden: prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y },
+        hidden: { opacity: 0, y },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: prefersReducedMotion ? 0.01 : 0.72, ease: LUXURY_EASE },
+          transition: { duration: 0.72, ease: LUXURY_EASE },
         },
       }}
       className={className}
@@ -129,7 +126,6 @@ export function LuxuryStaggerItem({
  * Lines glide smoothly up from behind an overflow mask with heavy expo deceleration.
  */
 export function MaskedEditorialLines({
-  id,
   lines,
   text,
   maxCharsPerLine = 28,
@@ -138,23 +134,26 @@ export function MaskedEditorialLines({
   immediate = false,
   delay = 0.04,
 }: {
-  id?: string | undefined;
-  lines?: readonly string[] | undefined;
-  text?: string | undefined;
-  maxCharsPerLine?: number | undefined;
-  as?: "h1" | "h2" | "h3" | "p" | undefined;
-  className?: string | undefined;
-  immediate?: boolean | undefined;
-  delay?: number | undefined;
+  lines?: readonly string[];
+  text?: string;
+  maxCharsPerLine?: number;
+  as?: "h1" | "h2" | "h3" | "p";
+  className?: string;
+  immediate?: boolean;
+  delay?: number;
 }) {
-  const prefersReducedMotion = useClientReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
   const resolvedLines =
-    lines && lines.length > 0 ? lines : text ? splitEditorialLines(text, maxCharsPerLine) : [];
+    lines && lines.length > 0
+      ? lines
+      : text
+        ? splitEditorialLines(text, maxCharsPerLine)
+        : [];
 
   const Tag = as;
 
   return (
-    <Tag id={id} className={className}>
+    <Tag className={className}>
       {resolvedLines.map((line, index) => (
         <span
           key={`${line}-${index}`}
@@ -173,8 +172,8 @@ export function MaskedEditorialLines({
               ? { animate: { y: "0%", opacity: 1 } }
               : { whileInView: { y: "0%", opacity: 1 }, viewport: LUXURY_VIEWPORT })}
             transition={{
-              duration: prefersReducedMotion ? 0.01 : 0.88,
-              delay: prefersReducedMotion ? 0 : delay + index * 0.09,
+              duration: 0.88,
+              delay: delay + index * 0.09,
               ease: LUXURY_EASE,
             }}
           >
@@ -187,8 +186,8 @@ export function MaskedEditorialLines({
 }
 
 /**
- * Editorial clip-path image curtain with vertical unmasking over 0.78s,
- * 1.06 -> 1.0 counter-scale settle, and unified Leica film grade.
+ * Editorial clip-path image curtain with 100% -> 0% vertical unmasking over 1.2s,
+ * 1.08 -> 1.0 counter-scale settle, and unified Leica film grade.
  */
 export function CurtainImage({
   src,
@@ -201,13 +200,13 @@ export function CurtainImage({
 }: {
   src: string;
   alt: string;
-  className?: string | undefined;
-  imgClassName?: string | undefined;
-  objectPosition?: string | undefined;
-  priority?: boolean | undefined;
-  delay?: number | undefined;
+  className?: string;
+  imgClassName?: string;
+  objectPosition?: string;
+  priority?: boolean;
+  delay?: number;
 }) {
-  const prefersReducedMotion = useClientReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <motion.div
@@ -224,7 +223,7 @@ export function CurtainImage({
             whileInView: { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 },
             viewport: LUXURY_VIEWPORT,
           })}
-      transition={{ duration: prefersReducedMotion ? 0.01 : 0.78, delay, ease: LUXURY_EASE }}
+      transition={{ duration: 0.78, delay, ease: LUXURY_EASE }}
       className={`relative overflow-hidden bg-ink ${className}`}
     >
       <motion.img
@@ -238,7 +237,7 @@ export function CurtainImage({
         {...(priority
           ? { animate: { scale: 1 } }
           : { whileInView: { scale: 1 }, viewport: LUXURY_VIEWPORT })}
-        transition={{ duration: prefersReducedMotion ? 0.01 : 0.9, delay, ease: LUXURY_EASE }}
+        transition={{ duration: 0.9, delay, ease: LUXURY_EASE }}
         style={{ objectPosition }}
         className={`editorial-photo h-full w-full object-cover ${imgClassName}`}
       />
@@ -257,12 +256,12 @@ export function MagneticControl({
   maxOffset = 8,
 }: {
   children: ReactNode;
-  className?: string | undefined;
-  strength?: number | undefined;
-  maxOffset?: number | undefined;
+  className?: string;
+  strength?: number;
+  maxOffset?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useClientReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const x = useSpring(rawX, { stiffness: 220, damping: 20, mass: 0.45 });
@@ -286,7 +285,7 @@ export function MagneticControl({
       ref={ref}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      {...(prefersReducedMotion ? {} : { style: { x, y } })}
+      style={prefersReducedMotion ? undefined : { x, y }}
       className={`inline-flex ${className}`}
     >
       {children}
@@ -299,7 +298,7 @@ export function MagneticControl({
  * SSR first paint renders immediately at full opacity with zero blocking veil.
  */
 export function LuxuryPageShell({ routeKey, children }: { routeKey: string; children: ReactNode }) {
-  const prefersReducedMotion = useClientReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
   const previousRouteRef = useRef(routeKey);
   const [curtain, setCurtain] = useState<{ key: string; label: string } | null>(null);
 
@@ -361,6 +360,8 @@ export function LuxuryPageShell({ routeKey, children }: { routeKey: string; chil
  * Scroll-driven "text being written" editorial manifesto.
  * Words progressively illuminate from etched ghost ink through a warm champagne-gold
  * writing edge into crisp full ink as the visitor scrolls.
+ * - `mode="pinned"`: Sticky architectural reading stage on desktop (>=1024px) for hero-adjacent chapters.
+ * - `mode="inline"`: Smooth scroll-scrubbed editorial interlude without sticky height.
  */
 export function ScrollWrittenManifesto({
   eyebrow,
@@ -375,20 +376,20 @@ export function ScrollWrittenManifesto({
   showMetaHeader = true,
   testId,
 }: {
-  eyebrow?: string | undefined;
-  headline?: readonly string[] | undefined;
+  eyebrow?: string;
+  headline?: readonly string[];
   paragraphs: readonly string[];
-  signature?: string | undefined;
-  coordinates?: string | undefined;
-  tone?: "light" | "dark" | undefined;
-  mode?: "pinned" | "inline" | undefined;
-  align?: "left" | "center" | undefined;
-  bold?: boolean | undefined;
-  showMetaHeader?: boolean | undefined;
-  testId?: string | undefined;
+  signature?: string;
+  coordinates?: string;
+  tone?: "light" | "dark";
+  mode?: "pinned" | "inline";
+  align?: "left" | "center";
+  bold?: boolean;
+  showMetaHeader?: boolean;
+  testId?: string;
 }) {
   const containerRef = useRef<HTMLElement>(null);
-  const prefersReducedMotion = useClientReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
   const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
@@ -412,7 +413,7 @@ export function ScrollWrittenManifesto({
     mass: 0.35,
   });
 
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(() => (prefersReducedMotion ? 1 : 0));
 
   useMotionValueEvent(smoothProgress, "change", (latest) => {
     if (prefersReducedMotion) return;
@@ -423,7 +424,10 @@ export function ScrollWrittenManifesto({
     if (prefersReducedMotion) setProgress(1);
   }, [prefersReducedMotion]);
 
-  const tokenizedParagraphs = useMemo(() => tokenizeManifestoParagraphs(paragraphs), [paragraphs]);
+  const tokenizedParagraphs = useMemo(
+    () => tokenizeManifestoParagraphs(paragraphs),
+    [paragraphs],
+  );
   const totalWords = useMemo(
     () => tokenizedParagraphs.reduce((sum, p) => sum + p.length, 0),
     [tokenizedParagraphs],
@@ -439,6 +443,7 @@ export function ScrollWrittenManifesto({
 
   const content = (
     <div className="editorial-grid w-full">
+      {/* Optional Top Architectural Coordinate Rule */}
       {showMetaHeader && eyebrow ? (
         <div
           className={`flex flex-wrap items-center justify-between gap-4 border-b pb-5 ${
@@ -483,6 +488,7 @@ export function ScrollWrittenManifesto({
         </div>
       ) : null}
 
+      {/* Main Monumental Written Prose Canvas — refined serif editorial presentation */}
       <div
         className={
           hasHeadline
@@ -507,7 +513,9 @@ export function ScrollWrittenManifesto({
             </h2>
 
             <div className="mt-8 hidden lg:block">
-              <div className={`h-px w-full overflow-hidden ${dark ? "bg-ivory/14" : "bg-ink/12"}`}>
+              <div
+                className={`h-px w-full overflow-hidden ${dark ? "bg-ivory/14" : "bg-ink/12"}`}
+              >
                 <div
                   className={`h-full origin-left ${dark ? "bg-gold" : "bg-antique-gold"}`}
                   style={{ transform: `scaleX(${Math.max(0.03, effectiveProgress)})` }}
@@ -529,7 +537,9 @@ export function ScrollWrittenManifesto({
               key={`manifesto-p-${pIdx}`}
               className={`font-display not-italic !max-w-none ${
                 bold ? "font-medium tracking-[-0.014em]" : "font-normal tracking-[-0.012em]"
-              } ${centered ? "mx-auto text-center" : ""} ${
+              } ${
+                centered ? "mx-auto text-center" : ""
+              } ${
                 pIdx === 0
                   ? "text-[clamp(1.38rem,2.75vw,2.6rem)] leading-[1.34]"
                   : "text-[clamp(1.18rem,2.05vw,1.95rem)] leading-[1.4]"
@@ -634,16 +644,16 @@ export function ParallaxEditorialFrame({
 }: {
   src: string;
   alt: string;
-  aspectClass?: string | undefined;
-  objectPosition?: string | undefined;
-  plateNumber?: string | undefined;
-  caption?: string | undefined;
-  tone?: "light" | "dark" | undefined;
-  priority?: boolean | undefined;
-  className?: string | undefined;
+  aspectClass?: string;
+  objectPosition?: string;
+  plateNumber?: string;
+  caption?: string;
+  tone?: "light" | "dark";
+  priority?: boolean;
+  className?: string;
 }) {
   const frameRef = useRef<HTMLElement>(null);
-  const prefersReducedMotion = useClientReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: frameRef,
@@ -663,7 +673,7 @@ export function ParallaxEditorialFrame({
         }
         whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
         viewport={LUXURY_VIEWPORT}
-        transition={{ duration: prefersReducedMotion ? 0.01 : 0.92, ease: LUXURY_EASE }}
+        transition={{ duration: 0.92, ease: LUXURY_EASE }}
         className={`relative w-full overflow-hidden bg-ink ${aspectClass}`}
       >
         <motion.img
@@ -701,8 +711,8 @@ export function ParallaxEditorialFrame({
 }
 
 /**
- * Magazine-editorial media plate with strict aspect ratio framing, clip-path
- * curtain reveal, counter-scale settle, and perimeter micro-typography.
+ * Magazine-editorial media plate with strict aspect ratio framing, full 100% -> 0%
+ * clip-path curtain reveal, counter-scale settle, and perimeter micro-typography.
  */
 export function EditorialMediaPlate({
   src,
@@ -721,17 +731,17 @@ export function EditorialMediaPlate({
 }: {
   src: string;
   alt: string;
-  aspectClass?: string | undefined;
-  objectPosition?: string | undefined;
-  figureCode?: string | undefined;
-  caption?: string | undefined;
-  metaRight?: string | undefined;
-  tone?: "light" | "dark" | undefined;
-  priority?: boolean | undefined;
-  delay?: number | undefined;
-  className?: string | undefined;
-  imgClassName?: string | undefined;
-  frameClassName?: string | undefined;
+  aspectClass?: string;
+  objectPosition?: string;
+  figureCode?: string;
+  caption?: string;
+  metaRight?: string;
+  tone?: "light" | "dark";
+  priority?: boolean;
+  delay?: number;
+  className?: string;
+  imgClassName?: string;
+  frameClassName?: string;
 }) {
   const dark = tone === "dark";
   return (
@@ -753,15 +763,15 @@ export function EditorialMediaPlate({
         >
           <span className="flex min-w-0 items-baseline gap-2.5">
             {figureCode ? (
-              <span
-                className={`t-num shrink-0 font-medium ${dark ? "text-gold" : "text-antique-gold"}`}
-              >
+              <span className={`t-num shrink-0 font-medium ${dark ? "text-gold" : "text-antique-gold"}`}>
                 {figureCode}
               </span>
             ) : null}
             {caption ? <span className="truncate">{caption}</span> : null}
           </span>
-          {metaRight ? <span className="t-num shrink-0 opacity-75">{metaRight}</span> : null}
+          {metaRight ? (
+            <span className="t-num shrink-0 opacity-75">{metaRight}</span>
+          ) : null}
         </figcaption>
       ) : null}
     </figure>
@@ -769,10 +779,9 @@ export function EditorialMediaPlate({
 }
 
 /**
- * Standardized bottom-aligned architectural hero for internal pages.
- * Full-bleed scroll-parallax photography, calibrated obsidian gradients, and
- * readable contrast scrims. On mobile (`< md`), holds a compact height (~60-66svh)
- * so the first chapter begins promptly.
+ * Standardized 12-column bottom-aligned architectural hero for all internal pages.
+ * Full-bleed scroll-parallax photography, calibrated obsidian gradients, masked line
+ * typography on lg:col-span-8, and a perimeter metadata ledger on lg:col-span-4.
  */
 export function UnifiedInternalHero({
   eyebrow,
@@ -782,43 +791,37 @@ export function UnifiedInternalHero({
   imageSrc,
   imageAlt,
   imageObjectPosition = "50% 45%",
-  scrollHref,
-  scrollLabel,
   breadcrumb,
   actions,
   bottomBar,
   ariaLabel,
   testId,
-  variant = "monumental",
 }: {
   eyebrow: string;
-  chapterIndex?: string | undefined;
-  headlineLines?: readonly string[] | undefined;
-  headlineText?: string | undefined;
+  chapterIndex?: string;
+  headlineLines?: readonly string[];
+  headlineText?: string;
   lead: string;
   imageSrc: string;
   imageAlt: string;
-  imageObjectPosition?: string | undefined;
-  coordinates?: string | undefined;
-  regionLabel?: string | undefined;
-  scrollHref?: string | undefined;
-  scrollLabel?: string | undefined;
-  breadcrumb?: ReactNode | undefined;
-  actions?: ReactNode | undefined;
-  bottomBar?: ReactNode | undefined;
-  ariaLabel?: string | undefined;
-  testId?: string | undefined;
-  variant?: "monumental" | "documentary" | undefined;
+  imageObjectPosition?: string;
+  coordinates?: string;
+  regionLabel?: string;
+  scrollHref?: string;
+  scrollLabel?: string;
+  breadcrumb?: ReactNode;
+  actions?: ReactNode;
+  bottomBar?: ReactNode;
+  ariaLabel?: string;
+  testId?: string;
 }) {
   const heroRef = useRef<HTMLElement>(null);
-  const prefersReducedMotion = useClientReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
-
-  const isDoc = variant === "documentary";
 
   return (
     <section
@@ -826,12 +829,11 @@ export function UnifiedInternalHero({
       data-header-theme="dark"
       data-testid={testId}
       aria-label={ariaLabel ?? eyebrow}
-      className={`relative isolate flex w-full flex-col justify-end overflow-hidden bg-ink text-ivory ${
-        isDoc ? "min-h-[58svh] md:min-h-[76svh]" : "min-h-[60svh] md:min-h-[84svh]"
-      }`}
+      className="relative isolate flex min-h-[68svh] w-full flex-col justify-end overflow-hidden bg-ink text-ivory md:min-h-[90svh]"
     >
+      {/* Full-bleed parallax photography with multi-stop architectural scrim */}
       <motion.div
-        {...(prefersReducedMotion ? {} : { style: { y: bgY } })}
+        style={prefersReducedMotion ? undefined : { y: bgY }}
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
         <motion.img
@@ -842,32 +844,28 @@ export function UnifiedInternalHero({
           referrerPolicy="no-referrer"
           initial={prefersReducedMotion ? false : { scale: 1.06 }}
           animate={{ scale: 1.01 }}
-          transition={{ duration: prefersReducedMotion ? 0.01 : 1.1, ease: LUXURY_EASE }}
+          transition={{ duration: 1.1, ease: LUXURY_EASE }}
           style={{ objectPosition: imageObjectPosition }}
           className="editorial-photo h-full w-full object-cover will-change-transform"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-ink via-ink/66 to-ink/38"
+          className="absolute inset-0 bg-gradient-to-t from-ink via-ink/44 to-ink/26"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/82 to-transparent"
+          className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/75 to-transparent"
         />
       </motion.div>
 
-      <div className="editorial-grid relative z-10 w-full pb-8 pt-24 md:pb-14 md:pt-32 lg:pb-18">
+      <div className="editorial-grid relative z-10 w-full pb-9 pt-28 md:pb-16 md:pt-36 lg:pb-20">
         <div className="max-w-4xl">
           {breadcrumb ? (
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: prefersReducedMotion ? 0.01 : 0.45,
-                delay: 0.04,
-                ease: LUXURY_EASE,
-              }}
-              className="mb-3"
+              transition={{ duration: 0.45, delay: 0.04, ease: LUXURY_EASE }}
+              className="mb-3.5"
             >
               {breadcrumb}
             </motion.div>
@@ -876,11 +874,7 @@ export function UnifiedInternalHero({
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: prefersReducedMotion ? 0.01 : 0.5,
-              delay: 0.06,
-              ease: LUXURY_EASE,
-            }}
+            transition={{ duration: 0.5, delay: 0.06, ease: LUXURY_EASE }}
             className="flex items-center gap-3.5"
           >
             <span aria-hidden="true" className="h-px w-7 bg-gold/75" />
@@ -894,42 +888,26 @@ export function UnifiedInternalHero({
             lines={headlineLines}
             text={headlineText}
             maxCharsPerLine={28}
-            className="t-h1 mt-3.5 text-balance text-ivory md:mt-5"
+            className="t-h1 mt-4 text-balance text-ivory md:mt-5"
           />
 
           <motion.p
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: prefersReducedMotion ? 0.01 : 0.55,
-              delay: 0.22,
-              ease: LUXURY_EASE,
-            }}
-            className="t-lead mt-3.5 max-w-[46ch] text-ivory/90 md:mt-5 md:max-w-[58ch]"
+            transition={{ duration: 0.55, delay: 0.22, ease: LUXURY_EASE }}
+            className="t-lead mt-4 max-w-[46ch] text-ivory/84 md:mt-6 md:max-w-[58ch]"
           >
             {lead}
           </motion.p>
 
-          {actions || scrollHref ? (
+          {actions ? (
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: prefersReducedMotion ? 0.01 : 0.55,
-                delay: 0.3,
-                ease: LUXURY_EASE,
-              }}
-              className="mt-5 flex flex-wrap items-center gap-4 md:mt-7 md:gap-6"
+              transition={{ duration: 0.55, delay: 0.3, ease: LUXURY_EASE }}
+              className="mt-6 flex flex-wrap items-center gap-5 md:mt-8 md:gap-6"
             >
               {actions}
-              {scrollHref && scrollLabel ? (
-                <a
-                  href={scrollHref}
-                  className="inline-flex min-h-[44px] items-center border-b border-ivory/40 pb-0.5 text-[11px] font-medium uppercase tracking-[0.16em] text-ivory/88 transition-colors hover:border-gold hover:text-gold"
-                >
-                  {scrollLabel}
-                </a>
-              ) : null}
             </motion.div>
           ) : null}
         </div>
@@ -939,3 +917,5 @@ export function UnifiedInternalHero({
     </section>
   );
 }
+
+

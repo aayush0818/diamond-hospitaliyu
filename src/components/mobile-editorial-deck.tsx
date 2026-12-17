@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   useCallback,
@@ -8,7 +8,6 @@ import {
   type ReactNode,
 } from "react";
 import { LUXURY_EASE } from "@/components/framer-motion-primitives";
-import { useClientReducedMotion } from "@/lib/use-hydrated";
 
 export interface MobileEditorialDeckProps<T> {
   items: readonly T[];
@@ -24,6 +23,8 @@ export interface MobileEditorialDeckProps<T> {
 
 /**
  * Touch-first horizontal swipe deck for mobile & tablet (< lg).
+ * Replaces exhausting 6–11 card vertical scroll marathons with fluid snap momentum,
+ * active-card focus scale, animated champagne-gold progress bar, and 44px tactile controls.
  */
 export function MobileEditorialDeck<T>({
   items,
@@ -39,7 +40,7 @@ export function MobileEditorialDeck<T>({
   const trackRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const prefersReducedMotion = useClientReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
   const dark = tone === "dark";
 
   const updateActiveFromScroll = useCallback(() => {
@@ -114,15 +115,14 @@ export function MobileEditorialDeck<T>({
               ref={(el) => {
                 slideRefs.current[index] = el;
               }}
-              {...(prefersReducedMotion
-                ? {}
-                : {
-                    animate: {
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : {
                       scale: isActive ? 1 : 0.96,
                       opacity: isActive ? 1 : 0.78,
-                    },
-                    whileTap: { scale: 0.985 },
-                  })}
+                    }
+              }
               transition={{ duration: 0.34, ease: LUXURY_EASE }}
               className={`shrink-0 snap-start ${cardWidthClass}`}
             >
@@ -143,7 +143,7 @@ export function MobileEditorialDeck<T>({
                 dark ? "text-gold" : "text-antique-gold"
               }`}
             >
-              {String(activeIndex + 1).padStart(2, "0")} — {String(items.length).padStart(2, "0")}
+              {String(activeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
             </span>
             <div
               aria-hidden="true"

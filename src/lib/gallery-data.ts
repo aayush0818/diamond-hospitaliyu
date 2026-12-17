@@ -764,11 +764,11 @@ export function distributePhotosIntoColumns(
   for (const photo of photos) {
     let shortest = 0;
     for (let i = 1; i < count; i++) {
-      if ((heights[i] ?? 0) < (heights[shortest] ?? 0)) shortest = i;
+      if (heights[i] < heights[shortest]) shortest = i;
     }
-    columns[shortest]?.push(photo);
+    columns[shortest].push(photo);
     const aspectHeight = photo.width > 0 ? photo.height / photo.width : 1;
-    heights[shortest] = (heights[shortest] ?? 0) + aspectHeight + 0.04;
+    heights[shortest] += aspectHeight + 0.04;
   }
 
   return columns;
@@ -826,7 +826,6 @@ export function buildColumnLayout(
   while (cursor < minLoopHeight || pass === 0) {
     for (let i = 0; i < photos.length; i++) {
       const photo = photos[i];
-      if (!photo) continue;
       const aspect = photo.width > 0 ? photo.height / photo.width : 1;
       const height = columnWidth * aspect;
       items.push({
@@ -868,7 +867,6 @@ export function getVisibleColumnSlots(
     if (shift + loopHeight < minY || shift > maxY) continue;
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
-      if (!item) continue;
       const y = item.top + shift;
       if (y + item.height >= minY && y <= maxY) {
         slots.push({

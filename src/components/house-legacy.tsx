@@ -1,12 +1,8 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { LUXURY_EASE, MaskedEditorialLines } from "@/components/framer-motion-primitives";
 import { houseTimeline, legacyIntro, type LegacyMilestone } from "@/lib/house-story";
 import { buildResponsiveImageProps } from "@/lib/responsive-image";
-import { useClientReducedMotion } from "@/lib/use-hydrated";
-
-const KEY_MILESTONE_DATES = new Set(["1981", "1992", "2009", "Today"]);
 
 function formatMilestoneYear(date: string) {
   if (date.toLowerCase() === "2010 onwards") {
@@ -24,14 +20,21 @@ function formatMilestoneYear(date: string) {
 
 export function HouseLegacy() {
   const listRef = useRef<HTMLOListElement>(null);
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const [reached, setReached] = useState<number[]>([0]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [showAllMobile, setShowAllMobile] = useState(false);
-  const reducedMotion = useClientReducedMotion();
+  const [reducedMotion, setReducedMotion] = useState(false);
 
-  const keyMilestones = houseTimeline.filter((entry) => KEY_MILESTONE_DATES.has(entry.date));
-  const visibleMobileMilestones = showAllMobile ? houseTimeline : keyMilestones;
+  const { scrollYProgress: mobileScrollProgress } = useScroll({
+    target: mobileTrackRef,
+    offset: ["start 78%", "end 68%"],
+  });
+  const smoothMobileSpine = useSpring(mobileScrollProgress, {
+    stiffness: 170,
+    damping: 28,
+    mass: 0.3,
+  });
 
   useEffect(() => {
     let raf = 0;
@@ -39,9 +42,11 @@ export function HouseLegacy() {
       raf = 0;
       const el = listRef.current;
       if (!el) return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setReducedMotion(reduced);
       const rect = el.getBoundingClientRect();
       const horizon = window.innerHeight * 0.62;
-      const nextProgress = reducedMotion
+      const nextProgress = reduced
         ? 1
         : Math.min(1, Math.max(0, (horizon - rect.top) / Math.max(1, rect.height)));
       setProgress(nextProgress);
@@ -51,7 +56,7 @@ export function HouseLegacy() {
       let latest = 0;
       items.forEach((item, index) => {
         const top = item.getBoundingClientRect().top;
-        if (reducedMotion || top <= horizon) {
+        if (reduced || top <= horizon) {
           nextReached.push(index);
           latest = index;
         }
@@ -60,7 +65,7 @@ export function HouseLegacy() {
         nextReached.push(0);
       }
       setReached(nextReached);
-      setActiveIndex(reducedMotion ? -1 : latest);
+      setActiveIndex(reduced ? -1 : latest);
     };
 
     const onScroll = () => {
@@ -74,17 +79,17 @@ export function HouseLegacy() {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, [reducedMotion]);
+  }, []);
 
   return (
     <section
       data-header-theme="light"
       data-house-history=""
-      className="border-t border-ink/10 bg-linen py-12 text-ink md:py-24 lg:py-28"
+      className="border-t border-ink/10 bg-linen py-14 text-ink md:py-24 lg:py-28"
     >
       <div className="editorial-grid">
         {/* Section Introduction */}
-        <div className="grid gap-4 border-b border-ink/10 pb-6 lg:grid-cols-12 lg:items-end lg:gap-6 lg:pb-14">
+        <div className="grid gap-4 border-b border-ink/10 pb-7 lg:grid-cols-12 lg:items-end lg:gap-6 lg:pb-14">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3.5">
               <span aria-hidden="true" className="h-px w-8 bg-antique-gold" />
@@ -105,88 +110,83 @@ export function HouseLegacy() {
           </div>
         </div>
 
-        {/* MOBILE & TABLET (< lg): Concise 4 key milestones first + Disclosure to reveal all 11 */}
-        <div className="relative mt-6 pl-6 lg:hidden">
-          <div aria-hidden="true" className="absolute bottom-4 left-[6px] top-2 w-px bg-gold/45" />
-
-          <ol className="space-y-6">
-            <AnimatePresence initial={false}>
-              {visibleMobileMilestones.map((entry) => (
-                <motion.li
-                  key={entry.date}
-                  data-milestone={entry.date}
-                  initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                  transition={{ duration: reducedMotion ? 0.01 : 0.42, ease: LUXURY_EASE }}
-                  className="relative border-b border-ink/10 pb-6 last:border-b-0 last:pb-0"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[22px] top-2 size-[10px] rounded-full border-2 border-gold bg-linen"
-                  />
-
-                  <div className="flex items-baseline justify-between gap-3">
-                    <p className="font-display text-[1.6rem] leading-none tracking-[-0.02em] text-antique-gold tabular-nums">
-                      {entry.date}
-                    </p>
-                    <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-ink/50">
-                      {entry.index} · {entry.chapter}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display mt-1.5 text-[1.3rem] leading-[1.16] text-ink">
-                    {entry.title}
-                  </h3>
-
-                  <p className="mt-1.5 text-[14px] leading-[1.58] text-ink/76">
-                    {entry.paragraphs[0]}
-                  </p>
-
-                  {entry.image ? (
-                    <div className="relative mt-3.5 aspect-[16/10] w-full overflow-hidden bg-ink">
-                      <img
-                        {...buildResponsiveImageProps(entry.image.src, "card")}
-                        alt={entry.image.alt}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        style={{ objectPosition: entry.image.objectPosition }}
-                        className="editorial-photo h-full w-full object-cover"
-                      />
-                    </div>
-                  ) : entry.venueLabel ? (
-                    <p className="eyebrow mt-2.5 text-antique-gold">{entry.venueLabel}</p>
-                  ) : entry.archivalNote ? (
-                    <p className="mt-2.5 border-l-2 border-antique-gold/50 pl-3 font-display text-[1.02rem] leading-snug text-ink/78">
-                      {entry.archivalNote.detail}
-                    </p>
-                  ) : null}
-                </motion.li>
-              ))}
-            </AnimatePresence>
-          </ol>
-
-          <div className="mt-6">
-            <button
-              type="button"
-              aria-expanded={showAllMobile}
-              onClick={() => setShowAllMobile((prev) => !prev)}
-              className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between border border-ink/20 bg-ivory/75 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
-            >
-              <span>
-                {showAllMobile
-                  ? "Show key milestones only"
-                  : `Read full timeline (${houseTimeline.length} chapters)`}
-              </span>
-              <ChevronDown
-                aria-hidden="true"
-                className={`size-4 text-antique-gold transition-transform duration-300 ${
-                  showAllMobile ? "rotate-180" : "rotate-0"
-                }`}
-              />
-            </button>
+        {/* MOBILE & TABLET (< lg): Scroll-drawn vertical golden spine + concise Framer Motion milestones */}
+        <div ref={mobileTrackRef} className="relative mt-7 pl-7 lg:hidden">
+          <div
+            aria-hidden="true"
+            className="absolute bottom-4 left-[7px] top-2 w-px bg-ink/14"
+          >
+            <motion.div
+              className="h-full w-full origin-top bg-gold"
+              style={{ scaleY: reducedMotion ? 1 : smoothMobileSpine }}
+            />
           </div>
+
+          <ol className="space-y-8">
+            {houseTimeline.map((entry) => (
+              <motion.li
+                key={entry.date}
+                data-milestone={entry.date}
+                initial={reducedMotion ? false : { opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.22 }}
+                transition={{ duration: 0.55, ease: LUXURY_EASE }}
+                className="relative border-b border-ink/10 pb-7 last:border-b-0 last:pb-0"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[25px] top-2 size-[11px] rounded-full border-2 border-gold bg-linen shadow-[0_0_0_3px_rgba(193,152,76,0.18)]"
+                />
+
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="font-display text-[1.7rem] leading-none tracking-[-0.02em] text-antique-gold tabular-nums">
+                    {entry.date}
+                  </p>
+                  <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-ink/50">
+                    {entry.index} · {entry.chapter}
+                  </span>
+                </div>
+
+                <h3 className="font-display mt-2 text-[1.35rem] leading-[1.16] text-ink">
+                  {entry.title}
+                </h3>
+
+                <p className="mt-2 text-[14px] leading-[1.58] text-ink/74">
+                  {entry.paragraphs[0]}
+                </p>
+
+                {entry.image ? (
+                  <motion.div
+                    initial={
+                      reducedMotion
+                        ? false
+                        : { clipPath: "inset(14% 0% 0% 0%)", opacity: 0.7 }
+                    }
+                    whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.75, ease: LUXURY_EASE }}
+                    className="relative mt-4 aspect-[16/10] w-full overflow-hidden bg-ink"
+                  >
+                    <img
+                      {...buildResponsiveImageProps(entry.image.src, "card")}
+                      alt={entry.image.alt}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      style={{ objectPosition: entry.image.objectPosition }}
+                      className="editorial-photo h-full w-full object-cover"
+                    />
+                  </motion.div>
+                ) : entry.venueLabel ? (
+                  <p className="eyebrow mt-3 text-antique-gold">{entry.venueLabel}</p>
+                ) : entry.archivalNote ? (
+                  <p className="mt-3 border-l-2 border-antique-gold/50 pl-3 font-display text-[1.05rem] leading-snug text-ink/78">
+                    {entry.archivalNote.detail}
+                  </p>
+                ) : null}
+              </motion.li>
+            ))}
+          </ol>
         </div>
 
         {/* DESKTOP (lg+): Continuous Vertical Scroll-Driven Timeline (1981 to Today) */}
@@ -265,6 +265,7 @@ function LegacyRow({
       data-active={isActive}
       className={`house-legacy-row relative border-b border-ink/10 last:border-b-0 ${rowSpacing}`}
     >
+      {/* Circular Milestone Marker on the continuous spine */}
       <span
         aria-hidden="true"
         data-timeline-marker=""
@@ -277,6 +278,7 @@ function LegacyRow({
         }`}
       />
 
+      {/* LEFT AREA: Year & Chapter */}
       <div className="house-legacy-year-col">
         <p
           className={`font-display leading-[0.98] tracking-[-0.03em] tabular-nums transition-all duration-500 ${yearSizeClass} ${
@@ -298,6 +300,7 @@ function LegacyRow({
         </p>
       </div>
 
+      {/* CENTRE AREA: Concise Editorial Story */}
       <div
         className={`house-legacy-story-col min-w-0 transition-opacity duration-500 ${
           motionState ? "opacity-100" : "opacity-60"
@@ -333,6 +336,7 @@ function LegacyRow({
         ) : null}
       </div>
 
+      {/* RIGHT AREA: Prominent Wide Authentic Photograph OR Restrained Archival Typography */}
       <div className="house-legacy-visual-col min-w-0">
         {entry.image ? (
           <figure className="group m-0">

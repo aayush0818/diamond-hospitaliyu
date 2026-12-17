@@ -1,34 +1,25 @@
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { useState } from "react";
-import { SegmentedChapterSelect } from "@/components/editorial-controls";
 import {
   CurtainImage,
-  LUXURY_EASE,
   LuxuryReveal,
   LuxuryStagger,
   LuxuryStaggerItem,
   MaskedEditorialLines,
 } from "@/components/framer-motion-primitives";
-import { useClientReducedMotion } from "@/lib/use-hydrated";
+import { MobileStickyStack } from "@/components/mobile-scroll-choreography";
 import { FIVE_STAR_HOTELS, HOTELS_SECTION } from "@/lib/venues-data";
 import { HOTEL_MEDIA } from "@/lib/venues-media";
 
 export function VenuesHotelsSection() {
-  const [mobileHotelId, setMobileHotelId] = useState<string>(FIVE_STAR_HOTELS[0]!.id);
-  const reducedMotion = useClientReducedMotion();
-  const activeHotel = FIVE_STAR_HOTELS.find((h) => h.id === mobileHotelId) ?? FIVE_STAR_HOTELS[0]!;
-  const activeMedia = HOTEL_MEDIA[activeHotel.mediaKey];
-
   return (
     <section
       data-header-theme="dark"
       aria-labelledby="five-star-hotels-heading"
-      className="overflow-x-clip border-t border-ivory/15 bg-ink py-12 text-ivory lg:py-24"
+      className="overflow-x-clip border-t border-ivory/15 bg-ink py-14 text-ivory lg:py-28"
     >
       <div className="editorial-grid">
-        {/* Section header with explicit catering-portfolio vs ownership relationship note */}
-        <LuxuryReveal className="grid grid-cols-1 items-end gap-4 border-b border-ivory/15 pb-6 lg:grid-cols-12 lg:gap-6 lg:pb-12">
+        {/* Section header */}
+        <LuxuryReveal className="grid grid-cols-1 items-end gap-4 border-b border-ivory/15 pb-7 lg:grid-cols-12 lg:gap-6 lg:pb-16">
           <div className="lg:col-span-6">
             <div className="flex items-center gap-3.5">
               <span aria-hidden="true" className="h-px w-8 bg-gold/75" />
@@ -42,100 +33,80 @@ export function VenuesHotelsSection() {
             />
           </div>
 
-          <div className="lg:col-span-5 lg:col-start-8">
-            <p className="t-body text-ivory/80">{HOTELS_SECTION.copy}</p>
-            <p className="mt-2.5 border-l-2 border-gold/60 pl-3 text-[12px] leading-[1.5] text-gold/90">
-              Catering experience portfolio: Diamond Hospitality provides external catering at these
-              hotels when permitted by the booking — not venue ownership or formal hotel
-              partnership.
-            </p>
+          <div className="hidden md:block lg:col-span-5 lg:col-start-8">
+            <p className="t-body text-ivory/76">{HOTELS_SECTION.copy}</p>
           </div>
         </LuxuryReveal>
 
-        {/* Mobile & Tablet (< lg): Clean Segmented Single-Hotel Selector */}
-        <div className="mt-6 lg:hidden">
-          <SegmentedChapterSelect
-            items={FIVE_STAR_HOTELS.map((h) => ({
-              id: h.id,
-              prefix: h.number,
-              label: h.name.replace("The ", "").split(" Mumbai")[0] ?? h.name,
-            }))}
-            activeId={activeHotel.id}
-            onSelect={setMobileHotelId}
+        {/* Mobile & Tablet (< lg): Sticky Overlapping Trio of Five-Star Hotel Cards */}
+        <div className="mt-7 lg:hidden">
+          <MobileStickyStack
+            items={FIVE_STAR_HOTELS}
+            getKey={(hotel) => hotel.id}
+            baseTop={80}
+            offsetStep={12}
+            cardGapClassName="mb-6"
             tone="dark"
-            layoutId="five-star-hotel-mobile-tab"
-            ariaLabel="Five-star hotel venues"
+            showProgressBar
+            renderCard={(hotel) => {
+              const media = HOTEL_MEDIA[hotel.mediaKey];
+              return (
+                <article
+                  data-testid={`five-star-hotel-mobile-${hotel.id}`}
+                  className="flex flex-col overflow-hidden border border-gold/28 bg-[#171A15] shadow-[0_18px_42px_-16px_rgba(0,0,0,0.75)]"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1a1d19]">
+                    <img
+                      src={media.src}
+                      alt={media.alt}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      style={{ objectPosition: media.objectPosition }}
+                      className="editorial-photo h-full w-full object-cover"
+                    />
+                    <span className="pointer-events-none absolute left-3 top-3 border border-ivory/20 bg-ink/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-ivory backdrop-blur-sm">
+                      {hotel.locationLabel}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-4">
+                    <span className="t-num text-[10px] font-medium uppercase tracking-[0.16em] text-gold">
+                      FIG. {hotel.number}
+                    </span>
+                    <h3 className="t-h3 mt-1 text-ivory">{hotel.name}</h3>
+                    {hotel.formerNameNote ? (
+                      <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-gold/85">
+                        {hotel.formerNameNote}
+                      </p>
+                    ) : null}
+                    <p className="font-display !italic mt-2 text-[17px] leading-[1.3] text-ivory/86">
+                      {hotel.headline}
+                    </p>
+                    <ul className="mt-3 space-y-1 border-t border-ivory/15 pt-3 text-[12.5px] leading-[1.4] text-ivory/78">
+                      {hotel.highlights.slice(0, 2).map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span aria-hidden="true" className="mt-1.5 size-1 shrink-0 bg-gold" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto pt-4">
+                      <a
+                        href={hotel.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 border-b border-ivory/30 pb-0.5 text-[10.5px] font-semibold uppercase tracking-[.14em] text-ivory"
+                      >
+                        <span>Visit hotel website</span>
+                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            }}
           />
-
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.article
-              key={activeHotel.id}
-              data-testid={`five-star-hotel-mobile-${activeHotel.id}`}
-              initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: reducedMotion ? 0.01 : 0.3, ease: LUXURY_EASE }}
-              className="mt-5 flex flex-col overflow-hidden border border-gold/28 bg-[#171A15]"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1a1d19]">
-                <img
-                  src={activeMedia.src}
-                  alt={activeMedia.alt}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  style={{ objectPosition: activeMedia.objectPosition }}
-                  className="editorial-photo h-full w-full object-cover"
-                />
-                <span className="pointer-events-none absolute left-3 top-3 border border-ivory/20 bg-ink/82 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-ivory">
-                  {activeHotel.locationLabel}
-                </span>
-              </div>
-
-              <div className="p-4">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="t-num text-[10px] font-medium uppercase tracking-[0.16em] text-gold">
-                    FIG. {activeHotel.number}
-                  </span>
-                  <span className="text-[10px] uppercase tracking-[0.12em] text-ivory/65">
-                    Past Catering Venue · Independent Hotel
-                  </span>
-                </div>
-                <h3 className="t-h3 mt-1 text-ivory">{activeHotel.name}</h3>
-                {activeHotel.formerNameNote ? (
-                  <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-gold/85">
-                    {activeHotel.formerNameNote}
-                  </p>
-                ) : null}
-                <p className="font-display !italic mt-2 text-[17px] leading-[1.3] text-ivory/86">
-                  {activeHotel.headline}
-                </p>
-                <p className="mt-2 text-[14px] leading-[1.58] text-ivory/74">
-                  {activeHotel.description}
-                </p>
-                <ul className="mt-3.5 space-y-1.5 border-t border-ivory/15 pt-3 text-[12.5px] leading-[1.45] text-ivory/82">
-                  {activeHotel.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span aria-hidden="true" className="mt-1.5 size-1 shrink-0 bg-gold" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-4 flex items-center justify-between gap-4 border-t border-ivory/12 pt-3">
-                  <span className="text-[11px] text-ivory/50">{activeHotel.specNote}</span>
-                  <a
-                    href={activeHotel.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 border-b border-ivory/35 pb-0.5 text-[10.5px] font-semibold uppercase tracking-[.14em] text-ivory"
-                  >
-                    <span>Visit hotel site</span>
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </motion.article>
-          </AnimatePresence>
         </div>
 
         {/* Desktop (>= lg): Three curated 16:10 editorial hotel cards */}
@@ -154,9 +125,7 @@ export function VenuesHotelsSection() {
                 >
                   <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-ivory/15 pb-2 text-[10.5px] uppercase tracking-[0.16em]">
                     <span className="t-num font-medium text-gold">FIG. {hotel.number}</span>
-                    <span className="truncate text-ivory/65">
-                      Past Catering Venue · Independent
-                    </span>
+                    <span className="truncate text-ivory/60">{hotel.locationLabel}</span>
                   </div>
 
                   <a
@@ -169,7 +138,7 @@ export function VenuesHotelsSection() {
                     <CurtainImage
                       src={media.src}
                       alt={media.alt}
-                      objectPosition={media.objectPosition ?? "50% 50%"}
+                      objectPosition={media.objectPosition}
                       delay={idx * 0.08}
                       className="aspect-[16/10] w-full"
                       imgClassName="transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] group-hover:scale-[1.045]"
@@ -203,6 +172,7 @@ export function VenuesHotelsSection() {
                       {hotel.description}
                     </p>
 
+                    {/* Property capacity & highlights strip */}
                     <div className="mt-auto pt-6">
                       <ul className="space-y-1.5 border-t border-ivory/15 pt-4 text-[13.5px] leading-[1.45] text-ivory/85">
                         {hotel.highlights.map((item) => (
@@ -222,7 +192,7 @@ export function VenuesHotelsSection() {
                           href={hotel.websiteUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-ivory/30 pb-1 text-[11px] font-semibold uppercase tracking-[.14em] text-ivory transition-colors duration-300 hover:border-gold hover:text-gold"
+                          className="inline-flex items-center gap-1.5 border-b border-ivory/30 pb-1 text-[11px] font-semibold uppercase tracking-[.14em] text-ivory transition-colors duration-300 hover:border-gold hover:text-gold"
                         >
                           <span>Visit hotel website</span>
                           <ArrowUpRight

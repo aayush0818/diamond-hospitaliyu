@@ -185,9 +185,9 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "Royal Paneer Course",
       },
       {
-        src: "/images/diamond/official/food/classic-dahi-vada.webp",
-        alt: "Chilled saffron dahi vada garnished with roasted cumin and tamarind",
-        label: "Heritage Chaat",
+        src: "/images/diamond/official/food/live-chaat-platter.webp",
+        alt: "Freshly assembled Old Delhi live wedding chaat platter",
+        label: "Mehendi Chaat",
       },
       {
         src: "/images/diamond/official/food/delightful-rasmalai.webp",
@@ -305,13 +305,13 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
     foodRibbonHeadline: "Clean, effortless formats designed to keep working rooms energised.",
     foodRibbonPhotos: [
       {
-        src: "/images/diamond/official/food/savory-vegan-dumplings.webp",
-        alt: "Hand-folded sesame-glazed vegetarian dumplings for seamless networking receptions",
+        src: DRIVE_PHOTOS.foodSushiAvocadoRoll,
+        alt: "Precision-rolled avocado vegetarian sushi for seamless networking receptions",
         label: "Networking Small Plates",
       },
       {
-        src: "/images/diamond/official/food/japanese-soba-noodle-bowl.webp",
-        alt: "Composed sesame soba noodle bowl tailored for executive lunches",
+        src: DRIVE_PHOTOS.foodGlobalFusionBowl,
+        alt: "Composed global fusion vegetarian bowl tailored for executive lunches",
         label: "Executive Bowls",
       },
       {
@@ -330,8 +330,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "Plated Indian",
       },
       {
-        src: "/images/diamond/official/food/tantalizing-tiramisu.webp",
-        alt: "Espresso mascarpone tiramisu plated cleanly for closing sessions",
+        src: DRIVE_PHOTOS.foodFrenchPetite,
+        alt: "Individual petite plated desserts for closing sessions",
         label: "Plated Finales",
       },
     ],
@@ -431,8 +431,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
       label: "Mezze Table",
     },
     faqProofPhoto: {
-      src: "/images/diamond/official/food/fluffy-chocolate-mousse.webp",
-      alt: "Whipped dark chocolate mousse plated for intimate celebration tables",
+      src: "/images/diamond/official/food/berry-glaze-cheesecake.webp",
+      alt: "Berry-glazed cheesecake plated for intimate celebration tables",
       label: "Celebration Desserts",
     },
     proofMetrics: [
@@ -463,8 +463,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "Italian Comforts",
       },
       {
-        src: "/images/diamond/official/food/mexican-burrito-wraps.webp",
-        alt: "Crisp spiced black-bean wraps and warm sharing platters",
+        src: DRIVE_PHOTOS.foodArtisanStarterPatty,
+        alt: "Crisp golden savoury starter patties garnished with herbs and chutneys",
         label: "Warm Small Plates",
       },
       {
@@ -473,8 +473,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "Artisan Mezze",
       },
       {
-        src: "/images/diamond/official/food/fluffy-chocolate-mousse.webp",
-        alt: "Whipped dark chocolate mousse for private family tables",
+        src: "/images/diamond/official/food/berry-glaze-cheesecake.webp",
+        alt: "Berry-glazed celebration cheesecake for private family tables",
         label: "Celebration Patisserie",
       },
       {
@@ -527,8 +527,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
       objectPosition: "50% 44%",
     },
     heroPrimaryPhoto: {
-      src: DRIVE_PHOTOS.copperHandiSpicedMacro,
-      alt: "Gleaming copper handi vegetarian preparation crafted with strict kitchen discipline",
+      src: DRIVE_PHOTOS.foodJainSatvikSpread,
+      alt: "Pure Jain and Satvik vegetarian spread prepared with strict kitchen discipline",
       label: "Jain & Satvik",
       objectPosition: "50% 48%",
     },
@@ -571,13 +571,13 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
     foodRibbonHeadline: "Strict Jain and Satvik care paired with authentic regional depth.",
     foodRibbonPhotos: [
       {
-        src: DRIVE_PHOTOS.copperHandiSpicedMacro,
-        alt: "Pure Jain and Satvik vegetarian dishes in traditional copper handis",
+        src: DRIVE_PHOTOS.foodJainSatvikSpread,
+        alt: "Pure Jain and Satvik vegetarian dishes in traditional vessels",
         label: "Jain & Satvik Menus",
       },
       {
-        src: DRIVE_PHOTOS.foodIndianKajuCurry,
-        alt: "Authentic regional rich cashew curry delicacies",
+        src: "/images/diamond/official/food/gujarat-ni-rasoi-swati.webp",
+        alt: "Authentic Gujarati regional heritage delicacies",
         label: "Regional Heritage",
       },
       {
@@ -683,12 +683,12 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "High-Flame Wok",
       },
       {
-        src: "/images/diamond/official/food/spicy-tofu-stir-fry.webp",
-        alt: "Chilli-garlic stir-fried wok tofu at live counters",
-        label: "Live Wok Tofu",
+        src: "/images/diamond/official/food/khaugalli-mysore-pudla.webp",
+        alt: "Fresh Mumbai khaugalli street specialities",
+        label: "Khaugalli Live",
       },
       {
-        src: "/images/diamond/official/food/thin-crust-pizza.webp",
+        src: DRIVE_PHOTOS.foodWoodFiredPizzeria,
         alt: "Wood-fired thin crust pizzas baked continuously",
         label: "Live Pizza Ovens",
       },
@@ -703,9 +703,9 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "Live Grill Skewers",
       },
       {
-        src: "/images/diamond/official/food/chinese-spring-rolls.webp",
-        alt: "Crisp vegetarian cigar spring rolls served hot from live bays",
-        label: "Live Crispy Rolls",
+        src: "/images/diamond/official/food/benne-dosa-station.webp",
+        alt: "Crisp golden benne dosa cooked fresh on live tawa stations",
+        label: "Live Benne Dosa",
       },
     ],
     occasionBadges: {
@@ -796,8 +796,8 @@ export const CATEGORY_EDITORIAL_CONFIG: Record<EventCategorySlug, CategoryEditor
         label: "Poolside Brunches",
       },
       {
-        src: DRIVE_PHOTOS.foodOrientalHakkaNoodles,
-        alt: "High-flame twilight noodles and Asian grill plates for destination lounges",
+        src: DRIVE_PHOTOS.foodBangkokBlueRice,
+        alt: "Vibrant Bangkok blue rice and Asian fusion plates for twilight destination lounges",
         label: "Twilight Lounges",
       },
       {

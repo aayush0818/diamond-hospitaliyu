@@ -43,7 +43,7 @@ export const Route = createFileRoute("/events_/$category")({
     };
   },
   notFoundComponent: () => (
-    <main className="internal-page flex min-h-screen flex-col items-center justify-center gap-6 bg-ink px-6 text-center text-ivory">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-ink px-6 text-center text-ivory">
       <p className="eyebrow text-gold">Events</p>
       <p className="font-display text-4xl">Event category not found.</p>
       <Link
@@ -62,10 +62,10 @@ function CategoryPage() {
   const category = getCategoryBySlug(slug)!;
 
   return (
-    <main className="internal-page overflow-x-clip bg-ivory text-ink">
-      <SiteHeader internal />
+    <main className="overflow-x-clip bg-ivory text-ink">
+      <SiteHeader />
       <CategoryPageView key={category.slug} category={category} />
-      <SiteFooter internal />
+      <SiteFooter />
     </main>
   );
 }

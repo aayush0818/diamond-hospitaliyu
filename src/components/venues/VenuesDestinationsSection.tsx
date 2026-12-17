@@ -8,7 +8,7 @@ import { INDIA_EVENT_CITIES, INDIA_SECTION } from "@/lib/venues-data";
 const VenueMap = lazy(() => import("@/components/venue-map"));
 
 export function VenuesDestinationsSection() {
-  const [activeCity, setActiveCity] = useState<number | null>(5);
+  const [activeCity, setActiveCity] = useState<number | null>(5); // Default spotlight on Mumbai (06)
   const [hoveredCity, setHoveredCity] = useState<number | null>(null);
   const [isDesktop, setIsDesktop] = useState<boolean>(false);
   const [mobileMapOpen, setMobileMapOpen] = useState<boolean>(false);
@@ -31,11 +31,11 @@ export function VenuesDestinationsSection() {
     <section
       data-header-theme="light"
       aria-labelledby="diamond-across-india-heading"
-      className="border-t border-ink/10 bg-ivory py-12 text-ink lg:py-24"
+      className="border-t border-ink/10 bg-ivory py-20 text-ink lg:py-28"
     >
       <div className="editorial-grid">
         {/* Section header */}
-        <LuxuryReveal className="grid grid-cols-1 items-end gap-4 pb-6 md:gap-8 lg:grid-cols-12 lg:gap-6 lg:pb-12">
+        <LuxuryReveal className="grid grid-cols-1 items-end gap-6 pb-10 md:gap-8 lg:grid-cols-12 lg:gap-6 lg:pb-14">
           <div className="lg:col-span-6">
             <div className="flex items-center gap-3.5">
               <span aria-hidden="true" className="h-px w-8 bg-antique-gold" />
@@ -45,7 +45,7 @@ export function VenuesDestinationsSection() {
               as="h2"
               text={INDIA_SECTION.headline}
               maxCharsPerLine={28}
-              className="t-h2 mt-3.5 text-ink"
+              className="t-h2 mt-4 text-ink"
             />
           </div>
 
@@ -58,7 +58,7 @@ export function VenuesDestinationsSection() {
         {!isDesktop && !mobileMapOpen && spotlightCity ? (
           <div
             data-testid="mobile-city-spotlight"
-            className="border border-ink/10 bg-linen p-4 text-ink"
+            className="border border-ink/10 bg-linen p-5 text-ink"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
@@ -70,15 +70,15 @@ export function VenuesDestinationsSection() {
                 7 cities
               </span>
             </div>
-            <p className="mt-2 font-display text-[24px] leading-tight text-ink">
+            <p className="mt-2 font-display text-[26px] leading-tight text-ink">
               {spotlightCity.displayLabel}
             </p>
-            <p className="mt-1.5 text-[14px] leading-[1.58] text-ink/72">{spotlightCity.note}</p>
+            <p className="mt-2 text-[14px] leading-[1.58] text-ink/72">{spotlightCity.note}</p>
             <button
               type="button"
               onClick={() => setMobileMapOpen(true)}
               data-testid="open-mobile-india-map"
-              className="mt-4 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 border border-ink/20 bg-ivory px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[.14em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
+              className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-ink/20 bg-ivory px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[.14em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
             >
               <MapIcon className="size-3.5 text-antique-gold" aria-hidden="true" />
               <span>Explore interactive map</span>
@@ -92,7 +92,7 @@ export function VenuesDestinationsSection() {
           className={
             !isDesktop && !mobileMapOpen
               ? "hidden"
-              : "relative h-[360px] w-full overflow-hidden border border-ink/10 bg-linen sm:h-[460px] lg:h-[550px]"
+              : "relative h-[380px] w-full overflow-hidden border border-ink/10 bg-linen sm:h-[460px] lg:h-[550px]"
           }
         >
           {!isDesktop && mobileMapOpen ? (
@@ -100,7 +100,7 @@ export function VenuesDestinationsSection() {
               type="button"
               onClick={() => setMobileMapOpen(false)}
               aria-label="Close interactive map"
-              className="absolute right-3 top-3 z-20 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border border-ink/15 bg-ivory/95 px-3 text-[11px] font-semibold uppercase tracking-[.12em] text-ink shadow-sm backdrop-blur-sm"
+              className="absolute right-3 top-3 z-20 inline-flex min-h-[44px] items-center gap-1.5 border border-ink/15 bg-ivory/95 px-3 text-[11px] font-semibold uppercase tracking-[.12em] text-ink shadow-sm backdrop-blur-sm"
             >
               <X className="size-3.5" aria-hidden="true" />
               <span>Hide map</span>
@@ -138,7 +138,7 @@ export function VenuesDestinationsSection() {
           )}
         </div>
 
-        {/* Horizontal 7-city index row */}
+        {/* Horizontal 7-city index row beneath the map */}
         <div
           aria-label="Selected event cities across India"
           className="mt-0 grid grid-cols-2 border-x border-b border-ink/10 bg-ivory sm:grid-cols-4 lg:grid-cols-7 lg:divide-x lg:divide-ink/10"
@@ -156,7 +156,7 @@ export function VenuesDestinationsSection() {
                 onClick={() => setActiveCity((prev) => (prev === idx && isDesktop ? null : idx))}
                 onMouseEnter={() => setHoveredCity(idx)}
                 onMouseLeave={() => setHoveredCity(null)}
-                className={`group relative min-h-[44px] cursor-pointer border-b border-ink/10 px-3.5 py-3 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-antique-gold lg:border-b-0 lg:px-4 lg:py-5 ${
+                className={`group relative min-h-[44px] cursor-pointer border-b border-ink/10 px-4 py-4 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-antique-gold lg:border-b-0 lg:px-4 lg:py-5 ${
                   isSelected ? "bg-linen" : isHovered ? "bg-linen/60" : "bg-ivory"
                 }`}
               >
@@ -167,10 +167,10 @@ export function VenuesDestinationsSection() {
                   }`}
                 />
                 <span className="t-num block text-antique-gold">{city.number}</span>
-                <span className="mt-1 block font-display text-[17px] leading-[1.18] text-ink lg:text-[18px]">
+                <span className="mt-1.5 block font-display text-[18px] leading-[1.18] text-ink">
                   {city.displayLabel}
                 </span>
-                <span className="mt-0.5 block text-[10.5px] uppercase tracking-[.07em] text-ink/60">
+                <span className="mt-1 block text-[11px] uppercase tracking-[.07em] text-ink/60">
                   {city.state}
                 </span>
               </button>

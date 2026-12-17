@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Minus, Plus } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { SegmentedChapterSelect, type EditorialTabItem } from "@/components/editorial-controls";
+import { ArrowRight, Minus, Plus } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   LUXURY_EASE,
   LuxuryReveal,
@@ -15,27 +14,15 @@ import {
 } from "@/lib/experience-data";
 import { experienceMedia } from "@/lib/experience-media";
 import { buildResponsiveImageProps } from "@/lib/responsive-image";
-import { useClientReducedMotion } from "@/lib/use-hydrated";
 
 export function ExperienceDifferentiatorsSection() {
   const [expandedIndex, setExpandedIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [previousVisualIndex, setPreviousVisualIndex] = useState(0);
-  const prefersReducedMotion = useClientReducedMotion();
 
   const displayIndex = hoveredIndex ?? expandedIndex;
   const displayIndexRef = useRef(0);
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
-
-  const mobileTabs = useMemo<EditorialTabItem[]>(
-    () =>
-      experienceDifferentiators.map((item) => ({
-        id: item.id,
-        prefix: item.number,
-        label: item.label.split(" ").slice(0, 2).join(" "),
-      })),
-    [],
-  );
 
   useEffect(() => {
     if (!window.matchMedia("(min-width: 1024px) and (hover: hover)").matches) return;
@@ -106,123 +93,11 @@ export function ExperienceDifferentiatorsSection() {
           </div>
         </LuxuryReveal>
 
-        {/* MOBILE (< 1024px): Compact 01–07 Pillar Selector */}
-        <div className="lg:hidden">
-          <SegmentedChapterSelect
-            items={mobileTabs}
-            activeId={
-              (experienceDifferentiators[expandedIndex] ?? experienceDifferentiators[0]!).id
-            }
-            onSelect={(id) => {
-              const idx = experienceDifferentiators.findIndex((item) => item.id === id);
-              if (idx >= 0) setExpandedIndex(idx);
-            }}
-            ariaLabel="Seven Diamond differentiators"
-            layoutId="experience-diff-tab"
-            tone="light"
-          />
-
-          <div className="mt-4 overflow-hidden border border-ink/14 bg-linen/55">
-            {(() => {
-              const mobileItem =
-                experienceDifferentiators[expandedIndex] ?? experienceDifferentiators[0]!;
-              const mobileMedia = experienceMedia[mobileItem.imageKey];
-              return (
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.article
-                    key={mobileItem.id}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0.01 : 0.28,
-                      ease: LUXURY_EASE,
-                    }}
-                  >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink">
-                      <img
-                        {...buildResponsiveImageProps(mobileMedia.src, "card")}
-                        alt={mobileMedia.alt}
-                        loading="eager"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className={`editorial-photo h-full w-full object-cover ${mobileMedia.objectPosition ?? "object-center"}`}
-                      />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink/80 to-transparent" />
-                      <div className="absolute bottom-3 left-4 right-4 flex items-baseline justify-between text-ivory">
-                        <span className="eyebrow text-gold">{mobileItem.label}</span>
-                        <span className="t-num font-display text-lg leading-none text-ivory">
-                          {mobileItem.number} / 07
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="p-5">
-                      <h3 className="font-display text-[21px] font-medium leading-[1.2] text-ink">
-                        {mobileItem.headline}
-                      </h3>
-                      <p className="mt-2.5 text-[14.5px] leading-[1.6] text-ink/74">
-                        {mobileItem.paragraphs[0]}
-                      </p>
-
-                      {mobileItem.linkTo && mobileItem.linkLabel ? (
-                        <div className="mt-3.5">
-                          <Link
-                            to={mobileItem.linkTo}
-                            className="group inline-flex min-h-[44px] items-center gap-2.5 border-b border-antique-gold/45 pb-0.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-antique-gold transition-colors hover:border-ink hover:text-ink"
-                          >
-                            <span>{mobileItem.linkLabel}</span>
-                            <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                          </Link>
-                        </div>
-                      ) : null}
-
-                      <div className="mt-4 flex items-center justify-between gap-3 border-t border-ink/10 pt-3.5">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setExpandedIndex((prev) =>
-                              prev <= 0 ? experienceDifferentiators.length - 1 : prev - 1,
-                            )
-                          }
-                          aria-label="Previous pillar"
-                          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-ink/18 px-3.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
-                        >
-                          <ArrowLeft className="size-3.5" aria-hidden="true" />
-                          <span>Prev</span>
-                        </button>
-
-                        <span className="t-num text-[11px] uppercase tracking-[0.16em] text-antique-gold">
-                          {mobileItem.number} of 07
-                        </span>
-
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setExpandedIndex(
-                              (prev) => (prev + 1) % experienceDifferentiators.length,
-                            )
-                          }
-                          aria-label="Next pillar"
-                          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-ink/18 px-3.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-antique-gold hover:text-antique-gold"
-                        >
-                          <span>Next</span>
-                          <ArrowRight className="size-3.5" aria-hidden="true" />
-                        </button>
-                      </div>
-                    </div>
-                  </motion.article>
-                </AnimatePresence>
-              );
-            })()}
-          </div>
-        </div>
-
-        {/* Desktop Two-Column Interactive Image Accordion (>= 1024px) */}
+        {/* Two-Column Interactive Image Accordion */}
         <div
           data-diff-accordion=""
           data-active-diff={activeItem.number}
-          className="hidden grid-cols-1 items-start gap-8 lg:grid lg:grid-cols-12 lg:gap-10 xl:gap-12"
+          className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12"
         >
           {/* LEFT 5 COLUMNS: Seven-Item Editorial Accordion */}
           <div className="lg:col-span-5" onMouseLeave={() => setHoveredIndex(null)}>
@@ -276,7 +151,9 @@ export function ExperienceDifferentiatorsSection() {
                       <span
                         aria-hidden="true"
                         className={`flex h-7 w-7 shrink-0 items-center justify-center transition-colors duration-200 ${
-                          isExpanded ? "text-antique-gold" : "text-ink/50 group-hover:text-ink"
+                          isExpanded
+                            ? "text-antique-gold"
+                            : "text-ink/50 group-hover:text-ink"
                         }`}
                       >
                         {isExpanded ? <Minus className="size-4" /> : <Plus className="size-4" />}

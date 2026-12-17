@@ -14,7 +14,7 @@ export interface BreadcrumbItem {
 export interface HeroCtaConfig {
   label: string;
   to: "/contact";
-  search?: { event?: string | undefined; occasion?: string | undefined } | undefined;
+  search?: { event?: string; occasion?: string };
 }
 
 interface EventHeroProps {
@@ -137,7 +137,7 @@ export function EventHero({
                 {cta ? (
                   <Link
                     to={cta.to}
-                    search={cta.search ?? {}}
+                    search={cta.search}
                     className="group inline-flex min-h-[48px] items-center gap-3.5 border border-[#252A23] bg-[#252A23] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#FAF8F3] transition-colors duration-250 hover:border-[#9E7832] hover:bg-[#9E7832] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E7832]"
                   >
                     <span>{cta.label}</span>
@@ -212,7 +212,7 @@ export function EventHero({
               {cta ? (
                 <Link
                   to={cta.to}
-                  search={cta.search ?? {}}
+                  search={cta.search}
                   className="group inline-flex min-h-[46px] items-center gap-3 border border-[#252A23] bg-[#252A23] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#FAF8F3] transition-colors duration-250 hover:border-[#9E7832] hover:bg-[#9E7832]"
                 >
                   <span>{cta.label}</span>
@@ -302,7 +302,7 @@ export function EventHero({
               {cta ? (
                 <Link
                   to={cta.to}
-                  search={cta.search ?? {}}
+                  search={cta.search}
                   className="group inline-flex min-h-[46px] items-center gap-3 border border-[#C1984C] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#FAF8F3] transition-colors duration-250 hover:bg-[#C1984C] hover:text-[#161915]"
                 >
                   <span>{cta.label}</span>
@@ -391,7 +391,7 @@ export function EventHero({
               {cta ? (
                 <Link
                   to={cta.to}
-                  search={cta.search ?? {}}
+                  search={cta.search}
                   className="group inline-flex min-h-[46px] items-center gap-3 border border-[#C1984C] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#FAF8F3] transition-colors duration-250 hover:bg-[#C1984C] hover:text-[#161915]"
                 >
                   <span>{cta.label}</span>

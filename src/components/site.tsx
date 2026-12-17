@@ -8,14 +8,8 @@ import { Navigation13 } from "@/components/navigation-13";
 import { Button } from "@/components/ui/button";
 import { assetUrl } from "@/lib/asset-url";
 
-export function SiteHeader({
-  light = false,
-  internal = false,
-}: {
-  light?: boolean;
-  internal?: boolean;
-}) {
-  return <Navigation13 light={light} internal={internal} />;
+export function SiteHeader({ light = false }: { light?: boolean }) {
+  return <Navigation13 light={light} />;
 }
 
 const footerDiscover = [
@@ -31,13 +25,9 @@ const footerExplore = [
   ["Diamond Sweets", "/sweets"],
 ] as const;
 
-export function SiteFooter({ internal = false }: { internal?: boolean } = {}) {
+export function SiteFooter() {
   return (
-    <footer
-      className={`overflow-hidden border-t border-ivory/12 bg-ink text-ivory lg:pb-0 ${
-        internal ? "pb-24" : "pb-20"
-      }`}
-    >
+    <footer className="overflow-hidden border-t border-ivory/12 bg-ink text-ivory">
       <div className="editorial-grid pb-10 pt-12 md:pb-14 md:pt-24">
         <LuxuryReveal y={16} className="grid grid-cols-1 gap-9 lg:grid-cols-12 lg:gap-10">
           {/* Brand Signature: 4 columns */}
@@ -53,7 +43,7 @@ export function SiteFooter({ internal = false }: { internal?: boolean } = {}) {
               Food, people and the details that bring them together.
             </p>
             <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-gold/90 md:mt-5">
-              {internal ? "Mumbai, India · Est. 1981" : "Mumbai, India · Est. 1979"}
+              Mumbai, India · Est. 1979
             </p>
           </div>
 

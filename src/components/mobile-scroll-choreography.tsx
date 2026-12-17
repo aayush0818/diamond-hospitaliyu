@@ -1,12 +1,12 @@
 import { type ReactNode, useRef } from "react"
 import {
   motion,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion"
-import { useClientReducedMotion } from "@/lib/use-hydrated"
 
 export interface MobileStickyStackProps<T> {
   items: readonly T[]
@@ -117,7 +117,7 @@ export function MobileStickyStack<T>({
   items,
   getKey,
   renderCard,
-  baseTop = 64,
+  baseTop = 82,
   offsetStep = 10,
   cardGapClassName = "mb-5",
   className = "",
@@ -125,7 +125,7 @@ export function MobileStickyStack<T>({
   showProgressBar = false,
 }: MobileStickyStackProps<T>) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const reducedMotion = useClientReducedMotion()
+  const reducedMotion = Boolean(useReducedMotion())
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -144,7 +144,7 @@ export function MobileStickyStack<T>({
     <div ref={containerRef} className={`relative ${className}`}>
       {showProgressBar && !reducedMotion && (
         <div
-          className={`sticky top-[58px] z-30 mb-4 h-[2px] w-full overflow-hidden ${
+          className={`sticky top-[68px] z-30 mb-4 h-[2px] w-full overflow-hidden ${
             isDark ? "bg-white/10" : "bg-ink/10"
           }`}
           aria-hidden="true"
@@ -197,7 +197,7 @@ export function MobileParallaxMasonry<T>({
   className = "",
 }: MobileParallaxMasonryProps<T>) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const reducedMotion = useClientReducedMotion()
+  const reducedMotion = Boolean(useReducedMotion())
 
   const { scrollYProgress } = useScroll({
     target: containerRef,

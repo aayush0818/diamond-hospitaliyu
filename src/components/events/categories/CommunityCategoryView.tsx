@@ -22,10 +22,7 @@ export function CommunityCategoryView({ category }: { category: EventCategoryDat
       <CategorySplitFoodHero
         categoryName={category.name}
         headlineLines={category.heroLines}
-        paragraphs={[
-          category.heroSupporting,
-          ...(category.introParagraphs[0] ? [category.introParagraphs[0]] : []),
-        ]}
+        paragraphs={[category.heroSupporting, category.introParagraphs[0]]}
         primaryPhoto={config.heroPrimaryPhoto}
         ctaLabel={category.closingCtaLabel}
         categorySlug="community"

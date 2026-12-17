@@ -50,12 +50,11 @@ const HOUSE_ABOUT_CONCISE = [
 
 function HousePage() {
   return (
-    <main className="internal-page bg-ivory text-ink">
-      <SiteHeader internal />
+    <main className="bg-ivory text-ink">
+      <SiteHeader />
 
       <UnifiedInternalHero
         testId="house-hero"
-        variant="documentary"
         eyebrow="The House · Since 1981"
         headlineLines={["Four decades of", "bringing people together"]}
         lead="Guided by family, strengthened by trust, and shaped over generations."
@@ -72,7 +71,7 @@ function HousePage() {
       <HouseFourDs />
       <HouseCommunity />
       <ClosingPlan lines={["Let’s plan", "your gathering."]} />
-      <SiteFooter internal />
+      <SiteFooter />
     </main>
   );
 }
@@ -85,7 +84,7 @@ function AboutDiamond() {
       paragraphs={HOUSE_ABOUT_CONCISE}
       signature="Matunga, 1981 — Present"
       tone="light"
-      mode="inline"
+      mode="pinned"
       align="center"
       bold={false}
       showMetaHeader={false}
@@ -94,76 +93,14 @@ function AboutDiamond() {
 }
 
 function FamilyContinues() {
-  const renderFounderCard = (profile: (typeof founderProfiles)[number], i: number) => {
-    const indexNum = String(i + 1).padStart(2, "0");
-    const initials = getInitials(profile.name);
-
-    return (
-      <article
-        key={profile.name}
-        data-founder={profile.name}
-        className="group flex h-full flex-col justify-between border border-ivory/14 bg-ivory/[0.025] p-5 transition-colors duration-300 hover:border-gold/50 md:p-7"
-      >
-        {profile.portrait ? (
-          <div className="mb-5">
-            <EditorialMediaPlate
-              src={assetUrl(profile.portrait)}
-              alt={profile.name}
-              aspectClass="aspect-[4/5]"
-              tone="dark"
-              figureCode={`FIG. ${indexNum}`}
-              caption={profile.name}
-              metaRight={profile.designation}
-            />
-          </div>
-        ) : (
-          <div className="flex items-center justify-between border-b border-ivory/12 pb-3.5">
-            <span
-              aria-hidden="true"
-              className="font-display flex size-11 items-center justify-center border border-gold/40 text-lg tracking-[0.06em] text-gold transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink"
-            >
-              {initials}
-            </span>
-            <span className="t-num text-ivory/40">{indexNum}</span>
-          </div>
-        )}
-
-        <div className="mt-4">
-          <p className="eyebrow text-gold/85">{profile.designation}</p>
-          <h3 className="font-display mt-1.5 text-[clamp(1.45rem,2vw,2rem)] leading-tight text-ivory">
-            {profile.name}
-          </h3>
-          {profile.biography ? (
-            <p className="t-body mt-3 text-ivory/75">{profile.biography}</p>
-          ) : null}
-        </div>
-
-        {profile.linkedin ? (
-          <div className="mt-5 border-t border-ivory/12 pt-4">
-            <Button
-              asChild
-              variant="link"
-              className="h-auto justify-start rounded-none p-0 text-gold hover:text-ivory"
-            >
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-                <Linkedin aria-hidden="true" />
-                Connect on LinkedIn
-              </a>
-            </Button>
-          </div>
-        ) : null}
-      </article>
-    );
-  };
-
   return (
     <section
       data-header-theme="dark"
       data-house-founders=""
-      className="border-t border-ivory/15 bg-ink py-12 text-ivory md:py-24 lg:py-28"
+      className="border-t border-ivory/15 bg-ink py-14 text-ivory md:py-24 lg:py-28"
     >
       <div className="editorial-grid">
-        <LuxuryReveal className="grid gap-5 border-b border-ivory/15 pb-7 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-12">
+        <LuxuryReveal className="grid gap-5 border-b border-ivory/15 pb-8 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-12">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3.5">
               <span aria-hidden="true" className="h-px w-8 bg-gold/75" />
@@ -172,19 +109,75 @@ function FamilyContinues() {
             <MaskedEditorialLines
               as="h2"
               lines={["A family legacy,", "carried forward"]}
-              className="t-h2 mt-3.5 text-ivory"
+              className="t-h2 mt-4 text-ivory"
             />
           </div>
           <p className="t-body text-ivory/75 lg:col-span-5 lg:col-start-8">{familyStory}</p>
         </LuxuryReveal>
 
-        {/* Compact 1-col stack on < sm; 3 balanced columns on sm+ (no wasted tall carousel spacing) */}
-        <div className="mt-7 grid grid-cols-1 gap-3.5 sm:mt-8 sm:grid-cols-3 md:mt-12 md:gap-6">
-          {founderProfiles.map((profile, i) => (
-            <LuxuryReveal key={profile.name} delay={i * 0.05}>
-              {renderFounderCard(profile, i)}
-            </LuxuryReveal>
-          ))}
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 md:mt-12 md:gap-6">
+          {founderProfiles.map((profile, i) => {
+            const indexNum = String(i + 1).padStart(2, "0");
+            const initials = getInitials(profile.name);
+
+            return (
+              <LuxuryReveal key={profile.name} delay={i * 0.06}>
+                <article
+                  data-founder={profile.name}
+                  className="group flex h-full flex-col justify-between border border-ivory/14 bg-ivory/[0.025] p-5 transition-colors duration-300 hover:border-gold/50 md:p-7"
+                >
+                  {profile.portrait ? (
+                    <div className="mb-5">
+                      <EditorialMediaPlate
+                        src={assetUrl(profile.portrait)}
+                        alt={profile.name}
+                        aspectClass="aspect-[4/5]"
+                        tone="dark"
+                        figureCode={`FIG. ${indexNum}`}
+                        caption={profile.name}
+                        metaRight={profile.designation}
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-between border-b border-ivory/12 pb-4">
+                      <span
+                        aria-hidden="true"
+                        className="font-display flex size-12 items-center justify-center border border-gold/40 text-xl tracking-[0.06em] text-gold transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink"
+                      >
+                        {initials}
+                      </span>
+                      <span className="t-num text-ivory/40">{indexNum}</span>
+                    </div>
+                  )}
+
+                  <div className="mt-5">
+                    <p className="eyebrow text-gold/85">{profile.designation}</p>
+                    <h3 className="font-display mt-2 text-[clamp(1.5rem,2vw,2rem)] leading-tight text-ivory">
+                      {profile.name}
+                    </h3>
+                    {profile.biography ? (
+                      <p className="t-body mt-3 text-ivory/75">{profile.biography}</p>
+                    ) : null}
+                  </div>
+
+                  {profile.linkedin ? (
+                    <div className="mt-5 border-t border-ivory/12 pt-4">
+                      <Button
+                        asChild
+                        variant="link"
+                        className="h-auto justify-start rounded-none p-0 text-gold hover:text-ivory"
+                      >
+                        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                          <Linkedin aria-hidden="true" />
+                          Connect on LinkedIn
+                        </a>
+                      </Button>
+                    </div>
+                  ) : null}
+                </article>
+              </LuxuryReveal>
+            );
+          })}
         </div>
       </div>
     </section>

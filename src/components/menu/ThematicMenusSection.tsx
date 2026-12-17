@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
 import {
   LUXURY_EASE,
   LuxuryReveal,
@@ -14,60 +14,47 @@ import {
   thematicSectionCopy,
   type ThematicMenu,
 } from "@/lib/menu-data";
-import { getMenuAssetLabel, resolveMenuAssetKind, type MenuAssetKind } from "@/lib/menu-discovery";
 import { menuEventMedia, menuFoodMedia, type MenuMediaAsset } from "@/lib/menu-media";
 import { buildResponsiveImageProps } from "@/lib/responsive-image";
-import { useClientReducedMotion } from "@/lib/use-hydrated";
-
-const MODAL_FOCUSABLE = 'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
 
 function getThemeVisualAsset(theme: ThematicMenu): {
   asset: MenuMediaAsset;
-  kind: MenuAssetKind;
+  kind: "editorial-illustration" | "event-setting" | "culinary-table";
 } {
   if (theme.eventImageKey) {
     const asset = menuEventMedia[theme.eventImageKey];
     return {
       asset,
-      kind: resolveMenuAssetKind(asset.src, "theme"),
+      kind: asset.src.startsWith("/assets/aistudio/") ? "editorial-illustration" : "event-setting",
     };
   }
   if (theme.culinaryNoteImageKey) {
-    const asset = menuFoodMedia[theme.culinaryNoteImageKey];
     return {
-      asset,
-      kind: resolveMenuAssetKind(asset.src, "cuisine"),
+      asset: menuFoodMedia[theme.culinaryNoteImageKey],
+      kind: "culinary-table",
     };
   }
   return {
     asset: menuEventMedia.hero,
-    kind: "event-photograph",
+    kind: "event-setting",
   };
 }
 
 /**
- * THEMATIC EXPERIENCES — Dark Obsidian Showcase.
- * Desktop: Left 11-world list + sticky right visual frame.
- * Mobile (< lg): Calm preview card + Prev/Next stepper + compact 2-col index (no sticky tall accordion).
+ * 01 / THEMATIC EXPERIENCES — Interactive Dark Obsidian Split Showcase.
+ * Switched layout: Left vertical numbered list of all 11 thematic worlds paired
+ * with a sticky museum-scale right visual plate & 11-world filmstrip.
+ * Tapping "View theme notes" or the visual plate opens the full detail modal.
  */
-export function ThematicMenusSection({
-  onSwitchToCuisines,
-}: {
-  onSwitchToCuisines?: (() => void) | undefined;
-}) {
+export function ThematicMenusSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [modalThemeId, setModalThemeId] = useState<string | null>(null);
   const [loadedIds, setLoadedIds] = useState<Record<string, boolean>>({});
-  const reducedMotion = useClientReducedMotion();
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const indexState = getEditorialIndexState(activeIndex, thematicMenuItems.length);
   const activeTheme = thematicMenuItems[indexState.index] ?? thematicMenuItems[0]!;
-  const activeVisual = getThemeVisualAsset(activeTheme);
-  const activeAssetLabel = getMenuAssetLabel(activeVisual.kind);
 
+  // Background-warm every thematic artwork asset immediately on mount so switching worlds is instant
   useEffect(() => {
     const preloaded: HTMLImageElement[] = [];
     thematicMenuItems.forEach((theme) => {
@@ -101,60 +88,23 @@ export function ThematicMenusSection({
 
   useEffect(() => {
     if (!modalThemeId) return;
-
-    returnFocusRef.current =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const inertTargets: HTMLElement[] = [];
-    document.querySelectorAll<HTMLElement>("header, footer").forEach((el) => {
-      if (!el.inert) {
-        el.inert = true;
-        inertTargets.push(el);
-      }
-    });
-
-    const rafId = window.requestAnimationFrame(() => {
-      closeBtnRef.current?.focus();
-    });
-
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") {
-        event.preventDefault();
         closeModal();
       } else if (event.key === "ArrowRight" && adjacent) {
-        event.preventDefault();
         setModalThemeId(adjacent.nextId);
       } else if (event.key === "ArrowLeft" && adjacent) {
-        event.preventDefault();
         setModalThemeId(adjacent.prevId);
-      } else if (event.key === "Tab" && dialogRef.current) {
-        const focusables = Array.from(
-          dialogRef.current.querySelectorAll<HTMLElement>(MODAL_FOCUSABLE),
-        ).filter((el) => el.offsetParent !== null);
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (!first || !last) return;
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      window.cancelAnimationFrame(rafId);
       document.body.style.overflow = prevOverflow;
-      inertTargets.forEach((el) => {
-        el.inert = false;
-      });
       window.removeEventListener("keydown", onKeyDown);
-      returnFocusRef.current?.focus();
     };
   }, [modalThemeId, adjacent, closeModal]);
 
@@ -165,12 +115,6 @@ export function ThematicMenusSection({
     } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
       event.preventDefault();
       setActiveIndex((idx - 1 + thematicMenuItems.length) % thematicMenuItems.length);
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      setActiveIndex(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      setActiveIndex(thematicMenuItems.length - 1);
     }
   };
 
@@ -179,11 +123,11 @@ export function ThematicMenusSection({
       id="thematic-experiences"
       data-header-theme="dark"
       data-active-theme={activeTheme.id}
-      className="overflow-x-clip border-t border-ivory/15 bg-ink py-12 text-ivory md:py-24 lg:py-28"
+      className="overflow-x-clip border-t border-ivory/15 bg-ink py-14 text-ivory md:py-28 lg:py-32"
     >
       <div className="editorial-grid">
         {/* Section Header */}
-        <LuxuryReveal className="grid items-end gap-4 border-b border-ivory/15 pb-6 lg:grid-cols-12 lg:gap-10 lg:pb-12">
+        <LuxuryReveal className="grid items-end gap-4 border-b border-ivory/15 pb-7 lg:grid-cols-12 lg:gap-10 lg:pb-14">
           <div className="lg:col-span-6">
             <div className="flex items-center gap-3.5">
               <span aria-hidden="true" className="h-px w-8 bg-gold/75" />
@@ -196,13 +140,13 @@ export function ThematicMenusSection({
               className="t-h2 mt-3.5 text-ivory"
             />
           </div>
-          <div className="lg:col-span-5 lg:col-start-8">
+          <div className="hidden md:block lg:col-span-5 lg:col-start-8">
             <p className="t-body text-ivory/78">{thematicSectionCopy.supporting}</p>
           </div>
         </LuxuryReveal>
 
         {/* DESKTOP (>= 1024px): Interactive Sticky Split Thematic Showcase */}
-        <div className="mt-12 hidden lg:grid lg:grid-cols-12 lg:items-start lg:gap-12">
+        <div className="mt-14 hidden lg:grid lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* LEFT 6 COLS: Vertical Index of 11 Thematic Worlds */}
           <div
             role="tablist"
@@ -221,7 +165,7 @@ export function ThematicMenusSection({
                   {isSelected ? (
                     <motion.span
                       layoutId="thematic-active-hairline"
-                      transition={{ duration: reducedMotion ? 0.01 : 0.38, ease: LUXURY_EASE }}
+                      transition={{ duration: 0.38, ease: LUXURY_EASE }}
                       aria-hidden="true"
                       className="absolute inset-x-0 bottom-[-1px] h-[1.5px] bg-gold"
                     />
@@ -247,7 +191,7 @@ export function ThematicMenusSection({
                           {theme.number}
                         </span>
                         <span
-                          className={`font-display text-[clamp(1.55rem,2.2vw,2.2rem)] font-normal not-italic leading-[1.08] tracking-[-0.02em] transition-all duration-300 ${
+                          className={`font-display text-[clamp(1.6rem,2.3vw,2.3rem)] font-normal not-italic leading-[1.08] tracking-[-0.02em] transition-all duration-300 ${
                             isSelected
                               ? "translate-x-1.5 text-ivory"
                               : "text-ivory/52 group-hover:translate-x-1 group-hover:text-ivory/88"
@@ -272,10 +216,10 @@ export function ThematicMenusSection({
                     {isSelected ? (
                       <motion.div
                         key={`theme-desc-${theme.id}`}
-                        initial={reducedMotion ? false : { opacity: 0, height: 0 }}
+                        initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: reducedMotion ? 0.01 : 0.34, ease: LUXURY_EASE }}
+                        transition={{ duration: 0.34, ease: LUXURY_EASE }}
                         className="overflow-hidden pb-5 pl-10 pr-6"
                       >
                         <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold/85">
@@ -287,7 +231,7 @@ export function ThematicMenusSection({
                         <button
                           type="button"
                           onClick={() => setModalThemeId(theme.id)}
-                          className="group/btn mt-3.5 inline-flex min-h-[44px] cursor-pointer items-center gap-2 border-b border-gold/55 pb-0.5 text-[11px] font-medium uppercase tracking-[0.16em] text-gold transition-colors hover:border-ivory hover:text-ivory"
+                          className="group/btn mt-3.5 inline-flex cursor-pointer items-center gap-2 border-b border-gold/55 pb-0.5 text-[11px] font-medium uppercase tracking-[0.16em] text-gold transition-colors hover:border-ivory hover:text-ivory"
                         >
                           <span>View theme notes</span>
                           <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
@@ -300,11 +244,11 @@ export function ThematicMenusSection({
             })}
           </div>
 
-          {/* RIGHT 6 COLS: Sticky Framed Thematic Showcase Plate */}
+          {/* RIGHT 6 COLS: Sticky Framed Thematic Showcase Plate + 11-World Contact Strip */}
           <div className="lg:sticky lg:top-24 lg:col-span-6">
             <div className="flex items-baseline justify-between border-b border-ivory/15 pb-3 text-[11px] uppercase tracking-[0.16em]">
               <span className="t-num text-gold">
-                WORLD {activeTheme.number} · {activeAssetLabel}
+                WORLD {activeTheme.number} · {activeTheme.title}
               </span>
               <span className="text-ivory/48">{indexState.counterLabel}</span>
             </div>
@@ -315,6 +259,7 @@ export function ThematicMenusSection({
               aria-label={`Open full tasting dossier for ${activeTheme.title}`}
               className="group relative mt-4 block aspect-[16/11] max-h-[60vh] w-full cursor-pointer overflow-hidden bg-[#1a1d19] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
+              {/* All 11 thematic visual layers stay mounted for zero-flash, instant GPU crossfading */}
               {thematicMenuItems.map((theme, idx) => {
                 const { asset } = getThemeVisualAsset(theme);
                 const isSelected = idx === indexState.index;
@@ -327,11 +272,11 @@ export function ThematicMenusSection({
                     initial={false}
                     animate={{
                       opacity: isSelected ? 1 : 0,
-                      scale: isSelected || reducedMotion ? 1 : 1.035,
+                      scale: isSelected ? 1 : 1.035,
                     }}
                     transition={{
-                      opacity: { duration: reducedMotion ? 0.01 : 0.44, ease: LUXURY_EASE },
-                      scale: { duration: reducedMotion ? 0.01 : 0.65, ease: LUXURY_EASE },
+                      opacity: { duration: 0.48, ease: LUXURY_EASE },
+                      scale: { duration: 0.72, ease: LUXURY_EASE },
                     }}
                     style={{ zIndex: isSelected ? 2 : 1 }}
                     className="pointer-events-none absolute inset-0 will-change-[opacity,transform]"
@@ -374,11 +319,12 @@ export function ThematicMenusSection({
                   </p>
                 </div>
                 <span className="flex size-10 shrink-0 items-center justify-center border border-gold/60 bg-ink/70 text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-ink">
-                  <Plus className="size-4" aria-hidden="true" />
+                  <Plus className="size-4" />
                 </span>
               </div>
             </button>
 
+            {/* 11-World Archival Contact Strip */}
             <div className="mt-3 grid grid-cols-11 gap-1.5">
               {thematicMenuItems.map((theme, idx) => {
                 const { asset } = getThemeVisualAsset(theme);
@@ -409,140 +355,156 @@ export function ThematicMenusSection({
           </div>
         </div>
 
-        {/* MOBILE & TABLET (< 1024px): Calm Active Plate + Compact 2-Column Index */}
+        {/* MOBILE & TABLET (< 1024px): Sticky Top Cinema Stage + Interactive Hairline World Index */}
         <div className="mt-6 lg:hidden">
-          <div className="border border-ivory/15 bg-[#171A15]">
-            <div className="flex items-center justify-between border-b border-ivory/12 px-4 py-2.5 text-[10px] uppercase tracking-[0.16em]">
+          <div className="sticky top-[68px] z-20 -mx-4 bg-ink/96 px-4 pb-3 pt-2 backdrop-blur-sm sm:-mx-6 sm:px-6">
+            <div className="mb-2 flex items-baseline justify-between text-[10px] uppercase tracking-[0.16em]">
               <span className="t-num text-gold">
-                WORLD {activeTheme.number} · {activeAssetLabel}
+                WORLD {activeTheme.number} · {activeTheme.title}
               </span>
-              <span className="t-num text-ivory/55">{indexState.counterLabel}</span>
+              <span className="text-ivory/50">{indexState.counterLabel}</span>
             </div>
 
             <button
               type="button"
               onClick={() => setModalThemeId(activeTheme.id)}
               aria-label={`Open full tasting dossier for ${activeTheme.title}`}
-              className="group relative block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-[#1a1d19] text-left"
+              className="group relative block aspect-[16/9] w-full cursor-pointer overflow-hidden border border-gold/25 bg-[#1a1d19] text-left"
             >
-              <img
-                {...buildResponsiveImageProps(activeVisual.asset.src, "card", { eager: true })}
-                alt={activeVisual.asset.alt}
-                referrerPolicy="no-referrer"
-                className={`editorial-photo h-full w-full object-cover ${
-                  activeVisual.asset.objectPosition ?? "object-center"
-                }`}
-              />
-              <span
+              {thematicMenuItems.map((theme, idx) => {
+                const { asset } = getThemeVisualAsset(theme);
+                const isSelected = idx === indexState.index;
+                const isReady = Boolean(loadedIds[theme.id]);
+                return (
+                  <motion.div
+                    key={`mobile-stage-${theme.id}`}
+                    aria-hidden={!isSelected}
+                    initial={false}
+                    animate={{
+                      opacity: isSelected ? 1 : 0,
+                      scale: isSelected ? 1 : 1.04,
+                    }}
+                    transition={{
+                      opacity: { duration: 0.42, ease: LUXURY_EASE },
+                      scale: { duration: 0.65, ease: LUXURY_EASE },
+                    }}
+                    style={{ zIndex: isSelected ? 2 : 1 }}
+                    className="pointer-events-none absolute inset-0"
+                  >
+                    <img
+                      {...buildResponsiveImageProps(asset.src, "card", { eager: true })}
+                      alt={isSelected ? asset.alt : ""}
+                      referrerPolicy="no-referrer"
+                      className={`editorial-photo h-full w-full object-cover ${
+                        isReady ? "opacity-100" : "opacity-0"
+                      } ${asset.objectPosition ?? "object-center"}`}
+                    />
+                  </motion.div>
+                );
+              })}
+
+              <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-3 right-3 inline-flex size-9 items-center justify-center border border-gold/60 bg-ink/85 text-gold"
-              >
-                <Plus className="size-4" />
-              </span>
-            </button>
-
-            <div className="p-4">
-              <p className="text-[10.5px] uppercase tracking-[0.15em] text-gold/85">
-                {activeTheme.descriptor}
-              </p>
-              <h3 className="mt-1 font-display text-[1.45rem] not-italic leading-tight text-ivory">
-                {activeTheme.title}
-              </h3>
-              <p className="mt-2 text-[14px] leading-[1.6] text-ivory/76">
-                {activeTheme.description}
-              </p>
-
-              <div className="mt-4 flex items-center justify-between gap-3 border-t border-ivory/12 pt-3">
-                <button
-                  type="button"
-                  onClick={() => setModalThemeId(activeTheme.id)}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border-b border-gold/60 pb-0.5 text-[11px] font-medium uppercase tracking-[0.15em] text-gold"
-                >
-                  <span>View full notes</span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </button>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    aria-label="Previous thematic world"
-                    onClick={() =>
-                      setActiveIndex(
-                        (indexState.index - 1 + thematicMenuItems.length) %
-                          thematicMenuItems.length,
-                      )
-                    }
-                    className="inline-flex size-11 cursor-pointer items-center justify-center border border-ivory/20 text-ivory transition-colors hover:border-gold hover:text-gold"
-                  >
-                    <ArrowLeft className="size-4" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next thematic world"
-                    onClick={() =>
-                      setActiveIndex((indexState.index + 1) % thematicMenuItems.length)
-                    }
-                    className="inline-flex size-11 cursor-pointer items-center justify-center border border-ivory/20 text-ivory transition-colors hover:border-gold hover:text-gold"
-                  >
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </button>
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-28 bg-gradient-to-t from-ink/95 via-ink/65 to-transparent"
+              />
+              <div className="pointer-events-none absolute inset-x-3.5 bottom-3 z-10 flex items-end justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate font-display text-lg leading-tight text-ivory">
+                    {activeTheme.title}
+                  </p>
+                  <p className="truncate text-[11.5px] text-ivory/82">
+                    {activeTheme.atmosphere}
+                  </p>
                 </div>
+                <span className="flex size-8 shrink-0 items-center justify-center border border-gold/60 bg-ink/80 text-gold">
+                  <Plus className="size-3.5" />
+                </span>
               </div>
-            </div>
+            </button>
           </div>
 
           <div
             role="tablist"
             aria-label="Thematic experiences"
-            className="mt-4 grid grid-cols-2 gap-1.5"
+            className="mt-2 border-t border-ivory/15"
           >
             {thematicMenuItems.map((theme, idx) => {
               const isSelected = idx === indexState.index;
               return (
-                <button
-                  key={`mobile-world-${theme.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
+                <div
+                  key={`mobile-row-${theme.id}`}
                   data-theme-card={theme.id}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`flex min-h-[44px] cursor-pointer items-center gap-2 border px-3 py-2 text-left transition-colors ${
-                    isSelected
-                      ? "border-gold bg-ivory/[0.08] text-ivory"
-                      : "border-ivory/12 bg-transparent text-ivory/65 hover:border-ivory/30"
-                  }`}
+                  className="relative border-b border-ivory/12"
                 >
-                  <span
-                    className={`t-num shrink-0 text-[10px] ${
-                      isSelected ? "text-gold" : "text-ivory/40"
+                  {isSelected ? (
+                    <motion.span
+                      layoutId="thematic-mobile-active-bar"
+                      transition={{ type: "spring", stiffness: 360, damping: 34 }}
+                      aria-hidden="true"
+                      className="absolute inset-y-0 left-0 w-[2.5px] bg-gold"
+                    />
+                  ) : null}
+
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveIndex(idx)}
+                    className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 py-3 pl-3 pr-1 text-left transition-colors ${
+                      isSelected ? "bg-ivory/[0.04] text-ivory" : "text-ivory/65"
                     }`}
                   >
-                    {theme.number}
-                  </span>
-                  <span className="truncate font-display text-[0.96rem] leading-tight">
-                    {theme.title}
-                  </span>
-                </button>
+                    <span className="flex min-w-0 items-baseline gap-3">
+                      <span
+                        className={`t-num shrink-0 text-[11px] ${
+                          isSelected ? "text-gold" : "text-ivory/35"
+                        }`}
+                      >
+                        {theme.number}
+                      </span>
+                      <span className="font-display text-[1.25rem] leading-tight">
+                        {theme.title}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`h-px shrink-0 transition-all duration-300 ${
+                        isSelected ? "w-6 bg-gold" : "w-2.5 bg-ivory/25"
+                      }`}
+                    />
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isSelected ? (
+                      <motion.div
+                        key={`mobile-theme-notes-${theme.id}`}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: LUXURY_EASE }}
+                        className="overflow-hidden pl-9 pr-2"
+                      >
+                        <div className="pb-3.5 pt-0.5">
+                          <p className="text-[13.5px] leading-[1.55] text-ivory/74">
+                            {theme.description}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => setModalThemeId(theme.id)}
+                            className="mt-2.5 inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 border-b border-gold/60 pb-0.5 text-[10.5px] font-medium uppercase tracking-[0.15em] text-gold"
+                          >
+                            <span>View full notes</span>
+                            <ArrowUpRight className="size-3.5" />
+                          </button>
+                        </div>
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
+                </div>
               );
             })}
           </div>
         </div>
-
-        {onSwitchToCuisines ? (
-          <div className="mt-10 flex items-center justify-between gap-4 border-t border-ivory/15 pt-7">
-            <p className="text-[13.5px] text-ivory/68">
-              Prefer browsing by culinary region instead?
-            </p>
-            <button
-              type="button"
-              onClick={onSwitchToCuisines}
-              className="t-button inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 border border-gold/55 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-gold hover:text-ink"
-            >
-              <span>View 10 cuisines</span>
-              <ArrowRight className="size-3.5" aria-hidden="true" />
-            </button>
-          </div>
-        ) : null}
       </div>
 
       {/* Thematic Detail Popup Modal */}
@@ -550,43 +512,41 @@ export function ThematicMenusSection({
         {selectedModalTheme && selectedModalVisual ? (
           <motion.div
             key="thematic-modal-backdrop"
-            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="thematic-modal-title"
             data-testid="thematic-detail-modal"
-            initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reducedMotion ? 0.01 : 0.25 }}
+            transition={{ duration: 0.25 }}
             onClick={closeModal}
-            className="fixed inset-0 z-[130] flex items-center justify-center bg-ink/86 p-4 backdrop-blur-sm sm:p-6 md:p-10"
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/84 p-4 backdrop-blur-sm sm:p-6 md:p-10"
           >
             <motion.div
               key={selectedModalTheme.id}
-              initial={reducedMotion ? false : { opacity: 0, y: 20, scale: 0.98 }}
+              initial={{ opacity: 0, y: 20, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
-              transition={{ duration: reducedMotion ? 0.01 : 0.36, ease: LUXURY_EASE }}
+              transition={{ duration: 0.36, ease: LUXURY_EASE }}
               onClick={(event) => event.stopPropagation()}
               className="relative max-h-[90dvh] w-full max-w-4xl overflow-y-auto border border-ink/15 bg-ivory text-ink shadow-2xl"
             >
-              <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-ink/10 bg-ivory/95 px-5 py-3.5 backdrop-blur-sm md:px-8">
-                <p className="eyebrow truncate text-antique-gold">
-                  WORLD {selectedModalTheme.number} · {getMenuAssetLabel(selectedModalVisual.kind)}
+              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/10 bg-ivory/95 px-6 py-4 backdrop-blur-sm md:px-8">
+                <p className="eyebrow text-antique-gold">
+                  WORLD {selectedModalTheme.number} · {selectedModalTheme.descriptor}
                 </p>
                 <button
-                  ref={closeBtnRef}
                   type="button"
                   onClick={closeModal}
                   aria-label="Close theme details"
-                  className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center border border-ink/15 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-ivory"
+                  className="inline-flex size-9 cursor-pointer items-center justify-center border border-ink/15 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-ivory"
                 >
-                  <X className="size-4" aria-hidden="true" />
+                  <X className="size-4" />
                 </button>
               </div>
 
-              <div className="p-5 md:p-8">
+              <div className="p-6 md:p-8">
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink">
                   <img
                     {...buildResponsiveImageProps(selectedModalVisual.asset.src, "feature", {
@@ -598,10 +558,9 @@ export function ThematicMenusSection({
                   />
                 </div>
 
-                <div className="mt-6 grid gap-8 lg:grid-cols-12">
+                <div className="mt-7 grid gap-8 lg:grid-cols-12">
                   <div className="lg:col-span-7">
-                    <p className="eyebrow text-ink/55">{selectedModalTheme.descriptor}</p>
-                    <h3 id="thematic-modal-title" className="t-h2 mt-1 text-ink">
+                    <h3 id="thematic-modal-title" className="t-h2 text-ink">
                       {selectedModalTheme.title}
                     </h3>
                     <p className="t-body mt-4 text-ink/78">{selectedModalTheme.description}</p>
@@ -648,32 +607,31 @@ export function ThematicMenusSection({
                       className="t-button inline-flex min-h-[46px] w-full items-center justify-between gap-2.5 bg-ink px-5 py-3 uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-antique-gold hover:text-ink"
                     >
                       <span>Inquire about this theme</span>
-                      <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+                      <ArrowUpRight className="size-4 shrink-0" />
                     </Link>
                   </div>
                 </div>
 
                 {adjacent ? (
-                  <div className="mt-7 flex items-center justify-between border-t border-ink/10 pt-4">
+                  <div className="mt-8 flex items-center justify-between border-t border-ink/10 pt-5">
                     <button
                       type="button"
                       onClick={() => setModalThemeId(adjacent.prevId)}
-                      className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-2 px-1 text-xs font-medium uppercase tracking-[0.14em] text-ink/75 transition-colors hover:text-antique-gold"
+                      className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-ink/75 transition-colors hover:text-antique-gold"
                     >
-                      <ArrowLeft className="size-3.5" aria-hidden="true" />
+                      <ArrowLeft className="size-3.5" />
                       <span>Previous</span>
                     </button>
                     <span className="t-num text-xs text-ink/50">
-                      {selectedModalTheme.number} /{" "}
-                      {String(thematicMenuItems.length).padStart(2, "0")}
+                      {selectedModalTheme.number} / {String(thematicMenuItems.length).padStart(2, "0")}
                     </span>
                     <button
                       type="button"
                       onClick={() => setModalThemeId(adjacent.nextId)}
-                      className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-2 px-1 text-xs font-medium uppercase tracking-[0.14em] text-ink/75 transition-colors hover:text-antique-gold"
+                      className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-ink/75 transition-colors hover:text-antique-gold"
                     >
                       <span>Next</span>
-                      <ArrowRight className="size-3.5" aria-hidden="true" />
+                      <ArrowRight className="size-3.5" />
                     </button>
                   </div>
                 ) : null}

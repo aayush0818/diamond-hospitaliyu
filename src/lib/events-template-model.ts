@@ -1,6 +1,11 @@
 /**
  * Pure sub-event template view-model builder for Diamond Hospitality's
  * 27 individual occasion pages (/events/:category/:sub).
+ *
+ * NOTE: The main Events landing page (/events) and all 6 main category pages
+ * (/events/:category) use their own independently designed editorial views
+ * (`EventsLandingView` and `CategoryPageView`). This template model is reserved
+ * exclusively for sub-event occasion pages.
  */
 
 import {
@@ -16,14 +21,14 @@ import { getOccasionVisualConfig } from "./events-visuals";
 
 export interface TemplateBreadcrumb {
   label: string;
-  to?: "/events" | "/events/$category" | undefined;
-  params?: { category: string } | undefined;
+  to?: "/events" | "/events/$category";
+  params?: { category: string };
 }
 
 export interface TemplateContactTarget {
   label: string;
   to: "/contact";
-  search?: { event?: string | undefined; occasion?: string | undefined } | undefined;
+  search?: { event?: string; occasion?: string };
 }
 
 export interface TemplateNumberedItem {
@@ -31,7 +36,7 @@ export interface TemplateNumberedItem {
   title: string;
   body: string;
   imageKey: EventImageKey;
-  caption?: string | undefined;
+  caption?: string;
 }
 
 export interface TemplateShowcaseTile {
@@ -40,9 +45,9 @@ export interface TemplateShowcaseTile {
   title: string;
   subtitle: string;
   imageKey: EventImageKey;
-  to?: "/events/$category" | "/events/$category/$sub" | "/menu" | undefined;
-  params?: { category: string; sub?: string | undefined } | undefined;
-  hash?: string | undefined;
+  to?: "/events/$category" | "/events/$category/$sub" | "/menu";
+  params?: { category: string; sub?: string };
+  hash?: string;
 }
 
 export interface TemplateHighlightPillar {
@@ -55,11 +60,12 @@ export interface TemplateNavLink {
   direction: "Previous" | "Next" | "Back to category";
   label: string;
   to: "/events" | "/events/$category" | "/events/$category/$sub";
-  params?: { category: string; sub?: string | undefined } | undefined;
+  params?: { category: string; sub?: string };
 }
 
 export interface EventUnifiedTemplateData {
   breadcrumbs: readonly TemplateBreadcrumb[];
+  /** Band 1: Overlapping two-photo split hero */
   hero: {
     eyebrow: string;
     headline: string;
@@ -68,12 +74,14 @@ export interface EventUnifiedTemplateData {
     backImageKey: EventImageKey;
     frontImageKey: EventImageKey;
   };
+  /** Band 2: The Occasion in Context — 01 Gathering, 02 Menu, 03 Rhythm with synced photography */
   overview: {
     eyebrow: string;
     headline: string;
     paragraphs: readonly [string, string];
     items: readonly [TemplateNumberedItem, TemplateNumberedItem, TemplateNumberedItem];
   };
+  /** Band 3: Consolidated Food & Culinary Craft section (Diamond Kitchen narrative + 3 cuisine cards) */
   foodSection: {
     eyebrow: string;
     headline: string;
@@ -82,6 +90,7 @@ export interface EventUnifiedTemplateData {
     linkTo: "/menu";
     tiles: readonly TemplateShowcaseTile[];
   };
+  /** Band 4: Curated Event Atmosphere Photography showcase with lightbox */
   eventGallery: {
     eyebrow: string;
     headline: string;
@@ -90,12 +99,14 @@ export interface EventUnifiedTemplateData {
     linkTo: "/gallery";
     images: readonly [EventImageKey, EventImageKey, EventImageKey];
   };
+  /** Band 5: Centered warm paper enquiry statement */
   midCta: {
     eyebrow: string;
     headline: string;
     cta: TemplateContactTarget;
-    secondaryLink?: { label: string; to: "/menu" | "/gallery" } | undefined;
+    secondaryLink?: { label: string; to: "/menu" | "/gallery" };
   };
+  /** Band 6: Editorial photo left + overlapping charcoal statement box + narrative right */
   approach: {
     eyebrow: string;
     headline: string;
@@ -103,11 +114,13 @@ export interface EventUnifiedTemplateData {
     imageKey: EventImageKey;
     overlayStatement: string;
   };
+  /** Band 7: Left display heading + two architectural highlight pillars on right */
   highlights: {
     eyebrow: string;
     headline: string;
     pillars: readonly [TemplateHighlightPillar, TemplateHighlightPillar];
   };
+  /** Band 8: FAQ accordion left + photo with two overlapping olive & charcoal fact blocks right */
   faq: {
     eyebrow: string;
     headline: string;
@@ -116,34 +129,15 @@ export interface EventUnifiedTemplateData {
     factLeft: { label: string; value: string; caption: string };
     factRight: { label: string; value: string; caption: string };
   };
+  /** Band 9: Asymmetric closing CTA left + full-bleed photograph right */
   closing: {
     headline: string;
     body: string;
     cta: TemplateContactTarget;
     imageKey: EventImageKey;
   };
+  /** Quiet traversal strip above SiteFooter */
   footerNav: readonly TemplateNavLink[];
-}
-
-export interface DishSliceResult<T> {
-  readonly initial: readonly T[];
-  readonly overflow: readonly T[];
-  readonly hasOverflow: boolean;
-}
-
-/**
- * Pure helper splitting an occasion's curated dish set into an initial calmer
- * slice (default 3) plus optional overflow revealed on user disclosure.
- */
-export function splitSubEventDishes<T>(dishes: readonly T[], initialCount = 3): DishSliceResult<T> {
-  const safeCount = Math.max(0, initialCount);
-  const initial = dishes.slice(0, safeCount);
-  const overflow = dishes.slice(safeCount);
-  return {
-    initial,
-    overflow,
-    hasOverflow: overflow.length > 0,
-  };
 }
 
 const EVENT_SCENE_FALLBACK_POOL: readonly EventImageKey[] = [
@@ -176,6 +170,7 @@ const CULINARY_FALLBACK_POOL: readonly EventImageKey[] = [
   "detail-prep",
 ];
 
+/** Picks distinct image keys in order without repeating any key already in `exclude`. */
 function pickDistinct(
   preferred: readonly EventImageKey[],
   count: number,
@@ -209,6 +204,10 @@ const VERIFIED_HOUSE_FACTS = {
   },
 } as const;
 
+/**
+ * Builds the 9-band sub-event template view model for any of the 27 occasion pages
+ * (/events/:category/:sub).
+ */
 export function buildOccasionTemplateProps(
   category: EventCategoryData,
   occasion: OccasionData,
@@ -227,6 +226,7 @@ export function buildOccasionTemplateProps(
     2,
   );
 
+  // Band 2: 3 distinct photos specifically matched to 01 Gathering, 02 Menu (Diamond food), 03 Rhythm
   const [ctxImg1, ctxImg2, ctxImg3] = pickDistinct(
     [...visualConfig.chapterImages, occasion.featureImageKey, ...occasion.galleryKeys],
     3,
@@ -234,6 +234,7 @@ export function buildOccasionTemplateProps(
     CULINARY_FALLBACK_POOL,
   );
 
+  // Band 4: 3 distinct atmospheric event photographs (never repeating the hero backdrop)
   const [gallery1, gallery2, gallery3] = pickDistinct(
     [...visualConfig.photoStoryKeys, ...occasion.galleryKeys, occasion.heroImageKey],
     3,
@@ -241,6 +242,7 @@ export function buildOccasionTemplateProps(
     EVENT_SCENE_FALLBACK_POOL,
   );
 
+  // Bands 6, 8, 9: Distinct supporting photographs
   const [approachImg, faqImg, closingImg] = pickDistinct(
     [
       occasion.featureImageKey,
@@ -254,6 +256,7 @@ export function buildOccasionTemplateProps(
     CULINARY_FALLBACK_POOL,
   );
 
+  // Band 3 (Consolidated Food Section): Diamond Kitchen cuisine direction cards with Diamond's own food photography
   const cuisineTiles: TemplateShowcaseTile[] = visualConfig.menuLinks.map((link, idx) => ({
     id: link.cuisineId,
     number: String(idx + 1).padStart(2, "0"),
@@ -418,6 +421,7 @@ export function buildOccasionTemplateProps(
   };
 }
 
+/** Enumerates all 27 sub-event occasion template models for automated validation. */
 export function getAllOccasionTemplateModels(): {
   route: string;
   data: EventUnifiedTemplateData;

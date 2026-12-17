@@ -1,13 +1,13 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
-import { SegmentedChapterSelect } from "@/components/editorial-controls";
 import {
   CurtainImage,
   LUXURY_EASE,
   LuxuryReveal,
   MaskedEditorialLines,
 } from "@/components/framer-motion-primitives";
+import { MobileSegmentTabs } from "@/components/mobile-editorial-deck";
 import {
   communityGatheringsGroup,
   communityIntro,
@@ -20,18 +20,8 @@ import {
 
 const DOSSIER_CHAPTERS = [
   { id: "csr-relief", code: "01", label: "PUBLIC SERVICE & CIVIC RELIEF", shortLabel: "Relief" },
-  {
-    id: "csr-gatherings",
-    code: "02",
-    label: "SACRED & SAMAJ GATHERINGS",
-    shortLabel: "Gatherings",
-  },
-  {
-    id: "csr-register",
-    code: "03",
-    label: "COMMUNITY ORGANISATIONS REGISTER",
-    shortLabel: "Organisations",
-  },
+  { id: "csr-gatherings", code: "02", label: "SACRED & SAMAJ GATHERINGS", shortLabel: "Gatherings" },
+  { id: "csr-register", code: "03", label: "COMMUNITY ORGANISATIONS REGISTER", shortLabel: "Organisations" },
 ] as const;
 
 type MobileChapterId = (typeof DOSSIER_CHAPTERS)[number]["id"];
@@ -39,7 +29,7 @@ type MobileChapterId = (typeof DOSSIER_CHAPTERS)[number]["id"];
 /**
  * Community & CSR — Light Ivory Architectural Dossier.
  * Desktop: sticky 4-column index + scrolling 3-chapter ledger.
- * Mobile: compact 3-tab dossier preserving approved facts and confirmation notes.
+ * Mobile: compact 3-tab switcher cutting 3,000+ px of vertical wall.
  */
 export function HouseCommunity() {
   const reliefMoments = communityMoments.filter((m) => m.group === "relief");
@@ -52,7 +42,7 @@ export function HouseCommunity() {
       data-house-community=""
       data-community-intro=""
       data-header-theme="light"
-      className="border-t border-ink/12 bg-ivory py-12 text-ink md:py-28 lg:py-36"
+      className="border-t border-ink/12 bg-ivory py-14 text-ink md:py-28 lg:py-36"
     >
       {/* MOBILE & TABLET (< lg): Compact 3-tab segmented civic dossier */}
       <div className="editorial-grid lg:hidden">
@@ -66,9 +56,7 @@ export function HouseCommunity() {
           lines={[...communityIntro.headlineLines]}
         />
 
-        <p className="t-body mt-4 text-ink/75">{communityIntro.paragraphs[0]}</p>
-
-        <SegmentedChapterSelect
+        <MobileSegmentTabs
           items={DOSSIER_CHAPTERS.map((c) => ({
             id: c.id,
             prefix: c.code,
@@ -182,7 +170,10 @@ export function HouseCommunity() {
 
             <p className="t-body mt-6 text-ink/75">{communityIntro.paragraphs[0]}</p>
 
-            <nav aria-label="Community dossier chapters" className="mt-10 border-t border-ink/14">
+            <nav
+              aria-label="Community dossier chapters"
+              className="mt-10 border-t border-ink/14"
+            >
               {DOSSIER_CHAPTERS.map((chapter) => (
                 <a
                   key={chapter.id}
@@ -192,7 +183,7 @@ export function HouseCommunity() {
                   <span className="flex items-baseline gap-3">
                     <span className="t-num text-antique-gold">{chapter.code}</span>
                     <span className="text-ink/30" aria-hidden="true">
-                      ·
+                      //
                     </span>
                     <span>{chapter.label}</span>
                   </span>
