@@ -197,7 +197,7 @@ function Home() {
         </div>
       </section>
 
-      <AboutUsSection image={DRIVE_PHOTOS.goldenLanternBrassChafers} />
+      <AboutUsSection image="/assets/aistudio/image_4f8c2fd9.png" />
 
       <RangeSwitcher items={HOME_RANGE_ITEMS} />
       <StatisticsStrip />

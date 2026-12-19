@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import logo from "@/assets/diamond-hospitality-logo.png.asset.json";
 import { LuxuryReveal } from "@/components/framer-motion-primitives";
 import { LetterHover, Reveal, SplitReveal } from "@/components/motion";
@@ -8,7 +8,16 @@ import { Navigation13 } from "@/components/navigation-13";
 import { Button } from "@/components/ui/button";
 import { assetUrl } from "@/lib/asset-url";
 
+function useSignalRouteHydrated() {
+  useEffect(() => {
+    const path = window.location.pathname;
+    (window as Window & { __diamondHydratedPath?: string }).__diamondHydratedPath = path;
+    window.dispatchEvent(new CustomEvent("diamond:route-hydrated", { detail: { path } }));
+  }, []);
+}
+
 export function SiteHeader({ light = false }: { light?: boolean }) {
+  useSignalRouteHydrated();
   return <Navigation13 light={light} />;
 }
 
@@ -26,6 +35,7 @@ const footerExplore = [
 ] as const;
 
 export function SiteFooter() {
+  useSignalRouteHydrated();
   return (
     <footer className="overflow-hidden border-t border-ivory/12 bg-ink text-ivory">
       <div className="editorial-grid pb-10 pt-12 md:pb-14 md:pt-24">

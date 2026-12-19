@@ -14,12 +14,11 @@ const steps = [
 /**
  * Signature Offerings presentation & scroll choreography:
  * - Stepped architectural intro bridging the dark Events section into ivory.
- * - Sticky dark "SIGNATURE OFFERINGS" bar locked cleanly below the navbar so the
- *   entire accordion never jumps or jitters vertically while panels swap.
- * - Desktop (lg+): six full-width panels with constant combined height (every open
- *   panel occupies an identical fixed height while its sibling collapses along the
- *   same curve) driven smoothly by scroll and click via Lenis-coordinated scrolling.
- * - Mobile & Tablet (< lg): clean stacked editorial cards with no scroll trapping.
+ * - Sticky dark "SIGNATURE OFFERINGS" bar locked cleanly above a spacious two-column
+ *   stage: 7 columns of breathable editorial accordion rows paired with a dedicated
+ *   5-column visual frame so photographs never feel squeezed into thin strips.
+ * - Silky Framer Motion crossfades, animated indicator rail, and Lenis-coordinated scroll.
+ * - Mobile & Tablet (< lg): breathable stacked editorial accordion with 4:3 photography.
  */
 export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }) {
   const [active, setActive] = useState(0);
@@ -78,7 +77,7 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
       const track = trackRef.current;
       if (reducedMotion || !track || window.innerWidth < 1024) return;
 
-      clickLockUntilRef.current = performance.now() + 950;
+      clickLockUntilRef.current = performance.now() + 1000;
       const top = track.getBoundingClientRect().top + window.scrollY;
       const scrollable = Math.max(0, track.offsetHeight - window.innerHeight);
       const targetTop = top + scrollable * Math.min(0.98, targetProgress);
@@ -92,9 +91,12 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
     [items.length, reducedMotion],
   );
 
+  const activeItem = items[active] ?? items[0];
   const railScale = Math.max(
     1 / Math.max(1, items.length),
-    reducedMotion ? (active + 1) / Math.max(1, items.length) : progress || 1 / Math.max(1, items.length),
+    reducedMotion
+      ? (active + 1) / Math.max(1, items.length)
+      : progress || 1 / Math.max(1, items.length),
   );
 
   return (
@@ -122,146 +124,208 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
         </div>
       </div>
 
-      {/* DESKTOP (lg+): Locked top-anchored sticky stage with constant-height smooth panel choreography */}
+      {/* DESKTOP (lg+): Locked spacious sticky split stage with silky editorial transitions */}
       <div
         ref={trackRef}
         data-testid="signature-offerings-desktop"
-        className={`hidden lg:block ${reducedMotion ? "py-20" : "min-h-[320svh]"}`}
+        className={`hidden lg:block ${reducedMotion ? "py-24" : "min-h-[340svh]"}`}
       >
         <div
           className={
             reducedMotion
               ? ""
-              : "sticky top-0 flex h-screen flex-col justify-start overflow-hidden pt-[94px] xl:pt-[104px]"
+              : "sticky top-0 flex h-screen flex-col justify-center overflow-hidden pb-6 pt-[92px] xl:pb-8 xl:pt-[102px]"
           }
         >
           <div className="editorial-grid w-full">
-            {/* Sticky dark SIGNATURE OFFERINGS header bar — never shifts vertically */}
+            {/* Dark architectural header bar */}
             <div
               data-testid="signature-offerings-bar"
-              className="flex items-end justify-between gap-8 bg-ink px-7 py-5 text-ivory xl:px-9 xl:py-5"
+              className="flex items-end justify-between gap-8 bg-ink px-8 py-5 text-ivory xl:px-10 xl:py-6"
             >
               <div>
                 <p className="eyebrow text-gold">{HOME_OFFERINGS_SECTION.eyebrow}</p>
-                <h2 className="font-display mt-1.5 text-[clamp(1.65rem,2.2vw,2.25rem)] leading-[1.08] tracking-[-0.025em] text-ivory">
+                <h2 className="font-display mt-2 text-[clamp(1.75rem,2.4vw,2.45rem)] leading-[1.06] tracking-[-0.025em] text-ivory">
                   {HOME_OFFERINGS_SECTION.headline}
                 </h2>
               </div>
               <div className="flex flex-col items-end gap-2.5 pb-0.5">
-                <p className="t-num text-ivory/80" aria-live="polite">
+                <p className="t-num text-gold" aria-live="polite">
                   {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
                 </p>
-                <div aria-hidden="true" className="h-px w-36 overflow-hidden bg-ivory/20">
-                  <span
-                    className="block h-full w-full origin-left bg-gold transition-transform duration-200 ease-out"
-                    style={{ transform: `scaleX(${railScale})` }}
+                <div aria-hidden="true" className="h-px w-40 overflow-hidden bg-ivory/20">
+                  <motion.span
+                    className="block h-full w-full origin-left bg-gold"
+                    animate={{ scaleX: railScale }}
+                    transition={
+                      reducedMotion
+                        ? { duration: 0.01 }
+                        : { duration: 0.45, ease: LUXURY_EASE }
+                    }
                   />
                 </div>
               </div>
             </div>
 
-            {/* Six constant-height stacked panels: closing row loses the exact height opening row gains */}
-            <div className="border-x border-b border-ink/15 bg-ivory">
-              {items.map((item, index) => {
-                const isOpen = index === active;
+            {/* Spacious 12-col split: 7-col breathable narrative index + 5-col full-height editorial stage */}
+            <div className="grid grid-cols-12 border-x border-b border-ink/15 bg-ivory">
+              {/* Left 7 columns: Six spacious interactive panels */}
+              <div className="col-span-7 flex flex-col justify-between divide-y divide-ink/12 border-r border-ink/12">
+                {items.map((item, index) => {
+                  const isOpen = index === active;
 
-                return (
-                  <article
-                    key={item.title}
-                    data-signature-panel=""
-                    data-active={isOpen ? "true" : "false"}
-                    className={`relative border-t border-ink/15 transition-colors duration-400 first:border-t-0 ${
-                      isOpen ? "bg-linen/80" : "bg-ivory hover:bg-linen/35"
-                    }`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`absolute inset-y-0 left-0 w-[3px] origin-top bg-gold transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
-                        isOpen ? "scale-y-100" : "scale-y-0"
+                  return (
+                    <article
+                      key={item.title}
+                      data-signature-panel=""
+                      data-active={isOpen ? "true" : "false"}
+                      className={`relative transition-colors duration-500 ease-[cubic-bezier(.19,1,.22,1)] ${
+                        isOpen ? "bg-linen/80" : "bg-ivory hover:bg-linen/35"
                       }`}
-                    />
-
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => handleSelectPanel(index)}
-                      className="flex h-[58px] w-full cursor-pointer items-center justify-between gap-6 px-7 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold xl:h-[62px] xl:px-9"
                     >
-                      <span className="flex items-baseline gap-6">
-                        <span
-                          className={`t-num w-8 shrink-0 transition-colors duration-300 ${
-                            isOpen ? "text-antique-gold" : "text-ink/45"
-                          }`}
-                        >
-                          {item.number}
+                      {isOpen ? (
+                        <motion.span
+                          layoutId="sig-desktop-bar"
+                          aria-hidden="true"
+                          transition={{
+                            type: "spring",
+                            stiffness: 260,
+                            damping: 30,
+                            mass: 0.85,
+                          }}
+                          className="absolute inset-y-0 left-0 w-[3px] bg-gold"
+                        />
+                      ) : null}
+
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => handleSelectPanel(index)}
+                        className="flex w-full cursor-pointer items-center justify-between gap-6 px-8 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold xl:px-10 xl:py-[18px]"
+                      >
+                        <span className="flex items-baseline gap-6">
+                          <span
+                            className={`t-num w-8 shrink-0 transition-colors duration-400 ${
+                              isOpen ? "text-antique-gold" : "text-ink/42"
+                            }`}
+                          >
+                            {item.number}
+                          </span>
+                          <span
+                            className={`font-display text-[clamp(1.42rem,1.75vw,1.88rem)] leading-none tracking-[-0.02em] transition-colors duration-400 ${
+                              isOpen ? "text-ink" : "text-ink/60"
+                            }`}
+                          >
+                            {item.title}
+                          </span>
                         </span>
                         <span
-                          className={`font-display text-[clamp(1.42rem,1.75vw,1.85rem)] leading-none tracking-[-0.02em] transition-colors duration-300 ${
-                            isOpen ? "text-ink" : "text-ink/60"
+                          aria-hidden="true"
+                          className={`eyebrow shrink-0 transition-colors duration-400 ${
+                            isOpen ? "text-antique-gold" : "text-ink/38"
                           }`}
                         >
-                          {item.title}
+                          {isOpen ? "Active" : "View"}
                         </span>
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className={`eyebrow shrink-0 transition-colors duration-300 ${
-                          isOpen ? "text-antique-gold" : "text-ink/40"
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isOpen ? (
+                          <motion.div
+                            key="desktop-panel-body"
+                            initial={reducedMotion ? false : { height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={
+                              reducedMotion
+                                ? { opacity: 0 }
+                                : { height: 0, opacity: 0 }
+                            }
+                            transition={{
+                              duration: reducedMotion ? 0.01 : 0.56,
+                              ease: LUXURY_EASE,
+                            }}
+                            className="overflow-hidden"
+                          >
+                            <div className="px-8 pb-5 pl-[5.5rem] pt-0.5 xl:px-10 xl:pb-6 xl:pl-[6rem]">
+                              <p className="t-lead max-w-xl text-ink/84">{item.body}</p>
+                              <div className="mt-4 flex items-center gap-4 border-t border-ink/12 pt-3">
+                                <span className="eyebrow text-antique-gold">
+                                  Diamond Hospitality
+                                </span>
+                                <span className="h-px w-10 bg-ink/20" aria-hidden="true" />
+                                <span className="t-caption text-ink/55">
+                                  {item.number} — {item.title}
+                                </span>
+                              </div>
+                            </div>
+                          </motion.div>
+                        ) : null}
+                      </AnimatePresence>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* Right 5 columns: Dedicated large editorial visual stage (zero clipping or squeeze) */}
+              <div className="col-span-5 flex flex-col justify-between bg-ink p-5 xl:p-6">
+                <div className="relative h-full min-h-[380px] w-full flex-1 overflow-hidden border border-ivory/12 bg-ink xl:min-h-[440px]">
+                  {items.map((item, index) => {
+                    const isActive = index === active;
+                    return (
+                      <motion.div
+                        key={item.title}
+                        aria-hidden={!isActive}
+                        initial={false}
+                        animate={{
+                          opacity: isActive ? 1 : 0,
+                          scale: isActive ? 1 : 1.045,
+                        }}
+                        transition={{
+                          duration: reducedMotion ? 0.01 : 0.72,
+                          ease: LUXURY_EASE,
+                        }}
+                        style={{ zIndex: isActive ? 10 : 1 }}
+                        className={`absolute inset-0 will-change-[opacity,transform] ${
+                          isActive ? "" : "pointer-events-none"
                         }`}
                       >
-                        {isOpen ? "Active" : "View"}
+                        <img
+                          src={item.image}
+                          alt={item.alt}
+                          loading="eager"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          style={{ objectPosition: item.objectPosition }}
+                          className="editorial-photo h-full w-full object-cover"
+                        />
+                      </motion.div>
+                    );
+                  })}
+
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-ink/88 via-ink/35 to-transparent"
+                  />
+
+                  {activeItem ? (
+                    <div className="absolute inset-x-6 bottom-5 z-20 flex items-baseline justify-between gap-4 border-t border-ivory/18 pt-3 text-ivory">
+                      <span className="font-display text-2xl leading-none">
+                        {activeItem.title}
                       </span>
-                    </button>
-
-                    {/* Fixed-height expandable 68 / 32 split body + dedicated right photograph */}
-                    <div
-                      className={`overflow-hidden transition-[height,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
-                        isOpen
-                          ? "h-[206px] opacity-100 xl:h-[224px]"
-                          : "pointer-events-none h-0 opacity-0"
-                      }`}
-                    >
-                      <div className="grid h-[206px] grid-cols-12 grid-rows-[minmax(0,1fr)] items-stretch gap-8 px-7 pb-6 pt-1 xl:h-[224px] xl:gap-10 xl:px-9 xl:pb-7">
-                        {/* Left 68% (~col-span-8): Offering narrative */}
-                        <div className="col-span-8 flex h-full min-h-0 flex-col justify-between pl-14 pt-1">
-                          <p className="t-lead max-w-xl text-ink/82">{item.body}</p>
-                          <div className="flex items-center gap-4 border-t border-ink/12 pt-3.5">
-                            <span className="eyebrow text-antique-gold">Diamond Hospitality</span>
-                            <span className="h-px w-10 bg-ink/20" aria-hidden="true" />
-                            <span className="t-caption text-ink/55">
-                              {item.number} — {item.title}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Right 32% (~col-span-4): Dedicated panel photograph (eager so zero flash) */}
-                        <div className="col-span-4 h-full min-h-0">
-                          <div className="relative h-full w-full overflow-hidden border border-ink/12 bg-ink/8">
-                            <img
-                              src={item.image}
-                              alt={item.alt}
-                              loading="eager"
-                              decoding="async"
-                              referrerPolicy="no-referrer"
-                              style={{ objectPosition: item.objectPosition }}
-                              className={`h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
-                                isOpen ? "scale-100" : "scale-[1.06]"
-                              }`}
-                            />
-                          </div>
-                        </div>
-                      </div>
+                      <span className="t-num text-xs text-gold">
+                        {activeItem.number} / {String(items.length).padStart(2, "0")}
+                      </span>
                     </div>
-                  </article>
-                );
-              })}
+                  ) : null}
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* MOBILE & TABLET (< lg): Framer Motion architectural accordion mirroring desktop */}
-      <div className="editorial-grid pb-14 pt-8 md:pb-16 md:pt-12 lg:hidden">
+      {/* MOBILE & TABLET (< lg): Spacious architectural accordion */}
+      <div className="editorial-grid pb-16 pt-10 md:pb-20 md:pt-14 lg:hidden">
         <div className="flex items-end justify-between gap-4 bg-ink px-5 py-5 text-ivory md:px-7">
           <div>
             <p className="eyebrow text-gold">{HOME_OFFERINGS_SECTION.eyebrow}</p>
@@ -277,7 +341,7 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
               <motion.span
                 className="block h-full w-full origin-left bg-gold"
                 animate={{ scaleX: (active + 1) / Math.max(1, items.length) }}
-                transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                transition={{ duration: 0.45, ease: LUXURY_EASE }}
               />
             </div>
           </div>
@@ -294,7 +358,7 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
                 key={item.title}
                 data-signature-panel=""
                 data-active={isOpen ? "true" : "false"}
-                className={`relative border-t border-ink/15 transition-colors duration-300 first:border-t-0 ${
+                className={`relative border-t border-ink/15 transition-colors duration-400 first:border-t-0 ${
                   isOpen ? "bg-linen/75" : "bg-ivory"
                 }`}
               >
@@ -302,7 +366,7 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
                   <motion.span
                     layoutId="sig-mobile-bar"
                     aria-hidden="true"
-                    transition={{ type: "spring", stiffness: 360, damping: 34 }}
+                    transition={{ type: "spring", stiffness: 280, damping: 32 }}
                     className="absolute inset-y-0 left-0 w-[3px] bg-gold"
                   />
                 ) : null}
@@ -311,9 +375,9 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setActive(index)}
-                  className="flex min-h-[54px] w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left"
+                  className="flex min-h-[58px] w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
                 >
-                  <span className="flex items-baseline gap-3.5">
+                  <span className="flex items-baseline gap-4">
                     <span
                       className={`t-num w-6 shrink-0 transition-colors ${
                         isOpen ? "text-antique-gold" : "text-ink/45"
@@ -322,7 +386,7 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
                       {item.number}
                     </span>
                     <span
-                      className={`font-display text-[1.35rem] leading-none tracking-[-0.02em] transition-colors ${
+                      className={`font-display text-[1.4rem] leading-none tracking-[-0.02em] transition-colors ${
                         isOpen ? "text-ink" : "text-ink/60"
                       }`}
                     >
@@ -345,26 +409,30 @@ export function SignatureOfferings({ items }: { items: readonly HomeOffering[] }
                       key="body"
                       initial={reducedMotion ? false : { height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
-                      exit={reducedMotion ? undefined : { height: 0, opacity: 0 }}
-                      transition={{ duration: 0.42, ease: LUXURY_EASE }}
+                      exit={
+                        reducedMotion
+                          ? { opacity: 0 }
+                          : { height: 0, opacity: 0 }
+                      }
+                      transition={{ duration: 0.52, ease: LUXURY_EASE }}
                       className="overflow-hidden"
                     >
-                      <div className="space-y-4 px-4 pb-5 pt-1">
-                        <div className="relative aspect-[16/10] w-full overflow-hidden border border-ink/12 bg-ink/8">
+                      <div className="space-y-4 px-5 pb-6 pt-1">
+                        <div className="relative aspect-[4/3] w-full overflow-hidden border border-ink/12 bg-ink/8">
                           <motion.img
                             src={item.image}
                             alt={item.alt}
                             loading="eager"
                             decoding="async"
                             referrerPolicy="no-referrer"
-                            initial={reducedMotion ? false : { scale: 1.07 }}
+                            initial={reducedMotion ? false : { scale: 1.06 }}
                             animate={{ scale: 1 }}
-                            transition={{ duration: 0.65, ease: LUXURY_EASE }}
+                            transition={{ duration: 0.68, ease: LUXURY_EASE }}
                             style={{ objectPosition: item.objectPosition }}
-                            className="h-full w-full object-cover"
+                            className="editorial-photo h-full w-full object-cover"
                           />
                         </div>
-                        <p className="t-body text-ink/78">{item.body}</p>
+                        <p className="t-body text-ink/80">{item.body}</p>
                       </div>
                     </motion.div>
                   ) : null}

@@ -18,6 +18,7 @@ export interface MobileEditorialDeckProps<T> {
   ariaLabel: string;
   hintText?: string;
   className?: string;
+  targetIndex?: number;
   onActiveChange?: (index: number) => void;
 }
 
@@ -35,6 +36,7 @@ export function MobileEditorialDeck<T>({
   ariaLabel,
   hintText = "Swipe",
   className = "",
+  targetIndex,
   onActiveChange,
 }: MobileEditorialDeckProps<T>) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -85,18 +87,27 @@ export function MobileEditorialDeck<T>({
     };
   }, [updateActiveFromScroll]);
 
-  const scrollToSlide = (targetIndex: number) => {
-    const clamped = Math.max(0, Math.min(items.length - 1, targetIndex));
-    const slide = slideRefs.current[clamped];
-    const track = trackRef.current;
-    if (!slide || !track) return;
-    track.scrollTo({
-      left: Math.max(0, slide.offsetLeft - 18),
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
-    setActiveIndex(clamped);
-    onActiveChange?.(clamped);
-  };
+  const scrollToSlide = useCallback(
+    (nextIndex: number) => {
+      const clamped = Math.max(0, Math.min(items.length - 1, nextIndex));
+      const slide = slideRefs.current[clamped];
+      const track = trackRef.current;
+      if (!slide || !track) return;
+      track.scrollTo({
+        left: Math.max(0, slide.offsetLeft - 18),
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+      setActiveIndex(clamped);
+      onActiveChange?.(clamped);
+    },
+    [items.length, onActiveChange, prefersReducedMotion],
+  );
+
+  useEffect(() => {
+    if (typeof targetIndex === "number" && targetIndex !== activeIndex) {
+      scrollToSlide(targetIndex);
+    }
+  }, [targetIndex, activeIndex, scrollToSlide]);
 
   const progress = items.length > 1 ? (activeIndex + 1) / items.length : 1;
 

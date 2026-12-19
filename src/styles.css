@@ -215,8 +215,10 @@ body::after {
 
 .editorial-grid { margin-inline: auto; width: min(calc(100% - 2.25rem), 90vw, 1440px); }
 @media (max-width: 767px) { .editorial-grid { width: calc(100% - 2.25rem); } }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar,
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar { display: none; }
 .nav-link { position: relative; padding-block: .5rem; }
 .nav-link::after { background: currentColor; bottom: 0; content: ""; height: 1px; left: 0; position: absolute; transform: scaleX(0); transform-origin: right; transition: transform .35s ease; width: 100%; }
 .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }

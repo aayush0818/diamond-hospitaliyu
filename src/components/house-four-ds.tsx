@@ -37,7 +37,10 @@ function parseDiamondMarkPaths(raw: string): string[] {
   return paths;
 }
 
-// Exact geometric centres of the 4 central D shapes in viewBox (0..1000, 0..976)
+// Exact path indices for the floating "TM" mark at top-right (1 o'clock) in the raw trace.
+const TRADEMARK_PATH_INDICES = new Set([29, 30, 31]);
+
+// Exact geometric centres of the 4 central D shapes in viewBox coordinates
 // around the emblem centre star at (447.7, 534.8).
 const D_ORIGINS: readonly [number, number][] = [
   [447.2, 463.2], // 0: Top D (Dish)
@@ -47,11 +50,11 @@ const D_ORIGINS: readonly [number, number][] = [
 ];
 
 // Tight geometric clip regions isolating ONLY the Right, Bottom, and Left D letterforms
-// inside path 14 while cleanly excluding the two ornamental diagonal corner joins at y > 589.5.
+// inside path 14 while cleanly excluding diagonal corner joins.
 const JOINED_D_WEDGES: Record<number, string> = {
-  1: "472,472 576,472 576,589.5 504,589.5 472,566", // Right D (Detail)
-  2: "392,590 424,565 472,565 503,590 503,658 392,658", // Bottom D (Diversity)
-  3: "322,472 424,472 424,566 392,589.5 322,589.5", // Left D (Devotion)
+  1: "472,472 576,472 576,586 524,586 504.5,579 472,558", // Right D (Detail)
+  2: "387,597 424,565 472,565 508,597 508,658 387,658", // Bottom D (Diversity)
+  3: "320,472 424,472 424,558 390,579 365,585 320,585", // Left D (Devotion)
 };
 
 function DiamondEmblemVector({
@@ -74,7 +77,12 @@ function DiamondEmblemVector({
     () =>
       allPaths
         .map((d, i) => ({ d, i }))
-        .filter(({ i }) => i !== centralDPaths.top && i !== centralDPaths.joinedSidesAndBottom),
+        .filter(
+          ({ i }) =>
+            i !== centralDPaths.top &&
+            i !== centralDPaths.joinedSidesAndBottom &&
+            !TRADEMARK_PATH_INDICES.has(i),
+        ),
     [allPaths],
   );
 
@@ -82,38 +90,44 @@ function DiamondEmblemVector({
   const maxWeight = Math.max(...weights);
   const isComposed = phase === "intro" || phase === "resolved";
 
-  // Smoothly track the spotlight aura centre towards whichever D has weight > 0
+  // Smoothly paint active expanded D last so it always sits cleanly on top
+  const paintedOrder = useMemo(
+    () =>
+      ([0, 1, 2, 3] as const).slice().sort((a, b) => (weights[a] ?? 0) - (weights[b] ?? 0)),
+    [weights],
+  );
+
+  // Track radial depth spotlight toward exact emblem centre (447.7, 534.8)
   const auraCenter = useMemo(() => {
     let cx = 447.7;
     let cy = 534.8;
     weights.forEach((w, idx) => {
       const origin = D_ORIGINS[idx];
+      const t = centralDInterpolatedTransform(idx, w, maxWeight);
       if (origin && w > 0) {
-        cx += (origin[0] - 447.7) * w;
-        cy += (origin[1] - 534.8) * w;
+        cx += (origin[0] + t.tx - 447.7) * w;
+        cy += (origin[1] + t.ty - 534.8) * w;
       }
     });
     return [cx, cy] as const;
-  }, [weights]);
+  }, [weights, maxWeight]);
 
   const dDataAttrs: Record<string, string> = {};
   [0, 1, 2, 3].forEach((idx) => {
     const w = weights[idx] ?? 0;
     const t = centralDInterpolatedTransform(idx, w, maxWeight);
-    const scale = reducedMotion ? 1 + 0.16 * w : t.scale;
+    const scale = reducedMotion ? 1 + 0.35 * w : t.scale;
     dDataAttrs[`data-d-${idx}-scale`] = scale.toFixed(2);
     dDataAttrs[`data-d-${idx}-weight`] = w.toFixed(2);
     dDataAttrs[`data-d-${idx}-active`] = String(phase === idx);
   });
 
-  // Outer wreath stays calm and complete when composed, dims gently when a D steps forward
-  const outerOpacity = 0.94 - 0.44 * maxWeight;
-  // Subtle recessed socket outline of the resting 4 Ds only fades in while a D lifts out
-  const socketOpacity = 0.18 * maxWeight;
+  // Outer wreath stands complete at 0.94 when composed, receding cleanly to a 12% brass watermark during D spotlight
+  const outerOpacity = 0.94 - 0.82 * maxWeight;
 
   return (
     <svg
-      viewBox="35 50 930 940"
+      viewBox="-25 50 945 940"
       role="img"
       aria-label="The Diamond Hospitality emblem highlighting Dish, Detail, Diversity and Devotion at its centre"
       data-emblem-svg=""
@@ -124,30 +138,31 @@ function DiamondEmblemVector({
       className="h-full w-full overflow-visible select-none"
     >
       <defs>
-        {/* Resting brushed antique-warm gold for the complete emblem */}
+        {/* Brushed antique brass for resting emblem */}
         <linearGradient id={`${uid}-gold-base`} x1="12%" y1="8%" x2="88%" y2="92%">
           <stop offset="0%" stopColor="#DFBA72" />
-          <stop offset="48%" stopColor="#C1984C" />
-          <stop offset="100%" stopColor="#9E7832" />
+          <stop offset="50%" stopColor="#C1984C" />
+          <stop offset="100%" stopColor="#9A7430" />
         </linearGradient>
 
-        {/* High-contrast luminous champagne gold for the emerging central D */}
-        <linearGradient id={`${uid}-gold-active`} x1="15%" y1="5%" x2="85%" y2="95%">
-          <stop offset="0%" stopColor="#FFF5D6" />
-          <stop offset="45%" stopColor="#EAC16C" />
-          <stop offset="100%" stopColor="#C1984C" />
-        </linearGradient>
+        {/* Sculpted radial champagne-brass bevel lighting for spotlight centerpiece */}
+        <radialGradient id={`${uid}-gold-sculpted`} cx="36%" cy="30%" r="72%">
+          <stop offset="0%" stopColor="#FFF5D4" />
+          <stop offset="32%" stopColor="#E6BE6B" />
+          <stop offset="72%" stopColor="#C1984C" />
+          <stop offset="100%" stopColor="#8B6624" />
+        </radialGradient>
 
-        {/* Restrained ambient glow behind the currently emerging central D */}
+        {/* Deep subtle radial glow behind center spotlight */}
         <radialGradient id={`${uid}-active-aura`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#D9AE5B" stopOpacity="0.34" />
-          <stop offset="56%" stopColor="#C1984C" stopOpacity="0.1" />
+          <stop offset="0%" stopColor="#D9AE5B" stopOpacity="0.28" />
+          <stop offset="52%" stopColor="#C1984C" stopOpacity="0.09" />
           <stop offset="100%" stopColor="#C1984C" stopOpacity="0" />
         </radialGradient>
 
-        {/* Dimensional elevation shadow when a central D steps forward */}
-        <filter id={`${uid}-lift-shadow`} x="-45%" y="-45%" width="190%" height="190%">
-          <feDropShadow dx="0" dy="14" stdDeviation="16" floodColor="#070907" floodOpacity="0.88" />
+        {/* Cast architectural elevation depth without any neon outline */}
+        <filter id={`${uid}-lift-shadow`} x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="18" stdDeviation="20" floodColor="#050705" floodOpacity="0.9" />
         </filter>
 
         {/* Exact seam wedges isolating Right, Bottom, and Left Ds from path 14 */}
@@ -158,16 +173,16 @@ function DiamondEmblemVector({
         ))}
       </defs>
 
-      {/* Ambient glow behind the emerging D (gentle warm halo when composed) */}
+      {/* Subtle radial depth halo behind active D */}
       <circle
         cx={auraCenter[0]}
         cy={auraCenter[1]}
-        r={148 + 46 * (1 - maxWeight)}
+        r={215 + 35 * maxWeight}
         fill={`url(#${uid}-active-aura)`}
-        opacity={0.42 + 0.58 * maxWeight}
+        opacity={0.35 + 0.65 * maxWeight}
       />
 
-      {/* Stationary outer wreath, ornate flourishes, and central diamond star (never moved) */}
+      {/* Stationary outer wreath & central star (TM paths removed; dims to 12% watermark during spotlight) */}
       <g
         data-emblem-stationary=""
         transform="translate(0, 976) scale(0.1, -0.1)"
@@ -179,26 +194,15 @@ function DiamondEmblemVector({
         ))}
       </g>
 
-      {/* Faint resting socket silhouette revealed only while a D steps forward */}
-      <g
-        aria-hidden="true"
-        transform="translate(0, 976) scale(0.1, -0.1)"
-        fill="#C1984C"
-        opacity={socketOpacity}
-      >
-        <path d={topDPath} />
-        <path d={joinedDPath} />
-      </g>
-
-      {/* Four individually separated central Ds with stable React keys (zero remount flicker) */}
-      {([0, 1, 2, 3] as const).map((idx) => {
+      {/* Four individually separated central Ds; active D expands 2.35x into exact emblem centre */}
+      {paintedOrder.map((idx) => {
         const w = weights[idx] ?? 0;
         const t = centralDInterpolatedTransform(idx, w, maxWeight);
         const [originX, originY] = D_ORIGINS[idx] ?? [447.7, 534.8];
-        const effectiveScale = reducedMotion ? 1 + 0.16 * w : t.scale;
+        const effectiveScale = reducedMotion ? 1 + 0.35 * w : t.scale;
         const effectiveTx = reducedMotion ? 0 : t.tx;
         const effectiveTy = reducedMotion ? 0 : t.ty;
-        const isLifted = w > 0.15;
+        const isLifted = w > 0.12;
         const dPath = idx === 0 ? topDPath : joinedDPath;
         const clipUrl = idx > 0 ? `url(#${uid}-wedge-${idx})` : undefined;
 
@@ -218,15 +222,10 @@ function DiamondEmblemVector({
           >
             <g clipPath={clipUrl}>
               <g transform="translate(0, 976) scale(0.1, -0.1)">
-                {/* Resting brushed gold base */}
                 <path d={dPath} fill={`url(#${uid}-gold-base)`} />
-                {/* Luminous champagne gold & bright rim smoothly blended in by emergence weight w */}
                 <path
                   d={dPath}
-                  fill={`url(#${uid}-gold-active)`}
-                  stroke="#FFF5D6"
-                  strokeWidth={18 * w}
-                  strokeLinejoin="round"
+                  fill={`url(#${uid}-gold-sculpted)`}
                   opacity={w}
                 />
               </g>

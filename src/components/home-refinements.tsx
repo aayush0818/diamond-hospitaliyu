@@ -29,8 +29,9 @@ export function AboutUsSection({ image }: { image: string }) {
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
-            alt="Candlelit golden brass lanterns, marigold florals and warm celebration tables dressed by Diamond Hospitality"
-            className="absolute inset-x-0 -top-[5%] h-[110%] w-full object-cover lg:will-change-transform"
+            alt="Uniformed Diamond Hospitality chefs serving beneath a lush floral arch at the emerald fluted Global Fusion Project buffet"
+            style={{ objectPosition: "50% 42%" }}
+            className="editorial-photo absolute inset-x-0 -top-[5%] h-[110%] w-full object-cover lg:will-change-transform"
           />
         </div>
         <div className="flex flex-col justify-center lg:w-[90%]">
@@ -235,7 +236,7 @@ export function GalleryPreview({
                 <figure
                   key={`${pass}-${shot.index}`}
                   data-testid={pass === 0 ? "home-gallery-tile" : undefined}
-                  className="group flex w-[64vw] shrink-0 flex-col sm:w-[46vw] md:w-[36vw] lg:w-[29vw] xl:w-[25vw]"
+                  className="group flex w-[56vw] shrink-0 flex-col sm:w-[44vw] md:w-[36vw] lg:w-[29vw] xl:w-[25vw]"
                 >
                   <Link
                     to="/gallery"
@@ -292,7 +293,7 @@ export function GalleryPreview({
 
       <div data-testid="home-gallery-grid" className="mt-7 space-y-5 md:mt-12 lg:mt-14 lg:space-y-7">
         {renderRibbon(rowOne, "left", 0)}
-        {rowTwo.length > 0 ? renderRibbon(rowTwo, "right", 1, "hidden md:block") : null}
+        {rowTwo.length > 0 ? renderRibbon(rowTwo, "right", 1) : null}
       </div>
 
       <div className="editorial-grid mt-7 md:mt-14">

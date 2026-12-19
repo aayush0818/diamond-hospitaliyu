@@ -69,45 +69,45 @@ export const HOME_RANGE_ITEMS: readonly HomeRangeItem[] = [
     name: "Indian Classics",
     description:
       "Timeless North and regional Indian preparations — slow-simmered gravies, fragrant dals and tandoor breads made for gatherings of every kind.",
-    image: "/images/diamond/official/food/dal-makhani.webp",
-    alt: "Slow-simmered velvety Punjabi dal makhani finished with fresh cream and coriander by Diamond Hospitality",
-    objectPosition: "50% 50%",
+    image: "/images/diamond/official/food/indian-classics-paneer-feast.webp",
+    alt: "Rich crimson paneer makhani topped with fresh paneer triangles, slow-simmered dal and blistered garlic naan in copper-toned bowls by Diamond Hospitality",
+    objectPosition: "50% 54%",
   },
   {
     number: "02",
     name: "European",
     description:
       "Artisan wood-fired pizzas, baked pastas and refined continental plates shaped by seasonal European kitchens.",
-    image: DRIVE_PHOTOS.artisanOakPlatterFlatbread,
-    alt: "Artisan gourmet flatbread plated on an engraved rustic oak board by Diamond Hospitality",
-    objectPosition: "50% 50%",
+    image: "/images/diamond/official/food/artisan-verdura-pizza.webp",
+    alt: "Hand-stretched wood-fired Verdura artisan vegetarian pizza served on a rustic wooden paddle beside the Diamond Hospitality menu card",
+    objectPosition: "50% 52%",
   },
   {
     number: "03",
     name: "Oriental",
     description:
       "Steamed dim sum baskets, crisp aromatics, wok-tossed noodles and layered Asian flavours balanced with clarity and restraint.",
-    image: "/images/diamond/official/food/hearty-dim-sums.webp",
-    alt: "Steamed Oriental dim sum baskets and bao presented beside a clay teapot by Diamond Hospitality",
-    objectPosition: "50% 50%",
+    image: "/images/diamond/official/food/oriental-wok-noodles.webp",
+    alt: "Glossy wok-tossed Oriental noodles with crisp seasonal vegetables, chilli oil and soy dips by Diamond Hospitality",
+    objectPosition: "50% 56%",
   },
   {
     number: "04",
     name: "American",
     description:
       "Bold comfort-food favourites, char-grilled wraps, golden starters and hearty contemporary plates crafted for lively evening service.",
-    image: "/images/diamond/official/food/mexican-burrito-wraps.webp",
-    alt: "Char-grilled wraps overflowing with roasted vegetables, black beans, sweet corn and fresh herbs by Diamond Hospitality",
-    objectPosition: "56% 56%",
+    image: "/images/diamond/official/food/artisan-starters-croquettes.webp",
+    alt: "Golden hand-rolled savoury croquettes and crisp filled cones served with mint chutney beside a Diamond Hospitality card",
+    objectPosition: "50% 52%",
   },
   {
     number: "05",
     name: "Mediterranean",
     description:
       "Crisp herb falafel, warm flatbreads, bright olive oil, fresh herbs and generous mezze tables built around shared abundance.",
-    image: "/images/diamond/official/food/pita-falafel-tahini.webp",
-    alt: "Warm pita bread, crisp herb falafel and creamy tahini dip plated on rustic timber by Diamond Hospitality",
-    objectPosition: "74% 50%",
+    image: "/images/diamond/official/food/mediterranean-fusion-bowl.webp",
+    alt: "Plated Mediterranean grain and crisp sharing bowl surrounded by fresh herb dips and accompaniments by Diamond Hospitality",
+    objectPosition: "50% 54%",
   },
   {
     number: "06",
@@ -115,8 +115,8 @@ export const HOME_RANGE_ITEMS: readonly HomeRangeItem[] = [
     description:
       "Playful technique, layered textures and unexpected plated vessels that give familiar ingredients a contemporary expression.",
     image: "/images/diamond/official/food/diamond-chaat-cones.webp",
-    alt: "Sculptural spiral tasting stand presenting crisp savoury cones in banana leaf by Diamond Hospitality",
-    objectPosition: "56% 52%",
+    alt: "Architectural spiral tasting stand presenting crisp savoury cones in banana leaf beside the Diamond Hospitality card",
+    objectPosition: "50% 48%",
   },
   {
     number: "07",
@@ -124,16 +124,16 @@ export const HOME_RANGE_ITEMS: readonly HomeRangeItem[] = [
     description:
       "Recognisable regional Indian flavours reimagined with refined plating, bright contemporary finishes and thoughtful balance.",
     image: "/images/diamond/official/food/modern-indian-plated-curry.webp",
-    alt: "Contemporary Modern Indian plated dish with saffron drizzle, microgreens and warm flatbread on terracotta",
-    objectPosition: "50% 58%",
+    alt: "Contemporary Modern Indian plated dish with saffron-mustard drizzle and fresh herbs on stoneware by Diamond Hospitality",
+    objectPosition: "50% 56%",
   },
   {
     number: "08",
     name: "Chaat Bazaar",
     description:
       "Sweet, tangy, crisp and spiced — freshly assembled pani puri, classic dahi vada and nostalgic live street bazaar counters.",
-    image: "/images/diamond/official/food/chaat-bazaar-panipuri.jpg",
-    alt: "Crisp golden Indian pani puri filled with spiced potato, pomegranate and sev on hammered brass beside mint pani and tamarind chutney by Diamond Hospitality",
+    image: "/images/diamond/official/food/live-chaat-platter.webp",
+    alt: "Crisp papdi and dahi chaat garnished with ruby pomegranate seeds, golden sev and fresh chutneys by Diamond Hospitality",
     objectPosition: "50% 54%",
   },
   {
@@ -141,18 +141,18 @@ export const HOME_RANGE_ITEMS: readonly HomeRangeItem[] = [
     name: "Jain & Satvik",
     description:
       "Pure vegetarian dishes prepared with strict care for Jain and Satvik culinary traditions, without compromising depth of flavour.",
-    image: DRIVE_PHOTOS.foodIndianKajuCurry,
-    alt: "Rich pure Jain and Satvik vegetarian cashew and herb preparation plated cleanly by Diamond Hospitality",
-    objectPosition: "50% 50%",
+    image: "/images/diamond/official/food/jain-satvik-indian-spread.webp",
+    alt: "Pure Jain and Satvik multi-bowl vegetarian Indian spread of emerald palak, seasonal vegetables and spiced curries by Diamond Hospitality",
+    objectPosition: "50% 54%",
   },
   {
     number: "10",
     name: "Desserts and more",
     description:
       "Handcrafted mithai, warm Indian classics, plated patisserie and indulgent finales that linger well past the last course.",
-    image: "/images/diamond/official/food/delightful-rasmalai.webp",
-    alt: "Saffron-steeped rasmalai garnished with crimson saffron strands and slivered pistachios by Diamond Hospitality",
-    objectPosition: "50% 50%",
+    image: "/images/diamond/official/food/royal-rasmalai-mithai.webp",
+    alt: "Creamy saffron-and-almond rasmalai served in contemporary matte-black ceramic bowls beside the Diamond Hospitality card",
+    objectPosition: "50% 52%",
   },
 ];
 
@@ -272,9 +272,9 @@ export const HOME_SIGNATURE_OFFERINGS: readonly HomeOffering[] = [
     number: "01",
     title: "Catering",
     body: "Food and service shaped around the occasion, from the first menu conversation to the final plate.",
-    image: DRIVE_PHOTOS.royalGreekKeyTurbanedBuffet,
-    alt: "Black-and-gold Greek-key architectural catering buffet tended by turbaned Diamond Hospitality stewards in ceremonial blazers",
-    objectPosition: "50% 42%",
+    image: "/assets/aistudio/image_b12e85a5.png",
+    alt: "Outdoor emerald marquee garden catering buffet line with Indian Breads station, floral arches and warm evening string lights by Diamond Hospitality",
+    objectPosition: "42% 62%",
   },
   {
     number: "02",
@@ -304,17 +304,17 @@ export const HOME_SIGNATURE_OFFERINGS: readonly HomeOffering[] = [
     number: "05",
     title: "Tailored Menu",
     body: "Menus shaped around the occasion, guest preferences and the experience the host wants to create.",
-    image: DRIVE_PHOTOS.copperHandiSpicedMacro,
-    alt: "Gleaming hammered copper handi brimming with vibrant slow-simmered spiced vegetarian delicacies by Diamond Hospitality",
-    objectPosition: "50% 45%",
+    image: "/assets/aistudio/image_26118d5d.png",
+    alt: "Chef-crafted signature pasta finished with herbs and citrus wedges presented in a sculpted teal ceramic vessel atop hammered brass by Diamond Hospitality",
+    objectPosition: "50% 46%",
   },
   {
     number: "06",
     title: "Destination",
     body: "Hospitality and catering for gatherings beyond the city, with food, preparation and service considered around the destination.",
-    image: DRIVE_PHOTOS.mountainValleyLawnBuffet,
-    alt: "Sweeping hillside destination lawn buffet framed by misty green mountains and botanical decor by Diamond Hospitality",
-    objectPosition: "50% 48%",
+    image: "/images/events-editorial/destination-udaipur-palace.webp",
+    alt: "Golden twilight reflection of Udaipur's illuminated City Palace glowing across Lake Pichola for destination hospitality by Diamond Hospitality",
+    objectPosition: "45% 50%",
   },
 ];
 

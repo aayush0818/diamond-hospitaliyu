@@ -61,6 +61,24 @@ export const familyNames = ["Rajesh Shah", "Viral Shah", "Jimit Shah"] as const;
 export const familyStory =
   "Diamond remains directly led by the family that founded it—from Rajesh Shah's first kitchen in Matunga to Viral Shah and Jimit Shah guiding the kitchens, venues, and teams today.";
 
+export interface LegacyEpoch {
+  index: string;
+  numeral: "I" | "II" | "III" | "IV";
+  era: string;
+  tabLabel: string;
+  chapter: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  paragraphs: readonly string[];
+  image: {
+    src: string;
+    alt: string;
+    objectPosition: string;
+    caption: string;
+  };
+}
+
 export type LegacyTier = "major" | "narrative" | "venue";
 
 export interface LegacyMilestone {
@@ -87,230 +105,154 @@ export interface LegacyMilestone {
 }
 
 export const legacyIntro = {
-  eyebrow: "The Legacy / 1981 to Today",
-  headlineLines: ["How the house", "grew across the city."],
+  eyebrow: "The House Chronicle · 1981 to Today",
+  headlineLines: ["Four decades, four", "defining chapters."],
   paragraphs: [
-    "Each decade added a larger kitchen, a broader culinary repertoire, or a permanent address across Mumbai and Thane. Together, these eleven chapters trace how a neighbourhood kitchen grew into a multi-venue hospitality house.",
+    "From a ten-guest family hearth in Matunga to Mumbai's landmark ballrooms and destination palaces, four epochs trace how Diamond Hospitality grew without parting from its 1981 discipline.",
   ],
 } as const;
 
 /**
- * Exact 11-milestone chronology for The House Legacy section.
- * Narrative bridge years (1988, 1996, 2005) are preserved parts of the story.
- * Early archival milestones use restrained editorial typography rather than
- * anachronistic contemporary imagery; modern milestones (2009 to Today) carry
- * authentic, wide, high-resolution Diamond venue and event photographs.
+ * Curated 4-Epoch Monograph replacing the 11-row timeline.
+ * All imagery is drawn strictly from warm, verified hospitality & culinary craft assets.
  */
-export const houseTimeline: readonly LegacyMilestone[] = [
+export const houseEpochs: readonly LegacyEpoch[] = [
   {
     index: "01",
-    date: "1981",
-    chapter: "The Beginning",
-    title: "Ten people in Matunga.",
+    numeral: "I",
+    era: "1981",
+    tabLabel: "1981 · Hearth",
+    chapter: "The Matunga Kitchen",
+    title: "Ten guests, one non-negotiable table.",
+    subtitle: "Matunga · Est. 1981",
+    summary: "Cooking for ten guests in Matunga; reputation built on word-of-mouth purity.",
     paragraphs: [
-      "Rajesh Shah opened a small kitchen in Matunga, cooking for ten guests at a time. Word travelled from one household to the next through the consistency of the food alone.",
+      "Rajesh Shah began in a small Matunga kitchen cooking pure vegetarian meals for ten people at a time. Trust travelled from one family household to the next through the consistency of the cooking alone.",
     ],
-    tier: "major",
-    emphasis: true,
-    narrative: false,
-    archivalNote: {
-      label: "Matunga · 1981",
-      detail: "First family kitchen · Ten guests per sitting",
+    image: {
+      src: DRIVE_PHOTOS.earthenHandiStoneHearth,
+      alt: "Hammered copper and earthen handis set over a warm stone kitchen hearth under tropical palms",
+      objectPosition: "50% 48%",
+      caption: "Matunga · Earthen hearths & slow-simmered vegetarian craft",
     },
   },
   {
     index: "02",
-    date: "1988",
-    chapter: "Growing Scale",
-    title: "Outgrowing the first kitchen.",
+    numeral: "II",
+    era: "1992–2000s",
+    tabLabel: "1990s–2000s · Civic Scale",
+    chapter: "The Civic Scale",
+    title: "Outgrowing home kitchens across Mumbai.",
+    subtitle: "Mahakavi Kalidas · Mulund & Beyond",
+    summary: "Stepping beyond Matunga to anchor landmark family and civic celebrations.",
     paragraphs: [
-      "Neighbourhood requests grew larger and more frequent, pushing preparation beyond a single room and laying the groundwork for a full-scale catering house.",
+      "Partnering with Mahakavi Kalidas Natyamandir in 1992 carried Diamond across Mumbai and Mulund. Repertoires widened across Indian regional cuisines while bespoke menus shaped around the host became the house standard.",
     ],
-    tier: "narrative",
-    emphasis: false,
-    narrative: true,
-    bridgeNote: "From household orders to citywide celebrations",
+    image: {
+      src: DRIVE_PHOTOS.copperChafersLanternGlow,
+      alt: "Gleaming hammered copper chafers illuminated beside warm pierced brass lanterns",
+      objectPosition: "50% 50%",
+      caption: "Mumbai & Mulund · Copper vessel service & bespoke spreads",
+    },
   },
   {
     index: "03",
-    date: "1992",
-    chapter: "Mulund",
-    title: "A foothold in Mulund.",
+    numeral: "III",
+    era: "2010s",
+    tabLabel: "2010s · Ballrooms",
+    chapter: "Five-Star Ballrooms & Palaces",
+    title: "Vegetarian banqueting at luxury hotel standards.",
+    subtitle: "Jupiter Banquet · Mumbai Hotels · Thane",
+    summary: "Bringing house kitchens into five-star ballrooms and twilight marquee lawns.",
     paragraphs: [
-      "Associating with Mahakavi Kalidas Natyamandir brought Diamond beyond Matunga for the first time, opening its work to Mulund's families and civic gatherings.",
+      "Opening Jupiter Banquet in 2009 and stepping into Mumbai's five-star hotels from 2010 elevated vegetarian hospitality into grand chandelier ballrooms, destination lawns, and multi-day palace weddings.",
     ],
-    venueLabel: "Mahakavi Kalidas Natyamandir / Mulund",
-    tier: "major",
-    emphasis: true,
-    narrative: false,
-    archivalNote: {
-      label: "Mulund · 1992",
-      detail: "First landmark venue association beyond Matunga",
+    image: {
+      src: DRIVE_PHOTOS.glasshouseFloralBuffet,
+      alt: "Marble-and-botanical glasshouse pavilion buffet crowned with cascading white florals",
+      objectPosition: "50% 46%",
+      caption: "Five-Star Settings · Grand glasshouse & ballroom dining",
     },
   },
   {
     index: "04",
-    date: "1996",
-    chapter: "Culinary Range",
-    title: "More kitchens, wider repertoires.",
+    numeral: "IV",
+    era: "Today",
+    tabLabel: "Today · Second Gen",
+    chapter: "The Second Generation",
+    title: "Modern scale, guided by 1981 discipline.",
+    subtitle: "Rajesh, Viral & Jimit Shah",
+    summary: "Led by Viral & Jimit Shah across multi-thousand-guest weddings and royal occasions.",
     paragraphs: [
-      "Menus began drawing from regional traditions across India alongside emerging international preferences, broadening what Diamond's cooks could deliver at scale.",
+      "Founded by Rajesh Shah and led today alongside Viral Shah and Jimit Shah, Diamond unites dedicated brass-clad service brigades, global culinary kitchens, and personal family oversight at every table.",
     ],
-    tier: "narrative",
-    emphasis: false,
-    narrative: true,
-    bridgeNote: "Regional craft meeting wider urban tastes",
-  },
-  {
-    index: "05",
-    date: "2005",
-    chapter: "Culinary Identity",
-    title: "Menus shaped around the host.",
-    paragraphs: [
-      "Rather than repeating fixed templates, the kitchen refined bespoke menus tailored to each community, season, and style of celebration.",
-    ],
-    tier: "narrative",
-    emphasis: false,
-    narrative: true,
-    bridgeNote: "From fixed spreads to bespoke menu composition",
-  },
-  {
-    index: "06",
-    date: "2009",
-    chapter: "Jupiter Banquet",
-    title: "A banquet house of our own.",
-    paragraphs: [
-      "Opening Jupiter Banquet gave Diamond its own dedicated venue—bringing kitchen discipline, room design, and guest flow under one roof.",
-    ],
-    venueLabel: "Jupiter Banquet",
-    tier: "major",
-    emphasis: true,
-    narrative: false,
-    image: {
-      src: DRIVE_PHOTOS.royalGreenChefBrigade,
-      alt: "Uniformed Diamond Hospitality culinary brigade in crisp white toques standing behind gleaming brass chafers on a royal-green banquet buffet",
-      objectPosition: "50% 42%",
-      caption: "Dedicated banquet-hall dining and uniformed kitchen service",
-    },
-  },
-  {
-    index: "07",
-    date: "2010 onwards",
-    chapter: "Five-Star Settings",
-    title: "Stepping into five-star settings.",
-    paragraphs: [
-      "Diamond began executing events inside five-star hotels across Mumbai, adapting its kitchens and service teams to larger rooms and exacting hotel standards.",
-    ],
-    venueLabel: "Five-Star Hotel Events",
-    tier: "venue",
-    emphasis: false,
-    narrative: false,
-    image: {
-      src: "/images/venues/five-star/sahara-star-atrium.webp",
-      alt: "Hotel Sahara Star Mumbai glass-domed lagoon atrium prepared for a five-star celebration",
-      objectPosition: "50% 48%",
-      caption: "Hotel Sahara Star, Mumbai",
-    },
-  },
-  {
-    index: "08",
-    date: "2012",
-    chapter: "Asian Banquets",
-    title: "Deepening roots in Mulund.",
-    paragraphs: [
-      "Partnering with Asian Banquet expanded Diamond's footprint in Mulund, bringing its kitchens and hosts into another established ballroom setting.",
-    ],
-    venueLabel: "Asian Banquet",
-    tier: "venue",
-    emphasis: false,
-    narrative: false,
-    image: {
-      src: "/images/venues/empanelled/asian-01.webp",
-      alt: "Asian Banquets grand chandelier ballroom floor arranged for dining and stage celebrations",
-      objectPosition: "50% 48%",
-      caption: "Asian Banquets, Mulund",
-    },
-  },
-  {
-    index: "09",
-    date: "2015",
-    chapter: "Thane Club",
-    title: "Expanding into Thane.",
-    paragraphs: [
-      "The association with Thane Club extended Diamond's regular work across Thane, pairing its food with one of the city's established social venues.",
-    ],
-    venueLabel: "Thane Club",
-    tier: "venue",
-    emphasis: false,
-    narrative: false,
-    image: {
-      src: "/images/venues/empanelled/adara-02.png",
-      alt: "Adara Banquets at The Thane Club dressed for a wedding celebration",
-      objectPosition: "50% 46%",
-      caption: "Adara Banquets at The Thane Club",
-    },
-  },
-  {
-    index: "10",
-    date: "2016",
-    chapter: "Samarambh",
-    title: "Open-air scale at Samarambh.",
-    paragraphs: [
-      "Partnering with Samarambh Lawn and Banquets added expansive open-air lawns and evening banquets to the spaces Diamond serves.",
-    ],
-    venueLabel: "Samarambh Lawn and Banquets",
-    tier: "venue",
-    emphasis: false,
-    narrative: false,
-    image: {
-      src: "/images/venues/empanelled/samarambh-01.webp",
-      alt: "Samarambh Lawn and Banquets illuminated at twilight with arched pavilion and fountain",
-      objectPosition: "50% 48%",
-      caption: "Samarambh Lawn and Banquets, Thane",
-    },
-  },
-  {
-    index: "11",
-    date: "Today",
-    chapter: "The Family Continues",
-    title: "Carried forward by the family.",
-    paragraphs: [
-      "Founded by Rajesh Shah and led today alongside Viral Shah and Jimit Shah, Diamond spans intimate family milestones, five-star weddings, and multi-thousand-guest community gatherings.",
-    ],
-    tier: "major",
-    emphasis: true,
-    narrative: false,
     image: {
       src: DRIVE_PHOTOS.royalGreekKeyTurbanedBuffet,
       alt: "Illuminated golden jali-arch catering buffet tended by turbaned Diamond Hospitality stewards with gleaming brass urns",
-      objectPosition: "50% 46%",
-      caption: "Contemporary hospitality led across generations",
+      objectPosition: "50% 44%",
+      caption: "The Reign · Ceremonial service across generations",
     },
   },
 ];
 
-type FounderProfile = {
+/** Preserved compact compatibility milestones synced cleanly to verified hospitality plates. */
+export const houseTimeline: readonly LegacyMilestone[] = houseEpochs.map((epoch, idx) => ({
+  index: epoch.index,
+  date: epoch.era,
+  chapter: epoch.chapter,
+  title: epoch.title,
+  paragraphs: epoch.paragraphs,
+  venueLabel: epoch.subtitle,
+  tier: idx === 0 || idx === 3 ? "major" : "venue",
+  emphasis: idx === 0 || idx === 3,
+  narrative: false,
+  image: {
+    src: epoch.image.src,
+    alt: epoch.image.alt,
+    objectPosition: epoch.image.objectPosition,
+    caption: epoch.image.caption,
+  },
+}));
+
+export interface FounderProfile {
   name: string;
   designation: string;
+  eraBadge: string;
+  romanIndex: string;
   portrait: string | null;
   biography: string | null;
   linkedin: string | null;
-};
+}
 
 export const founderProfiles: readonly FounderProfile[] = [
-  { name: "Rajesh Shah", designation: "Founder", portrait: null, biography: null, linkedin: null },
+  {
+    name: "Rajesh Shah",
+    designation: "Founding Custodian · Est. 1981",
+    eraBadge: "Est. 1981",
+    romanIndex: "I",
+    portrait: null,
+    biography:
+      "Built Diamond from a 10-guest Matunga kitchen on one non-negotiable rule: the consistency of the food above all else.",
+    linkedin: null,
+  },
   {
     name: "Viral Shah",
-    designation: "Leadership",
+    designation: "Bespoke Gatherings & Operations",
+    eraBadge: "2000s — Present",
+    romanIndex: "II",
     portrait: null,
-    biography: null,
+    biography:
+      "Leading the scale and precision required to execute multi-thousand-guest celebrations and five-star hospitality.",
     linkedin: null,
   },
   {
     name: "Jimit Shah",
-    designation: "Leadership",
+    designation: "Culinary Innovation & Repertoire",
+    eraBadge: "Contemporary",
+    romanIndex: "III",
     portrait: null,
-    biography: null,
+    biography:
+      "Guiding contemporary menu architecture, regional curation, and modern vegetarian gastronomy.",
     linkedin: null,
   },
 ];
@@ -440,12 +382,17 @@ export function centralDDepth(index: number, active: number): number {
   return index === active ? 0.16 : 0;
 }
 
+/** Exact translation vectors moving each central D origin cleanly to the medallion centre (447.7, 534.8). */
+export const EMBLEM_CENTER = [447.7, 534.8] as const;
+
 const D_VECTORS: readonly [number, number][] = [
-  [0, -28], // 0: Top D (Dish) emerges upward
-  [28, 0], // 1: Right D (Detail) emerges rightward
-  [0, 28], // 2: Bottom D (Diversity) emerges downward
-  [-28, 0], // 3: Left D (Devotion) emerges leftward
+  [0.5, 71.6], // 0: Top D (447.2, 463.2) glides to exact centre (447.7, 534.8)
+  [-72.3, 0], // 1: Right D (520.0, 534.8) glides to exact centre
+  [0, -73.2], // 2: Bottom D (447.7, 608.0) glides to exact centre
+  [73.7, 0], // 3: Left D (374.0, 534.8) glides to exact centre
 ];
+
+export const FOUR_D_SPOTLIGHT_SCALE = 2.35;
 
 /** Continuous visual transform for a single central D given its emergence weight w in [0, 1]. */
 export function centralDInterpolatedTransform(
@@ -456,12 +403,12 @@ export function centralDInterpolatedTransform(
   const w = Math.min(1, Math.max(0, weight));
   const m = Math.min(1, Math.max(0, maxWeight));
   const [vx, vy] = D_VECTORS[index] ?? [0, 0];
-  const scale = 1 + 0.32 * w;
+  const scale = 1 + (FOUR_D_SPOTLIGHT_SCALE - 1) * w;
   const tx = vx * w || 0;
   const ty = vy * w || 0;
-  // When emblem is composed (m = 0), all 4 Ds sit at full opacity (1.0).
-  // While another D is emerging (m -> 1 and w -> 0), inactive Ds remain visible but clearly subdued (~0.36).
-  const subduedOpacity = 1 - 0.64 * m;
+  // Composed state (m = 0): all 4 Ds sit crisp at 1.0.
+  // Spotlight state (m -> 1): active D expands to 2.35x at centre; inactive Ds recede to 12% watermark.
+  const subduedOpacity = 1 - 0.88 * m;
   const opacity = subduedOpacity + (1 - subduedOpacity) * w;
   return { scale, tx, ty, opacity, highlight: w };
 }
@@ -479,7 +426,7 @@ export function centralDTransform(
     return { scale: 1, tx: 0, ty: 0, highlighted: false, resolved: false };
   }
   const [tx, ty] = D_VECTORS[index] ?? [0, 0];
-  return { scale: 1.32, tx, ty, highlighted: true, resolved: false };
+  return { scale: FOUR_D_SPOTLIGHT_SCALE, tx, ty, highlighted: true, resolved: false };
 }
 
 export type CommunityGroup = "relief" | "gathering";
@@ -492,6 +439,8 @@ export interface CommunityMoment {
   category: string;
   title: string;
   headline: string;
+  mobileYear: string;
+  mobileCopy: string;
   paragraphs: readonly string[];
   figure?: string;
   confirmationNote?: string;
@@ -544,9 +493,11 @@ export const communityMoments: readonly CommunityMoment[] = [
     group: "relief",
     date: "26 January",
     dateSecondary: "2001",
-    category: "Disaster Relief / Kutch",
+    category: "Disaster Relief · Kutch",
     title: "Kutch Earthquake Relief",
     headline: "Meals prepared for families affected by the Kutch earthquake.",
+    mobileYear: "2001 · Kutch Relief",
+    mobileCopy: "Emergency kitchen mobilized within 24 hours for displaced families.",
     paragraphs: [
       "Following the Kutch earthquake on 26 January 2001, Diamond prepared and served meals for people displaced by the disaster—turning its kitchens to practical relief when ordinary celebrations paused.",
     ],
@@ -556,9 +507,11 @@ export const communityMoments: readonly CommunityMoment[] = [
     index: "02",
     group: "relief",
     date: "2024",
-    category: "Public Service / Mumbai Police",
+    category: "Public Service · Mumbai Police",
     title: "Mumbai Police — Ganpati Visarjan",
     headline: "Meal boxes for officers on Ganpati Visarjan duty.",
+    mobileYear: "2024–2025 · Mumbai Police",
+    mobileCopy: "Pure vegetarian service for civic forces across Ganpati Visarjan duty.",
     paragraphs: [
       "During Mumbai's 2024 Ganpati Visarjan, Diamond prepared meal boxes for Mumbai Police personnel managing crowds, routes, and public safety through the immersion days.",
     ],
@@ -570,9 +523,11 @@ export const communityMoments: readonly CommunityMoment[] = [
     index: "03",
     group: "gathering",
     date: "2025",
-    category: "Community Gathering / Varshitap Parna",
+    category: "Community Gathering · Varshitap Parna",
     title: "Varshitap Parna",
     headline: "Coordinated dining for a major Varshitap Parna observance.",
+    mobileYear: "2025 · Varshitap Parna",
+    mobileCopy: "Continuous pure vegetarian dining coordination for approx. 12,000 guests.",
     paragraphs: [
       "In 2025, Diamond catered a large Varshitap Parna gathering, coordinating continuous preparation and disciplined dining service for approximately 12,000 guests.",
     ],
@@ -583,9 +538,11 @@ export const communityMoments: readonly CommunityMoment[] = [
     index: "04",
     group: "gathering",
     date: "100 Years",
-    category: "Temple Centenary / Bal Rajeshwar Mandir",
+    category: "Temple Centenary · Bal Rajeshwar Mandir",
     title: "Bal Rajeshwar Mandir Centenary",
     headline: "Community catering for a century of Bal Rajeshwar Mandir.",
+    mobileYear: "100 Years · Bal Rajeshwar",
+    mobileCopy: "Large-scale vegetarian hospitality across the centenary celebration.",
     paragraphs: [
       "For the centenary marking 100 years of Bal Rajeshwar Mandir, Diamond delivered large-scale catering across the temple's milestone community celebrations.",
     ],

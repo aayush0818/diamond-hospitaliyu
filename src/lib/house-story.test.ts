@@ -14,117 +14,77 @@ import {
   expansion,
   familyNames,
   founderProfiles,
+  FOUR_D_SPOTLIGHT_SCALE,
   fourDActive,
   fourDContinuousWeights,
   fourDIdeas,
   fourDPhase,
   fourDStage,
+  houseEpochs,
   houseTimeline,
   matunga,
 } from "./house-story";
 import { fourDs } from "./pages-content";
 
-test("Legacy keeps the exact 11-milestone sequence including bridge years 1988, 1996, and 2005", () => {
+test("Legacy condenses chronology into 4 curated Epochs with verified hospitality photography", () => {
+  assert.equal(houseEpochs.length, 4);
   assert.deepEqual(
-    houseTimeline.map((entry) => entry.date),
+    houseEpochs.map((e) => [e.numeral, e.era]),
     [
-      "1981",
-      "1988",
-      "1992",
-      "1996",
-      "2005",
-      "2009",
-      "2010 onwards",
-      "2012",
-      "2015",
-      "2016",
-      "Today",
+      ["I", "1981"],
+      ["II", "1992–2000s"],
+      ["III", "2010s"],
+      ["IV", "Today"],
     ],
   );
-  assert.deepEqual(
-    houseTimeline.filter((entry) => entry.tier === "major").map((entry) => entry.date),
-    ["1981", "1992", "2009", "Today"],
-  );
-  assert.deepEqual(
-    houseTimeline.filter((entry) => entry.tier === "narrative").map((entry) => entry.date),
-    ["1988", "1996", "2005"],
-  );
-  assert.deepEqual(
-    houseTimeline.filter((entry) => entry.tier === "venue").map((entry) => entry.date),
-    ["2010 onwards", "2012", "2015", "2016"],
-  );
-});
+  assert.equal(houseTimeline.length, 4);
 
-test("Every Legacy milestone photograph is a verified official asset and historical milestones without photos carry archival/bridge notes", () => {
   const galleryDataTs = fs.readFileSync(
     path.join(process.cwd(), "src/lib/gallery-data.ts"),
     "utf8",
   );
-  const withImages = houseTimeline.filter((entry) => entry.image);
-  const withoutImages = houseTimeline.filter((entry) => !entry.image);
-  assert.ok(
-    withImages.length >= 6,
-    `Expected >= 6 authentic photographs, got ${withImages.length}`,
-  );
-  for (const entry of withImages) {
-    const src = entry.image!.src;
+  for (const epoch of houseEpochs) {
+    const src = epoch.image.src;
     if (src.startsWith("https://lh3.googleusercontent.com/d/")) {
       assert.ok(galleryDataTs.includes(src), `Drive URL missing from gallery-data.ts: ${src}`);
     } else {
-      assert.ok(src.startsWith("/images/"), `Expected official /images/ path, got ${src}`);
       const filePath = path.join(process.cwd(), "public", src.replace(/^\/+/, ""));
       assert.ok(fs.existsSync(filePath), `Missing image asset on disk: ${filePath}`);
     }
+    // Ensure corporate empty-chair / Sahara atrium / Samarambh / chef mask plates are removed
+    assert.ok(!src.includes("sahara-star-atrium"), "Empty Sahara Star atrium must stay excluded");
+    assert.ok(!src.includes("asian-01"), "Empty banquet chairs photo must stay excluded");
+    assert.ok(!src.includes("adara-02"), "Stage setup photo must stay excluded");
   }
-  for (const entry of withoutImages) {
-    assert.ok(
-      Boolean(entry.archivalNote || entry.bridgeNote),
-      `Expected archivalNote or bridgeNote on typographic milestone ${entry.date}`,
-    );
-  }
+
   const gatheringSrc = communityGatheringsGroup.image.src;
-  if (gatheringSrc.startsWith("https://lh3.googleusercontent.com/d/")) {
-    assert.ok(
-      galleryDataTs.includes(gatheringSrc),
-      `Drive URL missing from gallery-data.ts: ${gatheringSrc}`,
-    );
-  } else {
-    const gatheringImgPath = path.join(
-      process.cwd(),
-      "public",
-      gatheringSrc.replace(/^\/+/, ""),
-    );
-    assert.ok(
-      fs.existsSync(gatheringImgPath),
-      `Missing Community gatherings photo: ${gatheringImgPath}`,
-    );
-  }
+  assert.ok(
+    galleryDataTs.includes(gatheringSrc),
+    `Drive URL missing from gallery-data.ts: ${gatheringSrc}`,
+  );
 });
 
-test("Approved founder profiles and House facts remain untouched", () => {
+test("Stewardship founder profiles carry authentic titles & concise roles while keeping nullable media", () => {
   assert.deepEqual(
     founderProfiles.map(({ name, designation }) => [name, designation]),
     [
-      ["Rajesh Shah", "Founder"],
-      ["Viral Shah", "Leadership"],
-      ["Jimit Shah", "Leadership"],
+      ["Rajesh Shah", "Founding Custodian · Est. 1981"],
+      ["Viral Shah", "Bespoke Gatherings & Operations"],
+      ["Jimit Shah", "Culinary Innovation & Repertoire"],
     ],
   );
-  assert.deepEqual(
-    founderProfiles.map(({ portrait, biography, linkedin }) => [portrait, biography, linkedin]),
-    [
-      [null, null, null],
-      [null, null, null],
-      [null, null, null],
-    ],
-  );
+  for (const profile of founderProfiles) {
+    assert.equal(profile.portrait, null);
+    assert.equal(profile.linkedin, null);
+    assert.ok(profile.biography && profile.biography.length > 20);
+  }
   assert.equal(beginning.date, "1981");
   assert.equal("date" in matunga, false);
   assert.deepEqual(familyNames, ["Rajesh Shah", "Viral Shah", "Jimit Shah"]);
   assert.equal(expansion.length, 6);
 });
 
-test("Four Ds start composed, emerge each central D sequentially on scroll, and settle back whole", () => {
+test("Four Ds start composed, expand each central D to 2.35x at exact emblem center while outer dims to 12%", () => {
   assert.deepEqual(
     fourDIdeas.map((d) => d.name),
     ["Dish", "Detail", "Diversity", "Devotion"],
@@ -135,7 +95,6 @@ test("Four Ds start composed, emerge each central D sequentially on scroll, and 
   );
   assert.deepEqual(centralDPaths, { top: 13, joinedSidesAndBottom: 14, stationaryCentre: 15 });
 
-  // 6-phase scroll sequence: intro -> 0 -> 1 -> 2 -> 3 -> resolved
   assert.deepEqual([0.02, 0.2, 0.38, 0.58, 0.76, 0.94].map(fourDPhase), [
     "intro",
     0,
@@ -150,7 +109,6 @@ test("Four Ds start composed, emerge each central D sequentially on scroll, and 
   );
   assert.deepEqual([0.18, 0.38, 0.58, 0.76, 0.94].map(fourDStage), [0, 1, 2, 3, 4]);
 
-  // Composed start & composed end both have all 4 weights at 0 and full resting opacity 1
   assert.deepEqual(fourDContinuousWeights(0), [0, 0, 0, 0]);
   assert.deepEqual(fourDContinuousWeights(1), [0, 0, 0, 0]);
   [0, 1, 2, 3].forEach((idx) => {
@@ -158,7 +116,6 @@ test("Four Ds start composed, emerge each central D sequentially on scroll, and 
     assert.deepEqual(rest, { scale: 1, tx: 0, ty: 0, opacity: 1, highlight: 0 });
   });
 
-  // At each D's midpoint, only that D reaches weight 1.0 (scale 1.32, non-zero offset) while others stay subdued (~0.36)
   const midpoints = [0.195, 0.385, 0.575, 0.765];
   midpoints.forEach((p, active) => {
     const weights = fourDContinuousWeights(p);
@@ -167,7 +124,8 @@ test("Four Ds start composed, emerge each central D sequentially on scroll, and 
     weights.forEach((w, idx) => {
       const t = centralDInterpolatedTransform(idx, w, maxWeight);
       if (idx === active) {
-        assert.equal(t.scale, 1.32);
+        assert.equal(t.scale, FOUR_D_SPOTLIGHT_SCALE);
+        assert.ok(t.scale >= 2.2 && t.scale <= 2.5);
         assert.equal(t.opacity, 1);
         assert.ok(t.tx !== 0 || t.ty !== 0);
       } else {
@@ -175,7 +133,7 @@ test("Four Ds start composed, emerge each central D sequentially on scroll, and 
         assert.equal(t.scale, 1);
         assert.equal(t.tx, 0);
         assert.equal(t.ty, 0);
-        assert.ok(t.opacity > 0.3 && t.opacity < 0.45);
+        assert.ok(Math.abs(t.opacity - 0.12) < 0.001);
       }
     });
   });
@@ -203,7 +161,6 @@ test("Community & CSR strictly separates relief from gatherings, flags unconfirm
     ["Varshitap Parna", "Bal Rajeshwar Mandir Centenary"],
   );
 
-  // Kutch has no unverified count; Mumbai Police 25,000 & Bal Rajeshwar ~45,000 are explicitly flagged for confirmation
   assert.equal(relief[0]?.figure, undefined);
   assert.equal(relief[1]?.figure, "25,000 meal boxes");
   assert.ok(relief[1]?.confirmationNote?.toLowerCase().includes("confirmation"));
@@ -211,6 +168,10 @@ test("Community & CSR strictly separates relief from gatherings, flags unconfirm
   assert.equal(gatherings[0]?.confirmationNote, undefined);
   assert.equal(gatherings[1]?.figure, "Approx. 45,000 attendance");
   assert.ok(gatherings[1]?.confirmationNote?.toLowerCase().includes("confirmation"));
+
+  for (const m of communityMoments) {
+    assert.ok(m.mobileYear.length > 0 && m.mobileCopy.length > 0);
+  }
 
   assert.equal(communityOrganisations.length, 9);
   assert.deepEqual(

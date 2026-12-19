@@ -94,22 +94,41 @@ export function MotionRuntime() {
     let cleanup = () => {};
     let cancelled = false;
 
+    let detachHydrationListener = () => {};
     const afterPaint = new Promise<void>((resolve) => {
-      if (hasHydratedRef.current) {
-        requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 60)));
+      const targetPath = location.pathname;
+      const win = window as Window & { __diamondHydratedPath?: string };
+      let settled = false;
+
+      const finish = () => {
+        if (settled || cancelled) return;
+        settled = true;
+        hasHydratedRef.current = true;
+        detachHydrationListener();
+        requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 40)));
+      };
+
+      if (win.__diamondHydratedPath === targetPath) {
+        finish();
         return;
       }
-      const start = () =>
-        requestAnimationFrame(() =>
-          requestAnimationFrame(() =>
-            setTimeout(() => {
-              hasHydratedRef.current = true;
-              resolve();
-            }, 520),
-          ),
-        );
-      if (document.readyState === "complete") start();
-      else window.addEventListener("load", start, { once: true });
+
+      const onHydrated = (event: Event) => {
+        const detail = (event as CustomEvent<{ path?: string }>).detail;
+        if (detail?.path === targetPath || win.__diamondHydratedPath === targetPath) {
+          finish();
+        }
+      };
+      window.addEventListener("diamond:route-hydrated", onHydrated);
+      detachHydrationListener = () => window.removeEventListener("diamond:route-hydrated", onHydrated);
+
+      // Fallback only for standalone pages that do not render SiteHeader or SiteFooter
+      const hasSiteChrome = Boolean(document.querySelector("footer, header"));
+      if (!hasSiteChrome) {
+        const onLoad = () => setTimeout(finish, 180);
+        if (document.readyState === "complete") onLoad();
+        else window.addEventListener("load", onLoad, { once: true });
+      }
     });
 
     const isCompactOrTouch = window.matchMedia("(hover: none), (max-width: 1023px)").matches;
@@ -425,6 +444,7 @@ export function MotionRuntime() {
 
     return () => {
       cancelled = true;
+      detachHydrationListener();
       cleanup();
     };
   }, [location.pathname]);
